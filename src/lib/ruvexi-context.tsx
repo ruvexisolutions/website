@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef } from "react";
 import { RuvexiApi } from "./api-client";
 import { getRoleConfig } from "./role-permissions";
 import { createClient, isSupabaseConfigured, setDynamicSupabaseConfig } from "./supabase/client";
@@ -392,6 +392,7 @@ interface RuvexiContextType {
   allPersonas: any[];
   switchPersona: (id: string) => void;
   loginAs: (role: string, name: string) => void;
+  isAuthHydrated: boolean;
 }
 
 const RuvexiContext = createContext<RuvexiContextType | null>(null);
@@ -449,6 +450,113 @@ const INITIAL_FOLLOWUPS: FollowUp[] = [];
 const INITIAL_FEEDBACKS: any[] = [];
 
 // ============================================================================
+// Tenant-Scoped Cache Isolation Helpers
+// ============================================================================
+
+export const TENANT_COLLECTIONS = [
+  "salon",
+  "customers",
+  "services",
+  "staff",
+  "inventory",
+  "appointments",
+  "invoices",
+  "followups",
+  "feedbacks",
+  "current_shift",
+] as const;
+
+export type TenantCollection = (typeof TENANT_COLLECTIONS)[number];
+
+export const LEGACY_UNSCOPED_TENANT_KEYS = [
+  "Ruvexi_salon",
+  "Ruvexi_customers",
+  "Ruvexi_services",
+  "Ruvexi_staff",
+  "Ruvexi_inventory",
+  "Ruvexi_appointments",
+  "Ruvexi_invoices",
+  "Ruvexi_followups",
+  "Ruvexi_feedbacks",
+  "Ruvexi_current_shift",
+  "Ruvexi_needs_onboarding",
+] as const;
+
+const LEGACY_KEY_TO_COLLECTION: Record<string, TenantCollection> = {
+  Ruvexi_salon: "salon",
+  Ruvexi_customers: "customers",
+  Ruvexi_services: "services",
+  Ruvexi_staff: "staff",
+  Ruvexi_inventory: "inventory",
+  Ruvexi_appointments: "appointments",
+  Ruvexi_invoices: "invoices",
+  Ruvexi_followups: "followups",
+  Ruvexi_feedbacks: "feedbacks",
+  Ruvexi_current_shift: "current_shift",
+};
+
+const ACTIVE_SALON_ID_KEY = "Ruvexi_active_salon_id";
+
+export function getTenantCacheKey(salonId: string, collection: TenantCollection | string): string {
+  const normalized = String(salonId || "").trim();
+  return `Ruvexi_${normalized}_${collection}`;
+}
+
+/**
+ * Purge legacy unscoped localStorage keys without migrating unverified data into
+ * any authenticated tenant namespace.
+ */
+export function purgeLegacyUnscopedTenantCache(): void {
+  if (typeof window === "undefined") return;
+  for (const key of LEGACY_UNSCOPED_TENANT_KEYS) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {}
+  }
+}
+
+function safeStorageGet(key: string): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (e) {
+    console.warn(`Ruvexi: Failed to persist ${key}`, e);
+  }
+}
+
+function safeStorageRemove(key: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {}
+}
+
+function safeParseJSON<T>(raw: string | null, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(fallback)) {
+      return (Array.isArray(parsed) ? parsed : fallback) as T;
+    }
+    if (parsed && typeof parsed === "object") {
+      return parsed as T;
+    }
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// ============================================================================
 // Ruvexi Provider Component
 // ============================================================================
 
@@ -469,49 +577,140 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const [syncStatus, setSyncStatus] = useState<"idle" | "syncing" | "synced" | "error">("idle");
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [currentShift, setCurrentShift] = useState<CashRegisterShift | null>(null);
+  const [isAuthHydrated, setIsAuthHydrated] = useState<boolean>(false);
+
+  // Concurrency and tenant isolation guards
+  const activeSalonIdRef = useRef<string>("");
+  const syncSeqRef = useRef<number>(0);
+  const syncAbortRef = useRef<AbortController | null>(null);
+
+  const resetInMemoryTenantData = (nextSalon: Salon = DEFAULT_SALON) => {
+    setSalon(nextSalon);
+    setCustomers([]);
+    setServices([]);
+    setStaff([]);
+    setInventory([]);
+    setAppointments([]);
+    setInvoices([]);
+    setFollowUps([]);
+    setFeedbacks([]);
+    setCurrentShift(null);
+  };
 
   const clearTenantStorage = () => {
-    if (typeof window === "undefined") return;
-    const tenantKeys = [
-      "Ruvexi_salon",
-      "Ruvexi_customers",
-      "Ruvexi_services",
-      "Ruvexi_staff",
-      "Ruvexi_inventory",
-      "Ruvexi_appointments",
-      "Ruvexi_invoices",
-      "Ruvexi_followups",
-      "Ruvexi_feedbacks",
-      "Ruvexi_current_shift",
-      "Ruvexi_needs_onboarding",
-    ];
-    for (const k of tenantKeys) {
-      try {
-        localStorage.removeItem(k);
-      } catch {}
-    }
+    purgeLegacyUnscopedTenantCache();
+    safeStorageRemove(ACTIVE_SALON_ID_KEY);
   };
 
-  // Helper to persist data to localStorage
+  // Persist data strictly under salon-scoped keys for tenant collections
+  const persistForSalon = (salonId: string, collection: TenantCollection, data: any) => {
+    const normalizedId = String(salonId || "").trim();
+    if (!normalizedId) return;
+    safeStorageSet(getTenantCacheKey(normalizedId, collection), JSON.stringify(data));
+  };
+
   const persist = (key: string, data: any) => {
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-    } catch (e) {
-      console.error(`Failed to save ${key} to storage`, e);
+    const collection = LEGACY_KEY_TO_COLLECTION[key];
+    if (collection) {
+      const sid = activeSalonIdRef.current;
+      if (!sid) return;
+      persistForSalon(sid, collection, data);
+      return;
+    }
+    safeStorageSet(key, JSON.stringify(data));
+  };
+
+  const hydrateTenantCacheFromStorage = (salonId: string, fallbackSalon?: Salon) => {
+    const sid = String(salonId || "").trim();
+    if (!sid) {
+      resetInMemoryTenantData(fallbackSalon || DEFAULT_SALON);
+      return;
+    }
+
+    const cachedSalon = safeParseJSON<Salon>(safeStorageGet(getTenantCacheKey(sid, "salon")), fallbackSalon || DEFAULT_SALON);
+    setSalon(cachedSalon && cachedSalon.id ? cachedSalon : fallbackSalon || DEFAULT_SALON);
+    setCustomers(safeParseJSON<Customer[]>(safeStorageGet(getTenantCacheKey(sid, "customers")), []));
+    setServices(safeParseJSON<Service[]>(safeStorageGet(getTenantCacheKey(sid, "services")), []));
+    setStaff(safeParseJSON<Staff[]>(safeStorageGet(getTenantCacheKey(sid, "staff")), []));
+    setInventory(safeParseJSON<InventoryItem[]>(safeStorageGet(getTenantCacheKey(sid, "inventory")), []));
+    setAppointments(safeParseJSON<Appointment[]>(safeStorageGet(getTenantCacheKey(sid, "appointments")), []));
+    setInvoices(safeParseJSON<Invoice[]>(safeStorageGet(getTenantCacheKey(sid, "invoices")), []));
+    setFollowUps(safeParseJSON<FollowUp[]>(safeStorageGet(getTenantCacheKey(sid, "followups")), []));
+    setFeedbacks(safeParseJSON<any[]>(safeStorageGet(getTenantCacheKey(sid, "feedbacks")), []));
+    setCurrentShift(safeParseJSON<CashRegisterShift | null>(safeStorageGet(getTenantCacheKey(sid, "current_shift")), null));
+  };
+
+  const activateTenantSession = (
+    nextUser: User,
+    nextSalon: Salon | null | undefined,
+    token?: string
+  ) => {
+    // Cancel any in-flight sync from the previous account or salon
+    syncAbortRef.current?.abort();
+    syncSeqRef.current += 1;
+
+    const resolvedSalonId = String(nextSalon?.id || nextUser?.salonId || "").trim();
+    activeSalonIdRef.current = resolvedSalonId;
+
+    setUser(nextUser);
+    safeStorageSet("Ruvexi_user", JSON.stringify(nextUser));
+    if (token) {
+      safeStorageSet("Ruvexi_token", token);
+    }
+    if (resolvedSalonId) {
+      safeStorageSet(ACTIVE_SALON_ID_KEY, resolvedSalonId);
+    } else {
+      safeStorageRemove(ACTIVE_SALON_ID_KEY);
+    }
+
+    // Never allow unverified legacy unscoped keys into a tenant session
+    purgeLegacyUnscopedTenantCache();
+
+    // Clear previous tenant state synchronously before hydrating the new salon's scoped cache
+    resetInMemoryTenantData(nextSalon || DEFAULT_SALON);
+    if (resolvedSalonId) {
+      hydrateTenantCacheFromStorage(resolvedSalonId, nextSalon || DEFAULT_SALON);
+      if (nextSalon && nextSalon.id) {
+        setSalon(nextSalon);
+        persistForSalon(resolvedSalonId, "salon", nextSalon);
+      }
     }
   };
 
-  // Load from localStorage first, then sync directly from the FastAPI backend database
-  const hydrateFromBackend = () => {
+  // Sync directly from the FastAPI backend database with tenant & sequence guards
+  const hydrateFromBackend = (overrideSalonId?: string) => {
     if (typeof window === "undefined") return;
-    const token = localStorage.getItem("Ruvexi_token");
-    if (!token) return;
+    const token = safeStorageGet("Ruvexi_token");
+    if (!token) {
+      setSyncStatus("idle");
+      return;
+    }
+
+    syncAbortRef.current?.abort();
+    const controller = new AbortController();
+    syncAbortRef.current = controller;
+    const seq = ++syncSeqRef.current;
+    const requestSalonId = String(overrideSalonId ?? activeSalonIdRef.current ?? "").trim();
 
     setSyncStatus("syncing");
     RuvexiApi
-      .getBootstrap()
+      .getBootstrap({ signal: controller.signal })
       .then((data) => {
         if (!data) return;
+        if (syncSeqRef.current !== seq) return;
+        if (!safeStorageGet("Ruvexi_token")) return;
+
+        const incomingSalonId = String(data.salon?.id || requestSalonId || activeSalonIdRef.current || "").trim();
+        if (requestSalonId && incomingSalonId && requestSalonId !== incomingSalonId) {
+          return;
+        }
+        if (activeSalonIdRef.current && incomingSalonId && activeSalonIdRef.current !== incomingSalonId) {
+          return;
+        }
+        if (!incomingSalonId) return;
+
+        activeSalonIdRef.current = incomingSalonId;
+        safeStorageSet(ACTIVE_SALON_ID_KEY, incomingSalonId);
         setIsBackendConnected(true);
         setSyncStatus("synced");
         setLastSyncedAt(new Date().toISOString());
@@ -530,55 +729,59 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
               ...(prev?.tagline && !data.salon.tagline ? { tagline: prev.tagline } : {}),
             };
             const merged = { ...prev, ...data.salon, ...customLogo, ...preservedAppearance };
-            persist("Ruvexi_salon", merged);
+            persistForSalon(incomingSalonId, "salon", merged);
             return merged;
           });
         }
         if (Array.isArray(data.customers)) {
           setCustomers(data.customers);
-          persist("Ruvexi_customers", data.customers);
+          persistForSalon(incomingSalonId, "customers", data.customers);
         }
         if (Array.isArray(data.services)) {
           setServices(data.services);
-          persist("Ruvexi_services", data.services);
+          persistForSalon(incomingSalonId, "services", data.services);
         }
         if (Array.isArray(data.staff)) {
           setStaff(data.staff);
-          persist("Ruvexi_staff", data.staff);
+          persistForSalon(incomingSalonId, "staff", data.staff);
         }
         if (Array.isArray(data.inventory)) {
           setInventory(data.inventory);
-          persist("Ruvexi_inventory", data.inventory);
+          persistForSalon(incomingSalonId, "inventory", data.inventory);
         }
         if (Array.isArray(data.appointments)) {
           setAppointments(data.appointments);
-          persist("Ruvexi_appointments", data.appointments);
+          persistForSalon(incomingSalonId, "appointments", data.appointments);
         }
         if (Array.isArray(data.invoices)) {
           setInvoices(data.invoices);
-          persist("Ruvexi_invoices", data.invoices);
+          persistForSalon(incomingSalonId, "invoices", data.invoices);
         }
         if (Array.isArray(data.followUps)) {
           setFollowUps(data.followUps);
-          persist("Ruvexi_followups", data.followUps);
+          persistForSalon(incomingSalonId, "followups", data.followUps);
         }
         if (Array.isArray(data.feedbacks)) {
           setFeedbacks(data.feedbacks);
-          persist("Ruvexi_feedbacks", data.feedbacks);
+          persistForSalon(incomingSalonId, "feedbacks", data.feedbacks);
         }
       })
       .catch((err) => {
+        if (err?.name === "AbortError" || syncSeqRef.current !== seq) return;
         setIsBackendConnected(false);
         setSyncStatus("error");
-        console.info("Ruvexi: Backend sync unavailable:", err.message);
+        console.info("Ruvexi: Backend sync unavailable:", err?.message || err);
       });
 
     RuvexiApi
-      .getCurrentShift()
+      .getCurrentShift({ signal: controller.signal })
       .then((data) => {
+        if (syncSeqRef.current !== seq) return;
+        const sid = activeSalonIdRef.current || requestSalonId;
+        if (!sid) return;
         if (data && data.hasOpenShift && data.shift) {
           setCurrentShift(data.shift);
-          persist("Ruvexi_current_shift", data.shift);
+          persistForSalon(sid, "current_shift", data.shift);
         }
       })
       .catch(() => {});
@@ -586,73 +789,43 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      // Clean slate migration: purge previous demo cache and remove old bypass auth tokens
-      if (typeof window !== "undefined" && !localStorage.getItem("Ruvexi_clean_slate_zero_hardcode_2026")) {
-        localStorage.removeItem("Ruvexi_user");
-        localStorage.removeItem("Ruvexi_token");
-        localStorage.removeItem("Ruvexi_salon");
-        localStorage.removeItem("Ruvexi_customers");
-        localStorage.removeItem("Ruvexi_services");
-        localStorage.removeItem("Ruvexi_staff");
-        localStorage.removeItem("Ruvexi_inventory");
-        localStorage.removeItem("Ruvexi_appointments");
-        localStorage.removeItem("Ruvexi_invoices");
-        localStorage.removeItem("Ruvexi_followups");
-        localStorage.removeItem("Ruvexi_feedbacks");
-        localStorage.removeItem("Ruvexi_current_shift");
-        localStorage.setItem("Ruvexi_clean_slate_zero_hardcode_2026", "true");
+      // Purge any legacy unscoped keys immediately — never migrate unverified legacy data into a tenant
+      purgeLegacyUnscopedTenantCache();
+      if (typeof window !== "undefined") {
+        safeStorageSet("Ruvexi_clean_slate_zero_hardcode_2026", "true");
       }
 
-      const storedUser = localStorage.getItem("Ruvexi_user");
-      const storedToken = localStorage.getItem("Ruvexi_token");
-      const storedSalon = localStorage.getItem("Ruvexi_salon");
-      const storedCustomers = localStorage.getItem("Ruvexi_customers");
-      const storedServices = localStorage.getItem("Ruvexi_services");
-      const storedStaff = localStorage.getItem("Ruvexi_staff");
-      const storedInventory = localStorage.getItem("Ruvexi_inventory");
-      const storedAppointments = localStorage.getItem("Ruvexi_appointments");
-      const storedInvoices = localStorage.getItem("Ruvexi_invoices");
-      const storedFollowups = localStorage.getItem("Ruvexi_followups");
-      const storedFeedbacks = localStorage.getItem("Ruvexi_feedbacks");
-      const storedShift = localStorage.getItem("Ruvexi_current_shift");
-      if (storedShift) {
-        try {
-          setCurrentShift(JSON.parse(storedShift));
-        } catch {}
-      }
+      const rawUser = safeStorageGet("Ruvexi_user");
+      const storedToken = safeStorageGet("Ruvexi_token");
+      const parsedUser = safeParseJSON<User | null>(rawUser, null);
 
-      // Only authenticate if both user and valid session token exist
-      if (storedUser && storedToken) {
-        try {
-          setUser(JSON.parse(storedUser));
-        } catch {
-          localStorage.removeItem("Ruvexi_user");
-          localStorage.removeItem("Ruvexi_token");
-          setUser(null);
+      // Hydration is strictly blocked until an authenticated user, token, and salon identity are established
+      if (parsedUser && parsedUser.id && storedToken) {
+        const resolvedSalonId = String(parsedUser.salonId || safeStorageGet(ACTIVE_SALON_ID_KEY) || "").trim();
+        setUser(parsedUser);
+        if (resolvedSalonId) {
+          activeSalonIdRef.current = resolvedSalonId;
+          safeStorageSet(ACTIVE_SALON_ID_KEY, resolvedSalonId);
+          hydrateTenantCacheFromStorage(resolvedSalonId);
+        } else {
+          activeSalonIdRef.current = "";
+          resetInMemoryTenantData(DEFAULT_SALON);
         }
       } else {
+        safeStorageRemove("Ruvexi_user");
+        safeStorageRemove("Ruvexi_token");
+        safeStorageRemove(ACTIVE_SALON_ID_KEY);
+        activeSalonIdRef.current = "";
         setUser(null);
+        resetInMemoryTenantData(DEFAULT_SALON);
       }
-      if (storedSalon) setSalon(JSON.parse(storedSalon));
-      if (storedCustomers) setCustomers(JSON.parse(storedCustomers));
-      if (storedServices) {
-        try {
-          const parsed = JSON.parse(storedServices);
-          setServices(Array.isArray(parsed) ? parsed : []);
-        } catch {
-          setServices([]);
-        }
-      } else {
-        setServices([]);
-      }
-      if (storedStaff) setStaff(JSON.parse(storedStaff));
-      if (storedInventory) setInventory(JSON.parse(storedInventory));
-      if (storedAppointments) setAppointments(JSON.parse(storedAppointments));
-      if (storedInvoices) setInvoices(JSON.parse(storedInvoices));
-      if (storedFollowups) setFollowUps(JSON.parse(storedFollowups));
-      if (storedFeedbacks) setFeedbacks(JSON.parse(storedFeedbacks));
     } catch (e) {
       console.warn("Ruvexi: Storage hydration warning", e);
+      activeSalonIdRef.current = "";
+      setUser(null);
+      resetInMemoryTenantData(DEFAULT_SALON);
+    } finally {
+      setIsAuthHydrated(true);
     }
 
     // Load live public config from backend (e.g. Supabase Anon key and Google Client ID)
@@ -679,15 +852,24 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
         if (session?.user) {
           const mapped = mapSupabaseUserToRuvexi(session.user, session);
+          const nextSalonId = String(mapped.user?.salonId || activeSalonIdRef.current || "").trim();
+          activeSalonIdRef.current = nextSalonId;
           setUser(mapped.user);
           persist("Ruvexi_user", mapped.user);
           if (mapped.token) persist("Ruvexi_token", mapped.token);
+          if (nextSalonId) safeStorageSet(ACTIVE_SALON_ID_KEY, nextSalonId);
         } else if (event === "SIGNED_OUT") {
+          syncAbortRef.current?.abort();
+          syncSeqRef.current += 1;
+          activeSalonIdRef.current = "";
           setUser(null);
-          try {
-            localStorage.removeItem("Ruvexi_user");
-            localStorage.removeItem("Ruvexi_token");
-          } catch { }
+          resetInMemoryTenantData(DEFAULT_SALON);
+          setIsBackendConnected(false);
+          setSyncStatus("idle");
+          setLastSyncedAt(null);
+          safeStorageRemove("Ruvexi_user");
+          safeStorageRemove("Ruvexi_token");
+          clearTenantStorage();
         }
       });
     }
@@ -738,27 +920,15 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
           try {
             const apiRes = await RuvexiApi.login({ email: normalizedIdentifier, password });
             if (apiRes && apiRes.user) {
-              setUser(apiRes.user);
-              persist("Ruvexi_user", apiRes.user);
-              persist("Ruvexi_token", apiRes.token || supaRes.token);
-              if (apiRes.salon) {
-                setSalon(apiRes.salon);
-                persist("Ruvexi_salon", apiRes.salon);
-              }
-              hydrateFromBackend();
+              activateTenantSession(apiRes.user, apiRes.salon, apiRes.token || supaRes.token);
+              hydrateFromBackend(apiRes.salon?.id || apiRes.user?.salonId);
               showToast(`Welcome back to Ruvexi, ${apiRes.user.name}!`);
               return { success: true, user: apiRes.user };
             }
           } catch {
             // Use Supabase profile if backend sync was bypassed
-            setUser(supaRes.user as any);
-            persist("Ruvexi_user", supaRes.user);
-            if (supaRes.token) persist("Ruvexi_token", supaRes.token);
-            if (supaRes.salon) {
-              setSalon((prev) => ({ ...prev, ...supaRes.salon }));
-              persist("Ruvexi_salon", supaRes.salon);
-            }
-            hydrateFromBackend();
+            activateTenantSession(supaRes.user as any, supaRes.salon as any, supaRes.token);
+            hydrateFromBackend((supaRes.salon as any)?.id || (supaRes.user as any)?.salonId);
             showToast(`Welcome back to Ruvexi, ${supaRes.user.name}!`);
             return { success: true, user: supaRes.user };
           }
@@ -774,16 +944,8 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       // 2. Direct backend login (supports phone numbers and direct master admin accounts)
       const res = await RuvexiApi.login({ email: normalizedIdentifier, password });
       if (res && res.user) {
-        setUser(res.user);
-        persist("Ruvexi_user", res.user);
-        if (res.token) {
-          persist("Ruvexi_token", res.token);
-        }
-        if (res.salon) {
-          setSalon(res.salon);
-          persist("Ruvexi_salon", res.salon);
-        }
-        hydrateFromBackend();
+        activateTenantSession(res.user, res.salon, res.token);
+        hydrateFromBackend(res.salon?.id || res.user?.salonId);
         showToast(`Welcome back to Ruvexi, ${res.user.name}!`);
         return { success: true, user: res.user };
       }
@@ -835,11 +997,8 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
           }
 
           if (supaSignup.success && supaSignup.user) {
-            setUser(supaSignup.user as any);
-            if (supaSignup.salon) setSalon(supaSignup.salon as any);
-            if (supaSignup.token) persist("Ruvexi_token", supaSignup.token);
-            persist("Ruvexi_user", supaSignup.user);
-            hydrateFromBackend();
+            activateTenantSession(supaSignup.user as any, supaSignup.salon as any, supaSignup.token);
+            hydrateFromBackend((supaSignup.salon as any)?.id || (supaSignup.user as any)?.salonId);
             showToast(`Welcome to Ruvexi! Your workspace for "${salonData.name}" is ready.`);
             return { success: true };
           }
@@ -855,14 +1014,8 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (res && res.user && res.salon) {
-        setUser(res.user);
-        setSalon(res.salon);
-        persist("Ruvexi_user", res.user);
-        persist("Ruvexi_salon", res.salon);
-        if (res.token) {
-          persist("Ruvexi_token", res.token);
-        }
-        hydrateFromBackend();
+        activateTenantSession(res.user, res.salon, res.token);
+        hydrateFromBackend(res.salon?.id || res.user?.salonId);
         showToast(`Welcome to Ruvexi! Your workspace for "${res.salon.name}" is ready.`);
         return { success: true };
       }
@@ -874,26 +1027,19 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
+    syncAbortRef.current?.abort();
+    syncSeqRef.current += 1;
+    activeSalonIdRef.current = "";
+
     setUser(null);
-    setSalon(DEFAULT_SALON);
-    setCustomers([]);
-    setServices([]);
-    setStaff([]);
-    setInventory([]);
-    setAppointments([]);
-    setInvoices([]);
-    setFollowUps([]);
-    setFeedbacks([]);
-    setCurrentShift(null);
+    resetInMemoryTenantData(DEFAULT_SALON);
     setIsBackendConnected(false);
     setSyncStatus("idle");
     setLastSyncedAt(null);
     signOutWithSupabase().catch(() => { });
-    try {
-      localStorage.removeItem("Ruvexi_user");
-      localStorage.removeItem("Ruvexi_token");
-      clearTenantStorage();
-    } catch (e) { }
+    safeStorageRemove("Ruvexi_user");
+    safeStorageRemove("Ruvexi_token");
+    clearTenantStorage();
     showToast("Signed out successfully from Ruvexi.", "info");
   };
 
@@ -935,13 +1081,9 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   };
 
   const setSession = (newUser: User, newSalon: Salon, token?: string) => {
-    setUser(newUser);
-    setSalon(newSalon);
-    persist("Ruvexi_user", newUser);
-    persist("Ruvexi_salon", newSalon);
+    activateTenantSession(newUser, newSalon, token);
     if (token && typeof window !== "undefined") {
-      localStorage.setItem("Ruvexi_token", token);
-      hydrateFromBackend();
+      hydrateFromBackend(newSalon?.id || newUser?.salonId);
     }
   };
 
@@ -1967,6 +2109,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         switchPersona,
         loginAs,
         setSession,
+        isAuthHydrated,
       }}
     >
       {children}

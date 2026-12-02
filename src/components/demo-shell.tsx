@@ -107,6 +107,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     isBackendConnected,
     syncStatus,
     showToast,
+    isAuthHydrated,
   } = useRuvexi();
 
   const userRole = ((user?.role as UserRole) || "owner");
@@ -206,6 +207,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
       if (e.key === "Escape") {
         setIsSearchOpen(false);
         setIsNotificationsOpen(false);
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -223,18 +225,24 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Strict Authentication Guard
+  // Strict Authentication Guard (wait for initial client storage hydration)
   useEffect(() => {
-    if (!user) {
+    if (isAuthHydrated && !user) {
       router.push("/login");
     }
-  }, [user, router]);
+  }, [isAuthHydrated, user, router]);
 
   const handleSelectTab = (tabId: TabType) => {
-    setActiveTab(tabId);
+    const resolvedTab = canAccessTab(user?.role, tabId) ? tabId : roleConfig.defaultTab;
+    setActiveTab(resolvedTab);
     setMobileMenuOpen(false);
-    if (typeof window !== "undefined" && tabToPathMap[tabId]) {
-      window.history.pushState(null, "", tabToPathMap[tabId]);
+    if (typeof window !== "undefined" && tabToPathMap[resolvedTab]) {
+      const targetPath = tabToPathMap[resolvedTab];
+      const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+      if (currentPath !== targetPath) {
+        const nextUrl = window.location.search ? `${targetPath}${window.location.search}` : targetPath;
+        window.history.pushState({ tab: resolvedTab }, "", nextUrl);
+      }
     }
   };
 
@@ -244,14 +252,18 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
       Object.entries(tabToPathMap).map(([k, v]) => [v, k as TabType])
     );
     const onPopState = () => {
-      const matched = pathToTab[window.location.pathname];
+      const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+      const matched = normalizedPath === "/dashboard" ? roleConfig.defaultTab : pathToTab[normalizedPath];
       if (matched && canAccessTab(user?.role, matched)) {
         setActiveTab(matched);
+      } else {
+        setActiveTab(roleConfig.defaultTab);
       }
+      setMobileMenuOpen(false);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [user?.role]);
+  }, [user?.role, roleConfig.defaultTab]);
 
   const totalTodayRevenue = invoices.reduce((acc, inv) => acc + (inv.total || inv.grandTotal || 0), 0);
   const clockedInStaffCount = staff.filter((s) => s.isClockedIn || s.status === "clocked_in").length;
@@ -629,6 +641,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   onClick={handleLogout}
                   className="p-1.5 rounded-lg text-[#71717A] hover:text-[#F87171] hover:bg-[#F87171]/10 transition-colors cursor-pointer"
                   title="Sign out of Ruvexi"
+                  aria-label="Sign out of Ruvexi"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>

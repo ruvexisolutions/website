@@ -54,7 +54,8 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
 
 export const RuvexiApi = {
   // Bootstrap entire workspace state
-  getBootstrap: () => request<any>("/bootstrap"),
+  getBootstrap: (options?: { signal?: AbortSignal }) =>
+    request<any>("/bootstrap", options?.signal ? { signal: options.signal } : {}),
   getPublicAuthConfig: () => request<any>("/auth/public-config"),
 
   // Auth
@@ -387,7 +388,8 @@ export const RuvexiApi = {
     request<any[]>(`/invoices/${invoiceId}/payments`),
 
   // Cash Register Shift Management (Front Desk)
-  getCurrentShift: () => request<any>("/register/current"),
+  getCurrentShift: (options?: { signal?: AbortSignal }) =>
+    request<any>("/register/current", options?.signal ? { signal: options.signal } : {}),
   openRegisterShift: (data: { openingFloat?: number; notes?: string }) =>
     request<any>("/register/open", {
       method: "POST",

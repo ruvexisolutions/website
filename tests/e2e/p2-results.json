@@ -1,0 +1,398 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "tenantIsolation": {
+    "legacyUnscopedPurged": true,
+    "salonAScopedIsolation": true,
+    "logoutReset": true,
+    "salonBIsolatedFromSalonA": true,
+    "staleResponseRacePrevented": true,
+    "offlineScopedHydrationAndSyncError": true,
+    "malformedJsonResilient": true
+  },
+  "navigation": {
+    "sidebarAndHistoryPassed": true,
+    "directRouteAndReloadPassed": true,
+    "mobileDrawerClosePassed": true
+  },
+  "routes": {
+    "public": [
+      {
+        "route": "/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/login",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/signup",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/forgot-password",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/reset-password",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/verify-email",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/join/demo-invite-token",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/book",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/book/demo-salon",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/demo-salon/book",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/feedback",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/support",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/privacy",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/terms",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "authenticated": [
+      {
+        "route": "/admin",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/dashboard",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/overview",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/owner",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/front-desk",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/appointments",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/calendar",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/pos",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/customers",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/staff",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/services",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/inventory",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/reports",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/settings",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/settings/whatsapp",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/subscription",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "route": "/whatsapp",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "authGuardRedirect": "/overview -> /login"
+  },
+  "rbac": {
+    "receptionistRestrictedSidebarHidden": true,
+    "receptionistSettingsBlocked": true
+  },
+  "accessibility": [
+    {
+      "route": "/",
+      "lang": "en",
+      "imgsWithoutAlt": 0,
+      "h1Count": 1,
+      "unlabeledInputs": 0
+    },
+    {
+      "route": "/login",
+      "lang": "en",
+      "imgsWithoutAlt": 0,
+      "h1Count": 1,
+      "unlabeledInputs": 0
+    },
+    {
+      "route": "/book",
+      "lang": "en",
+      "imgsWithoutAlt": 0,
+      "h1Count": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "route": "/overview",
+      "lang": "en",
+      "imgsWithoutAlt": 0,
+      "h1Count": 2,
+      "unlabeledInputs": 0
+    },
+    {
+      "route": "/pos",
+      "lang": "en",
+      "imgsWithoutAlt": 0,
+      "h1Count": 2,
+      "unlabeledInputs": 1
+    },
+    {
+      "route": "/customers",
+      "lang": "en",
+      "imgsWithoutAlt": 0,
+      "h1Count": 2,
+      "unlabeledInputs": 0
+    }
+  ],
+  "responsive": [
+    {
+      "route": "/",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "360x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "430x932",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "768x1024",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
+      "viewport": "1280x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "1280x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "1280x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "1280x800",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "1920x1080",
+      "overflowPx": 0,
+      "ok": true
+    }
+  ],
+  "errors": []
+}

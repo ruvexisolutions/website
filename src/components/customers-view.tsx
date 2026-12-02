@@ -57,16 +57,17 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
   const [newNotes, setNewNotes] = useState("");
 
   const filteredCustomers = customers.filter((c) => {
+    const tags = Array.isArray(c.tags) ? c.tags : [];
     const matchesSearch =
-      c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.phone.includes(searchQuery) ||
-      c.email.toLowerCase().includes(searchQuery.toLowerCase());
+      (c.name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (c.phone || "").includes(searchQuery) ||
+      (c.email || "").toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesTier =
       tierFilter === "All" ||
       (tierFilter === "VIP" && c.vipTier?.includes("VIP")) ||
-      (tierFilter === "At-Risk" && (c.tags.includes("At-Risk Inactive") || c.vipTier === "At-Risk")) ||
-      (tierFilter === "Birthdays" && (c.birthday || c.tags.some((t) => t.toLowerCase().includes("birthday")))) ||
+      (tierFilter === "At-Risk" && (tags.includes("At-Risk Inactive") || c.vipTier === "At-Risk")) ||
+      (tierFilter === "Birthdays" && (c.birthday || tags.some((t) => t.toLowerCase().includes("birthday")))) ||
       c.vipTier === tierFilter;
 
     return matchesSearch && matchesTier;
@@ -344,7 +345,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-1 mt-3">
-                  {cust.tags.map((tag) => (
+                  {(cust.tags || []).map((tag) => (
                     <span
                       key={tag}
                       className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#181818] text-[#A1A1AA] border border-[#27272A]"
@@ -383,7 +384,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                 )}
 
                 {/* At-Risk Direct Recall WhatsApp Button */}
-                {(cust.tags.includes("At-Risk Inactive") || cust.vipTier === "At-Risk") && (
+                {((cust.tags || []).includes("At-Risk Inactive") || cust.vipTier === "At-Risk") && (
                   <button
                     onClick={() => handleRecallWhatsAppClick(cust)}
                     className="w-full mt-3 py-2 px-3 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
