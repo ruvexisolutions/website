@@ -5,6 +5,7 @@ import { useRuvexi } from "@/lib/ruvexi-context";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
 import { CustomerProfile } from "@/lib/types";
 import { ClientFormulaModal } from "./client-formula-modal";
+import { CustomerDetailView } from "./customers/customer-detail-view";
 import { ImportClientsModal } from "./import-clients-modal";
 import { WhatsAppCampaignRunnerModal } from "./whatsapp-campaign-runner-modal";
 import {
@@ -38,8 +39,9 @@ interface CustomersViewProps {
 }
 
 export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) {
-  const { salon, customers, invoices, addCustomer, updateCustomer, showToast, refreshWorkspace } = useRuvexi();
+  const { salon, customers, invoices, appointments, feedbacks, addCustomer, updateCustomer, showToast, refreshWorkspace } = useRuvexi();
 
+  const [detailCustomerId, setDetailCustomerId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [tierFilter, setTierFilter] = useState<string>("All");
   const [selectedCustomerForModal, setSelectedCustomerForModal] =
@@ -148,6 +150,38 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
     const cleanPhone = c.phone.replace(/[^0-9]/g, "");
     window.open(`https://wa.me/${cleanPhone}?text=${text}`, "_blank");
   };
+
+  const detailCustomer = detailCustomerId
+    ? customers.find((c) => c.id === detailCustomerId) || null
+    : null;
+
+  if (detailCustomer) {
+    return (
+      <>
+        <CustomerDetailView
+          customer={detailCustomer}
+          invoices={invoices}
+          appointments={appointments}
+          feedbacks={feedbacks}
+          onBack={() => setDetailCustomerId(null)}
+          onGoToPos={onGoToPos}
+          onGoToBooking={onGoToBooking}
+          onOpenFormula={(cust) => setSelectedCustomerForModal(cust)}
+        />
+        {selectedCustomerForModal && (
+          <ClientFormulaModal
+            customer={selectedCustomerForModal}
+            invoices={invoices}
+            onClose={() => setSelectedCustomerForModal(null)}
+            onUpdateFormula={(cid, newFormula) => {
+              updateCustomer(cid, { formulaNotes: newFormula });
+              showToast(`Updated technical profile & formula for ${selectedCustomerForModal.name}`, "success");
+            }}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -328,9 +362,13 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                       />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#36251D] text-sm leading-tight">
+                      <button
+                        type="button"
+                        onClick={() => setDetailCustomerId(cust.id)}
+                        className="font-bold text-[#36251D] hover:underline text-sm leading-tight text-left cursor-pointer"
+                      >
                         {cust.name}
-                      </h3>
+                      </button>
                       <p className="text-xs text-[#9A8678] font-mono mt-0.5">{cust.phone}</p>
                     </div>
                   </div>
@@ -463,12 +501,21 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
 
               {/* Actions Bar */}
               <div className="mt-4 pt-3 border-t border-[#D9C8B3] flex items-center justify-between gap-2 text-xs">
-                <button
-                  onClick={() => setSelectedCustomerForModal(cust)}
-                  className="inline-flex items-center gap-1 font-bold text-[#36251D] hover:underline cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5" /> Full Formula
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setDetailCustomerId(cust.id)}
+                    className="inline-flex items-center gap-1 font-bold text-[#36251D] hover:underline cursor-pointer"
+                  >
+                    <Users className="w-3.5 h-3.5" /> View Profile
+                  </button>
+                  <button
+                    onClick={() => setSelectedCustomerForModal(cust)}
+                    className="inline-flex items-center gap-1 font-bold text-[#756257] hover:text-[#36251D] hover:underline cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" /> Formula
+                  </button>
+                </div>
 
                 <div className="flex items-center gap-1.5">
                   <button
