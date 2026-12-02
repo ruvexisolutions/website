@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
 import {
   Calendar,
@@ -45,13 +46,15 @@ import QRCode from "qrcode";
 interface FrontDeskViewProps {
   onNavigateTab: (tab: string) => void;
   onGoToPosBilling?: (customerName: string, serviceName: string, staffName: string) => void;
+  activeBranch?: string;
 }
 
-export function FrontDeskView({ onNavigateTab, onGoToPosBilling }: FrontDeskViewProps) {
+export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }: FrontDeskViewProps) {
   const {
+    user,
     salon,
-    appointments,
-    staff,
+    appointments: rawAppointments,
+    staff: rawStaff,
     services,
     customers,
     addCustomer,
@@ -63,6 +66,16 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling }: FrontDeskView
     appendServiceToAppointment,
     sendChairReadyWhatsApp,
   } = useRuvexi();
+
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
+  const appointments = useMemo(
+    () => filterByBranch(rawAppointments as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const staff = useMemo(
+    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawStaff, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   // Mid-service In-Chair Add-on Modal
   const [inChairAddonApt, setInChairAddonApt] = useState<any>(null);

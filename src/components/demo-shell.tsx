@@ -857,6 +857,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   <FrontDeskView
                     onNavigateTab={(tab) => handleSelectTab(tab as any)}
                     onGoToPosBilling={handleGoToPosFromCalendar}
+                    activeBranch={selectedBranch}
                   />
                 )}
                 {activeTab === "overview" && (
@@ -866,7 +867,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                     activeBranch={selectedBranch}
                   />
                 )}
-                {activeTab === "calendar" && <CalendarView onGoToPosBilling={handleGoToPosFromCalendar} />}
+                {activeTab === "calendar" && <CalendarView onGoToPosBilling={handleGoToPosFromCalendar} activeBranch={selectedBranch} />}
                 {activeTab === "pos" && <PosView activeBranch={selectedBranch} />}
                 {activeTab === "customers" && (
                   <CustomersView
@@ -875,10 +876,10 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   />
                 )}
                 {activeTab === "services" && <ServicesView />}
-                {activeTab === "staff" && <StaffView />}
+                {activeTab === "staff" && <StaffView activeBranch={selectedBranch} />}
                 {activeTab === "inventory" && <InventoryView />}
                 {activeTab === "followups" && <CrmFollowupsView />}
-                {activeTab === "reports" && <ReportsView />}
+                {activeTab === "reports" && <ReportsView activeBranch={selectedBranch} />}
                 {activeTab === "booking" && <BookingPreviewView />}
                 {activeTab === "settings" && <SettingsView initialSubTab={(initialSubTab as any) || "general"} />}
                 {activeTab === "subscription" && <SubscriptionView />}

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import { Appointment, CustomerProfile } from "@/lib/types";
 import { ClientFormulaModal } from "./client-formula-modal";
@@ -33,22 +34,38 @@ import {
 
 interface CalendarViewProps {
   onGoToPosBilling?: (customerName: string, serviceName: string, staffName: string) => void;
+  activeBranch?: string;
 }
 
-export function CalendarView({ onGoToPosBilling }: CalendarViewProps) {
+export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewProps) {
   const {
+    user,
     salon,
-    appointments,
-    staff,
+    appointments: rawAppointments,
+    staff: rawStaff,
     services,
     customers,
-    invoices,
+    invoices: rawInvoices,
     addCustomer,
     updateCustomer,
     updateAppointmentStatus,
     bookAppointment,
     sendWhatsAppReminder,
   } = useRuvexi();
+
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
+  const appointments = React.useMemo(
+    () => filterByBranch(rawAppointments as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const staff = React.useMemo(
+    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawStaff, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const invoices = React.useMemo(
+    () => filterByBranch(rawInvoices as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   // View state: "day" (timeline matrix), "week" (7-day column view), or "cards"
   const [viewMode, setViewMode] = useState<"day" | "week" | "cards">("day");

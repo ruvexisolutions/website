@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiApi } from "@/lib/api-client";
+import { filterByBranch, resolveActiveBranchId } from "@/lib/branch-scope";
 import { StaffDetailView } from "./staff/staff-detail-view";
 import {
   Users,
@@ -37,8 +38,8 @@ import {
   BarChart3,
 } from "lucide-react";
 
-export function StaffView() {
-  const { user, salon, staff, invoices, appointments, feedbacks, toggleStaffStatus, updateStaff, updateStaffCommission, addStaffMember, showToast } = useRuvexi();
+export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
+  const { user, salon, staff: rawStaff, invoices, appointments, feedbacks, toggleStaffStatus, updateStaff, updateStaffCommission, addStaffMember, showToast } = useRuvexi();
   const isOwner = user?.role === "owner" || user?.role === "admin" || user?.role === "SALON_MANAGER";
 
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
@@ -53,6 +54,16 @@ export function StaffView() {
   // Multi-Branch Management States
   const [branches, setBranches] = useState<any[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<string>("");
+
+  const effectiveBranchId = React.useMemo(
+    () => resolveActiveBranchId(branches, user, activeBranch, salon.branch),
+    [branches, user, activeBranch, salon.branch]
+  );
+
+  const staff = React.useMemo(
+    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, Boolean((user as any)?.branchId)),
+    [rawStaff, effectiveBranchId, branches.length, user]
+  );
   const [showBranchModal, setShowBranchModal] = useState(false);
   const [branchName, setBranchName] = useState("");
   const [branchCity, setBranchCity] = useState("Bengaluru");

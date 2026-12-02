@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
+import { filterByBranch } from "@/lib/branch-scope";
 import { InvoiceItem, Invoice } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { InvoiceModal } from "./invoice-modal";
@@ -66,6 +67,11 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       ) || null
     );
   }, [branches, user, activeBranch, salon.branch]);
+
+  const branchScopedInvoices = React.useMemo(() => {
+    const filterId = (user as any)?.branchId || resolvedBranch?.id;
+    return filterByBranch(invoices, filterId, branches.length, Boolean((user as any)?.branchId));
+  }, [invoices, resolvedBranch?.id, branches.length, user]);
 
   // Selected tab: "terminal" or "history"
   const [activeSubTab, setActiveSubTab] = useState<"terminal" | "history">("terminal");
@@ -1929,7 +1935,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#D9C8B3]">
-                {invoices.map((inv) => (
+                {branchScopedInvoices.map((inv) => (
                   <tr key={inv.id} className="hover:bg-[#E8D8C4] transition-colors">
                     <td className="py-4 px-4 font-mono font-bold text-[#36251D]">{inv.invoiceNumber}</td>
                     <td className="py-4 px-4 text-[#756257] font-mono">{inv.date}</td>

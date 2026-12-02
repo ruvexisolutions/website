@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import { AiIntelligencePanel } from "./ai/ai-intelligence-panel";
 import {
@@ -23,8 +24,18 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export function ReportsView() {
-  const { invoices, staff } = useRuvexi();
+export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
+  const { user, salon, invoices: rawInvoices, staff: rawStaff } = useRuvexi();
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
+
+  const invoices = useMemo(
+    () => filterByBranch(rawInvoices as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const staff = useMemo(
+    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, isUserLocked),
+    [rawStaff, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   const [dateFilter, setDateFilter] = useState<"today" | "week" | "month">("month");
   const [serverSummary, setServerSummary] = useState<any>(null);
