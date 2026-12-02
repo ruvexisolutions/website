@@ -229,21 +229,21 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-2xl rounded-2xl bg-[#0c0e0d] border border-emerald-500/30 shadow-2xl p-6 my-8 text-white">
+      <div className="relative w-full max-w-2xl rounded-2xl bg-[#0c0e0d] border border-emerald-500/30 shadow-2xl p-6 my-8 text-[#36251D]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div className="flex items-center justify-between pb-4 border-b border-[#D9C8B3]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
               <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
               <h2 className="text-lg font-bold">Import Clients from Excel / CSV</h2>
-              <p className="text-xs text-white/50">Auto-detect columns, deduplicate by phone, and sync to RUVEXI</p>
+              <p className="text-xs text-[#9A8678]">Auto-detect columns, deduplicate by phone, and sync to RUVEXI</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/60 hover:text-white transition-colors"
+            className="w-8 h-8 rounded-lg bg-[#E8D8C4]/60 hover:bg-[#E8D8C4] flex items-center justify-center text-[#756257] hover:text-[#36251D] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -264,29 +264,29 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
               <CheckCircle2 className="w-9 h-9" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-white">Clients Imported Successfully!</h3>
-              <p className="text-xs text-white/60 mt-1">Your salon customer database is now updated</p>
+              <h3 className="text-xl font-bold text-[#36251D]">Clients Imported Successfully!</h3>
+              <p className="text-xs text-[#756257] mt-1">Your salon customer database is now updated</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
-              <div className="p-3 rounded-xl bg-[#121513] border border-white/5">
+              <div className="p-3 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3]">
                 <span className="text-2xl font-bold text-emerald-400">{importResult.imported}</span>
-                <p className="text-[11px] text-white/50 mt-0.5">New Clients</p>
+                <p className="text-[11px] text-[#9A8678] mt-0.5">New Clients</p>
               </div>
-              <div className="p-3 rounded-xl bg-[#121513] border border-white/5">
+              <div className="p-3 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3]">
                 <span className="text-2xl font-bold text-blue-400">{importResult.updated}</span>
-                <p className="text-[11px] text-white/50 mt-0.5">Updated</p>
+                <p className="text-[11px] text-[#9A8678] mt-0.5">Updated</p>
               </div>
-              <div className="p-3 rounded-xl bg-[#121513] border border-white/5">
+              <div className="p-3 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3]">
                 <span className="text-2xl font-bold text-amber-400">{importResult.skippedDuplicates}</span>
-                <p className="text-[11px] text-white/50 mt-0.5">Skipped / Exists</p>
+                <p className="text-[11px] text-[#9A8678] mt-0.5">Skipped / Exists</p>
               </div>
             </div>
 
             <div className="pt-4 flex gap-3 justify-center">
               <button
                 onClick={handleReset}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-semibold transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#E8D8C4]/60 hover:bg-[#E8D8C4] text-[#36251D] text-xs font-semibold transition-colors"
               >
                 Import Another File
               </button>
@@ -305,7 +305,7 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-white/15 hover:border-emerald-500/50 rounded-2xl p-8 text-center cursor-pointer bg-[#101211] hover:bg-emerald-500/[0.02] transition-all group"
+              className="border-2 border-dashed border-white/15 hover:border-emerald-500/50 rounded-2xl p-8 text-center cursor-pointer bg-[#FBF8F2] hover:bg-emerald-500/[0.02] transition-all group"
             >
               <input
                 ref={fileInputRef}
@@ -317,20 +317,20 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
               <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto mb-3 group-hover:scale-105 transition-transform">
                 <UploadCloud className="w-7 h-7 text-emerald-400" />
               </div>
-              <h3 className="font-semibold text-sm text-white">Click to upload or drag and drop</h3>
-              <p className="text-xs text-white/40 mt-1">Supports Excel files (.xlsx, .xls) and CSV</p>
-              <span className="inline-block mt-3 px-3 py-1 rounded-full bg-white/5 text-[11px] text-emerald-400 border border-emerald-500/20">
+              <h3 className="font-semibold text-sm text-[#36251D]">Click to upload or drag and drop</h3>
+              <p className="text-xs text-[#9A8678] mt-1">Supports Excel files (.xlsx, .xls) and CSV</p>
+              <span className="inline-block mt-3 px-3 py-1 rounded-full bg-[#E8D8C4]/60 text-[11px] text-emerald-400 border border-emerald-500/20">
                 Auto-detects names, phone numbers & formulas
               </span>
             </div>
 
             {/* Template Download Card */}
-            <div className="p-4 rounded-xl bg-[#121513] border border-white/5 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
                 <div>
-                  <p className="text-xs font-medium text-white">Need a blank template to fill in?</p>
-                  <p className="text-[11px] text-white/40">Includes sample headers for hair formulas, allergies, and visits</p>
+                  <p className="text-xs font-medium text-[#36251D]">Need a blank template to fill in?</p>
+                  <p className="text-[11px] text-[#9A8678]">Includes sample headers for hair formulas, allergies, and visits</p>
                 </div>
               </div>
               <button
@@ -347,17 +347,17 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
           /* STEP 2: COLUMN MAPPING & PREVIEW */
           <div className="space-y-4 py-4">
             {/* Loaded file info */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#121513] border border-white/5">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3]">
               <div className="flex items-center gap-2.5">
                 <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs font-medium text-white">{file.name}</span>
+                <span className="text-xs font-medium text-[#36251D]">{file.name}</span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
                   {rawRows.length} Rows Found
                 </span>
               </div>
               <button
                 onClick={handleReset}
-                className="text-xs text-white/50 hover:text-white transition-colors"
+                className="text-xs text-[#9A8678] hover:text-[#36251D] transition-colors"
               >
                 Change File
               </button>
@@ -366,19 +366,19 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
             {/* Mapping Grid */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white/60">Match Columns</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#756257]">Match Columns</h4>
                 <span className="text-[11px] text-emerald-400">* Name & Phone required</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-48 overflow-y-auto pr-1">
                 <div>
-                  <label className="text-[11px] text-white/60 block mb-1">
+                  <label className="text-[11px] text-[#756257] block mb-1">
                     Client Name <span className="text-emerald-400">*</span>
                   </label>
                   <select
                     value={mapping.name}
                     onChange={(e) => setMapping({ ...mapping, name: e.target.value })}
-                    className="w-full bg-[#181c19] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#FFFDF9] border border-[#D9C8B3] rounded-lg px-2.5 py-1.5 text-xs text-[#36251D] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">Select column...</option>
                     {headers.map((h) => (
@@ -390,13 +390,13 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-white/60 block mb-1">
+                  <label className="text-[11px] text-[#756257] block mb-1">
                     Phone Number <span className="text-emerald-400">*</span>
                   </label>
                   <select
                     value={mapping.phone}
                     onChange={(e) => setMapping({ ...mapping, phone: e.target.value })}
-                    className="w-full bg-[#181c19] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#FFFDF9] border border-[#D9C8B3] rounded-lg px-2.5 py-1.5 text-xs text-[#36251D] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">Select column...</option>
                     {headers.map((h) => (
@@ -408,11 +408,11 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-white/60 block mb-1">Gender</label>
+                  <label className="text-[11px] text-[#756257] block mb-1">Gender</label>
                   <select
                     value={mapping.gender}
                     onChange={(e) => setMapping({ ...mapping, gender: e.target.value })}
-                    className="w-full bg-[#181c19] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#FFFDF9] border border-[#D9C8B3] rounded-lg px-2.5 py-1.5 text-xs text-[#36251D] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">Optional (Default Female)</option>
                     {headers.map((h) => (
@@ -424,11 +424,11 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-white/60 block mb-1">Visits Count</label>
+                  <label className="text-[11px] text-[#756257] block mb-1">Visits Count</label>
                   <select
                     value={mapping.totalVisits}
                     onChange={(e) => setMapping({ ...mapping, totalVisits: e.target.value })}
-                    className="w-full bg-[#181c19] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#FFFDF9] border border-[#D9C8B3] rounded-lg px-2.5 py-1.5 text-xs text-[#36251D] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">Optional (Default 1)</option>
                     {headers.map((h) => (
@@ -440,11 +440,11 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-white/60 block mb-1">Technical Formula</label>
+                  <label className="text-[11px] text-[#756257] block mb-1">Technical Formula</label>
                   <select
                     value={mapping.formulaNotes}
                     onChange={(e) => setMapping({ ...mapping, formulaNotes: e.target.value })}
-                    className="w-full bg-[#181c19] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#FFFDF9] border border-[#D9C8B3] rounded-lg px-2.5 py-1.5 text-xs text-[#36251D] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">Optional Formula</option>
                     {headers.map((h) => (
@@ -456,11 +456,11 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-white/60 block mb-1">Notes / Preferences</label>
+                  <label className="text-[11px] text-[#756257] block mb-1">Notes / Preferences</label>
                   <select
                     value={mapping.notes}
                     onChange={(e) => setMapping({ ...mapping, notes: e.target.value })}
-                    className="w-full bg-[#181c19] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#FFFDF9] border border-[#D9C8B3] rounded-lg px-2.5 py-1.5 text-xs text-[#36251D] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">Optional Notes</option>
                     {headers.map((h) => (
@@ -475,10 +475,10 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
 
             {/* 5-Row Live Preview Table */}
             <div className="space-y-1.5">
-              <span className="text-[11px] text-white/50 block">Live Preview (First 5 Rows)</span>
-              <div className="rounded-xl border border-white/10 overflow-hidden bg-[#101211]">
+              <span className="text-[11px] text-[#9A8678] block">Live Preview (First 5 Rows)</span>
+              <div className="rounded-xl border border-[#D9C8B3] overflow-hidden bg-[#FBF8F2]">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-white/5 text-white/60 text-[11px] border-b border-white/10">
+                  <thead className="bg-[#E8D8C4]/60 text-[#756257] text-[11px] border-b border-[#D9C8B3]">
                     <tr>
                       <th className="p-2">Name</th>
                       <th className="p-2">Phone</th>
@@ -487,7 +487,7 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                       <th className="p-2 text-right">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5 text-white/80">
+                  <tbody className="divide-y divide-white/5 text-[#36251D]">
                     {rawRows.slice(0, 5).map((row, idx) => {
                       const name = mapping.name ? row[mapping.name] : "—";
                       const phone = mapping.phone ? String(row[mapping.phone] || "") : "";
@@ -501,11 +501,11 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                         : "—";
 
                       return (
-                        <tr key={idx} className="hover:bg-white/[0.02]">
-                          <td className="p-2 font-medium text-white">{name || "—"}</td>
+                        <tr key={idx} className="hover:bg-[#FBF8F2]">
+                          <td className="p-2 font-medium text-[#36251D]">{name || "—"}</td>
                           <td className="p-2 font-mono text-[11px]">{phone || "—"}</td>
                           <td className="p-2">{visits}</td>
-                          <td className="p-2 max-w-[120px] truncate text-white/50">{note || "—"}</td>
+                          <td className="p-2 max-w-[120px] truncate text-[#9A8678]">{note || "—"}</td>
                           <td className="p-2 text-right">
                             {isValidPhone ? (
                               <span className="text-[10px] text-emerald-400 font-bold">Valid</span>
@@ -522,12 +522,12 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
             </div>
 
             {/* Strategy Radio Options */}
-            <div className="p-3 rounded-xl bg-[#121513] border border-white/5 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-white/60 block">
+            <div className="p-3 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3] space-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#756257] block">
                 If phone already exists in salon:
               </span>
               <div className="flex gap-4">
-                <label className="flex items-center gap-2 text-xs text-white/80 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[#36251D] cursor-pointer">
                   <input
                     type="radio"
                     name="strategy"
@@ -536,10 +536,10 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                     className="accent-emerald-500"
                   />
                   <span>
-                    <strong className="text-white">Merge & Update</strong> (Recommended)
+                    <strong className="text-[#36251D]">Merge & Update</strong> (Recommended)
                   </span>
                 </label>
-                <label className="flex items-center gap-2 text-xs text-white/80 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[#36251D] cursor-pointer">
                   <input
                     type="radio"
                     name="strategy"
@@ -548,7 +548,7 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
                     className="accent-emerald-500"
                   />
                   <span>
-                    <strong className="text-white">Skip Duplicate</strong>
+                    <strong className="text-[#36251D]">Skip Duplicate</strong>
                   </span>
                 </label>
               </div>
@@ -558,7 +558,7 @@ export function ImportClientsModal({ isOpen, onClose, onSuccess }: ImportClients
             <div className="pt-2 flex items-center justify-between">
               <button
                 onClick={handleReset}
-                className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white/70 hover:text-white transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#E8D8C4]/60 hover:bg-[#E8D8C4] text-xs font-semibold text-[#756257] hover:text-[#36251D] transition-colors"
               >
                 Back
               </button>

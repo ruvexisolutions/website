@@ -20,14 +20,14 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
       <div className="space-y-1.5 w-full text-left">
         <label
           htmlFor={inputId}
-          className="block text-[13px] font-medium text-[#A1A1AA] select-none"
+          className="block text-[13px] font-medium text-[#756257] select-none"
         >
           {label}
         </label>
 
         <div className="relative">
           {icon && (
-            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] pointer-events-none flex items-center justify-center">
+            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678] pointer-events-none flex items-center justify-center">
               {icon}
             </div>
           )}
@@ -36,12 +36,12 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
             ref={ref}
             id={inputId}
             type={effectiveType}
-            className={`w-full h-11 bg-[#0B0B0B] border rounded-lg text-sm text-[#F8FAFC] placeholder-[#71717A] transition-colors ${
+            className={`w-full h-11 bg-[#FFFDF9] border rounded-xl text-sm text-[#36251D] placeholder-[#9A8678] transition-colors ${
               icon ? "pl-10" : "pl-3.5"
             } ${isPassword ? "pr-11" : "pr-3.5"} ${
               error
-                ? "border-[#F87171] focus:border-[#F87171] focus:ring-1 focus:ring-[#F87171]"
-                : "border-[#27272A] focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15]"
+                ? "border-[#A64D42] focus:border-[#A64D42] focus:ring-1 focus:ring-[#A64D42]"
+                : "border-[#D9C8B3] focus:border-[#36251D] focus:ring-1 focus:ring-[#36251D]"
             } focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
             {...props}
           />
@@ -52,7 +52,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
               onClick={() => setShowPassword(!showPassword)}
               tabIndex={-1}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#F8FAFC] transition-colors p-1 rounded focus:outline-none focus:ring-1 focus:ring-[#FACC15]"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9A8678] hover:text-[#36251D] transition-colors p-1 rounded focus:outline-none focus:ring-1 focus:ring-[#36251D]"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>

@@ -178,25 +178,25 @@ export function ReportsView() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] shadow-lg shadow-[#FACC15]/5 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] shadow-lg shadow-[#FACC15]/5 shrink-0">
             <BarChart3 className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-serif font-bold text-[#F8FAFC] tracking-tight">
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
                 Sales & Tax Intelligence
               </h1>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               Daily revenue ledger • Payment tender settlement • Staff commission distribution
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#181818] p-1 rounded-xl border border-[#27272A]">
+          <div className="flex items-center gap-1 bg-[#E8D8C4] p-1 rounded-xl border border-[#D9C8B3]">
             {(["today", "week", "month"] as const).map((r) => (
               <button
                 key={r}
@@ -204,8 +204,8 @@ export function ReportsView() {
                 onClick={() => setDateFilter(r)}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-mono uppercase transition-all cursor-pointer ${
                   dateFilter === r
-                    ? "bg-[#FACC15] text-[#080808] font-bold"
-                    : "text-[#A1A1AA] hover:text-white"
+                    ? "bg-[#36251D] text-[#F2E7D5] font-bold"
+                    : "text-[#756257] hover:text-[#36251D]"
                 }`}
               >
                 {r}
@@ -214,13 +214,13 @@ export function ReportsView() {
           </div>
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#181818] border border-[#27272A] hover:bg-[#27272A] text-[#F8FAFC] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] hover:bg-[#E4CFB7] text-[#36251D] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" /> Export CSV
           </button>
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-md shadow-[#FACC15]/10 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-md shadow-[#FACC15]/10 transition-all cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" /> Print Ledger
           </button>
@@ -229,11 +229,11 @@ export function ReportsView() {
 
       {/* Primary KPI Highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Gross Billed Revenue ({dateFilter})
           </span>
-          <h3 className="text-2xl font-mono font-bold text-[#FACC15] mt-1">
+          <h3 className="text-2xl font-mono font-bold text-[#36251D] mt-1">
             {formatCurrency(totalGrossRevenue)}
           </h3>
           <span className="text-[11px] text-emerald-400 font-mono mt-2 flex items-center gap-1">
@@ -242,38 +242,38 @@ export function ReportsView() {
           </span>
         </div>
 
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Average Ticket Size
           </span>
-          <h3 className="text-2xl font-mono font-bold text-[#F8FAFC] mt-1">
+          <h3 className="text-2xl font-mono font-bold text-[#36251D] mt-1">
             {formatCurrency(avgTicket)}
           </h3>
-          <span className="text-[11px] text-[#71717A] font-mono mt-2 block">
+          <span className="text-[11px] text-[#9A8678] font-mono mt-2 block">
             Across {invoicesCount} settled bills
           </span>
         </div>
 
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Platform Tax Rate
           </span>
-          <h3 className="text-2xl font-mono font-bold text-[#FACC15] mt-1">
+          <h3 className="text-2xl font-mono font-bold text-[#36251D] mt-1">
             0% (No GST)
           </h3>
-          <span className="text-[11px] text-[#71717A] font-mono mt-2 block">
+          <span className="text-[11px] text-[#9A8678] font-mono mt-2 block">
             Clean direct pricing enabled
           </span>
         </div>
 
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Total Privilege Vouchers
           </span>
           <h3 className="text-2xl font-mono font-bold text-amber-400 mt-1">
             {formatCurrency(totalDiscounts)}
           </h3>
-          <span className="text-[11px] text-[#71717A] font-mono mt-2 block">
+          <span className="text-[11px] text-[#9A8678] font-mono mt-2 block">
             Customer retention promotions
           </span>
         </div>
@@ -282,69 +282,69 @@ export function ReportsView() {
       {/* Two Column Section: Payment Mode Breakdown & Revenue Mix */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Payment Tender Settlement */}
-        <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-          <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-[#FACC15]" />
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+          <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2">
+            <CreditCard className="w-4 h-4 text-[#36251D]" />
             Payment Mode Settlement Distribution
           </h3>
 
           <div className="space-y-3">
-            <div className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                   <QrCode className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#F8FAFC] text-xs">UPI & Dynamic QR</h4>
-                  <span className="text-[11px] text-[#71717A] font-mono">0% Merchant Fee</span>
+                  <h4 className="font-bold text-[#36251D] text-xs">UPI & Dynamic QR</h4>
+                  <span className="text-[11px] text-[#9A8678] font-mono">0% Merchant Fee</span>
                 </div>
               </div>
-              <span className="font-mono font-bold text-[#FACC15] text-sm">
+              <span className="font-mono font-bold text-[#36251D] text-sm">
                 {formatCurrency(upiTotal)}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/30">
                   <CreditCard className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#F8FAFC] text-xs">Credit & Debit Cards</h4>
-                  <span className="text-[11px] text-[#71717A] font-mono">Visa / Mastercard / RuPay</span>
+                  <h4 className="font-bold text-[#36251D] text-xs">Credit & Debit Cards</h4>
+                  <span className="text-[11px] text-[#9A8678] font-mono">Visa / Mastercard / RuPay</span>
                 </div>
               </div>
-              <span className="font-mono font-bold text-[#FACC15] text-sm">
+              <span className="font-mono font-bold text-[#36251D] text-sm">
                 {formatCurrency(cardTotal)}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30">
                   <Banknote className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#F8FAFC] text-xs">Physical Cash Register</h4>
-                  <span className="text-[11px] text-[#71717A] font-mono">Counter Tender</span>
+                  <h4 className="font-bold text-[#36251D] text-xs">Physical Cash Register</h4>
+                  <span className="text-[11px] text-[#9A8678] font-mono">Counter Tender</span>
                 </div>
               </div>
-              <span className="font-mono font-bold text-[#FACC15] text-sm">
+              <span className="font-mono font-bold text-[#36251D] text-sm">
                 {formatCurrency(cashTotal)}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/30">
                   <Split className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#F8FAFC] text-xs">Multi-Tender Split Pay</h4>
-                  <span className="text-[11px] text-[#71717A] font-mono">Combined Tenders</span>
+                  <h4 className="font-bold text-[#36251D] text-xs">Multi-Tender Split Pay</h4>
+                  <span className="text-[11px] text-[#9A8678] font-mono">Combined Tenders</span>
                 </div>
               </div>
-              <span className="font-mono font-bold text-[#FACC15] text-sm">
+              <span className="font-mono font-bold text-[#36251D] text-sm">
                 {formatCurrency(splitTotal)}
               </span>
             </div>
@@ -352,40 +352,40 @@ export function ReportsView() {
         </div>
 
         {/* Revenue Mix: Salon Services vs Retail Products */}
-        <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-          <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#FACC15]" />
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+          <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#36251D]" />
             Revenue Category Split
           </h3>
 
           <div className="space-y-4">
             <div>
               <div className="flex justify-between text-xs font-bold mb-1.5">
-                <span className="text-[#A1A1AA]">Salon Treatment Services</span>
-                <span className="text-[#F8FAFC] font-mono">
+                <span className="text-[#756257]">Salon Treatment Services</span>
+                <span className="text-[#36251D] font-mono">
                   {formatCurrency(totalServiceRevenue)} ({servicePct}%)
                 </span>
               </div>
-              <div className="w-full bg-[#181818] h-2.5 rounded-full overflow-hidden border border-[#27272A]">
-                <div className="bg-[#FACC15] h-full rounded-full transition-all" style={{ width: `${servicePct}%` }} />
+              <div className="w-full bg-[#E8D8C4] h-2.5 rounded-full overflow-hidden border border-[#D9C8B3]">
+                <div className="bg-[#36251D] h-full rounded-full transition-all" style={{ width: `${servicePct}%` }} />
               </div>
             </div>
 
             <div>
               <div className="flex justify-between text-xs font-bold mb-1.5">
-                <span className="text-[#A1A1AA]">Retail Product Sales</span>
-                <span className="text-[#F8FAFC] font-mono">
+                <span className="text-[#756257]">Retail Product Sales</span>
+                <span className="text-[#36251D] font-mono">
                   {formatCurrency(totalRetailRevenue)} ({retailPct}%)
                 </span>
               </div>
-              <div className="w-full bg-[#181818] h-2.5 rounded-full overflow-hidden border border-[#27272A]">
+              <div className="w-full bg-[#E8D8C4] h-2.5 rounded-full overflow-hidden border border-[#D9C8B3]">
                 <div className="bg-emerald-400 h-full rounded-full transition-all" style={{ width: `${retailPct}%` }} />
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] text-xs">
-              <h4 className="font-bold text-[#FACC15]">Retail Upsell Insight</h4>
-              <p className="text-[#71717A] mt-1 leading-relaxed">
+            <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] text-xs">
+              <h4 className="font-bold text-[#36251D]">Retail Upsell Insight</h4>
+              <p className="text-[#9A8678] mt-1 leading-relaxed">
                 Top performing salons maintain a 15–20% retail ratio. Encourage stylists to suggest take-home hair masks following chemical services.
               </p>
             </div>
@@ -394,24 +394,24 @@ export function ReportsView() {
       </div>
 
       {/* Staff Commission Distribution Leaderboard */}
-      <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-serif font-bold text-[#F8FAFC] text-base">
+            <h3 className="font-serif font-bold text-[#36251D] text-base">
               Stylist & Artist Performance Leaderboard
             </h3>
-            <p className="text-xs text-[#71717A]">
+            <p className="text-xs text-[#9A8678]">
               Individual billings, assigned treatments, and credited commissions
             </p>
           </div>
-          <span className="text-xs font-mono font-bold text-[#FACC15] bg-[#181818] px-3 py-1 rounded-xl border border-[#27272A]">
+          <span className="text-xs font-mono font-bold text-[#36251D] bg-[#E8D8C4] px-3 py-1 rounded-xl border border-[#D9C8B3]">
             {staff.length} Artists Credited
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#151515] text-[#71717A] font-mono text-[11px] uppercase tracking-wider border-b border-[#27272A]">
+            <thead className="bg-[#E8D8C4] text-[#9A8678] font-mono text-[11px] uppercase tracking-wider border-b border-[#D9C8B3]">
               <tr>
                 <th className="py-3 px-4">Artist Name & Specialty</th>
                 <th className="py-3 px-4">Services Done</th>
@@ -422,33 +422,33 @@ export function ReportsView() {
             </thead>
             <tbody className="divide-y divide-[#27272A]">
               {staffRows.map((st) => (
-                <tr key={st.id} className="hover:bg-[#181818] transition-colors">
+                <tr key={st.id} className="hover:bg-[#E8D8C4] transition-colors">
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2.5">
                       {st.avatar ? (
                         <img
                           src={st.avatar}
                           alt={st.name}
-                          className="w-7 h-7 rounded-full object-cover border border-[#27272A]"
+                          className="w-7 h-7 rounded-full object-cover border border-[#D9C8B3]"
                         />
                       ) : (
-                        <div className="w-7 h-7 rounded-full bg-[#181818] border border-[#27272A] flex items-center justify-center text-[11px] font-bold text-[#FACC15]">
+                        <div className="w-7 h-7 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-center text-[11px] font-bold text-[#36251D]">
                           {st.name.charAt(0).toUpperCase()}
                         </div>
                       )}
                       <div>
-                        <span className="font-bold text-[#F8FAFC] block">{st.name}</span>
-                        <span className="text-[10px] text-[#71717A]">{st.role}</span>
+                        <span className="font-bold text-[#36251D] block">{st.name}</span>
+                        <span className="text-[10px] text-[#9A8678]">{st.role}</span>
                       </div>
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 font-mono font-bold text-[#A1A1AA]">
+                  <td className="py-3.5 px-4 font-mono font-bold text-[#756257]">
                     {st.servicesCount} treatments
                   </td>
-                  <td className="py-3.5 px-4 font-mono font-bold text-[#FACC15]">
+                  <td className="py-3.5 px-4 font-mono font-bold text-[#36251D]">
                     {st.commissionRate}%
                   </td>
-                  <td className="py-3.5 px-4 text-right font-mono font-bold text-[#F8FAFC]">
+                  <td className="py-3.5 px-4 text-right font-mono font-bold text-[#36251D]">
                     {formatCurrency(st.revenue)}
                   </td>
                   <td className="py-3.5 px-4 text-right font-mono font-bold text-emerald-400">

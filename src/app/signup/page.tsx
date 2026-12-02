@@ -137,12 +137,12 @@ export default function SignupPage() {
       imageSrc="/images/hero-bg.webp"
       imageAlt="Salon interior workstation"
     >
-      <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-7 sm:p-9 shadow-sm">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-7 sm:p-9 shadow-sm">
         <div className="mb-6">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#36251D]">
             Create your account
           </h2>
-          <p className="text-sm text-[#A1A1AA] mt-1.5">
+          <p className="text-sm text-[#756257] mt-1.5">
             Get your salon set up in minutes.
           </p>
         </div>
@@ -229,10 +229,10 @@ export default function SignupPage() {
 
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#27272A]" />
+            <div className="w-full border-t border-[#D9C8B3]" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-[#101010] px-3 text-[#71717A] font-mono tracking-wider">
+            <span className="bg-[#FBF8F2] px-3 text-[#9A8678] font-mono tracking-wider">
               Or sign up with
             </span>
           </div>
@@ -242,7 +242,7 @@ export default function SignupPage() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={isGoogleLoading || isLoading}
-          className="w-full py-2.5 px-4 rounded-xl border border-[#27272A] bg-[#18181B] hover:bg-[#202024] text-[#F8FAFC] text-xs font-semibold flex items-center justify-center gap-2.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-xl border border-[#D9C8B3] bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] text-xs font-semibold flex items-center justify-center gap-2.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
             <path
@@ -265,11 +265,11 @@ export default function SignupPage() {
           <span>{isGoogleLoading ? "Connecting to Google..." : "Continue with Google"}</span>
         </button>
 
-        <div className="mt-6 pt-5 border-t border-[#27272A] text-center text-xs text-[#A1A1AA]">
+        <div className="mt-6 pt-5 border-t border-[#D9C8B3] text-center text-xs text-[#756257]">
           <span>Already have an account? </span>
           <Link
             href="/login"
-            className="text-[#FACC15] hover:text-[#EAB308] font-medium transition-colors focus:outline-none focus:underline"
+            className="text-[#36251D] hover:text-[#EAB308] font-medium transition-colors focus:outline-none focus:underline"
           >
             Sign in
           </Link>

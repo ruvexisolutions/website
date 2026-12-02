@@ -260,44 +260,44 @@ export function UpiCounterQrModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#101010] text-[#F8FAFC] rounded-3xl shadow-2xl border border-[#27272A] flex flex-col">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#FBF8F2] text-[#36251D] rounded-3xl shadow-2xl border border-[#D9C8B3] flex flex-col">
         {/* Countertop Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-[#080808] border-b border-[#27272A]">
+        <div className="flex items-center justify-between px-5 py-4 bg-[#F2E7D5] border-b border-[#D9C8B3]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FACC15]/10 border border-[#FACC15]/25 flex items-center justify-center text-[#FACC15]">
+            <div className="w-10 h-10 rounded-2xl bg-[#36251D]/10 border border-[#36251D]/25 flex items-center justify-center text-[#36251D]">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-serif font-bold text-sm text-[#F8FAFC] tracking-wide">
+                <h3 className="font-serif font-bold text-sm text-[#36251D] tracking-wide">
                   Dynamic UPI Payment Terminal
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#36251D]/15 text-[#36251D] border border-[#36251D]/30">
                   {isAutoPolling ? "Auto-Polling" : "Direct UPI QR"}
                 </span>
               </div>
-              <p className="text-[11px] text-[#A1A1AA]">
+              <p className="text-[11px] text-[#756257]">
                 {salonName} • {invoiceNumber}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#A1A1AA] hover:text-white hover:bg-[#181818] transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-[#756257] hover:text-[#36251D] hover:bg-[#E8D8C4] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Selector */}
-        <div className="flex border-b border-[#27272A] bg-[#080808] p-1.5 gap-1.5">
+        <div className="flex border-b border-[#D9C8B3] bg-[#F2E7D5] p-1.5 gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab("qr")}
             className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === "qr"
                 ? "bg-gradient-to-r from-[#FACC15] to-[#E5B81D] text-slate-950 font-bold shadow-md shadow-[#FACC15]/15"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#181818]"
+                : "text-[#756257] hover:text-[#36251D] hover:bg-[#E8D8C4]"
             }`}
           >
             <QrCode className="w-3.5 h-3.5" />
@@ -309,7 +309,7 @@ export function UpiCounterQrModal({
             className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === "bank"
                 ? "bg-gradient-to-r from-[#FACC15] to-[#E5B81D] text-slate-950 font-bold shadow-md shadow-[#FACC15]/15"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#181818]"
+                : "text-[#756257] hover:text-[#36251D] hover:bg-[#E8D8C4]"
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
@@ -328,20 +328,20 @@ export function UpiCounterQrModal({
                 <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold">
                   {isAutoPolling ? "Gateway Poll Verified" : "Staff Verified Receipt"}
                 </span>
-                <h3 className="text-3xl font-serif font-black text-white mt-1">
+                <h3 className="text-3xl font-serif font-black text-[#36251D] mt-1">
                   {formatCurrency(amount)}
                 </h3>
-                <p className="text-xs text-[#A1A1AA] mt-1">
+                <p className="text-xs text-[#756257] mt-1">
                   Credited to {salonName} • Ref: {confirmedRef}
                 </p>
               </div>
 
-              <div className="p-3 bg-[#151515] border border-[#27272A] rounded-2xl w-full text-xs text-left space-y-2">
-                <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl w-full text-xs text-left space-y-2">
+                <div className="flex items-center justify-between text-[#756257]">
                   <span>Customer:</span>
-                  <span className="text-white font-semibold">{customerName}</span>
+                  <span className="text-[#36251D] font-semibold">{customerName}</span>
                 </div>
-                <div className="flex items-center justify-between text-[#A1A1AA]">
+                <div className="flex items-center justify-between text-[#756257]">
                   <span>Payment Tender:</span>
                   <span className="text-emerald-400 font-bold">
                     {activeTab === "qr" ? "UPI / Dynamic QR" : "Bank Transfer"}
@@ -373,10 +373,10 @@ export function UpiCounterQrModal({
                 <span className="text-[11px] font-mono uppercase tracking-widest text-rose-400 font-bold">
                   QR Session Timed Out
                 </span>
-                <h3 className="text-xl font-serif font-bold text-white mt-1">
+                <h3 className="text-xl font-serif font-bold text-[#36251D] mt-1">
                   Payment Window Expired
                 </h3>
-                <p className="text-xs text-[#A1A1AA] mt-1 max-w-xs leading-relaxed">
+                <p className="text-xs text-[#756257] mt-1 max-w-xs leading-relaxed">
                   No confirmation recorded for {formatCurrency(amount)} within the 5-minute window. Generate a fresh QR to retry.
                 </p>
               </div>
@@ -388,7 +388,7 @@ export function UpiCounterQrModal({
                     setPaymentState("pending");
                     fetchQrCode();
                   }}
-                  className="py-3 px-3 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
+                  className="py-3 px-3 rounded-xl bg-[#36251D] hover:bg-[#241710] text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Generate New QR</span>
@@ -396,7 +396,7 @@ export function UpiCounterQrModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="py-3 px-3 rounded-xl bg-[#181818] hover:bg-[#27272A] text-white border border-[#27272A] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="py-3 px-3 rounded-xl bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] border border-[#D9C8B3] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                 >
                   <span>Close / Cash</span>
                 </button>
@@ -405,21 +405,21 @@ export function UpiCounterQrModal({
           ) : (
             <>
               {/* Amount Locked Banner */}
-              <div className="bg-[#151515] p-4 rounded-2xl border border-[#27272A] flex items-center justify-between">
+              <div className="bg-[#E8D8C4] p-4 rounded-2xl border border-[#D9C8B3] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold text-[#A1A1AA] block uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-[#756257] block uppercase tracking-wider">
                     {isSplitPayment ? "Remaining UPI Balance (Locked)" : "Total Payable Amount (Locked)"}
                   </span>
-                  <div className="text-3xl font-serif font-black text-white font-mono tracking-tight flex items-baseline gap-2 mt-0.5">
-                    <span className="text-[#FACC15]">{formatCurrency(amount)}</span>
+                  <div className="text-3xl font-serif font-black text-[#36251D] font-mono tracking-tight flex items-baseline gap-2 mt-0.5">
+                    <span className="text-[#36251D]">{formatCurrency(amount)}</span>
                     {isSplitPayment && totalBillAmount && (
-                      <span className="text-xs text-[#A1A1AA] font-normal">
+                      <span className="text-xs text-[#756257] font-normal">
                         (Total: {formatCurrency(totalBillAmount)})
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-[#A1A1AA] flex flex-wrap items-center gap-2 mt-1">
-                    <span>Client: <b className="text-[#F8FAFC]">{customerName}</b> {customerPhone ? `(${customerPhone})` : ""}</span>
+                  <div className="text-[11px] text-[#756257] flex flex-wrap items-center gap-2 mt-1">
+                    <span>Client: <b className="text-[#36251D]">{customerName}</b> {customerPhone ? `(${customerPhone})` : ""}</span>
                     {isSplitPayment && cashCollected !== undefined && (
                       <span className="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
                         Cash: {formatCurrency(cashCollected)}
@@ -428,7 +428,7 @@ export function UpiCounterQrModal({
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 text-[#FACC15] text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 text-[#36251D] text-[11px] font-bold">
                     <Lock className="w-3 h-3" /> Locked
                   </span>
                 </div>
@@ -445,7 +445,7 @@ export function UpiCounterQrModal({
                 !cleanConfiguredVpa ? (
                   <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-center space-y-2.5">
                     <ShieldAlert className="w-8 h-8 text-amber-400 mx-auto" />
-                    <h4 className="text-sm font-bold text-[#F8FAFC]">Business UPI ID Not Configured</h4>
+                    <h4 className="text-sm font-bold text-[#36251D]">Business UPI ID Not Configured</h4>
                     <p className="text-xs text-amber-200/80 leading-relaxed">
                       For your protection, UPI QRs are disabled until the Salon Manager enters your real Business UPI ID in Settings → Payments.
                     </p>
@@ -453,10 +453,10 @@ export function UpiCounterQrModal({
                 ) : (
                   <div className="space-y-4">
                     {/* QR Container */}
-                    <div className="relative mx-auto w-60 h-60 bg-white rounded-3xl p-4 shadow-2xl flex flex-col items-center justify-center border-4 border-[#27272A]">
+                    <div className="relative mx-auto w-60 h-60 bg-white rounded-3xl p-4 shadow-2xl flex flex-col items-center justify-center border-4 border-[#D9C8B3]">
                       {loading ? (
                         <div className="flex flex-col items-center gap-3">
-                          <RefreshCw className="w-8 h-8 text-[#080808] animate-spin" />
+                          <RefreshCw className="w-8 h-8 text-[#F2E7D5] animate-spin" />
                           <span className="text-xs font-bold text-slate-600">Generating Secure UPI QR...</span>
                         </div>
                       ) : qrDataUrl ? (
@@ -474,16 +474,16 @@ export function UpiCounterQrModal({
                     </div>
 
                     {/* Merchant VPA Box */}
-                    <div className="flex items-center justify-between p-3 bg-[#151515] rounded-2xl border border-[#27272A] text-xs">
+                    <div className="flex items-center justify-between p-3 bg-[#E8D8C4] rounded-2xl border border-[#D9C8B3] text-xs">
                       <div className="min-w-0">
-                        <span className="text-[10px] text-[#71717A] block font-semibold">Salon Receiving UPI ID:</span>
+                        <span className="text-[10px] text-[#9A8678] block font-semibold">Salon Receiving UPI ID:</span>
                         <span className="font-mono font-bold text-emerald-400 text-xs truncate block">{merchantVpa}</span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           onClick={handleCopyUpi}
-                          className="px-2.5 py-1.5 rounded-xl bg-[#181818] hover:bg-[#27272A] text-[#F8FAFC] border border-[#27272A] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] border border-[#D9C8B3] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
                         >
                           {copiedUpi ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedUpi ? "Copied" : "Copy ID"}</span>
@@ -492,7 +492,7 @@ export function UpiCounterQrModal({
                         {upiIntent && (
                           <a
                             href={upiIntent}
-                            className="px-2.5 py-1.5 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/30 text-[11px] font-bold flex items-center gap-1 transition-colors"
+                            className="px-2.5 py-1.5 rounded-xl bg-[#36251D]/15 hover:bg-[#36251D]/25 text-[#36251D] border border-[#36251D]/30 text-[11px] font-bold flex items-center gap-1 transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>App</span>
@@ -502,18 +502,18 @@ export function UpiCounterQrModal({
                     </div>
 
                     {/* Countdown & Auto-Poll Status */}
-                    <div className="flex items-center justify-between text-xs text-[#A1A1AA] px-1">
+                    <div className="flex items-center justify-between text-xs text-[#756257] px-1">
                       <span className="flex items-center gap-1.5 font-mono text-[11px]">
                         <Clock className="w-3.5 h-3.5 text-amber-400" />
                         {isAutoPolling ? "Auto-checking gateway status • " : "Session expires in: "}
-                        <b className={timeLeft < 60 ? "text-rose-400" : "text-[#F8FAFC]"}>
+                        <b className={timeLeft < 60 ? "text-rose-400" : "text-[#36251D]"}>
                           {formatTimer(timeLeft)}
                         </b>
                       </span>
                       <button
                         type="button"
                         onClick={fetchQrCode}
-                        className="text-[11px] text-[#FACC15] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] text-[#36251D] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <RefreshCw className="w-3 h-3" /> Refresh QR
                       </button>
@@ -521,60 +521,60 @@ export function UpiCounterQrModal({
                   </div>
                 )
               ) : !hasBankDetails ? (
-                <div className="p-5 bg-[#151515] border border-[#27272A] rounded-2xl text-center space-y-2">
-                  <Building2 className="w-7 h-7 text-[#71717A] mx-auto" />
-                  <p className="text-xs font-bold text-[#F8FAFC]">Bank Account Details Not Configured</p>
-                  <p className="text-[11px] text-[#71717A]">
+                <div className="p-5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl text-center space-y-2">
+                  <Building2 className="w-7 h-7 text-[#9A8678] mx-auto" />
+                  <p className="text-xs font-bold text-[#36251D]">Bank Account Details Not Configured</p>
+                  <p className="text-[11px] text-[#9A8678]">
                     Add your salon&apos;s Bank Account Number and IFSC in Settings to display IMPS/NEFT details here.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-2.5 text-xs">
-                  <div className="p-3 bg-[#151515] rounded-2xl border border-[#27272A] flex items-center justify-between">
+                  <div className="p-3 bg-[#E8D8C4] rounded-2xl border border-[#D9C8B3] flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-[#71717A] block font-semibold">Account Holder Name</span>
-                      <span className="font-bold text-[#F8FAFC]">{bankDetails?.accountName || salonName}</span>
+                      <span className="text-[10px] text-[#9A8678] block font-semibold">Account Holder Name</span>
+                      <span className="font-bold text-[#36251D]">{bankDetails?.accountName || salonName}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopyField(bankDetails?.accountName || salonName, "name")}
-                      className="p-1.5 rounded-lg bg-[#181818] text-[#A1A1AA] hover:text-white cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] cursor-pointer"
                     >
                       {copiedField === "name" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
 
-                  <div className="p-3 bg-[#151515] rounded-2xl border border-[#27272A] flex items-center justify-between">
+                  <div className="p-3 bg-[#E8D8C4] rounded-2xl border border-[#D9C8B3] flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-[#71717A] block font-semibold">Account Number</span>
+                      <span className="text-[10px] text-[#9A8678] block font-semibold">Account Number</span>
                       <span className="font-mono font-bold text-emerald-400 text-sm">{bankDetails?.accountNumber}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopyField(bankDetails?.accountNumber || "", "acc")}
-                      className="p-1.5 rounded-lg bg-[#181818] text-[#A1A1AA] hover:text-white cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] cursor-pointer"
                     >
                       {copiedField === "acc" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="p-3 bg-[#151515] rounded-2xl border border-[#27272A] flex items-center justify-between">
+                    <div className="p-3 bg-[#E8D8C4] rounded-2xl border border-[#D9C8B3] flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-[#71717A] block font-semibold">IFSC Code</span>
-                        <span className="font-mono font-bold text-[#FACC15]">{bankDetails?.ifsc}</span>
+                        <span className="text-[10px] text-[#9A8678] block font-semibold">IFSC Code</span>
+                        <span className="font-mono font-bold text-[#36251D]">{bankDetails?.ifsc}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopyField(bankDetails?.ifsc || "", "ifsc")}
-                        className="p-1.5 rounded-lg bg-[#181818] text-[#A1A1AA] hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] cursor-pointer"
                       >
                         {copiedField === "ifsc" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
-                    <div className="p-3 bg-[#151515] rounded-2xl border border-[#27272A]">
-                      <span className="text-[10px] text-[#71717A] block font-semibold">Bank &amp; Branch</span>
-                      <span className="font-bold text-[#F8FAFC] truncate block">
+                    <div className="p-3 bg-[#E8D8C4] rounded-2xl border border-[#D9C8B3]">
+                      <span className="text-[10px] text-[#9A8678] block font-semibold">Bank &amp; Branch</span>
+                      <span className="font-bold text-[#36251D] truncate block">
                         {bankDetails?.bankName || "Configured Bank"}
                       </span>
                     </div>
@@ -585,8 +585,8 @@ export function UpiCounterQrModal({
               {(activeTab === "qr" ? Boolean(cleanConfiguredVpa) : hasBankDetails) && (
                 <>
                   {/* UTR Reference */}
-                  <div className="pt-2 border-t border-[#27272A]">
-                    <label className="text-[11px] font-bold text-[#A1A1AA] block mb-1">
+                  <div className="pt-2 border-t border-[#D9C8B3]">
+                    <label className="text-[11px] font-bold text-[#756257] block mb-1">
                       12-Digit UPI UTR / Bank Reference (Recommended)
                     </label>
                     <input
@@ -594,7 +594,7 @@ export function UpiCounterQrModal({
                       value={manualUtr}
                       onChange={(e) => setManualUtr(e.target.value)}
                       placeholder="e.g. 423489110294 (duplicate UTRs blocked by server)"
-                      className="w-full px-3 py-2 bg-[#080808] border border-[#27272A] rounded-xl text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-3 py-2 bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
 
@@ -617,7 +617,7 @@ export function UpiCounterQrModal({
                       type="button"
                       onClick={handleConfirmPayment}
                       disabled={isVerifying || !staffConfirmedFunds}
-                      className="w-full py-3.5 px-4 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-40 disabled:cursor-not-allowed text-[#080808] font-bold text-xs uppercase tracking-wider rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-3.5 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       {isVerifying ? (
                         <>
@@ -639,7 +639,7 @@ export function UpiCounterQrModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="w-full py-2.5 px-3 bg-[#181818] hover:bg-[#27272A] text-[#A1A1AA] hover:text-white font-semibold text-xs rounded-xl border border-[#27272A] transition-all cursor-pointer"
+                      className="w-full py-2.5 px-3 bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#756257] hover:text-[#36251D] font-semibold text-xs rounded-xl border border-[#D9C8B3] transition-all cursor-pointer"
                     >
                       Cancel / Switch Payment Method
                     </button>

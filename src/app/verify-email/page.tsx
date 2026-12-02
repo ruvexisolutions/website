@@ -46,18 +46,18 @@ function VerifyEmailContent() {
   };
 
   return (
-    <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-7 sm:p-9 shadow-sm text-center">
-      <div className="w-12 h-12 rounded-full bg-[#FACC15]/10 border border-[#FACC15]/20 text-[#FACC15] mx-auto flex items-center justify-center mb-5">
+    <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-7 sm:p-9 shadow-sm text-center">
+      <div className="w-12 h-12 rounded-full bg-[#36251D]/10 border border-[#36251D]/20 text-[#36251D] mx-auto flex items-center justify-center mb-5">
         <Mail className="w-6 h-6" />
       </div>
 
       <div className="space-y-2 mb-6">
-        <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#36251D]">
           Verify your email
         </h2>
-        <p className="text-sm text-[#A1A1AA] leading-relaxed max-w-sm mx-auto">
+        <p className="text-sm text-[#756257] leading-relaxed max-w-sm mx-auto">
           Check your inbox for the verification link sent to{" "}
-          <span className="text-[#F8FAFC] font-medium break-all">{email || "your email address"}</span>.
+          <span className="text-[#36251D] font-medium break-all">{email || "your email address"}</span>.
         </p>
       </div>
 
@@ -86,7 +86,7 @@ function VerifyEmailContent() {
           type="button"
           onClick={handleResend}
           disabled={isResending}
-          className="w-full h-11 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          className="w-full h-11 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         >
           <RefreshCw className={`w-4 h-4 ${isResending ? "animate-spin" : ""}`} />
           <span>{isResending ? "Sending..." : "Resend verification email"}</span>
@@ -94,14 +94,14 @@ function VerifyEmailContent() {
 
         <Link
           href="/login"
-          className="w-full h-11 bg-[#0B0B0B] hover:bg-[#161616] text-[#F8FAFC] border border-[#27272A] font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
+          className="w-full h-11 bg-[#F2E7D5] hover:bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
         >
-          <ArrowLeft className="w-4 h-4 text-[#A1A1AA]" />
+          <ArrowLeft className="w-4 h-4 text-[#756257]" />
           <span>Return to sign in</span>
         </Link>
       </div>
 
-      <p className="text-xs text-[#71717A] mt-6 leading-relaxed">
+      <p className="text-xs text-[#9A8678] mt-6 leading-relaxed">
         Didn&apos;t receive the email? Make sure to check your junk or spam folder.
       </p>
     </div>
@@ -118,7 +118,7 @@ export default function VerifyEmailPage() {
     >
       <Suspense
         fallback={
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-9 text-center text-[#A1A1AA] text-sm">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-9 text-center text-[#756257] text-sm">
             Loading verification...
           </div>
         }

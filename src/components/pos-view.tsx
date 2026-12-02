@@ -513,27 +513,27 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
   return (
     <div className="space-y-6">
       {/* Top Header & Sub-tab Switcher */}
-      <div className="bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] shadow-lg shadow-[#FACC15]/5 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] shadow-lg shadow-[#FACC15]/5 shrink-0">
             <Receipt className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-serif font-bold text-[#F8FAFC] tracking-tight">Point of Sale & Register</h1>
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">Point of Sale & Register</h1>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               Rapid multi-item counter billing • Stylist commission attribution • GST split compliance
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[#181818] p-1.5 rounded-xl border border-[#27272A]">
+        <div className="flex items-center gap-1.5 bg-[#E8D8C4] p-1.5 rounded-xl border border-[#D9C8B3]">
           <button
             onClick={() => setActiveSubTab("terminal")}
             className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${activeSubTab === "terminal"
-                ? "bg-[#FACC15] text-[#080808] shadow-sm"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+                : "text-[#756257] hover:text-[#36251D]"
               }`}
           >
             Counter Terminal
@@ -541,12 +541,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
           <button
             onClick={() => setActiveSubTab("history")}
             className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeSubTab === "history"
-                ? "bg-[#FACC15] text-[#080808] shadow-sm"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+                : "text-[#756257] hover:text-[#36251D]"
               }`}
           >
             <span>Bill Ledger</span>
-            <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${activeSubTab === "history" ? "bg-[#080808] text-[#FACC15]" : "bg-[#27272A] text-[#A1A1AA]"}`}>
+            <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${activeSubTab === "history" ? "bg-[#F2E7D5] text-[#36251D]" : "bg-[#E4CFB7] text-[#756257]"}`}>
               {invoices.length}
             </span>
           </button>
@@ -558,26 +558,26 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
           {/* Left Side: Catalog of Services & Retail Products */}
           <div className="lg:col-span-7 space-y-4">
             {/* Catalog Filter Controls */}
-            <div className="bg-[#101010] border border-[#27272A] p-4 rounded-2xl space-y-3">
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-4 rounded-2xl space-y-3">
               <div className="flex flex-col sm:flex-row items-center gap-3">
                 <div className="relative flex-1 w-full">
-                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
                   <input
                     type="text"
                     placeholder="Search services or retail products (e.g. Balayage, Olaplex, HydraFacial)..."
                     value={catalogSearch}
                     onChange={(e) => setCatalogSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] transition-all font-medium"
+                    className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] transition-all font-medium"
                   />
                 </div>
 
                 <div className="flex items-center gap-1.5 w-full sm:w-auto">
-                  <div className="flex items-center gap-1 bg-[#181818] p-1 rounded-xl border border-[#27272A] flex-1 sm:flex-initial">
+                  <div className="flex items-center gap-1 bg-[#E8D8C4] p-1 rounded-xl border border-[#D9C8B3] flex-1 sm:flex-initial">
                     <button
                       onClick={() => setItemTypeTab("services")}
                       className={`flex-1 sm:flex-initial px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${itemTypeTab === "services"
-                          ? "bg-[#FACC15] text-[#080808] shadow-sm"
-                          : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                          ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+                          : "text-[#756257] hover:text-[#36251D]"
                         }`}
                     >
                       <Scissors className="w-3.5 h-3.5" /> Treatments ({services.length})
@@ -585,8 +585,8 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     <button
                       onClick={() => setItemTypeTab("retail")}
                       className={`flex-1 sm:flex-initial px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${itemTypeTab === "retail"
-                          ? "bg-[#FACC15] text-[#080808] shadow-sm"
-                          : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                          ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+                          : "text-[#756257] hover:text-[#36251D]"
                         }`}
                     >
                       <ShoppingBag className="w-3.5 h-3.5" /> Retail ({inventory.filter((i) => i.usageType === "Retail Sale").length})
@@ -596,7 +596,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <button
                     type="button"
                     onClick={() => setShowCustomItemModal(true)}
-                    className="px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 bg-[#181818] hover:bg-[#27272A] text-[#FACC15] border border-[#FACC15]/30 shadow-xs cursor-pointer shrink-0"
+                    className="px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] border border-[#36251D]/30 shadow-xs cursor-pointer shrink-0"
                     title="Add manual custom service or sudden product add-on"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -606,13 +606,13 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               </div>
 
               {itemTypeTab === "services" && (
-                <div className="space-y-2 pt-1 border-t border-[#27272A]/60">
+                <div className="space-y-2 pt-1 border-t border-[#D9C8B3]/60">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-mono uppercase tracking-wider font-semibold text-[#FACC15] flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 text-[#FACC15]" />
+                    <span className="font-mono uppercase tracking-wider font-semibold text-[#36251D] flex items-center gap-1.5">
+                      <Sparkles className="w-3 h-3 text-[#36251D]" />
                       Select Category
                     </span>
-                    <span className="text-[#A1A1AA] text-[10px] font-mono">
+                    <span className="text-[#756257] text-[10px] font-mono">
                       {categoryFilter === "All" ? `${services.length} services in catalog` : `${filteredServices.length} services in ${categoryFilter}`}
                     </span>
                   </div>
@@ -625,13 +625,13 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           type="button"
                           onClick={() => setCategoryFilter(cat)}
                           className={`px-3 py-1.5 rounded-lg whitespace-nowrap text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${categoryFilter === cat
-                              ? "bg-[#FACC15] text-[#080808] shadow-sm font-extrabold"
-                              : "bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] border border-[#27272A]"
+                              ? "bg-[#36251D] text-[#F2E7D5] shadow-sm font-extrabold"
+                              : "bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3]"
                             }`}
                         >
                           <span>{cat}</span>
                           <span
-                            className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${categoryFilter === cat ? "bg-[#080808]/20 text-[#080808]" : "bg-[#27272A] text-[#71717A]"
+                            className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${categoryFilter === cat ? "bg-[#F2E7D5]/20 text-[#F2E7D5]" : "bg-[#E4CFB7] text-[#9A8678]"
                               }`}
                           >
                             {count}
@@ -649,15 +649,15 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               {itemTypeTab === "services" ? (
                 <>
                   {categoryFilter !== "All" && (
-                    <div className="flex items-center justify-between bg-[#151515] border border-[#27272A] px-3.5 py-2 rounded-xl">
+                    <div className="flex items-center justify-between bg-[#E8D8C4] border border-[#D9C8B3] px-3.5 py-2 rounded-xl">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#F8FAFC]">{categoryFilter}</span>
-                        <span className="text-[11px] text-[#A1A1AA]">({filteredServices.length} services)</span>
+                        <span className="text-xs font-bold text-[#36251D]">{categoryFilter}</span>
+                        <span className="text-[11px] text-[#756257]">({filteredServices.length} services)</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setCategoryFilter("All")}
-                        className="text-[11px] font-mono text-[#FACC15] hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] font-mono text-[#36251D] hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <span>View All Categories</span>
                       </button>
@@ -665,10 +665,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   )}
 
                   {categoryFilter === "All" && !catalogSearch && (
-                    <div className="bg-[#101010] border border-[#27272A] p-3.5 rounded-2xl space-y-2 mb-2">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-[#71717A] flex items-center justify-between">
+                    <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-3.5 rounded-2xl space-y-2 mb-2">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-[#9A8678] flex items-center justify-between">
                         <span>Select a Category to Browse</span>
-                        <span className="text-[#FACC15]">{availableCategories.filter((c: string) => c !== "All").length} Categories</span>
+                        <span className="text-[#36251D]">{availableCategories.filter((c: string) => c !== "All").length} Categories</span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                         {availableCategories
@@ -680,12 +680,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                                 key={cat}
                                 type="button"
                                 onClick={() => setCategoryFilter(cat)}
-                                className="bg-[#161616] hover:bg-[#1f1f1f] border border-[#27272A] hover:border-[#FACC15]/40 p-2.5 rounded-xl text-left transition-all group cursor-pointer"
+                                className="bg-[#FFFDF9] hover:bg-[#E8D8C4] border border-[#D9C8B3] hover:border-[#36251D]/40 p-2.5 rounded-xl text-left transition-all group cursor-pointer"
                               >
-                                <div className="text-xs font-bold text-[#F8FAFC] group-hover:text-[#FACC15] transition-colors truncate">
+                                <div className="text-xs font-bold text-[#36251D] group-hover:text-[#36251D] transition-colors truncate">
                                   {cat}
                                 </div>
-                                <div className="text-[10px] text-[#71717A] font-mono mt-0.5">
+                                <div className="text-[10px] text-[#9A8678] font-mono mt-0.5">
                                   {count} {count === 1 ? "service" : "services"}
                                 </div>
                               </button>
@@ -696,12 +696,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   )}
 
                   {filteredServices.length === 0 ? (
-                  <div className="bg-[#101010] border border-[#27272A] p-12 rounded-2xl text-center space-y-3">
-                    <div className="w-14 h-14 rounded-full bg-[#181818] border border-[#27272A] text-[#FACC15] flex items-center justify-center mx-auto">
+                  <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-12 rounded-2xl text-center space-y-3">
+                    <div className="w-14 h-14 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center mx-auto">
                       <Scissors className="w-7 h-7" />
                     </div>
-                    <h4 className="font-serif font-bold text-[#F8FAFC] text-sm">No treatments found</h4>
-                    <p className="text-xs text-[#71717A]">
+                    <h4 className="font-serif font-bold text-[#36251D] text-sm">No treatments found</h4>
+                    <p className="text-xs text-[#9A8678]">
                       No salon service matches "{catalogSearch}" in {categoryFilter === "All" ? "any category" : categoryFilter}.
                     </p>
                     <button
@@ -709,7 +709,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         setCatalogSearch("");
                         setCategoryFilter("All");
                       }}
-                      className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] rounded-xl text-xs font-bold transition-all shadow-sm"
+                      className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] rounded-xl text-xs font-bold transition-all shadow-sm"
                     >
                       Reset Catalog Filter
                     </button>
@@ -720,30 +720,30 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       <div
                         key={srv.id}
                         onClick={() => addToCart({ id: srv.id, name: srv.name, price: srv.price, type: "service" })}
-                        className="bg-[#151515] border border-[#27272A] group p-4 rounded-xl hover:border-[#FACC15]/50 hover:bg-[#181818] transition-all cursor-pointer flex flex-col justify-between"
+                        className="bg-[#E8D8C4] border border-[#D9C8B3] group p-4 rounded-xl hover:border-[#36251D]/50 hover:bg-[#E8D8C4] transition-all cursor-pointer flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A]">
+                            <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                               {srv.category}
                             </span>
-                            <span className="text-xs text-[#71717A] font-mono flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-[#71717A]" /> {srv.durationMinutes}m
+                            <span className="text-xs text-[#9A8678] font-mono flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5 text-[#9A8678]" /> {srv.durationMinutes}m
                             </span>
                           </div>
-                          <h4 className="text-sm font-bold text-[#F8FAFC] mt-2.5 group-hover:text-[#FACC15] transition-colors leading-snug">
+                          <h4 className="text-sm font-bold text-[#36251D] mt-2.5 group-hover:text-[#36251D] transition-colors leading-snug">
                             {srv.name}
                           </h4>
-                          <p className="text-xs text-[#71717A] mt-1 line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-[#9A8678] mt-1 line-clamp-2 leading-relaxed">
                             {srv.description}
                           </p>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-[#27272A] flex items-center justify-between">
-                          <span className="text-base font-extrabold text-[#FACC15] font-mono">
+                        <div className="mt-4 pt-3 border-t border-[#D9C8B3] flex items-center justify-between">
+                          <span className="text-base font-extrabold text-[#36251D] font-mono">
                             {formatCurrency(srv.price)}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#FACC15] group-hover:translate-x-1 transition-transform">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#36251D] group-hover:translate-x-1 transition-transform">
                             <Plus className="w-3.5 h-3.5" /> Add
                           </span>
                         </div>
@@ -753,17 +753,17 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 )}
                 </>
               ) : filteredRetailProducts.length === 0 ? (
-                <div className="bg-[#101010] border border-[#27272A] p-12 rounded-2xl text-center space-y-3">
-                  <div className="w-14 h-14 rounded-full bg-[#181818] border border-[#27272A] text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-12 rounded-2xl text-center space-y-3">
+                  <div className="w-14 h-14 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-emerald-400 flex items-center justify-center mx-auto">
                     <ShoppingBag className="w-7 h-7" />
                   </div>
-                  <h4 className="font-serif font-bold text-[#F8FAFC] text-sm">No retail products found</h4>
-                  <p className="text-xs text-[#71717A]">
+                  <h4 className="font-serif font-bold text-[#36251D] text-sm">No retail products found</h4>
+                  <p className="text-xs text-[#9A8678]">
                     No retail take-home items matched "{catalogSearch}".
                   </p>
                   <button
                     onClick={() => setCatalogSearch("")}
-                    className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] rounded-xl text-xs font-bold transition-all shadow-sm"
+                    className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] rounded-xl text-xs font-bold transition-all shadow-sm"
                   >
                     Clear Search
                   </button>
@@ -785,34 +785,34 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           type: "product",
                         });
                       }}
-                      className={`bg-[#151515] border border-[#27272A] group p-4 rounded-xl transition-all flex flex-col justify-between ${
+                      className={`bg-[#E8D8C4] border border-[#D9C8B3] group p-4 rounded-xl transition-all flex flex-col justify-between ${
                         (prod.currentStock || 0) <= 0
                           ? "opacity-50 cursor-not-allowed"
-                          : "hover:border-emerald-500/50 hover:bg-[#181818] cursor-pointer"
+                          : "hover:border-emerald-500/50 hover:bg-[#E8D8C4] cursor-pointer"
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#181818] text-emerald-400 border border-[#27272A]">
+                          <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-emerald-400 border border-[#D9C8B3]">
                             {prod.brand}
                           </span>
                           <span
                             className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${prod.currentStock <= prod.minThreshold
                                 ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
-                                : "bg-[#181818] text-[#A1A1AA] border border-[#27272A]"
+                                : "bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3]"
                               }`}
                           >
                             Stock: {prod.currentStock} {prod.unit}
                           </span>
                         </div>
-                        <h4 className="text-sm font-bold text-[#F8FAFC] mt-2.5 group-hover:text-emerald-400 transition-colors leading-snug">
+                        <h4 className="text-sm font-bold text-[#36251D] mt-2.5 group-hover:text-emerald-400 transition-colors leading-snug">
                           {prod.name}
                         </h4>
-                        <p className="text-xs text-[#71717A] font-mono mt-1">SKU: {prod.sku}</p>
+                        <p className="text-xs text-[#9A8678] font-mono mt-1">SKU: {prod.sku}</p>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#27272A] flex items-center justify-between">
-                        <span className="text-base font-extrabold text-[#FACC15] font-mono">
+                      <div className="mt-4 pt-3 border-t border-[#D9C8B3] flex items-center justify-between">
+                        <span className="text-base font-extrabold text-[#36251D] font-mono">
                           {formatCurrency(prod.retailPrice || prod.costPrice * 1.5)}
                         </span>
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 group-hover:translate-x-1 transition-transform">
@@ -828,16 +828,16 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
           {/* Floating Mobile Cart Bar */}
           {cart.length > 0 && (
-            <div className="lg:hidden fixed bottom-16 left-3 right-3 z-30 bg-[#101010] text-[#F8FAFC] p-3 rounded-2xl shadow-2xl flex items-center justify-between border border-[#27272A] animate-in slide-in-from-bottom duration-200">
+            <div className="lg:hidden fixed bottom-16 left-3 right-3 z-30 bg-[#FBF8F2] text-[#36251D] p-3 rounded-2xl shadow-2xl flex items-center justify-between border border-[#D9C8B3] animate-in slide-in-from-bottom duration-200">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-xl bg-[#FACC15] flex items-center justify-center font-bold text-xs text-[#080808]">
+                <span className="w-8 h-8 rounded-xl bg-[#36251D] flex items-center justify-center font-bold text-xs text-[#F2E7D5]">
                   {cart.reduce((acc, i) => acc + i.quantity, 0)}
                 </span>
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-[#71717A] block uppercase tracking-wider">
+                  <span className="text-[10px] font-mono font-bold text-[#9A8678] block uppercase tracking-wider">
                     Cart Total
                   </span>
-                  <span className="font-extrabold text-sm text-[#FACC15] font-mono">
+                  <span className="font-extrabold text-sm text-[#36251D] font-mono">
                     {formatCurrency(grandTotal)}
                   </span>
                 </div>
@@ -847,7 +847,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 onClick={() => {
                   document.getElementById("pos-checkout-drawer")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="px-4 py-2 bg-[#FACC15] text-[#080808] font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 bg-[#36251D] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5"
               >
                 <span>Checkout</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -857,16 +857,16 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
           {/* Right Side: Active Cart & Boutique Checkout Drawer */}
           <div id="pos-checkout-drawer" className="lg:col-span-5 space-y-4">
-            <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
               {/* Customer Selector with VIP Badge */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-[#FACC15]" /> Client Details
+                  <label className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-[#36251D]" /> Client Details
                   </label>
                   <button
                     onClick={() => setIsWalkIn(!isWalkIn)}
-                    className="text-xs text-[#FACC15] hover:underline font-bold"
+                    className="text-xs text-[#36251D] hover:underline font-bold"
                   >
                     {isWalkIn ? "Pick Registered Client" : "+ New Walk-In Client"}
                   </button>
@@ -879,14 +879,14 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       placeholder="Guest Name (e.g. Shalini)"
                       value={customCustomerName}
                       onChange={(e) => setCustomCustomerName(e.target.value)}
-                      className="px-3.5 py-2 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] font-medium"
+                      className="px-3.5 py-2 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
                     />
                     <input
                       type="tel"
                       placeholder="Phone (e.g. 98450...)"
                       value={customCustomerPhone}
                       onChange={(e) => setCustomCustomerPhone(e.target.value)}
-                      className="px-3.5 py-2 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] font-medium"
+                      className="px-3.5 py-2 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
                     />
                   </div>
                 ) : (
@@ -894,10 +894,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     <select
                       value={selectedCustomerId}
                       onChange={(e) => setSelectedCustomerId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-bold"
+                      className="w-full px-3.5 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                     >
                       {customers.map((c) => (
-                        <option key={c.id} value={c.id} className="bg-[#151515] text-[#F8FAFC]">
+                        <option key={c.id} value={c.id} className="bg-[#E8D8C4] text-[#36251D]">
                           {c.name} ({c.phone}) - {c.loyaltyPoints} Pts
                         </option>
                       ))}
@@ -905,42 +905,42 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
                     {selectedCustomer && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs bg-[#151515] p-3 rounded-xl border border-[#27272A]">
+                        <div className="flex items-center justify-between text-xs bg-[#E8D8C4] p-3 rounded-xl border border-[#D9C8B3]">
                           <div>
-                            <div className="flex items-center gap-1.5 font-bold text-[#F8FAFC]">
-                              <Crown className="w-3.5 h-3.5 text-[#FACC15] fill-[#FACC15]" />
+                            <div className="flex items-center gap-1.5 font-bold text-[#36251D]">
+                              <Crown className="w-3.5 h-3.5 text-[#36251D] fill-[#FACC15]" />
                               <span>{selectedCustomer.vipTier || "VIP Tier Member"}</span>
                             </div>
-                            <span className="text-[11px] text-[#71717A] font-mono">
-                              Total Spent: <b className="text-[#F8FAFC]">{formatCurrency(selectedCustomer.totalSpent)}</b> • Visits: <b className="text-[#F8FAFC]">{selectedCustomer.visitsCount}</b>
+                            <span className="text-[11px] text-[#9A8678] font-mono">
+                              Total Spent: <b className="text-[#36251D]">{formatCurrency(selectedCustomer.totalSpent)}</b> • Visits: <b className="text-[#36251D]">{selectedCustomer.visitsCount}</b>
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => setShowFormulaModal(true)}
-                              className="px-2.5 py-1 text-[11px] font-bold text-[#FACC15] bg-[#181818] border border-[#FACC15]/30 rounded-lg hover:bg-[#FACC15]/10 shadow-xs flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 text-[11px] font-bold text-[#36251D] bg-[#E8D8C4] border border-[#36251D]/30 rounded-lg hover:bg-[#36251D]/10 shadow-xs flex items-center gap-1 cursor-pointer"
                               title="View Hair & Skin Technical Formula Card"
                             >
-                              <Sparkles className="w-3 h-3 text-[#FACC15]" /> Formula
+                              <Sparkles className="w-3 h-3 text-[#36251D]" /> Formula
                             </button>
-                            <span className="text-xs font-mono font-bold text-[#FACC15] bg-[#181818] border border-[#27272A] px-2.5 py-1 rounded-lg">
+                            <span className="text-xs font-mono font-bold text-[#36251D] bg-[#E8D8C4] border border-[#D9C8B3] px-2.5 py-1 rounded-lg">
                               {selectedCustomer.loyaltyPoints} Pts
                             </span>
                           </div>
                         </div>
 
                         {selectedCustomer.loyaltyPoints >= 100 && (
-                          <label className="flex items-center gap-2 text-xs font-bold text-[#F8FAFC] bg-[#181818] p-2.5 rounded-xl border border-[#27272A] cursor-pointer">
+                          <label className="flex items-center gap-2 text-xs font-bold text-[#36251D] bg-[#E8D8C4] p-2.5 rounded-xl border border-[#D9C8B3] cursor-pointer">
                             <input
                               type="checkbox"
                               checked={redeemLoyalty}
                               onChange={(e) => setRedeemLoyalty(e.target.checked)}
-                              className="rounded text-[#FACC15] focus:ring-[#FACC15]"
+                              className="rounded text-[#36251D] focus:ring-[#36251D]"
                             />
                             <span>
                               Redeem points for discount:{" "}
-                              <b className="text-[#FACC15] font-mono">
+                              <b className="text-[#36251D] font-mono">
                                 -{formatCurrency(Math.min(Math.floor(selectedCustomer.loyaltyPoints / 2), 500))} off
                               </b>
                             </span>
@@ -955,7 +955,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               {/* Cart Items List */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider">
+                  <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider">
                     Invoice Order Items ({cart.length})
                   </h3>
                   {cart.length > 0 && (
@@ -969,44 +969,44 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 </div>
 
                 {cart.length === 0 ? (
-                  <div className="text-center py-8 bg-[#151515] rounded-xl border border-dashed border-[#27272A] text-[#71717A]">
-                    <ShoppingBag className="w-8 h-8 mx-auto mb-2 text-[#71717A]/50" />
-                    <p className="text-xs font-bold text-[#F8FAFC]">Cart is empty</p>
-                    <p className="text-[11px] text-[#71717A]">Click any treatment or product on the left to add</p>
+                  <div className="text-center py-8 bg-[#E8D8C4] rounded-xl border border-dashed border-[#D9C8B3] text-[#9A8678]">
+                    <ShoppingBag className="w-8 h-8 mx-auto mb-2 text-[#9A8678]/50" />
+                    <p className="text-xs font-bold text-[#36251D]">Cart is empty</p>
+                    <p className="text-[11px] text-[#9A8678]">Click any treatment or product on the left to add</p>
                   </div>
                 ) : (
                   <div className="space-y-2.5 max-h-[220px] overflow-y-auto pr-1">
                     {cart.map((item, idx) => (
                       <div
                         key={idx}
-                        className="bg-[#151515] p-3 rounded-xl border border-[#27272A] flex flex-col gap-2"
+                        className="bg-[#E8D8C4] p-3 rounded-xl border border-[#D9C8B3] flex flex-col gap-2"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="text-xs font-bold text-[#F8FAFC]">{item.name}</div>
-                            <span className="text-[10px] text-[#71717A] font-mono">{formatCurrency(item.price)} each</span>
+                            <div className="text-xs font-bold text-[#36251D]">{item.name}</div>
+                            <span className="text-[10px] text-[#9A8678] font-mono">{formatCurrency(item.price)} each</span>
                           </div>
-                          <div className="text-xs font-mono font-bold text-[#FACC15]">
+                          <div className="text-xs font-mono font-bold text-[#36251D]">
                             {formatCurrency(item.price * item.quantity)}
                           </div>
                         </div>
 
                         {/* Stylist Selector & Quantity controls */}
-                        <div className="flex items-center justify-between pt-2 border-t border-[#27272A]">
+                        <div className="flex items-center justify-between pt-2 border-t border-[#D9C8B3]">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] text-[#71717A] font-semibold">Artist:</span>
+                            <span className="text-[10px] text-[#9A8678] font-semibold">Artist:</span>
                             <select
                               value={item.staffId}
                               onChange={(e) => updateItemStaff(idx, e.target.value)}
-                              className="text-[11px] font-bold bg-[#181818] border border-[#27272A] rounded-lg px-2 py-0.5 text-[#F8FAFC] focus:outline-none"
+                              className="text-[11px] font-bold bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg px-2 py-0.5 text-[#36251D] focus:outline-none"
                             >
                               {staff.length === 0 ? (
-                                <option value="staff_house" className="bg-[#151515] text-[#F8FAFC]">
+                                <option value="staff_house" className="bg-[#E8D8C4] text-[#36251D]">
                                   House Stylist
                                 </option>
                               ) : (
                                 staff.map((s) => (
-                                  <option key={s.id} value={s.id} className="bg-[#151515] text-[#F8FAFC]">
+                                  <option key={s.id} value={s.id} className="bg-[#E8D8C4] text-[#36251D]">
                                     {s.name} ({s.commissionRate}%)
                                   </option>
                                 ))
@@ -1015,24 +1015,24 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <div className="flex items-center bg-[#181818] border border-[#27272A] rounded-lg overflow-hidden">
+                            <div className="flex items-center bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg overflow-hidden">
                               <button
                                 onClick={() => updateQuantity(idx, -1)}
-                                className="p-1.5 text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#27272A] transition-colors"
+                                className="p-1.5 text-[#9A8678] hover:text-[#36251D] hover:bg-[#E4CFB7] transition-colors"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
-                              <span className="px-2 text-xs font-bold text-[#F8FAFC] font-mono">{item.quantity}</span>
+                              <span className="px-2 text-xs font-bold text-[#36251D] font-mono">{item.quantity}</span>
                               <button
                                 onClick={() => updateQuantity(idx, 1)}
-                                className="p-1.5 text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#27272A] transition-colors"
+                                className="p-1.5 text-[#9A8678] hover:text-[#36251D] hover:bg-[#E4CFB7] transition-colors"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
                             </div>
                             <button
                               onClick={() => removeItem(idx)}
-                              className="p-1 text-[#71717A] hover:text-rose-400 transition-colors"
+                              className="p-1 text-[#9A8678] hover:text-rose-400 transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1045,30 +1045,30 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               </div>
 
               {/* Custom Owner Discount (% or ₹) */}
-              <div className="pt-2 border-t border-[#27272A] space-y-2">
+              <div className="pt-2 border-t border-[#D9C8B3] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider">
+                  <span className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider">
                     Custom Discount:
                   </span>
                   {appliedDiscount > 0 && (
                     <button
                       type="button"
                       onClick={() => setDiscountInput("")}
-                      className="text-[11px] font-bold text-[#A1A1AA] hover:text-white transition-colors"
+                      className="text-[11px] font-bold text-[#756257] hover:text-[#36251D] transition-colors"
                     >
                       Clear
                     </button>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex rounded-lg border border-[#27272A] bg-[#181818] p-0.5 shrink-0">
+                  <div className="flex rounded-lg border border-[#D9C8B3] bg-[#E8D8C4] p-0.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setDiscountMode("percent")}
                       className={`px-2.5 py-1 rounded-md text-xs font-bold font-mono transition-all ${
                         discountMode === "percent"
-                          ? "bg-[#FACC15] text-[#080808]"
-                          : "text-[#A1A1AA] hover:text-white"
+                          ? "bg-[#36251D] text-[#F2E7D5]"
+                          : "text-[#756257] hover:text-[#36251D]"
                       }`}
                     >
                       %
@@ -1078,8 +1078,8 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       onClick={() => setDiscountMode("amount")}
                       className={`px-2.5 py-1 rounded-md text-xs font-bold font-mono transition-all ${
                         discountMode === "amount"
-                          ? "bg-[#FACC15] text-[#080808]"
-                          : "text-[#A1A1AA] hover:text-white"
+                          ? "bg-[#36251D] text-[#F2E7D5]"
+                          : "text-[#756257] hover:text-[#36251D]"
                       }`}
                     >
                       ₹
@@ -1093,7 +1093,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     value={discountInput}
                     onChange={(e) => setDiscountInput(e.target.value)}
                     placeholder={discountMode === "percent" ? "Enter discount % (e.g. 15)" : "Enter discount ₹ (e.g. 250)"}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#181818] border border-[#27272A] text-xs text-[#F8FAFC] placeholder:text-[#71717A] font-mono focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-xs text-[#36251D] placeholder:text-[#9A8678] font-mono focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
                 {discountMessage && (
@@ -1102,13 +1102,13 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               </div>
 
               {/* Stylist Gratuity & Tip Selector (Custom % or ₹) */}
-              <div className="pt-2 border-t border-[#27272A] space-y-2">
+              <div className="pt-2 border-t border-[#D9C8B3] space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FACC15]" /> Stylist Tip (Optional)
+                  <span className="font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#36251D]" /> Stylist Tip (Optional)
                   </span>
                   {tipAmount > 0 && (
-                    <span className="font-bold text-[#FACC15] font-mono">
+                    <span className="font-bold text-[#36251D] font-mono">
                       +{formatCurrency(tipAmount)}
                     </span>
                   )}
@@ -1119,20 +1119,20 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     onClick={() => setTipInput("")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all font-mono shrink-0 ${
                       !tipInput || tipAmount === 0
-                        ? "bg-[#FACC15] text-[#080808] border-[#FACC15] shadow-sm"
-                        : "bg-[#181818] text-[#A1A1AA] border-[#27272A] hover:bg-[#27272A]"
+                        ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] shadow-sm"
+                        : "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3] hover:bg-[#E4CFB7]"
                     }`}
                   >
                     No Tip
                   </button>
-                  <div className="flex rounded-lg border border-[#27272A] bg-[#181818] p-0.5 shrink-0">
+                  <div className="flex rounded-lg border border-[#D9C8B3] bg-[#E8D8C4] p-0.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setTipMode("percent")}
                       className={`px-2.5 py-1 rounded-md text-xs font-bold font-mono transition-all ${
                         tipMode === "percent"
-                          ? "bg-[#FACC15] text-[#080808]"
-                          : "text-[#A1A1AA] hover:text-white"
+                          ? "bg-[#36251D] text-[#F2E7D5]"
+                          : "text-[#756257] hover:text-[#36251D]"
                       }`}
                     >
                       %
@@ -1142,8 +1142,8 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       onClick={() => setTipMode("amount")}
                       className={`px-2.5 py-1 rounded-md text-xs font-bold font-mono transition-all ${
                         tipMode === "amount"
-                          ? "bg-[#FACC15] text-[#080808]"
-                          : "text-[#A1A1AA] hover:text-white"
+                          ? "bg-[#36251D] text-[#F2E7D5]"
+                          : "text-[#756257] hover:text-[#36251D]"
                       }`}
                     >
                       ₹
@@ -1157,16 +1157,16 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     value={tipInput}
                     onChange={(e) => setTipInput(e.target.value)}
                     placeholder={tipMode === "percent" ? "Tip % (optional)" : "Tip ₹ (optional)"}
-                    className="w-full px-3 py-1.5 rounded-lg bg-[#181818] border border-[#27272A] text-xs text-[#F8FAFC] placeholder:text-[#71717A] font-mono focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-xs text-[#36251D] placeholder:text-[#9A8678] font-mono focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
               </div>
 
               {/* Bill Breakdown */}
-              <div className="bg-[#151515] p-4 rounded-xl border border-[#27272A] space-y-2 text-xs">
-                <div className="flex justify-between text-[#A1A1AA] font-medium">
+              <div className="bg-[#E8D8C4] p-4 rounded-xl border border-[#D9C8B3] space-y-2 text-xs">
+                <div className="flex justify-between text-[#756257] font-medium">
                   <span>Subtotal:</span>
-                  <span className="font-bold text-[#F8FAFC] font-mono">{formatCurrency(subtotal)}</span>
+                  <span className="font-bold text-[#36251D] font-mono">{formatCurrency(subtotal)}</span>
                 </div>
                 {appliedDiscount > 0 && (
                   <div className="flex justify-between text-emerald-400 font-bold">
@@ -1182,14 +1182,14 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 )}
 
                 {tipAmount > 0 && (
-                  <div className="flex justify-between text-[#FACC15] font-bold">
+                  <div className="flex justify-between text-[#36251D] font-bold">
                     <span>Stylist Tip:</span>
                     <span className="font-mono">+{formatCurrency(tipAmount)}</span>
                   </div>
                 )}
-                <div className="pt-2 border-t border-[#27272A] flex justify-between text-sm font-extrabold text-[#F8FAFC]">
+                <div className="pt-2 border-t border-[#D9C8B3] flex justify-between text-sm font-extrabold text-[#36251D]">
                   <span>Total to Pay:</span>
-                  <span className="text-[#FACC15] text-lg font-mono">{formatCurrency(grandTotal)}</span>
+                  <span className="text-[#36251D] text-lg font-mono">{formatCurrency(grandTotal)}</span>
                 </div>
               </div>
 
@@ -1203,7 +1203,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
               {/* STEP 2: Select a Payment Method (2 Selectable Cards) */}
               <div className="space-y-2">
-                <label className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider block">
+                <label className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider block">
                   Step 2: Select Payment Method
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1216,8 +1216,8 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       }
                     }}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${paymentMethod === "CASH"
-                        ? "bg-[#181818] border-[#FACC15] ring-1 ring-[#FACC15] shadow-lg shadow-[#FACC15]/5"
-                        : "bg-[#121212] border-[#27272A] hover:border-[#3F3F46] opacity-80"
+                        ? "bg-[#E8D8C4] border-[#36251D] ring-1 ring-[#36251D] shadow-lg shadow-[#FACC15]/5"
+                        : "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#3F3F46] opacity-80"
                       } ${!isCashAvailable ? "opacity-40 cursor-not-allowed" : ""}`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -1225,19 +1225,19 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         <Banknote className="w-5 h-5" />
                       </div>
                       {paymentMethod === "CASH" && (
-                        <span className="w-5 h-5 rounded-full bg-[#FACC15] text-[#080808] flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#36251D] text-[#F2E7D5] flex items-center justify-center">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </span>
                       )}
                     </div>
                     <div className="mt-2.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-[#F8FAFC]">Cash</span>
+                        <span className="text-sm font-bold text-[#36251D]">Cash</span>
                         <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400">
                           Counter
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#71717A] mt-0.5 leading-tight">
+                      <p className="text-[11px] text-[#9A8678] mt-0.5 leading-tight">
                         Customer pays at the salon counter.
                       </p>
                     </div>
@@ -1255,19 +1255,19 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       }
                     }}
                     className={`p-3.5 rounded-2xl border transition-all flex flex-col justify-between ${paymentMethod === "UPI"
-                        ? "bg-[#181818] border-[#FACC15] ring-1 ring-[#FACC15] shadow-lg shadow-[#FACC15]/5"
-                        : "bg-[#121212] border-[#27272A] hover:border-[#3F3F46] opacity-80"
+                        ? "bg-[#E8D8C4] border-[#36251D] ring-1 ring-[#36251D] shadow-lg shadow-[#FACC15]/5"
+                        : "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#3F3F46] opacity-80"
                       } ${isUpiAvailable
                         ? "cursor-pointer"
                         : "opacity-40 cursor-not-allowed border-dashed"
                       }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15]">
+                      <div className="w-9 h-9 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D]">
                         <QrCode className="w-5 h-5" />
                       </div>
                       {paymentMethod === "UPI" ? (
-                        <span className="w-5 h-5 rounded-full bg-[#FACC15] text-[#080808] flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#36251D] text-[#F2E7D5] flex items-center justify-center">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </span>
                       ) : !isUpiAvailable ? (
@@ -1278,12 +1278,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     </div>
                     <div className="mt-2.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-[#F8FAFC]">UPI QR</span>
-                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#FACC15]/20 text-[#FACC15]">
+                        <span className="text-sm font-bold text-[#36251D]">UPI QR</span>
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#36251D]/20 text-[#36251D]">
                           Direct
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#71717A] mt-0.5 leading-tight">
+                      <p className="text-[11px] text-[#9A8678] mt-0.5 leading-tight">
                         Customer scans and pays using a UPI app.
                       </p>
                     </div>
@@ -1291,11 +1291,11 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 </div>
 
                 {!isUpiAvailable && (
-                  <div className="p-2.5 bg-[#141414] border border-[#27272A] rounded-xl text-[11px] text-[#A1A1AA] flex items-center gap-2">
+                  <div className="p-2.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-[11px] text-[#756257] flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>
                       UPI QR is currently disabled or unconfigured. Salon Manager can configure the salon UPI ID in{" "}
-                      <span className="text-[#FACC15] font-semibold">Settings → Salon Customer Payment Methods</span>.
+                      <span className="text-[#36251D] font-semibold">Settings → Salon Customer Payment Methods</span>.
                     </span>
                   </div>
                 )}
@@ -1304,22 +1304,22 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               {/* STEP 3: Dynamically Render Selected Flow */}
               {/* FLOW A: CASH COLLECTION */}
               {paymentMethod === "CASH" && (
-                <div className="p-4 bg-[#141414] border border-[#27272A] rounded-2xl space-y-4 animate-in fade-in">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#27272A]">
-                    <span className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl space-y-4 animate-in fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
+                    <span className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
                       <Banknote className="w-4 h-4 text-emerald-400" /> Cash Collection Counter
                     </span>
-                    <span className="text-xs font-mono font-bold text-[#FACC15]">
+                    <span className="text-xs font-mono font-bold text-[#36251D]">
                       Bill: {formatCurrency(grandTotal)}
                     </span>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-[#F8FAFC] block">
+                    <label className="text-xs font-bold text-[#36251D] block">
                       Amount Received from Guest (₹)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#71717A]">₹</span>
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#9A8678]">₹</span>
                       <input
                         type="number"
                         min="0"
@@ -1327,7 +1327,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         value={cashTendered || ""}
                         onChange={(e) => setCashTendered(Number(e.target.value) || 0)}
                         placeholder={String(grandTotal)}
-                        className="w-full pl-8 pr-4 py-2.5 bg-[#181818] border border-[#27272A] rounded-xl font-mono text-base font-bold text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                        className="w-full pl-8 pr-4 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-mono text-base font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
                       />
                     </div>
                   </div>
@@ -1337,7 +1337,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     <button
                       type="button"
                       onClick={() => setCashTendered(grandTotal)}
-                      className="px-3 py-1.5 text-xs font-mono font-bold bg-[#181818] hover:bg-[#27272A] text-[#FACC15] rounded-xl border border-[#27272A] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-mono font-bold bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] rounded-xl border border-[#D9C8B3] transition-colors cursor-pointer"
                     >
                       Exact ({formatCurrency(grandTotal)})
                     </button>
@@ -1346,7 +1346,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         key={note}
                         type="button"
                         onClick={() => setCashTendered(note)}
-                        className="px-2.5 py-1.5 text-xs font-mono font-bold bg-[#181818] hover:bg-[#27272A] text-[#A1A1AA] hover:text-[#F8FAFC] rounded-xl border border-[#27272A] transition-colors cursor-pointer"
+                        className="px-2.5 py-1.5 text-xs font-mono font-bold bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#756257] hover:text-[#36251D] rounded-xl border border-[#D9C8B3] transition-colors cursor-pointer"
                       >
                         ₹{note}
                       </button>
@@ -1356,7 +1356,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         key={`add-${add}`}
                         type="button"
                         onClick={() => setCashTendered((prev) => prev + add)}
-                        className="px-2.5 py-1.5 text-xs font-mono font-bold bg-[#181818] hover:bg-[#27272A] text-[#A1A1AA] hover:text-[#F8FAFC] rounded-xl border border-[#27272A] transition-colors cursor-pointer"
+                        className="px-2.5 py-1.5 text-xs font-mono font-bold bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#756257] hover:text-[#36251D] rounded-xl border border-[#D9C8B3] transition-colors cursor-pointer"
                       >
                         +{add}
                       </button>
@@ -1364,9 +1364,9 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   </div>
 
                   {/* Real-time Change Calculator */}
-                  <div className="p-3 bg-[#181818] border border-[#27272A] rounded-xl flex items-center justify-between">
+                  <div className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] font-mono text-[#71717A] uppercase tracking-wider block">
+                      <span className="text-[11px] font-mono text-[#9A8678] uppercase tracking-wider block">
                         Change to Return
                       </span>
                       <span className={`text-base font-mono font-black ${cashTendered >= grandTotal ? "text-emerald-400" : "text-amber-400"}`}>
@@ -1390,7 +1390,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     type="button"
                     onClick={() => handleCheckout(false)}
                     disabled={cart.length === 0 || cashTendered < grandTotal || isSubmitting}
-                    className="w-full py-3.5 px-4 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-[#080808] font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="w-full py-3.5 px-4 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <CheckCircle2 className="w-5 h-5" />
                     <span>
@@ -1404,30 +1404,30 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
               {/* FLOW B: DYNAMIC UPI QR SCAN & MANUAL COUNTER CONFIRMATION */}
               {paymentMethod === "UPI" && (
-                <div className="p-4 bg-[#141414] border border-[#27272A] rounded-2xl space-y-4 animate-in fade-in">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#27272A]">
+                <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl space-y-4 animate-in fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
                     <div>
-                      <span className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                        <QrCode className="w-4 h-4 text-[#FACC15]" /> Direct Salon UPI QR
+                      <span className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                        <QrCode className="w-4 h-4 text-[#36251D]" /> Direct Salon UPI QR
                       </span>
-                      <p className="text-[11px] text-[#71717A] mt-0.5">
-                        Payee: <span className="text-[#F8FAFC] font-semibold">{effectivePayeeName}</span>
+                      <p className="text-[11px] text-[#9A8678] mt-0.5">
+                        Payee: <span className="text-[#36251D] font-semibold">{effectivePayeeName}</span>
                         {branchUpiId && resolvedBranch?.name && (
-                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#FACC15]/15 text-[#FACC15] text-[9px] font-mono">
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#36251D]/15 text-[#36251D] text-[9px] font-mono">
                             {resolvedBranch.name}
                           </span>
                         )}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#FACC15]">
+                      <span className="text-xs font-mono font-bold text-[#36251D]">
                         Exact: {formatCurrency(grandTotal)}
                       </span>
                       {upiQrDataUrl && (
                         <button
                           type="button"
                           onClick={() => setShowQrPopup(true)}
-                          className="px-2.5 py-1 rounded-lg bg-[#FACC15]/15 hover:bg-[#FACC15]/25 border border-[#FACC15]/40 text-[#FACC15] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-[#36251D]/15 hover:bg-[#36251D]/25 border border-[#36251D]/40 text-[#36251D] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
                         >
                           <Maximize2 className="w-3 h-3" />
                           <span>Pop-up QR</span>
@@ -1451,7 +1451,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         </span>
                       </button>
                     ) : (
-                      <div className="w-48 h-48 bg-[#181818] border border-[#27272A] rounded-2xl flex flex-col items-center justify-center text-[#71717A] p-4 text-center">
+                      <div className="w-48 h-48 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl flex flex-col items-center justify-center text-[#9A8678] p-4 text-center">
                         <QrCode className="w-10 h-10 mb-2 opacity-50" />
                         <span className="text-xs font-mono">Generating dynamic UPI QR...</span>
                       </div>
@@ -1459,7 +1459,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
                     {/* VPA and Copy / Open buttons */}
                     <div className="flex items-center gap-2">
-                      <div className="px-3 py-1.5 bg-[#181818] border border-[#27272A] rounded-xl text-xs font-mono font-bold text-[#FACC15]">
+                      <div className="px-3 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono font-bold text-[#36251D]">
                         {effectiveUpiId}
                       </div>
                       <button
@@ -1471,7 +1471,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                             setTimeout(() => setCopiedUpi(false), 2000);
                           }
                         }}
-                        className="px-3 py-1.5 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] rounded-xl text-xs text-[#A1A1AA] hover:text-[#F8FAFC] flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] rounded-xl text-xs text-[#756257] hover:text-[#36251D] flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         {copiedUpi ? (
                           <>
@@ -1490,7 +1490,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           href={upiIntentUri}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-3 py-1.5 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] rounded-xl text-xs text-[#A1A1AA] hover:text-[#F8FAFC] flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3 py-1.5 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] rounded-xl text-xs text-[#756257] hover:text-[#36251D] flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Open App</span>
@@ -1512,7 +1512,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
                   {/* Optional Bank Reference / UTR */}
                   <div className="space-y-1">
-                    <label className="text-[11px] font-mono text-[#A1A1AA] block">
+                    <label className="text-[11px] font-mono text-[#756257] block">
                       Customer Bank Reference / UTR (Optional)
                     </label>
                     <input
@@ -1520,12 +1520,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       value={manualUtr}
                       onChange={(e) => setManualUtr(e.target.value)}
                       placeholder="e.g. 423981102948 or UPI Ref"
-                      className="w-full px-3 py-2 bg-[#181818] border border-[#27272A] rounded-xl text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
 
                   {/* Explicit Receptionist Confirmation Checkbox */}
-                  <label className="p-3 bg-[#181818] border border-[#27272A] rounded-xl flex items-start gap-3 cursor-pointer hover:border-[#3F3F46] transition-colors">
+                  <label className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl flex items-start gap-3 cursor-pointer hover:border-[#3F3F46] transition-colors">
                     <input
                       type="checkbox"
                       checked={upiConfirmedByStaff}
@@ -1533,10 +1533,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       className="mt-0.5 w-4 h-4 accent-[#FACC15] rounded cursor-pointer shrink-0"
                     />
                     <div className="text-xs">
-                      <span className="font-bold text-[#F8FAFC] block">
+                      <span className="font-bold text-[#36251D] block">
                         I confirm that payment of {formatCurrency(grandTotal)} was received in the salon&apos;s UPI account.
                       </span>
-                      <span className="text-[10px] text-[#71717A]">
+                      <span className="text-[10px] text-[#9A8678]">
                         Recorded as manually verified with staff timestamp for financial audit.
                       </span>
                     </div>
@@ -1548,7 +1548,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       type="button"
                       onClick={() => handleCheckout(false)}
                       disabled={cart.length === 0 || !upiConfirmedByStaff || isSubmitting}
-                      className="w-full py-3 px-4 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-40 disabled:cursor-not-allowed text-[#080808] font-extrabold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-3 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-extrabold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>{isSubmitting ? "Confirming..." : "Confirm UPI Payment"}</span>
@@ -1558,7 +1558,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       type="button"
                       onClick={() => handleCheckout(true)}
                       disabled={cart.length === 0 || isSubmitting}
-                      className="w-full py-3 px-4 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#A1A1AA] hover:text-[#F8FAFC] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="w-full py-3 px-4 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#756257] hover:text-[#36251D] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Clock className="w-4 h-4" />
                       <span>Save as Pending Bill</span>
@@ -1571,20 +1571,20 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         </div>
       ) : (
         /* Bill History Tab */
-        <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-6 space-y-4 shadow-xl">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-serif font-bold text-[#F8FAFC] text-lg">Invoices & Daily Billing Ledger</h3>
-              <p className="text-xs text-[#71717A]">Official GST compliant receipt records</p>
+              <h3 className="font-serif font-bold text-[#36251D] text-lg">Invoices & Daily Billing Ledger</h3>
+              <p className="text-xs text-[#9A8678]">Official GST compliant receipt records</p>
             </div>
-            <span className="text-xs font-mono font-bold px-3 py-1 bg-[#181818] border border-[#27272A] rounded-xl text-[#FACC15]">
+            <span className="text-xs font-mono font-bold px-3 py-1 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D]">
               {invoices.length} Bills Total
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151515] text-[#71717A] font-mono uppercase tracking-wider text-[11px] border-b border-[#27272A]">
+              <thead className="bg-[#E8D8C4] text-[#9A8678] font-mono uppercase tracking-wider text-[11px] border-b border-[#D9C8B3]">
                 <tr>
                   <th className="py-3.5 px-4">Invoice #</th>
                   <th className="py-3.5 px-4">Timestamp</th>
@@ -1597,28 +1597,28 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               </thead>
               <tbody className="divide-y divide-[#27272A]">
                 {invoices.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-[#181818] transition-colors">
-                    <td className="py-4 px-4 font-mono font-bold text-[#FACC15]">{inv.invoiceNumber}</td>
-                    <td className="py-4 px-4 text-[#A1A1AA] font-mono">{inv.date}</td>
+                  <tr key={inv.id} className="hover:bg-[#E8D8C4] transition-colors">
+                    <td className="py-4 px-4 font-mono font-bold text-[#36251D]">{inv.invoiceNumber}</td>
+                    <td className="py-4 px-4 text-[#756257] font-mono">{inv.date}</td>
                     <td className="py-4 px-4">
-                      <div className="font-bold text-[#F8FAFC]">{inv.customerName}</div>
-                      <span className="text-[11px] text-[#71717A] font-mono">{inv.customerPhone}</span>
+                      <div className="font-bold text-[#36251D]">{inv.customerName}</div>
+                      <span className="text-[11px] text-[#9A8678] font-mono">{inv.customerPhone}</span>
                     </td>
-                    <td className="py-4 px-4 text-[#A1A1AA] max-w-xs truncate font-medium">
+                    <td className="py-4 px-4 text-[#756257] max-w-xs truncate font-medium">
                       {inv.items.map((i) => `${i.name} (x${i.quantity})`).join(", ")}
                     </td>
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#181818] text-[#F8FAFC] border border-[#27272A]">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                         {inv.paymentMethod}
                       </span>
                     </td>
-                    <td className="py-4 px-4 text-right font-extrabold text-[#FACC15] font-mono text-sm">
+                    <td className="py-4 px-4 text-right font-extrabold text-[#36251D] font-mono text-sm">
                       {formatCurrency(inv.total)}
                     </td>
                     <td className="py-4 px-4 text-center">
                       <button
                         onClick={() => setActiveInvoice(inv)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#FACC15] bg-[#181818] hover:bg-[#27272A] border border-[#27272A] rounded-lg transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#36251D] bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] rounded-lg transition-colors cursor-pointer"
                       >
                         <Printer className="w-3.5 h-3.5" /> View Receipt
                       </button>
@@ -1646,21 +1646,21 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       {/* Quick Custom Charge Modal */}
       {showCustomItemModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-[#27272A] pb-3">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
+            <div className="flex items-center justify-between border-b border-[#D9C8B3] pb-3">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-[#FACC15]/10 text-[#FACC15] border border-[#FACC15]/30">
+                <span className="p-1.5 rounded-lg bg-[#36251D]/10 text-[#36251D] border border-[#36251D]/30">
                   <Plus className="w-4 h-4" />
                 </span>
                 <div>
-                  <h3 className="font-serif font-bold text-sm text-[#F8FAFC]">Quick Custom Charge</h3>
-                  <p className="text-[11px] text-[#71717A]">Add-on service or impromptu retail item</p>
+                  <h3 className="font-serif font-bold text-sm text-[#36251D]">Quick Custom Charge</h3>
+                  <p className="text-[11px] text-[#9A8678]">Add-on service or impromptu retail item</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCustomItemModal(false)}
-                className="p-1.5 text-[#71717A] hover:text-[#F8FAFC] rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 text-[#9A8678] hover:text-[#36251D] rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1668,34 +1668,34 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
             <div className="space-y-3.5 text-xs">
               <div className="space-y-1">
-                <label className="text-[11px] font-mono text-[#A1A1AA] block">Item / Service Name</label>
+                <label className="text-[11px] font-mono text-[#756257] block">Item / Service Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Extra Styling Addon, Bridal Pinning, Special Serum"
                   value={customItemName}
                   onChange={(e) => setCustomItemName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-[#181818] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
                   autoFocus
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-[#A1A1AA] block">Price (₹ INR)</label>
+                  <label className="text-[11px] font-mono text-[#756257] block">Price (₹ INR)</label>
                   <input
                     type="number"
                     value={customItemPrice}
                     onChange={(e) => setCustomItemPrice(Math.max(0, Number(e.target.value)))}
-                    className="w-full px-3.5 py-2.5 text-xs bg-[#181818] border border-[#27272A] rounded-xl text-[#FACC15] font-bold font-mono focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3.5 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold font-mono focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-[#A1A1AA] block">Classification</label>
+                  <label className="text-[11px] font-mono text-[#756257] block">Classification</label>
                   <select
                     value={customItemType}
                     onChange={(e) => setCustomItemType(e.target.value as "service" | "product")}
-                    className="w-full px-3 py-2.5 text-xs bg-[#181818] border border-[#27272A] rounded-xl text-[#F8FAFC] font-bold focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold focus:outline-none focus:border-[#36251D]"
                   >
                     <option value="service">Treatment (Service)</option>
                     <option value="product">Retail Shelf (Product)</option>
@@ -1704,11 +1704,11 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-mono text-[#A1A1AA] block">Attributed Stylist / Staff</label>
+                <label className="text-[11px] font-mono text-[#756257] block">Attributed Stylist / Staff</label>
                 <select
                   value={customItemStaffId}
                   onChange={(e) => setCustomItemStaffId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-[#181818] border border-[#27272A] rounded-xl text-[#F8FAFC] font-bold focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold focus:outline-none focus:border-[#36251D]"
                 >
                   <option value="">Default (First Clocked-in Staff)</option>
                   {staff.map((s) => (
@@ -1723,14 +1723,14 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 <button
                   type="button"
                   onClick={() => setShowCustomItemModal(false)}
-                  className="flex-1 py-2.5 px-3 text-xs font-bold text-[#A1A1AA] bg-[#181818] hover:bg-[#27272A] rounded-xl border border-[#27272A] transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 px-3 text-xs font-bold text-[#756257] bg-[#E8D8C4] hover:bg-[#E4CFB7] rounded-xl border border-[#D9C8B3] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleAddCustomItem}
-                  className="flex-1 py-2.5 px-3 text-xs font-bold text-[#080808] bg-[#FACC15] hover:bg-[#EAB308] rounded-xl transition-all shadow-md shadow-[#FACC15]/20 cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 px-3 text-xs font-bold text-[#F2E7D5] bg-[#36251D] hover:bg-[#241710] rounded-xl transition-all shadow-md shadow-[#FACC15]/20 cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add to Cart ({formatCurrency(customItemPrice)})</span>
@@ -1747,37 +1747,37 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
           onClick={() => setShowQrPopup(false)}
         >
           <div
-            className="w-full max-w-sm bg-[#121212] border border-[#27272A] rounded-3xl shadow-2xl overflow-hidden text-center"
+            className="w-full max-w-sm bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl shadow-2xl overflow-hidden text-center"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Header with Salon Name */}
-            <div className="px-6 pt-5 pb-4 bg-[#181818] border-b border-[#27272A] relative">
+            <div className="px-6 pt-5 pb-4 bg-[#E8D8C4] border-b border-[#D9C8B3] relative">
               <button
                 type="button"
                 onClick={() => setShowQrPopup(false)}
-                className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#27272A]/60 hover:bg-[#27272A] text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#E4CFB7]/60 hover:bg-[#E4CFB7] text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
                 aria-label="Close QR Pop-up"
               >
                 <X className="w-4 h-4" />
               </button>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#FACC15]">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#36251D]">
                 Scan &amp; Pay via UPI
               </span>
-              <h3 className="text-xl font-extrabold text-[#F8FAFC] mt-1 tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#36251D] mt-1 tracking-tight">
                 {effectivePayeeName}
               </h3>
               {(resolvedBranch?.name || salon.city) && (
-                <p className="text-xs text-[#71717A] mt-0.5">{resolvedBranch?.name || salon.city}</p>
+                <p className="text-xs text-[#9A8678] mt-0.5">{resolvedBranch?.name || salon.city}</p>
               )}
             </div>
 
             {/* Bill Amount + Large QR */}
             <div className="p-6 space-y-4">
-              <div className="inline-flex flex-col items-center px-5 py-2 rounded-2xl bg-[#FACC15]/10 border border-[#FACC15]/30">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#FACC15]/80">
+              <div className="inline-flex flex-col items-center px-5 py-2 rounded-2xl bg-[#36251D]/10 border border-[#36251D]/30">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#36251D]/80">
                   Total Bill Amount
                 </span>
-                <span className="text-3xl font-black font-mono text-[#FACC15] tracking-tight">
+                <span className="text-3xl font-black font-mono text-[#36251D] tracking-tight">
                   {formatCurrency(grandTotal)}
                 </span>
               </div>
@@ -1788,7 +1788,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     <img src={upiQrDataUrl} alt="Salon Payment QR" className="w-60 h-60 block" />
                   </div>
                 ) : (
-                  <div className="w-60 h-60 bg-[#181818] border border-[#27272A] rounded-2xl flex flex-col items-center justify-center text-[#71717A]">
+                  <div className="w-60 h-60 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl flex flex-col items-center justify-center text-[#9A8678]">
                     <QrCode className="w-10 h-10 mb-2 opacity-50" />
                     <span className="text-xs font-mono">Generating QR...</span>
                   </div>
@@ -1797,7 +1797,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
               {effectiveUpiId && (
                 <div className="flex items-center justify-center gap-2">
-                  <span className="px-3 py-1.5 rounded-xl bg-[#181818] border border-[#27272A] text-xs font-mono font-bold text-[#F8FAFC]">
+                  <span className="px-3 py-1.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] text-xs font-mono font-bold text-[#36251D]">
                     {effectiveUpiId}
                   </span>
                   <button
@@ -1807,7 +1807,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       setCopiedUpi(true);
                       setTimeout(() => setCopiedUpi(false), 2000);
                     }}
-                    className="p-2 rounded-xl bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                    className="p-2 rounded-xl bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
                     title="Copy UPI ID"
                   >
                     {copiedUpi ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1815,7 +1815,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 </div>
               )}
 
-              <p className="text-[11px] text-[#71717A]">
+              <p className="text-[11px] text-[#9A8678]">
                 GPay • PhonePe • Paytm • BHIM • Any UPI App
               </p>
 
@@ -1823,7 +1823,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 <button
                   type="button"
                   onClick={() => setShowQrPopup(false)}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-xs font-bold text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-xs font-bold text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
                 >
                   Close
                 </button>
@@ -1833,7 +1833,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     setUpiConfirmedByStaff(true);
                     setShowQrPopup(false);
                   }}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-[#080808] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-[#F2E7D5] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Payment Received</span>

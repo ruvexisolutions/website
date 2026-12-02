@@ -285,28 +285,28 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] shadow-lg shadow-[#FACC15]/5 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] shadow-lg shadow-[#FACC15]/5 shrink-0">
             <Settings className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-xl font-serif font-bold text-[#F8FAFC] tracking-tight">
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
                 Salon Settings
               </h1>
               {!canEditBusiness && (
-                <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#60A5FA] border border-[#60A5FA]/30">
+                <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#60A5FA] border border-[#60A5FA]/30">
                   Brand &amp; Profile Access
                 </span>
               )}
               {canEditBusiness && (
-                <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A]">
+                <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                   Full Admin Access
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               {canEditBusiness
                 ? "Brand profile \u00b7 Direct UPI settlement \u00b7 WhatsApp Cloud API credentials"
                 : "Update your salon logo, name, tagline, address, and contact info."}
@@ -322,13 +322,13 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
       </div>
 
       {/* Settings Sub-Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#27272A] pb-3 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-[#D9C8B3] pb-3 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab("general")}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${activeTab === "general"
-              ? "bg-[#FACC15] text-[#080808] shadow-md shadow-[#FACC15]/10"
-              : "bg-[#151515] text-[#A1A1AA] hover:text-[#F8FAFC] border border-[#27272A]"
+              ? "bg-[#36251D] text-[#F2E7D5] shadow-md shadow-[#FACC15]/10"
+              : "bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3]"
             }`}
         >
           <Building2 className="w-4 h-4" />
@@ -339,8 +339,8 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
           type="button"
           onClick={() => setActiveTab("whatsapp")}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${activeTab === "whatsapp"
-              ? "bg-[#FACC15] text-[#080808] shadow-md shadow-[#FACC15]/10"
-              : "bg-[#151515] text-[#A1A1AA] hover:text-[#F8FAFC] border border-[#27272A]"
+              ? "bg-[#36251D] text-[#F2E7D5] shadow-md shadow-[#FACC15]/10"
+              : "bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3]"
             }`}
         >
           <MessageSquare className="w-4 h-4 text-emerald-400" />
@@ -350,7 +350,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
               Manager
             </span>
           ) : (
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#27272A] text-[#71717A]">
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#E4CFB7] text-[#9A8678]">
               Restricted
             </span>
           )}
@@ -365,9 +365,9 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
           <div className="lg:col-span-2 space-y-6">
 
             {/* Logo Upload */}
-            <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-              <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-[#27272A]">
-                <ImagePlus className="w-4 h-4 text-[#FACC15]" />
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+              <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-[#D9C8B3]">
+                <ImagePlus className="w-4 h-4 text-[#36251D]" />
                 Salon Logo
               </h3>
               <div className="flex items-center gap-5">
@@ -376,11 +376,11 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                     <img
                       src={logoPreview}
                       alt="Salon logo preview"
-                      className="w-20 h-20 rounded-2xl object-cover border border-[#27272A] shadow-md"
+                      className="w-20 h-20 rounded-2xl object-cover border border-[#D9C8B3] shadow-md"
                     />
                   ) : (
-                    <div className="w-20 h-20 rounded-2xl bg-[#1A1A0E] border border-[#FACC15]/20 flex items-center justify-center">
-                      <span className="text-[#FACC15] font-black text-2xl leading-none select-none">
+                    <div className="w-20 h-20 rounded-2xl bg-[#1A1A0E] border border-[#36251D]/20 flex items-center justify-center">
+                      <span className="text-[#36251D] font-black text-2xl leading-none select-none">
                         {(name || "S")
                           .split(" ")
                           .map((w) => w[0])
@@ -392,23 +392,23 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                   )}
                 </div>
                 <div className="flex-1 space-y-2">
-                  <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                  <p className="text-xs text-[#756257] leading-relaxed">
                     Your salon logo appears on the Front Desk terminal, printed receipts, and WhatsApp messages.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => logoInputRef.current?.click()}
-                      className="px-3.5 py-2 bg-[#151515] border border-[#27272A] hover:border-[#FACC15]/50 rounded-xl text-xs font-medium text-[#F8FAFC] flex items-center gap-2 transition-colors cursor-pointer"
+                      className="px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] hover:border-[#36251D]/50 rounded-xl text-xs font-medium text-[#36251D] flex items-center gap-2 transition-colors cursor-pointer"
                     >
-                      <Upload className="w-3.5 h-3.5 text-[#FACC15]" />
+                      <Upload className="w-3.5 h-3.5 text-[#36251D]" />
                       {logoPreview ? "Change Logo" : "Upload Logo"}
                     </button>
                     {logoPreview && (
                       <button
                         type="button"
                         onClick={handleRemoveLogo}
-                        className="px-3.5 py-2 bg-[#151515] border border-[#27272A] hover:border-rose-500/50 rounded-xl text-xs font-medium text-[#71717A] hover:text-rose-400 flex items-center gap-2 transition-colors cursor-pointer"
+                        className="px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] hover:border-rose-500/50 rounded-xl text-xs font-medium text-[#9A8678] hover:text-rose-400 flex items-center gap-2 transition-colors cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                         Remove
@@ -428,17 +428,17 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
             </div>
 
             {/* Salon Banner & Brand Appearance */}
-            <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-[#27272A] flex-wrap gap-2">
-                <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-[#FACC15]" />
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3] flex-wrap gap-2">
+                <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-[#36251D]" />
                   Salon Brand Banner &amp; Concierge Theme
                 </h3>
                 <a
                   href="/book"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-mono text-[#FACC15] hover:underline flex items-center gap-1 font-bold"
+                  className="text-xs font-mono text-[#36251D] hover:underline flex items-center gap-1 font-bold"
                 >
                   <span>Preview Client Booking Page ↗</span>
                 </a>
@@ -447,14 +447,14 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
               {/* Banner Preview Card */}
               <div className="space-y-3">
                 <div
-                  className="h-32 sm:h-36 w-full rounded-xl relative overflow-hidden border border-[#27272A] shadow-lg flex flex-col justify-end p-4 transition-all"
+                  className="h-32 sm:h-36 w-full rounded-xl relative overflow-hidden border border-[#D9C8B3] shadow-lg flex flex-col justify-end p-4 transition-all"
                   style={resolveSalonBannerStyle({ bannerPreset, bannerUrl, bannerGradient })}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-                  <div className="relative z-10 flex items-center justify-between gap-3 text-white">
+                  <div className="relative z-10 flex items-center justify-between gap-3 text-[#36251D]">
                     <div>
-                      <h4 className="font-serif font-bold text-lg text-white">{name}</h4>
-                      <p className="text-xs text-slate-300 font-sans line-clamp-1">{tagline}</p>
+                      <h4 className="font-serif font-bold text-lg text-[#36251D]">{name}</h4>
+                      <p className="text-xs text-[#756257] font-sans line-clamp-1">{tagline}</p>
                     </div>
                     <div
                       className="w-4 h-4 rounded-full border border-white/40 shadow-md shrink-0"
@@ -465,14 +465,14 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                  <p className="text-xs text-[#756257] leading-relaxed">
                     Customize your booking header banner with curated studio photography or upload your own salon banner image.
                   </p>
 
                   <button
                     type="button"
                     onClick={() => setIsBannerModalOpen(true)}
-                    className="px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                    className="px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer shrink-0"
                   >
                     <Palette className="w-3.5 h-3.5" />
                     <span>Customize Brand Banner</span>
@@ -482,94 +482,94 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
             </div>
 
             {/* Salon Identity */}
-            <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-              <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-[#27272A]">
-                <Building2 className="w-4 h-4 text-[#FACC15]" />
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+              <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-[#D9C8B3]">
+                <Building2 className="w-4 h-4 text-[#36251D]" />
                 Salon Identity &amp; Contact Details
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Salon Brand Name</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Salon Brand Name</label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-bold"
+                    className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Branch / Location</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Branch / Location</label>
                   <input
                     type="text"
                     required
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-bold"
+                    className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Marketing Tagline</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Marketing Tagline</label>
                   <input
                     type="text"
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Physical Address</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Physical Address</label>
                   <textarea
                     rows={2}
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Front-Desk Phone</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Front-Desk Phone</label>
                   <input
                     type="text"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Support Email</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Support Email</label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Operating Hours */}
-            <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-              <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-[#27272A]">
-                <Clock className="w-4 h-4 text-[#FACC15]" />
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+              <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-[#D9C8B3]">
+                <Clock className="w-4 h-4 text-[#36251D]" />
                 Operating Hours
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Salon Opens</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Salon Opens</label>
                   <input
                     type="text"
                     value={openTime}
                     onChange={(e) => setOpenTime(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Last Chair Closes</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Last Chair Closes</label>
                   <input
                     type="text"
                     value={closeTime}
                     onChange={(e) => setCloseTime(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   />
                 </div>
               </div>
@@ -579,14 +579,14 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
             {canEditBusiness ? (
               <>
                 {/* Dynamic Cash & Direct Salon UPI Payment Settings */}
-                <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-5 shadow-xl">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+                <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-5 shadow-xl">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
                     <div>
-                      <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2">
-                        <QrCode className="w-4 h-4 text-[#FACC15]" />
+                      <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2">
+                        <QrCode className="w-4 h-4 text-[#36251D]" />
                         Salon Customer Payment Methods
                       </h3>
-                      <p className="text-[11px] text-[#71717A] mt-0.5">
+                      <p className="text-[11px] text-[#9A8678] mt-0.5">
                         Configure front-desk Cash counter and Direct-to-Salon UPI QR settlements.
                       </p>
                     </div>
@@ -594,7 +594,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                       <button
                         type="button"
                         onClick={() => setShowStandeeModal(true)}
-                        className="px-3 py-1.5 bg-[#FACC15]/10 hover:bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/30 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 bg-[#36251D]/10 hover:bg-[#36251D]/20 text-[#36251D] border border-[#36251D]/30 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Printer className="w-3.5 h-3.5" />
                         <span>Print Acrylic Standee</span>
@@ -618,8 +618,8 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                     <div
                       onClick={() => setCashEnabled(!cashEnabled)}
                       className={`p-4 rounded-xl border cursor-pointer transition-all ${cashEnabled
-                          ? "bg-[#141414] border-emerald-500/40 shadow-sm"
-                          : "bg-[#111111] border-[#27272A] opacity-60"
+                          ? "bg-[#FBF8F2] border-emerald-500/40 shadow-sm"
+                          : "bg-[#FBF8F2] border-[#D9C8B3] opacity-60"
                         }`}
                     >
                       <div className="flex items-center justify-between">
@@ -628,8 +628,8 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                             <Banknote className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-[#F8FAFC]">Cash at Front Desk</p>
-                            <p className="text-[11px] text-[#71717A]">Counter collection & change return</p>
+                            <p className="text-xs font-bold text-[#36251D]">Cash at Front Desk</p>
+                            <p className="text-[11px] text-[#9A8678]">Counter collection & change return</p>
                           </div>
                         </div>
                         <input
@@ -645,18 +645,18 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                     <div
                       onClick={() => setUpiEnabled(!upiEnabled)}
                       className={`p-4 rounded-xl border cursor-pointer transition-all ${upiEnabled
-                          ? "bg-[#141414] border-[#FACC15]/40 shadow-sm"
-                          : "bg-[#111111] border-[#27272A] opacity-60"
+                          ? "bg-[#FBF8F2] border-[#36251D]/40 shadow-sm"
+                          : "bg-[#FBF8F2] border-[#D9C8B3] opacity-60"
                         }`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15]">
+                          <div className="w-8 h-8 rounded-lg bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D]">
                             <QrCode className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-[#F8FAFC]">Direct UPI QR Code</p>
-                            <p className="text-[11px] text-[#71717A]">Customer scans counter QR directly</p>
+                            <p className="text-xs font-bold text-[#36251D]">Direct UPI QR Code</p>
+                            <p className="text-[11px] text-[#9A8678]">Customer scans counter QR directly</p>
                           </div>
                         </div>
                         <input
@@ -670,48 +670,48 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                   </div>
 
                   {/* UPI Configuration Fields */}
-                  <div className="p-4 bg-[#141414] border border-[#27272A] rounded-xl space-y-4">
+                  <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
-                        <QrCode className="w-4 h-4 text-[#FACC15]" /> Salon UPI Destination (NPCI VPA)
+                      <span className="text-xs font-bold text-[#36251D] flex items-center gap-1.5">
+                        <QrCode className="w-4 h-4 text-[#36251D]" /> Salon UPI Destination (NPCI VPA)
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-[#71717A]">
+                      <span className="text-[10px] font-mono font-bold text-[#9A8678]">
                         Format: username@psp
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] text-[#A1A1AA] block">
-                          Salon UPI ID / VPA <span className="text-[#FACC15]">*</span>
+                        <label className="font-mono text-[11px] text-[#756257] block">
+                          Salon UPI ID / VPA <span className="text-[#36251D]">*</span>
                         </label>
                         <input
                           type="text"
                           value={upiId}
                           onChange={(e) => setUpiId(e.target.value)}
                           placeholder="e.g. yoursalon@okhdfcbank or 9845011223@paytm"
-                          className="w-full px-3.5 py-2.5 bg-[#181818] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] font-mono font-bold text-[#FACC15]"
+                          className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-mono font-bold text-[#36251D]"
                         />
-                        <p className="text-[10px] text-[#71717A]">
+                        <p className="text-[10px] text-[#9A8678]">
                           Payments go straight to your salon account. Ruvexi never touches customer funds.
                         </p>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] text-[#A1A1AA] block">
-                          Payee Display Name <span className="text-[#A1A1AA]">(Shown on UPI apps)</span>
+                        <label className="font-mono text-[11px] text-[#756257] block">
+                          Payee Display Name <span className="text-[#756257]">(Shown on UPI apps)</span>
                         </label>
                         <input
                           type="text"
                           value={upiPayeeName}
                           onChange={(e) => setUpiPayeeName(e.target.value)}
                           placeholder="e.g. Velvet Crown Atelier"
-                          className="w-full px-3.5 py-2.5 bg-[#181818] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] font-bold text-[#F8FAFC]"
+                          className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-bold text-[#36251D]"
                         />
                       </div>
 
                       <div className="md:col-span-2 space-y-1">
-                        <label className="font-mono text-[11px] text-[#A1A1AA] block">
+                        <label className="font-mono text-[11px] text-[#756257] block">
                           Counter Payment Instructions for Staff
                         </label>
                         <input
@@ -719,22 +719,22 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                           value={paymentInstructions}
                           onChange={(e) => setPaymentInstructions(e.target.value)}
                           placeholder="e.g. Scan with any UPI app. Front desk verifies counter notification before confirming."
-                          className="w-full px-3.5 py-2.5 bg-[#181818] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] text-[#F8FAFC]"
+                          className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] text-[#36251D]"
                         />
                       </div>
                     </div>
 
                     {/* Live UPI QR Preview for Manager Verification */}
                     {previewQrUrl && (
-                      <div className="p-3 bg-[#181818] border border-[#27272A] rounded-xl flex items-center gap-4">
+                      <div className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl flex items-center gap-4">
                         <img src={previewQrUrl} alt="UPI QR Preview" className="w-20 h-20 bg-white p-1 rounded-lg shrink-0" />
                         <div className="space-y-1 text-xs">
                           <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">
                             Live QR Preview Validated
                           </span>
-                          <p className="font-bold text-[#F8FAFC]">{upiPayeeName || salon.name}</p>
-                          <p className="font-mono text-[11px] text-[#FACC15]">{upiId}</p>
-                          <p className="text-[10px] text-[#71717A]">
+                          <p className="font-bold text-[#36251D]">{upiPayeeName || salon.name}</p>
+                          <p className="font-mono text-[11px] text-[#36251D]">{upiId}</p>
+                          <p className="text-[10px] text-[#9A8678]">
                             Test scan this QR code with your UPI app to verify that your account receives payments correctly.
                           </p>
                         </div>
@@ -744,20 +744,20 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
 
                   {/* Per-Branch UPI Overrides */}
                   {branches.length > 0 && (
-                    <div className="p-4 bg-[#141414] border border-[#27272A] rounded-xl space-y-4">
+                    <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                         <div>
-                          <span className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
-                            <Building2 className="w-4 h-4 text-[#FACC15]" /> Per-Branch UPI Overrides (Optional)
+                          <span className="text-xs font-bold text-[#36251D] flex items-center gap-1.5">
+                            <Building2 className="w-4 h-4 text-[#36251D]" /> Per-Branch UPI Overrides (Optional)
                           </span>
-                          <p className="text-[10px] text-[#71717A] mt-0.5">
+                          <p className="text-[10px] text-[#9A8678] mt-0.5">
                             Assign a dedicated UPI ID to each branch. Leave blank to fall back to your Salon UPI ID above.
                           </p>
                         </div>
                         <select
                           value={selectedBranchId}
                           onChange={(e) => setSelectedBranchId(e.target.value)}
-                          className="px-3 py-2 bg-[#181818] border border-[#27272A] rounded-xl text-xs font-bold text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                          className="px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
                         >
                           {branches.map((b) => (
                             <option key={b.id} value={b.id}>
@@ -769,7 +769,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                         <div className="space-y-1">
-                          <label className="font-mono text-[11px] text-[#A1A1AA] block">
+                          <label className="font-mono text-[11px] text-[#756257] block">
                             Branch UPI ID / VPA
                           </label>
                           <input
@@ -777,12 +777,12 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                             value={branchUpiId}
                             onChange={(e) => setBranchUpiId(e.target.value)}
                             placeholder={upiId ? `Leave blank to use ${upiId}` : "e.g. branch@okhdfcbank"}
-                            className="w-full px-3.5 py-2.5 bg-[#181818] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] font-mono font-bold text-[#FACC15]"
+                            className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-mono font-bold text-[#36251D]"
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="font-mono text-[11px] text-[#A1A1AA] block">
+                          <label className="font-mono text-[11px] text-[#756257] block">
                             Branch Payee Display Name
                           </label>
                           <input
@@ -790,7 +790,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                             value={branchUpiPayeeName}
                             onChange={(e) => setBranchUpiPayeeName(e.target.value)}
                             placeholder={upiPayeeName || salon.name}
-                            className="w-full px-3.5 py-2.5 bg-[#181818] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] font-bold text-[#F8FAFC]"
+                            className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-bold text-[#36251D]"
                           />
                         </div>
                       </div>
@@ -812,7 +812,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                           type="button"
                           onClick={handleSaveBranchUpi}
                           disabled={savingBranchUpi || !selectedBranchId}
-                          className="px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-black text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-[#36251D] hover:bg-[#241710] text-black text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                         >
                           {savingBranchUpi ? "Saving Branch UPI..." : "Save Branch UPI"}
                         </button>
@@ -822,12 +822,12 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                 </div>
               </>
             ) : (
-              <div className="bg-[#101010] border border-[#27272A] p-5 rounded-2xl flex items-start gap-4 shadow-xl">
-                <div className="w-10 h-10 rounded-xl bg-[#181818] border border-[#27272A] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 rounded-2xl flex items-start gap-4 shadow-xl">
+                <div className="w-10 h-10 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-center shrink-0 mt-0.5">
                   <Lock className="w-5 h-5 text-[#4B4B52]" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#A1A1AA]">Business &amp; Financial Settings</p>
+                  <p className="text-sm font-semibold text-[#756257]">Business &amp; Financial Settings</p>
                   <p className="text-xs text-[#4B4B52] leading-relaxed mt-1">
                     UPI merchant destination and front-desk billing settings are restricted to the Salon Manager. Contact your manager to update these.
                   </p>
@@ -839,16 +839,16 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
           {/* RIGHT COLUMN: WhatsApp, Hardware, Save */}
           <div className="space-y-6">
             {/* WhatsApp Cloud API */}
-            <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
-                <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+                <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
                   <MessageSquare className="w-4 h-4 text-emerald-400" /> WhatsApp Cloud API
                 </h3>
                 <span
                   className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
                     metaWabaStatus?.isConnected || metaWabaStatus?.status === "connected"
                       ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                      : "bg-[#181818] text-[#A1A1AA] border-[#27272A]"
+                      : "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3]"
                   }`}
                 >
                   {metaWabaStatus?.isConnected || metaWabaStatus?.status === "connected"
@@ -857,19 +857,19 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                 </span>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between py-1 border-b border-[#27272A]">
-                  <span className="text-[#71717A]">Verified Name:</span>
-                  <span className="font-bold text-[#F8FAFC]">{metaWabaStatus.verifiedName || salon.name}</span>
+                <div className="flex justify-between py-1 border-b border-[#D9C8B3]">
+                  <span className="text-[#9A8678]">Verified Name:</span>
+                  <span className="font-bold text-[#36251D]">{metaWabaStatus.verifiedName || salon.name}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#27272A]">
-                  <span className="text-[#71717A]">Sender Phone:</span>
-                  <span className="font-mono text-[#F8FAFC] font-bold">
+                <div className="flex justify-between py-1 border-b border-[#D9C8B3]">
+                  <span className="text-[#9A8678]">Sender Phone:</span>
+                  <span className="font-mono text-[#36251D] font-bold">
                     {metaWabaStatus.displayNumber || salon.phone || "Not configured"}
                   </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#27272A]">
-                  <span className="text-[#71717A]">Status:</span>
-                  <span className="font-bold text-[#FACC15] font-mono">
+                <div className="flex justify-between py-1 border-b border-[#D9C8B3]">
+                  <span className="text-[#9A8678]">Status:</span>
+                  <span className="font-bold text-[#36251D] font-mono">
                     {metaWabaStatus?.isConnected || metaWabaStatus?.status === "connected"
                       ? `Active (${metaWabaStatus.qualityRating || "GREEN"})`
                       : "Manual wa.me Ready"}
@@ -880,18 +880,18 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                 <button
                   type="button"
                   onClick={() => setActiveTab("whatsapp")}
-                  className="w-full py-2.5 px-3 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 px-3 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Sliders className="w-3.5 h-3.5" />
                   <span>Configure WhatsApp Platform</span>
                 </button>
               )}
-              <label className="flex items-center gap-2 cursor-pointer font-bold text-xs text-[#F8FAFC] pt-1">
+              <label className="flex items-center gap-2 cursor-pointer font-bold text-xs text-[#36251D] pt-1">
                 <input
                   type="checkbox"
                   checked={autoSendWhatsApp}
                   onChange={(e) => setAutoSendWhatsApp(e.target.checked)}
-                  className="rounded text-[#FACC15] focus:ring-[#FACC15]"
+                  className="rounded text-[#36251D] focus:ring-[#36251D]"
                 />
                 <span>Auto-dispatch receipts &amp; reminders</span>
               </label>
@@ -908,7 +908,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="w-full py-3.5 px-4 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-60 text-[#080808] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-3.5 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-60 text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Save className="w-4 h-4" /> {isSaving ? "Saving Settings..." : "Save Settings"}
               </button>
@@ -917,7 +917,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                 <button
                   type="button"
                   onClick={resetDemoData}
-                  className="w-full py-2.5 px-4 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#71717A] hover:text-rose-400 font-mono text-xs rounded-xl transition-all cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#9A8678] hover:text-rose-400 font-mono text-xs rounded-xl transition-all cursor-pointer"
                 >
                   Reset to Factory Baseline
                 </button>

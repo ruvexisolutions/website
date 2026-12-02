@@ -175,28 +175,28 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2.5 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#101010] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#27272A] overflow-hidden my-4 sm:my-8 max-h-[92vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#FBF8F2] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#D9C8B3] overflow-hidden my-4 sm:my-8 max-h-[92vh] flex flex-col">
         {/* Top Obsidian Action Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#080808] text-white border-b border-[#27272A] shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#F2E7D5] text-[#36251D] border-b border-[#D9C8B3] shrink-0">
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-[#FACC15]/10 text-[#FACC15] border border-[#FACC15]/25">
-              <Crown className="w-4 h-4 text-[#FACC15] fill-[#FACC15]" />
+            <span className="p-2 rounded-xl bg-[#36251D]/10 text-[#36251D] border border-[#36251D]/25">
+              <Crown className="w-4 h-4 text-[#36251D] fill-[#FACC15]" />
             </span>
             <div>
-              <h3 className="font-serif font-bold text-sm tracking-wide text-[#F8FAFC]">
+              <h3 className="font-serif font-bold text-sm tracking-wide text-[#36251D]">
                 Official Tax Invoice & Receipt
               </h3>
-              <p className="text-[11px] text-[#A1A1AA] font-mono">{invoice.invoiceNumber}</p>
+              <p className="text-[11px] text-[#756257] font-mono">{invoice.invoiceNumber}</p>
             </div>
           </div>
           {/* Format Switcher: A4 vs 80mm Thermal */}
-          <div className="flex items-center bg-[#181818] p-1 rounded-xl border border-[#27272A] self-start sm:self-auto">
+          <div className="flex items-center bg-[#E8D8C4] p-1 rounded-xl border border-[#D9C8B3] self-start sm:self-auto">
             <button
               onClick={() => setReceiptMode("a4")}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 receiptMode === "a4"
-                  ? "bg-[#FACC15] text-slate-950 shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-slate-950 shadow-sm"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -206,8 +206,8 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
               onClick={() => setReceiptMode("thermal")}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 receiptMode === "thermal"
-                  ? "bg-[#FACC15] text-slate-950 shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-slate-950 shadow-sm"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               <Receipt className="w-3.5 h-3.5" />
@@ -229,10 +229,10 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
 
             <button
               onClick={handleShareWhatsApp}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-[#151515] hover:bg-[#181818] text-[#F8FAFC] rounded-xl transition-all border border-[#27272A] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-[#E8D8C4] hover:bg-[#E8D8C4] text-[#36251D] rounded-xl transition-all border border-[#D9C8B3] cursor-pointer"
               title="Copy or share via WhatsApp web client"
             >
-              <Share2 className="w-3.5 h-3.5 text-[#A1A1AA]" />
+              <Share2 className="w-3.5 h-3.5 text-[#756257]" />
               {copied ? "Copied!" : "Web Share"}
             </button>
             <button
@@ -244,7 +244,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-[#A1A1AA] hover:text-white hover:bg-[#181818] rounded-xl transition-colors ml-1 cursor-pointer"
+              className="p-2 text-[#756257] hover:text-[#36251D] hover:bg-[#E8D8C4] rounded-xl transition-colors ml-1 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -253,12 +253,12 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
 
         {/* Content Container based on receiptMode */}
         {receiptMode === "thermal" ? (
-          <div className="p-6 md:p-8 bg-[#18181B] flex justify-center items-center overflow-y-auto">
+          <div className="p-6 md:p-8 bg-[#E8D8C4] flex justify-center items-center overflow-y-auto">
             <ThermalReceipt invoice={invoice} salon={salon} onClose={onClose} />
           </div>
         ) : (
           /* Printable Luxury A4 Invoice Container */
-          <div id="printable-invoice-content" ref={printRef} className="p-4 sm:p-8 md:p-10 space-y-6 text-slate-800 bg-white relative overflow-y-auto">
+          <div id="printable-invoice-content" ref={printRef} className="p-4 sm:p-8 md:p-10 space-y-6 text-[#36251D] bg-white relative overflow-y-auto">
             <style jsx global>{`
               @media print {
                 body * {
@@ -296,7 +296,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                 <p className="text-xs text-slate-500 font-medium italic">{salon.tagline}</p>
                 <p className="text-xs text-slate-600 max-w-sm mt-2">{salon.address}</p>
                 <p className="text-xs text-slate-500 flex items-center gap-2 pt-1 font-mono">
-                  <Phone className="w-3 h-3 text-slate-400" /> {salon.phone} • {salon.email}
+                  <Phone className="w-3 h-3 text-[#9A8678]" /> {salon.phone} • {salon.email}
                 </p>
 
               </div>
@@ -312,15 +312,15 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                   </span>
                 )}
                 <div>
-                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Invoice Serial No:</p>
+                  <p className="text-[10px] text-[#9A8678] uppercase font-bold tracking-wider">Invoice Serial No:</p>
                   <p className="text-sm font-mono font-extrabold text-slate-950">{invoice.invoiceNumber}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Date & Time:</p>
+                  <p className="text-[10px] text-[#9A8678] uppercase font-bold tracking-wider">Date & Time:</p>
                   <p className="text-xs font-semibold text-slate-700">{invoice.date || invoice.paidAt || "Today"}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Payment Method:</p>
+                  <p className="text-[10px] text-[#9A8678] uppercase font-bold tracking-wider">Payment Method:</p>
                   <p className="text-xs font-extrabold text-blue-600 uppercase">{invoice.paymentMethod}</p>
                 </div>
               </div>
@@ -336,8 +336,8 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                 <p className="text-xs text-slate-600 font-mono">{invoice.customerPhone || "N/A"}</p>
               </div>
               <div className="text-left md:text-right">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Branch</span>
-                <p className="text-xs font-extrabold text-slate-800">{salon.branch || "Main Counter"}</p>
+                <span className="text-[10px] font-bold text-[#9A8678] uppercase tracking-wider block">Branch</span>
+                <p className="text-xs font-extrabold text-[#36251D]">{salon.branch || "Main Counter"}</p>
               </div>
             </div>
 
@@ -363,7 +363,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-slate-700 font-semibold">{item.staffName || "House Artist"}</td>
-                      <td className="py-3.5 px-3 text-center font-bold text-slate-800">{item.quantity}</td>
+                      <td className="py-3.5 px-3 text-center font-bold text-[#36251D]">{item.quantity}</td>
                       <td className="py-3.5 px-3 text-right text-slate-600 font-mono">
                         {formatCurrency(item.price || item.unitPrice || 0)}
                       </td>
@@ -437,7 +437,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                   </div>
 
                   {/* Feature 2: At-Checkout Rebooking Retention Prompt */}
-                  <div className="p-3.5 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent rounded-2xl border border-amber-500/30 text-xs text-slate-800 space-y-2">
+                  <div className="p-3.5 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent rounded-2xl border border-amber-500/30 text-xs text-[#36251D] space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 font-bold text-xs text-amber-900">
                         <Calendar className="w-4 h-4 text-amber-600 shrink-0" />
@@ -529,7 +529,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
               <div className="w-full md:w-72 space-y-2 text-xs">
                 <div className="flex justify-between text-slate-600 font-medium">
                   <span>Subtotal (Before Tax):</span>
-                  <span className="font-bold text-slate-800 font-mono">{formatCurrency(invoice.subtotal)}</span>
+                  <span className="font-bold text-[#36251D] font-mono">{formatCurrency(invoice.subtotal)}</span>
                 </div>
                 {invoice.discount > 0 && (
                   <div className="flex justify-between text-emerald-600 font-bold">
@@ -562,7 +562,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
             </div>
 
             {/* Footer certification */}
-            <div className="text-center border-t border-slate-100 pt-6 text-[11px] text-slate-400">
+            <div className="text-center border-t border-slate-100 pt-6 text-[11px] text-[#9A8678]">
               Thank you for indulging at {salon.name}. Designed & Powered by Ruvexi Salon SaaS.
             </div>
           </div>

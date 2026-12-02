@@ -177,26 +177,26 @@ export default function AcceptInvitationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F8FAFC] flex flex-col justify-center items-center p-4 selection:bg-[#FACC15]/30">
+    <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] flex flex-col justify-center items-center p-4 selection:bg-[#36251D]/30">
       <div className="w-full max-w-md space-y-6">
         {/* Brand Logo */}
         <div className="text-center space-y-2">
           <div className="inline-block">
             <RuvexiLogo size="md" variant="light" showSubtitle={true} />
           </div>
-          <p className="text-xs text-[#71717A] tracking-wide font-mono uppercase">
+          <p className="text-xs text-[#9A8678] tracking-wide font-mono uppercase">
             Receptionist Enrollment Portal
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-[#121212] border border-[#27272A] rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-[#FACC15]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#36251D]/10 rounded-full blur-3xl pointer-events-none" />
 
           {isLoading ? (
             <div className="py-12 text-center space-y-3">
-              <div className="w-8 h-8 border-2 border-[#FACC15] border-t-transparent rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-[#71717A]">Verifying salon invitation...</p>
+              <div className="w-8 h-8 border-2 border-[#36251D] border-t-transparent rounded-full animate-spin mx-auto" />
+              <p className="text-xs text-[#9A8678]">Verifying salon invitation...</p>
             </div>
           ) : error ? (
             <div className="py-6 text-center space-y-4">
@@ -204,12 +204,12 @@ export default function AcceptInvitationPage() {
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-white">Invalid Invitation</h3>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">{error}</p>
+                <h3 className="text-base font-bold text-[#36251D]">Invalid Invitation</h3>
+                <p className="text-xs text-[#756257] leading-relaxed">{error}</p>
               </div>
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#27272A] hover:bg-[#3F3F46] text-white text-xs font-bold transition-all"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#E4CFB7] hover:bg-[#D9C8B3] text-[#36251D] text-xs font-bold transition-all"
               >
                 Go to Sign In
               </Link>
@@ -217,88 +217,88 @@ export default function AcceptInvitationPage() {
           ) : step === "details" ? (
             /* STEP 1: Details Form */
             <form onSubmit={handleRequestOtp} className="space-y-4">
-              <div className="text-center space-y-1 pb-2 border-b border-[#222226]">
+              <div className="text-center space-y-1 pb-2 border-b border-[#D9C8B3]">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px] font-semibold mb-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Authorized Receptionist Portal</span>
                 </div>
-                <h2 className="text-lg font-serif font-bold text-white">
+                <h2 className="text-lg font-serif font-bold text-[#36251D]">
                   Join {inviteData?.salonName}
                 </h2>
                 {inviteData?.branchName && (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#181818] border border-[#27272A] text-[#FACC15] text-[11px] font-mono font-medium">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] text-[11px] font-mono font-medium">
                     <span>🏢 Studio Branch:</span>
-                    <span className="text-white font-bold">{inviteData.branchName}</span>
+                    <span className="text-[#36251D] font-bold">{inviteData.branchName}</span>
                   </div>
                 )}
-                <p className="text-[11px] text-[#71717A] mt-1">
+                <p className="text-[11px] text-[#9A8678] mt-1">
                   Create your personal front desk receptionist profile below.
                 </p>
               </div>
 
               {/* Full Name */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider block">
+                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Priya Sharma"
-                    className="w-full bg-[#18181B] border border-[#27272A] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
               </div>
 
               {/* Work Email Address (Editable so each staff member registers with their own email) */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider block">
+                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
                   Your Work Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="receptionist@your-salon.com"
-                    className="w-full bg-[#18181B] border border-[#27272A] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
-                <span className="text-[10px] text-[#71717A] block">
+                <span className="text-[10px] text-[#9A8678] block">
                   Verification OTP code will be sent to this email.
                 </span>
               </div>
 
               {/* Phone */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider block">
+                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
                   Phone Number
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Phone className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98450 00000"
-                    className="w-full bg-[#18181B] border border-[#27272A] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider block">
+                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
                   Create Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
@@ -306,16 +306,16 @@ export default function AcceptInvitationPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#18181B] border border-[#27272A] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
-                <span className="text-[10px] text-[#71717A] block">Minimum 6 characters</span>
+                <span className="text-[10px] text-[#9A8678] block">Minimum 6 characters</span>
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50 mt-2"
+                className="w-full py-3 rounded-xl bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50 mt-2"
               >
                 {isSubmitting ? (
                   <span>Sending Verification Code...</span>
@@ -330,35 +330,35 @@ export default function AcceptInvitationPage() {
           ) : (
             /* STEP 2: OTP Verification Form */
             <form onSubmit={handleVerifyAndComplete} className="space-y-5">
-              <div className="text-center space-y-2 pb-2 border-b border-[#222226]">
-                <div className="w-12 h-12 rounded-2xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] mx-auto">
+              <div className="text-center space-y-2 pb-2 border-b border-[#D9C8B3]">
+                <div className="w-12 h-12 rounded-2xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] mx-auto">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h2 className="text-base font-bold text-white">Verify Your Email</h2>
-                  <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                  <h2 className="text-base font-bold text-[#36251D]">Verify Your Email</h2>
+                  <p className="text-xs text-[#756257] leading-relaxed">
                     We sent a 6-digit verification code to:
                     <br />
-                    <span className="text-[#FACC15] font-semibold">{email}</span>
+                    <span className="text-[#36251D] font-semibold">{email}</span>
                   </p>
                 </div>
               </div>
 
               {/* Dev helper notice if Resend is pending */}
               {devOtp && (
-                <div className="p-3 bg-[#FACC15]/10 border border-[#FACC15]/30 rounded-xl text-center space-y-1">
-                  <p className="text-[10px] text-[#71717A] uppercase tracking-wider">Test Environment Code</p>
-                  <p className="text-lg font-mono font-bold text-[#FACC15] tracking-widest">{devOtp}</p>
+                <div className="p-3 bg-[#36251D]/10 border border-[#36251D]/30 rounded-xl text-center space-y-1">
+                  <p className="text-[10px] text-[#9A8678] uppercase tracking-wider">Test Environment Code</p>
+                  <p className="text-lg font-mono font-bold text-[#36251D] tracking-widest">{devOtp}</p>
                 </div>
               )}
 
               {/* OTP Input */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider block text-center">
+                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block text-center">
                   Enter 6-Digit OTP Code
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
@@ -367,16 +367,16 @@ export default function AcceptInvitationPage() {
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                     placeholder="123456"
-                    className="w-full bg-[#18181B] border border-[#27272A] rounded-xl pl-10 pr-4 py-3 text-center text-lg font-mono tracking-[0.5em] text-[#FACC15] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-4 py-3 text-center text-lg font-mono tracking-[0.5em] text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#71717A]">
+              <div className="flex items-center justify-between text-xs text-[#9A8678]">
                 <button
                   type="button"
                   onClick={() => setStep("details")}
-                  className="flex items-center gap-1 text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-1 text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Edit details</span>
@@ -386,7 +386,7 @@ export default function AcceptInvitationPage() {
                   type="button"
                   onClick={handleResendOtp}
                   disabled={resendCooldown > 0 || isSubmitting}
-                  className="flex items-center gap-1 text-[#FACC15] hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
+                  className="flex items-center gap-1 text-[#36251D] hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isSubmitting ? "animate-spin" : ""}`} />
                   <span>{resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend code"}</span>
@@ -396,7 +396,7 @@ export default function AcceptInvitationPage() {
               <button
                 type="submit"
                 disabled={isSubmitting || otp.trim().length !== 6}
-                className="w-full py-3 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Verifying & Enrolling...</span>
@@ -412,9 +412,9 @@ export default function AcceptInvitationPage() {
         </div>
 
         {/* Footer */}
-        <div className="text-center text-xs text-[#71717A]">
+        <div className="text-center text-xs text-[#9A8678]">
           Already have account access?{" "}
-          <Link href="/login" className="text-[#FACC15] hover:underline font-semibold">
+          <Link href="/login" className="text-[#36251D] hover:underline font-semibold">
             Sign In here
           </Link>
         </div>

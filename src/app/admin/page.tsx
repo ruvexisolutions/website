@@ -77,29 +77,29 @@ export default function AdminPage() {
 
   if (!isMasterAdmin) {
     return (
-      <div className="min-h-screen bg-[#080808] text-[#F8FAFC] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#101010] border border-[#27272A] rounded-2xl p-8 text-center space-y-5 shadow-2xl">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-[#FACC15] flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-8 text-center space-y-5 shadow-2xl">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-[#36251D] flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-2">
             <h1 className="text-xl font-bold tracking-tight">Master Admin Authorization Required</h1>
-            <p className="text-xs text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs text-[#756257] leading-relaxed">
               This console lets you manually activate paid salons, extend trials, and manage partner billing. Sign in with an account configured in{" "}
-              <span className="text-[#FACC15] font-mono">MASTER_ADMIN_EMAILS</span> (or DB role{" "}
-              <span className="text-[#FACC15] font-mono">MASTER_ADMIN</span>).
+              <span className="text-[#36251D] font-mono">MASTER_ADMIN_EMAILS</span> (or DB role{" "}
+              <span className="text-[#36251D] font-mono">MASTER_ADMIN</span>).
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
             <Link
               href="/login"
-              className="flex-1 py-2.5 px-4 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-xs transition-colors"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-xs transition-colors"
             >
               Sign in as Master Admin
             </Link>
             <Link
               href="/"
-              className="flex-1 py-2.5 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#E4E4E7] border border-[#27272A] font-medium text-xs transition-colors"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] border border-[#D9C8B3] font-medium text-xs transition-colors"
             >
               Return Home
             </Link>
@@ -192,16 +192,16 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F8FAFC] font-sans pb-16">
-      <header className="border-b border-[#27272A] bg-[#101010]/95 sticky top-0 z-40 backdrop-blur-md">
+    <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] font-sans pb-16">
+      <header className="border-b border-[#D9C8B3] bg-[#FBF8F2]/95 sticky top-0 z-40 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#FACC15]/15 border border-[#FACC15]/30 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-[#FACC15]" />
+            <div className="w-9 h-9 rounded-xl bg-[#36251D]/15 border border-[#36251D]/30 flex items-center justify-center">
+              <ShieldCheck className="w-5 h-5 text-[#36251D]" />
             </div>
             <div>
               <h1 className="text-base font-bold tracking-tight">Ruvexi Manual Subscription &amp; Tenant Console</h1>
-              <p className="text-[11px] text-[#71717A]">Activate Pro / Enterprise salons manually, extend trials, or pause accounts</p>
+              <p className="text-[11px] text-[#9A8678]">Activate Pro / Enterprise salons manually, extend trials, or pause accounts</p>
             </div>
           </div>
           <div className="flex items-center gap-2.5">
@@ -209,14 +209,14 @@ export default function AdminPage() {
               type="button"
               onClick={loadSalons}
               disabled={isLoading}
-              className="px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
               <span>Refresh</span>
             </button>
             <Link
               href="/overview"
-              className="px-3 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] text-xs font-semibold"
+              className="px-3 py-1.5 rounded-lg bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] text-xs font-semibold"
             >
               Workspace Console
             </Link>
@@ -233,52 +233,52 @@ export default function AdminPage() {
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[#756257]">
               <span>Registered Salons</span>
-              <Building2 className="w-4 h-4 text-[#FACC15]" />
+              <Building2 className="w-4 h-4 text-[#36251D]" />
             </div>
             <div className="text-2xl font-bold mt-2 font-mono">{totalSalons}</div>
-            <p className="text-[11px] text-[#71717A] mt-1">{paidSalons.length} Active Paid Plans</p>
+            <p className="text-[11px] text-[#9A8678] mt-1">{paidSalons.length} Active Paid Plans</p>
           </div>
 
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[#756257]">
               <span>Active Platform MRR</span>
               <DollarSign className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="text-2xl font-bold mt-2 font-mono">{formatCurrency(totalSubscriptionMrr)}</div>
-            <p className="text-[11px] text-[#71717A] mt-1">Manually &amp; Razorpay activated</p>
+            <p className="text-[11px] text-[#9A8678] mt-1">Manually &amp; Razorpay activated</p>
           </div>
 
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[#756257]">
               <span>Cumulative Partner GMV</span>
               <TrendingUp className="w-4 h-4 text-sky-400" />
             </div>
             <div className="text-2xl font-bold mt-2 font-mono">{formatCurrency(totalGMV)}</div>
-            <p className="text-[11px] text-[#71717A] mt-1">Settled POS &amp; UPI invoices</p>
+            <p className="text-[11px] text-[#9A8678] mt-1">Settled POS &amp; UPI invoices</p>
           </div>
 
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[#756257]">
               <span>Total Client Profiles</span>
               <Users className="w-4 h-4 text-purple-400" />
             </div>
             <div className="text-2xl font-bold mt-2 font-mono">{totalCustomers.toLocaleString("en-IN")}</div>
-            <p className="text-[11px] text-[#71717A] mt-1">Across all workspaces</p>
+            <p className="text-[11px] text-[#9A8678] mt-1">Across all workspaces</p>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search salon name, ID, email, city, or owner..."
-              className="w-full pl-10 pr-4 py-2.5 bg-[#101010] border border-[#27272A] rounded-xl text-xs text-white focus:outline-none focus:border-[#FACC15]"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
             />
           </div>
 
@@ -290,8 +290,8 @@ export default function AdminPage() {
                 onClick={() => setFilterPayment(tab)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                   filterPayment === tab
-                    ? "bg-[#FACC15] text-[#080808] border-[#FACC15]"
-                    : "bg-[#101010] text-[#A1A1AA] border-[#27272A] hover:text-white"
+                    ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D]"
+                    : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3] hover:text-[#36251D]"
                 }`}
               >
                 {tab}
@@ -300,17 +300,17 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <div className="bg-[#101010] border border-[#27272A] rounded-2xl overflow-hidden">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl overflow-hidden">
           {isLoading ? (
-            <div className="p-12 text-center text-xs text-[#A1A1AA] flex items-center justify-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-[#FACC15]" />
+            <div className="p-12 text-center text-xs text-[#756257] flex items-center justify-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-[#36251D]" />
               Loading live salon records...
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#27272A] text-[11px] uppercase tracking-wider text-[#71717A] bg-[#0B0B0B]">
+                  <tr className="border-b border-[#D9C8B3] text-[11px] uppercase tracking-wider text-[#9A8678] bg-[#F2E7D5]">
                     <th className="py-3.5 px-4">Salon &amp; Owner</th>
                     <th className="py-3.5 px-4">Plan</th>
                     <th className="py-3.5 px-4">Status</th>
@@ -318,24 +318,24 @@ export default function AdminPage() {
                     <th className="py-3.5 px-4 text-right">Manual Billing Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1E1E22] text-xs">
+                <tbody className="divide-y divide-[#D9C8B3] text-xs">
                   {filteredSalons.map((s) => {
                     const st = String(s.subscriptionStatus || "trial").toLowerCase();
                     const isPaid = st === "active";
                     const isSuspended = st === "suspended" || st === "expired";
                     const isBusy = busySalonId === s.id;
                     return (
-                      <tr key={s.id} className="hover:bg-white/[0.02]">
+                      <tr key={s.id} className="hover:bg-[#FBF8F2]">
                         <td className="py-4 px-4">
-                          <div className="font-semibold text-white flex items-center gap-2">
+                          <div className="font-semibold text-[#36251D] flex items-center gap-2">
                             <span>{s.name}</span>
-                            <span className="text-[10px] font-mono text-[#71717A]">{s.id}</span>
+                            <span className="text-[10px] font-mono text-[#9A8678]">{s.id}</span>
                           </div>
-                          <div className="text-[11px] text-[#A1A1AA] mt-0.5">
+                          <div className="text-[11px] text-[#756257] mt-0.5">
                             {s.city || "India"} • {s.chairs} Chairs • Owner: {s.ownerName} ({s.ownerPhone || s.email || "N/A"})
                           </div>
                         </td>
-                        <td className="py-4 px-4 font-mono uppercase text-[11px] text-[#E4E4E7]">
+                        <td className="py-4 px-4 font-mono uppercase text-[11px] text-[#36251D]">
                           {s.subscriptionPlan || "free_trial"}
                         </td>
                         <td className="py-4 px-4">
@@ -354,8 +354,8 @@ export default function AdminPage() {
                           )}
                         </td>
                         <td className="py-4 px-4">
-                          <div className="font-mono font-semibold text-white">{formatCurrency(s.totalGmv || 0)}</div>
-                          <div className="text-[11px] text-[#71717A]">{s.customersCount || 0} clients</div>
+                          <div className="font-mono font-semibold text-[#36251D]">{formatCurrency(s.totalGmv || 0)}</div>
+                          <div className="text-[11px] text-[#9A8678]">{s.customersCount || 0} clients</div>
                         </td>
                         <td className="py-4 px-4 text-right">
                           <div className="flex flex-wrap items-center justify-end gap-1.5">
@@ -364,7 +364,7 @@ export default function AdminPage() {
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => handleActivatePlan(s.id, "pro")}
-                                className="px-2.5 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-50 text-[#080808] text-[11px] font-semibold cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg bg-[#36251D] hover:bg-[#241710] disabled:opacity-50 text-[#F2E7D5] text-[11px] font-semibold cursor-pointer"
                               >
                                 Activate Pro
                               </button>
@@ -383,7 +383,7 @@ export default function AdminPage() {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleSetStatus(s.id, "trial", 7)}
-                              className="px-2.5 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] text-[#E4E4E7] text-[11px] font-medium cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] text-[11px] font-medium cursor-pointer"
                               title="Reset or extend 7-day trial"
                             >
                               +7d Trial
@@ -412,7 +412,7 @@ export default function AdminPage() {
                   })}
                   {filteredSalons.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-xs text-[#71717A]">
+                      <td colSpan={5} className="py-10 text-center text-xs text-[#9A8678]">
                         No salon workspaces match your current filter.
                       </td>
                     </tr>

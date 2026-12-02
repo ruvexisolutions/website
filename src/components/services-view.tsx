@@ -227,21 +227,21 @@ export function ServicesView() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] shadow-lg shadow-[#FACC15]/5 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] shadow-lg shadow-[#FACC15]/5 shrink-0">
             <Scissors className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-serif font-bold text-[#F8FAFC] tracking-tight">
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
                 Services & Menu Catalog
               </h1>
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A]">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                 {services.length} Services Available
               </span>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               Service times • Prices with GST • Ready for front desk & online bookings
             </p>
           </div>
@@ -249,7 +249,7 @@ export function ServicesView() {
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all self-start md:self-auto cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all self-start md:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Add New Service
         </button>
@@ -257,32 +257,32 @@ export function ServicesView() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Total Services
           </span>
-          <span className="text-lg font-mono font-bold text-[#F8FAFC] mt-1 block">
+          <span className="text-lg font-mono font-bold text-[#36251D] mt-1 block">
             {services.length} Items
           </span>
         </div>
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Average Price
           </span>
-          <span className="text-lg font-mono font-bold text-[#FACC15] mt-1 block">
+          <span className="text-lg font-mono font-bold text-[#36251D] mt-1 block">
             {formatCurrency(avgPrice)}
           </span>
         </div>
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Most Popular
           </span>
-          <span className="text-lg font-mono font-bold text-[#FACC15] mt-1 block">
+          <span className="text-lg font-mono font-bold text-[#36251D] mt-1 block">
             {popularCount} Favorites
           </span>
         </div>
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             GST Included
           </span>
           <span className="text-lg font-mono font-bold text-emerald-400 mt-1 block">
@@ -294,13 +294,13 @@ export function ServicesView() {
       {/* Search & Category Filter Pills */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
           <input
             type="text"
             placeholder="Search services by name or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] font-medium"
+            className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
           />
         </div>
 
@@ -311,8 +311,8 @@ export function ServicesView() {
               onClick={() => setActiveCategory(cat)}
               className={`px-3 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all border ${
                 activeCategory === cat
-                  ? "bg-[#FACC15] text-[#080808] border-[#FACC15] shadow-sm"
-                  : "bg-[#151515] text-[#A1A1AA] border-[#27272A] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] shadow-sm"
+                  : "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3] hover:text-[#36251D]"
               }`}
             >
               {cat}
@@ -323,20 +323,20 @@ export function ServicesView() {
 
       {/* Services Grid */}
       {filteredServices.length === 0 ? (
-        <div className="bg-[#151515] border border-[#27272A] p-12 rounded-2xl text-center space-y-4 max-w-md mx-auto shadow-xl">
-          <div className="w-16 h-16 rounded-2xl bg-[#181818] border border-[#27272A] text-[#FACC15] flex items-center justify-center mx-auto">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-12 rounded-2xl text-center space-y-4 max-w-md mx-auto shadow-xl">
+          <div className="w-16 h-16 rounded-2xl bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center mx-auto">
             <Scissors className="w-8 h-8" />
           </div>
           <div>
-            <h3 className="font-serif font-bold text-base text-[#F8FAFC]">No Services Found</h3>
-            <p className="text-xs text-[#71717A] mt-1">
+            <h3 className="font-serif font-bold text-base text-[#36251D]">No Services Found</h3>
+            <p className="text-xs text-[#9A8678] mt-1">
               Your service catalog is completely clean. Click below to add your first service from scratch.
             </p>
           </div>
           <div className="pt-1">
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-5 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add Your First Service
             </button>
@@ -347,11 +347,11 @@ export function ServicesView() {
         {filteredServices.map((service) => (
           <div
             key={service.id}
-            className="bg-[#151515] border border-[#27272A] rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#FACC15]/50 hover:bg-[#181818] transition-all shadow-lg"
+            className="bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#36251D]/50 hover:bg-[#E8D8C4] transition-all shadow-lg"
           >
             {/* Service Cover Photo Thumbnail if uploaded */}
             {service.imageUrl && (
-              <div className="w-full h-36 relative bg-[#121212] overflow-hidden border-b border-[#27272A]">
+              <div className="w-full h-36 relative bg-[#FBF8F2] overflow-hidden border-b border-[#D9C8B3]">
                 <img
                   src={service.imageUrl}
                   alt={service.name}
@@ -363,37 +363,37 @@ export function ServicesView() {
               <div>
                 {/* Category Pill & Popular Badge */}
                 <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A] tracking-wider">
+                <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] tracking-wider">
                   {service.category}
                 </span>
 
                 <div className="flex items-center gap-1.5">
                   {service.popular && (
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A] flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-[#FACC15] text-[#FACC15]" /> Bestseller
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] flex items-center gap-1">
+                      <Star className="w-3 h-3 fill-[#FACC15] text-[#36251D]" /> Bestseller
                     </span>
                   )}
-                  <span className="text-xs font-mono text-[#71717A] flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-[#71717A]" /> {service.durationMinutes}m
+                  <span className="text-xs font-mono text-[#9A8678] flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#9A8678]" /> {service.durationMinutes}m
                   </span>
                 </div>
               </div>
 
               {/* Title & Description */}
               <div className="mt-3.5">
-                <h3 className="font-serif font-bold text-[#F8FAFC] text-base leading-snug">
+                <h3 className="font-serif font-bold text-[#36251D] text-base leading-snug">
                   {service.name}
                 </h3>
-                <p className="text-xs text-[#71717A] mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#9A8678] mt-1 line-clamp-2 leading-relaxed">
                   {service.description}
                 </p>
 
                 {(service.materialUsed || service.averageMaterialUsed) && (
-                  <div className="mt-2.5 px-2.5 py-1.5 rounded-lg bg-[#111111] border border-[#27272A] flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
-                    <Package className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
+                  <div className="mt-2.5 px-2.5 py-1.5 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] flex items-center gap-1.5 text-[11px] text-[#756257]">
+                    <Package className="w-3.5 h-3.5 text-[#36251D] shrink-0" />
                     <span className="truncate">
-                      <span className="text-[#71717A]">Material:</span>{" "}
-                      <span className="text-[#F8FAFC] font-medium font-mono">{service.materialUsed || service.averageMaterialUsed}</span>
+                      <span className="text-[#9A8678]">Material:</span>{" "}
+                      <span className="text-[#36251D] font-medium font-mono">{service.materialUsed || service.averageMaterialUsed}</span>
                     </span>
                   </div>
                 )}
@@ -401,34 +401,34 @@ export function ServicesView() {
             </div>
 
             {/* Price & Edit Section */}
-            <div className="mt-5 pt-3 border-t border-[#27272A] flex items-center justify-between">
+            <div className="mt-5 pt-3 border-t border-[#D9C8B3] flex items-center justify-between">
               {editingServiceId === service.id ? (
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
                     value={editingPrice}
                     onChange={(e) => setEditingPrice(Number(e.target.value))}
-                    className="w-24 px-2 py-1 text-xs bg-[#181818] border border-[#FACC15] text-[#F8FAFC] rounded-lg font-mono font-bold"
+                    className="w-24 px-2 py-1 text-xs bg-[#E8D8C4] border border-[#36251D] text-[#36251D] rounded-lg font-mono font-bold"
                   />
                   <button
                     onClick={() => handleSavePriceEdit(service.id)}
-                    className="px-2.5 py-1 bg-[#FACC15] text-[#080808] rounded-lg text-xs font-bold cursor-pointer"
+                    className="px-2.5 py-1 bg-[#36251D] text-[#F2E7D5] rounded-lg text-xs font-bold cursor-pointer"
                   >
                     Save
                   </button>
                   <button
                     onClick={() => setEditingServiceId(null)}
-                    className="p-1 text-[#71717A] hover:text-[#F8FAFC] cursor-pointer"
+                    className="p-1 text-[#9A8678] hover:text-[#36251D] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ) : (
                 <div className="flex items-baseline gap-1">
-                  <span className="font-mono font-bold text-[#FACC15] text-lg">
+                  <span className="font-mono font-bold text-[#36251D] text-lg">
                     {formatCurrency(service.price)}
                   </span>
-                  <span className="text-[10px] text-[#71717A] font-mono">+5% GST</span>
+                  <span className="text-[10px] text-[#9A8678] font-mono">+5% GST</span>
                 </div>
               )}
 
@@ -438,7 +438,7 @@ export function ServicesView() {
                     setEditingServiceId(service.id);
                     setEditingPrice(service.price);
                   }}
-                  className="p-1.5 text-[#71717A] hover:text-[#FACC15] hover:bg-[#181818] rounded-lg transition-colors cursor-pointer"
+                  className="p-1.5 text-[#9A8678] hover:text-[#36251D] hover:bg-[#E8D8C4] rounded-lg transition-colors cursor-pointer"
                   title="Edit Price"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
@@ -447,8 +447,8 @@ export function ServicesView() {
                   onClick={() => updateService(service.id, { popular: !service.popular })}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                     service.popular
-                      ? "text-[#FACC15] hover:bg-[#181818]"
-                      : "text-[#71717A] hover:text-[#FACC15]"
+                      ? "text-[#36251D] hover:bg-[#E8D8C4]"
+                      : "text-[#9A8678] hover:text-[#36251D]"
                   }`}
                   title="Toggle Popular Status"
                 >
@@ -465,70 +465,70 @@ export function ServicesView() {
       {/* Add Treatment Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
-              <h3 className="font-serif font-bold text-[#F8FAFC] text-base">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+              <h3 className="font-serif font-bold text-[#36251D] text-base">
                 Add New Salon Treatment
               </h3>
-              <button onClick={() => setShowAddModal(false)} className="text-[#71717A] hover:text-[#F8FAFC] cursor-pointer">
+              <button onClick={() => setShowAddModal(false)} className="text-[#9A8678] hover:text-[#36251D] cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddSubmit} noValidate className="mt-4 space-y-3 text-xs">
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Treatment Name *</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Treatment Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Japanese Silk Keratin Infusion"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-bold"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Category</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Category</label>
                   <select
                     value={newCategory}
                     onChange={(e: any) => setNewCategory(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-bold"
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                   >
-                    <option value="Hair" className="bg-[#151515] text-[#F8FAFC]">Hair</option>
-                    <option value="Skin & Spa" className="bg-[#151515] text-[#F8FAFC]">Skin & Spa</option>
-                    <option value="Nails" className="bg-[#151515] text-[#F8FAFC]">Nails</option>
-                    <option value="Beard & Grooming" className="bg-[#151515] text-[#F8FAFC]">Beard & Grooming</option>
-                    <option value="Makeup" className="bg-[#151515] text-[#F8FAFC]">Makeup</option>
+                    <option value="Hair" className="bg-[#E8D8C4] text-[#36251D]">Hair</option>
+                    <option value="Skin & Spa" className="bg-[#E8D8C4] text-[#36251D]">Skin & Spa</option>
+                    <option value="Nails" className="bg-[#E8D8C4] text-[#36251D]">Nails</option>
+                    <option value="Beard & Grooming" className="bg-[#E8D8C4] text-[#36251D]">Beard & Grooming</option>
+                    <option value="Makeup" className="bg-[#E8D8C4] text-[#36251D]">Makeup</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Duration (Minutes)</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Duration (Minutes)</label>
                   <input
                     type="number"
                     required
                     value={newDuration}
                     onChange={(e) => setNewDuration(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Price (₹ INR) *</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Price (₹ INR) *</label>
                 <input
                   type="number"
                   required
                   value={newPrice}
                   onChange={(e) => setNewPrice(Number(e.target.value))}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono font-bold"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-bold"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="font-mono text-[11px] text-[#A1A1AA]">Description</label>
+                  <label className="font-mono text-[11px] text-[#756257]">Description</label>
                   <button
                     type="button"
                     disabled={isGeneratingAiDesc || !newName.trim()}
@@ -541,9 +541,9 @@ export function ServicesView() {
                         setNewDescription(res.description);
                       }
                     }}
-                    className="text-[10px] font-mono text-[#FACC15] hover:text-[#EAB308] flex items-center gap-1 font-bold disabled:opacity-40 cursor-pointer"
+                    className="text-[10px] font-mono text-[#36251D] hover:text-[#EAB308] flex items-center gap-1 font-bold disabled:opacity-40 cursor-pointer"
                   >
-                    <Sparkles className="w-3 h-3 text-[#FACC15]" />
+                    <Sparkles className="w-3 h-3 text-[#36251D]" />
                     <span>{isGeneratingAiDesc ? "Gemini AI Crafting..." : "Generate with Gemini AI"}</span>
                   </button>
                 </div>
@@ -552,14 +552,14 @@ export function ServicesView() {
                   placeholder="Bespoke service details, benefits and steps..."
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
 
               {/* Service Media & Photo Upload */}
-              <div className="p-3.5 bg-[#181818] border border-[#27272A] rounded-xl space-y-3">
+              <div className="p-3.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <label className="font-mono text-[11px] text-[#FACC15] font-bold flex items-center gap-1.5">
+                  <label className="font-mono text-[11px] text-[#36251D] font-bold flex items-center gap-1.5">
                     <ImageIcon className="w-3.5 h-3.5" />
                     <span>Service Photo & Media</span>
                   </label>
@@ -567,7 +567,7 @@ export function ServicesView() {
                     type="button"
                     disabled={isGeneratingAiCover}
                     onClick={handleGenerateAiCover}
-                    className="px-2.5 py-1 rounded-lg bg-[#FACC15]/15 hover:bg-[#FACC15]/25 border border-[#FACC15]/30 text-[#FACC15] text-[10px] font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-lg bg-[#36251D]/15 hover:bg-[#36251D]/25 border border-[#36251D]/30 text-[#36251D] text-[10px] font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
                   >
                     <Sparkles className="w-3 h-3" />
                     <span>
@@ -577,7 +577,7 @@ export function ServicesView() {
                 </div>
 
                 {newImageUrl ? (
-                  <div className="relative rounded-xl overflow-hidden border border-[#27272A] aspect-video bg-[#121212]">
+                  <div className="relative rounded-xl overflow-hidden border border-[#D9C8B3] aspect-video bg-[#FBF8F2]">
                     <img
                       src={newImageUrl}
                       alt="Service preview"
@@ -593,10 +593,10 @@ export function ServicesView() {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <label className="border-2 border-dashed border-[#27272A] hover:border-[#FACC15]/40 rounded-xl p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-[#121212]/50 hover:bg-[#121212] transition-all">
-                      <UploadCloud className="w-6 h-6 text-[#71717A]" />
-                      <span className="text-xs font-medium text-[#F8FAFC]">Upload image file from device</span>
-                      <span className="text-[10px] text-[#71717A]">Click to select from your media library</span>
+                    <label className="border-2 border-dashed border-[#D9C8B3] hover:border-[#36251D]/40 rounded-xl p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-[#FBF8F2]/50 hover:bg-[#FBF8F2] transition-all">
+                      <UploadCloud className="w-6 h-6 text-[#9A8678]" />
+                      <span className="text-xs font-medium text-[#36251D]">Upload image file from device</span>
+                      <span className="text-[10px] text-[#9A8678]">Click to select from your media library</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -624,13 +624,13 @@ export function ServicesView() {
                     </label>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] text-[#71717A] font-mono uppercase">Or URL:</span>
+                      <span className="text-[10px] text-[#9A8678] font-mono uppercase">Or URL:</span>
                       <input
                         type="url"
                         placeholder="https://images.unsplash.com/photo-..."
                         value={newImageUrl}
                         onChange={(e) => setNewImageUrl(e.target.value)}
-                        className="flex-1 px-3 py-1.5 bg-[#121212] border border-[#27272A] rounded-lg text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                        className="flex-1 px-3 py-1.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                       />
                     </div>
                   </div>
@@ -638,13 +638,13 @@ export function ServicesView() {
               </div>
 
               {/* Consumable Material / Stock Monitoring */}
-              <div className="p-3 bg-[#181818] border border-[#27272A] rounded-xl space-y-2.5">
+              <div className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="font-mono text-[11px] text-[#FACC15] font-bold flex items-center gap-1.5">
+                  <label className="font-mono text-[11px] text-[#36251D] font-bold flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5" />
                     <span>Average Material Used (Stock Monitor)</span>
                   </label>
-                  <span className="text-[10px] text-[#71717A] font-mono">Inventory Link</span>
+                  <span className="text-[10px] text-[#9A8678] font-mono">Inventory Link</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -654,7 +654,7 @@ export function ServicesView() {
                       placeholder="e.g. Keratin Serum or Majirel 60ml"
                       value={newMaterialUsed}
                       onChange={(e) => setNewMaterialUsed(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#121212] border border-[#27272A] rounded-lg text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
                   <div className="flex items-center gap-1">
@@ -671,12 +671,12 @@ export function ServicesView() {
                           setNewMaterialUsed(`${val} ${newMaterialUnit}`);
                         }
                       }}
-                      className="w-16 px-2 py-2 bg-[#121212] border border-[#27272A] rounded-lg text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                      className="w-16 px-2 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                     />
                     <select
                       value={newMaterialUnit}
                       onChange={(e) => setNewMaterialUnit(e.target.value)}
-                      className="flex-1 px-1.5 py-2 bg-[#121212] border border-[#27272A] rounded-lg text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                      className="flex-1 px-1.5 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                     >
                       <option value="ml">ml</option>
                       <option value="g">g</option>
@@ -689,7 +689,7 @@ export function ServicesView() {
 
                 {inventory && inventory.length > 0 && (
                   <div className="pt-1">
-                    <span className="text-[10px] text-[#71717A] block mb-1">Or link to salon stock item:</span>
+                    <span className="text-[10px] text-[#9A8678] block mb-1">Or link to salon stock item:</span>
                     <select
                       value={newMaterialItemId}
                       onChange={(e) => {
@@ -701,7 +701,7 @@ export function ServicesView() {
                           if (matched.unit) setNewMaterialUnit(matched.unit);
                         }
                       }}
-                      className="w-full px-2.5 py-1.5 bg-[#121212] border border-[#27272A] rounded-lg text-[11px] text-[#A1A1AA] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-2.5 py-1.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-[11px] text-[#756257] focus:outline-none focus:border-[#36251D]"
                     >
                       <option value="">-- Select from Inventory Catalog (Optional) --</option>
                       {inventory.map((item) => (
@@ -713,17 +713,17 @@ export function ServicesView() {
                   </div>
                 )}
 
-                <p className="text-[10px] text-[#71717A] leading-relaxed">
+                <p className="text-[10px] text-[#9A8678] leading-relaxed">
                   Ruvexi monitors this quantity to forecast backbar product depletion whenever this service is completed.
                 </p>
               </div>
 
-              <label className="flex items-center gap-2 cursor-pointer font-bold text-[#F8FAFC]">
+              <label className="flex items-center gap-2 cursor-pointer font-bold text-[#36251D]">
                 <input
                   type="checkbox"
                   checked={newPopular}
                   onChange={(e) => setNewPopular(e.target.checked)}
-                  className="rounded text-[#FACC15] focus:ring-[#FACC15]"
+                  className="rounded text-[#36251D] focus:ring-[#36251D]"
                 />
                 <span>Feature as Signature Bestseller</span>
               </label>
@@ -732,13 +732,13 @@ export function ServicesView() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-2.5 bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] font-bold rounded-xl border border-[#27272A] cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] font-bold rounded-xl border border-[#D9C8B3] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold rounded-xl shadow-md shadow-[#FACC15]/10 cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold rounded-xl shadow-md shadow-[#FACC15]/10 cursor-pointer"
                 >
                   Add Treatment
                 </button>

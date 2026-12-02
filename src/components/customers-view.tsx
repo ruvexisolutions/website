@@ -152,21 +152,21 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
   return (
     <div className="space-y-6">
       {/* Top Banner & Metrics */}
-      <div className="bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] shadow-lg shadow-[#FACC15]/5 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] shadow-lg shadow-[#FACC15]/5 shrink-0">
             <Users className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-serif font-bold text-[#F8FAFC] tracking-tight">
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
                 Client CRM & Formula Registry
               </h1>
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A]">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                 {customers.length} Clients
               </span>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               Technical hair/skin formula cards • Lifetime value tracking • Patch test safety records
             </p>
           </div>
@@ -183,7 +183,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
           </button>
           <button
             onClick={() => setShowImportModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#171717] hover:bg-[#202020] text-emerald-400 border border-emerald-500/30 hover:border-emerald-500/60 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-emerald-400 border border-emerald-500/30 hover:border-emerald-500/60 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
             title="Import client directory from Excel (.xlsx, .xls) or CSV"
           >
             <UploadCloud className="w-4 h-4 text-emerald-400" />
@@ -191,15 +191,15 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
           </button>
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#171717] hover:bg-[#202020] text-[#F8FAFC] border border-[#27272A] hover:border-[#FACC15]/40 font-medium text-xs rounded-xl transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] border border-[#D9C8B3] hover:border-[#36251D]/40 font-medium text-xs rounded-xl transition-all cursor-pointer shadow-sm"
             title="Download client directory as CSV spreadsheet"
           >
-            <Download className="w-4 h-4 text-[#FACC15]" />
+            <Download className="w-4 h-4 text-[#36251D]" />
             <span className="hidden sm:inline">Export CSV</span>
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add New Client
           </button>
@@ -208,32 +208,32 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
 
       {/* Summary KPI Badges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Client Lifetime Spend
           </span>
-          <span className="text-lg font-mono font-bold text-[#FACC15] mt-1 block">
+          <span className="text-lg font-mono font-bold text-[#36251D] mt-1 block">
             {formatCurrency(totalLifetimeValue)}
           </span>
         </div>
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             VIP Diamond Tiers
           </span>
-          <span className="text-lg font-mono font-bold text-[#FACC15] mt-1 block">
+          <span className="text-lg font-mono font-bold text-[#36251D] mt-1 block">
             {vipCount} VIP Clients
           </span>
         </div>
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Average Chair Visits
           </span>
-          <span className="text-lg font-mono font-bold text-[#F8FAFC] mt-1 block">
+          <span className="text-lg font-mono font-bold text-[#36251D] mt-1 block">
             {avgVisits} visits / client
           </span>
         </div>
-        <div className="bg-[#151515] border border-[#27272A] p-4 rounded-xl">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Patch Test Safety Rate
           </span>
           <span className="text-lg font-mono font-bold text-emerald-400 mt-1 block">
@@ -251,13 +251,13 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
       {/* Search & Tier Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
           <input
             type="text"
             placeholder="Search by name, phone (+91) or email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] font-medium"
+            className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
           />
         </div>
 
@@ -268,8 +268,8 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
               onClick={() => setTierFilter(tier)}
               className={`px-3 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all border flex items-center gap-1 ${
                 tierFilter === tier
-                  ? "bg-[#FACC15] text-[#080808] border-[#FACC15] shadow-sm"
-                  : "bg-[#151515] text-[#A1A1AA] border-[#27272A] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] shadow-sm"
+                  : "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3] hover:text-[#36251D]"
               }`}
             >
               {tier === "Birthdays" && <Gift className="w-3.5 h-3.5" />}
@@ -281,13 +281,13 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
 
       {/* Client Cards Grid */}
       {filteredCustomers.length === 0 ? (
-        <div className="bg-[#101010] border border-[#27272A] p-12 rounded-2xl text-center space-y-4 max-w-md mx-auto shadow-xl">
-          <div className="w-16 h-16 rounded-full bg-[#181818] border border-[#27272A] text-[#FACC15] flex items-center justify-center mx-auto">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-12 rounded-2xl text-center space-y-4 max-w-md mx-auto shadow-xl">
+          <div className="w-16 h-16 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center mx-auto">
             <Users className="w-8 h-8" />
           </div>
           <div>
-            <h3 className="font-serif font-bold text-base text-[#F8FAFC]">No Clients Found</h3>
-            <p className="text-xs text-[#71717A] mt-1">
+            <h3 className="font-serif font-bold text-base text-[#36251D]">No Clients Found</h3>
+            <p className="text-xs text-[#9A8678] mt-1">
               No salon clients match "{searchQuery}" with tier filter "{tierFilter}".
             </p>
           </div>
@@ -297,13 +297,13 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                 setSearchQuery("");
                 setTierFilter("All");
               }}
-              className="px-4 py-2 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#F8FAFC] font-bold text-xs rounded-xl transition-all cursor-pointer"
+              className="px-4 py-2 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] font-bold text-xs rounded-xl transition-all cursor-pointer"
             >
               Reset Filters
             </button>
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add New Client
             </button>
@@ -314,13 +314,13 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
           {filteredCustomers.map((cust) => (
             <div
               key={cust.id}
-              className="bg-[#151515] border border-[#27272A] rounded-xl p-5 flex flex-col justify-between hover:border-[#FACC15]/50 hover:bg-[#181818] transition-all shadow-lg"
+              className="bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl p-5 flex flex-col justify-between hover:border-[#36251D]/50 hover:bg-[#E8D8C4] transition-all shadow-lg"
             >
               <div>
                 {/* Header with VIP Pill & Initials */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-[#181818] border border-[#27272A] overflow-hidden shrink-0 shadow-md">
+                    <div className="w-12 h-12 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden shrink-0 shadow-md">
                       <img
                         src={getCustomerAvatarSrc(cust.gender)}
                         alt={cust.name}
@@ -328,17 +328,17 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                       />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#F8FAFC] text-sm leading-tight">
+                      <h3 className="font-bold text-[#36251D] text-sm leading-tight">
                         {cust.name}
                       </h3>
-                      <p className="text-xs text-[#71717A] font-mono mt-0.5">{cust.phone}</p>
+                      <p className="text-xs text-[#9A8678] font-mono mt-0.5">{cust.phone}</p>
                     </div>
                   </div>
 
                   <span
-                    className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 bg-[#181818] text-[#FACC15] border border-[#27272A]"
+                    className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]"
                   >
-                    <Crown className="w-3 h-3 fill-current text-[#FACC15]" />
+                    <Crown className="w-3 h-3 fill-current text-[#36251D]" />
                     {cust.vipTier || "Gold VIP"}
                   </span>
                 </div>
@@ -348,7 +348,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                   {(cust.tags || []).map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#181818] text-[#A1A1AA] border border-[#27272A]"
+                      className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3]"
                     >
                       #{tag}
                     </span>
@@ -356,30 +356,30 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                 </div>
 
                 {/* Spend Metrics & Preferred Stylist */}
-                <div className="mt-4 pt-3 border-t border-[#27272A] grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="bg-[#101010] border border-[#27272A] p-2 rounded-lg">
-                    <span className="text-[10px] text-[#71717A] font-mono uppercase block">SPENT</span>
-                    <span className="font-bold text-[#FACC15] font-mono text-xs">
+                <div className="mt-4 pt-3 border-t border-[#D9C8B3] grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-2 rounded-lg">
+                    <span className="text-[10px] text-[#9A8678] font-mono uppercase block">SPENT</span>
+                    <span className="font-bold text-[#36251D] font-mono text-xs">
                       {formatCurrency(cust.totalSpent)}
                     </span>
                   </div>
-                  <div className="bg-[#101010] border border-[#27272A] p-2 rounded-lg">
-                    <span className="text-[10px] text-[#71717A] font-mono uppercase block">VISITS</span>
-                    <span className="font-bold text-[#F8FAFC] font-mono text-xs">{cust.visitsCount}x</span>
+                  <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-2 rounded-lg">
+                    <span className="text-[10px] text-[#9A8678] font-mono uppercase block">VISITS</span>
+                    <span className="font-bold text-[#36251D] font-mono text-xs">{cust.visitsCount}x</span>
                   </div>
-                  <div className="bg-[#101010] border border-[#27272A] p-2 rounded-lg">
-                    <span className="text-[10px] text-[#71717A] font-mono uppercase block">POINTS</span>
-                    <span className="font-bold text-[#FACC15] font-mono text-xs">{cust.loyaltyPoints}</span>
+                  <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-2 rounded-lg">
+                    <span className="text-[10px] text-[#9A8678] font-mono uppercase block">POINTS</span>
+                    <span className="font-bold text-[#36251D] font-mono text-xs">{cust.loyaltyPoints}</span>
                   </div>
                 </div>
 
                 {/* Technical Formula Snippet */}
                 {cust.formulaNotes && (
-                  <div className="mt-3 p-2.5 bg-[#101010] rounded-lg border border-[#27272A] text-[11px]">
-                    <span className="font-mono text-[#FACC15] flex items-center gap-1 font-bold">
-                      <Sparkles className="w-3 h-3 text-[#FACC15]" /> Formula:
+                  <div className="mt-3 p-2.5 bg-[#FBF8F2] rounded-lg border border-[#D9C8B3] text-[11px]">
+                    <span className="font-mono text-[#36251D] flex items-center gap-1 font-bold">
+                      <Sparkles className="w-3 h-3 text-[#36251D]" /> Formula:
                     </span>
-                    <p className="text-[#A1A1AA] line-clamp-1 mt-0.5 font-mono">{cust.formulaNotes}</p>
+                    <p className="text-[#756257] line-clamp-1 mt-0.5 font-mono">{cust.formulaNotes}</p>
                   </div>
                 )}
 
@@ -395,29 +395,29 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                 )}
 
                 {/* Expandable Visit History Timeline */}
-                <div className="mt-3 pt-2.5 border-t border-[#27272A]/80">
+                <div className="mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
                   <button
                     onClick={() =>
                       setExpandedHistoryCustomerId(
                         expandedHistoryCustomerId === cust.id ? null : cust.id
                       )
                     }
-                    className="w-full py-1.5 px-2 rounded-lg bg-[#111111] hover:bg-[#181818] border border-[#27272A] text-[11px] text-[#A1A1AA] hover:text-[#F8FAFC] flex items-center justify-between transition-colors cursor-pointer font-mono"
+                    className="w-full py-1.5 px-2 rounded-lg bg-[#FBF8F2] hover:bg-[#E8D8C4] border border-[#D9C8B3] text-[11px] text-[#756257] hover:text-[#36251D] flex items-center justify-between transition-colors cursor-pointer font-mono"
                   >
                     <span className="flex items-center gap-1.5">
-                      <History className="w-3.5 h-3.5 text-[#FACC15]" />
+                      <History className="w-3.5 h-3.5 text-[#36251D]" />
                       <span>Visit History Timeline ({cust.visitsCount})</span>
                     </span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#71717A] transition-transform ${
-                        expandedHistoryCustomerId === cust.id ? "rotate-180 text-[#FACC15]" : ""
+                      className={`w-3.5 h-3.5 text-[#9A8678] transition-transform ${
+                        expandedHistoryCustomerId === cust.id ? "rotate-180 text-[#36251D]" : ""
                       }`}
                     />
                   </button>
 
                   {expandedHistoryCustomerId === cust.id && (
-                    <div className="mt-2.5 p-3 rounded-lg bg-[#101010] border border-[#27272A] space-y-2.5 text-xs animate-in fade-in duration-150">
-                      <div className="flex items-center justify-between text-[10px] font-mono uppercase text-[#71717A] border-b border-[#27272A] pb-1">
+                    <div className="mt-2.5 p-3 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] space-y-2.5 text-xs animate-in fade-in duration-150">
+                      <div className="flex items-center justify-between text-[10px] font-mono uppercase text-[#9A8678] border-b border-[#D9C8B3] pb-1">
                         <span>Past Service Record</span>
                         <span>Amount</span>
                       </div>
@@ -431,7 +431,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                           );
                           if (custInvoices.length === 0) {
                             return (
-                              <div className="text-[11px] text-[#71717A] py-1">
+                              <div className="text-[11px] text-[#9A8678] py-1">
                                 No billed invoices yet for {cust.name}.
                               </div>
                             );
@@ -442,14 +442,14 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                               className="flex items-start justify-between gap-2 pt-1 first:pt-0 border-t first:border-t-0 border-white/[0.04]"
                             >
                               <div>
-                                <div className="font-medium text-[#F8FAFC] text-[11px]">
+                                <div className="font-medium text-[#36251D] text-[11px]">
                                   {(inv.items || []).map((i: any) => i.name).join(" + ") || inv.invoiceNumber}
                                 </div>
-                                <div className="text-[10px] text-[#71717A] font-mono">
+                                <div className="text-[10px] text-[#9A8678] font-mono">
                                   {inv.date || inv.createdAt?.slice(0, 10) || "Recent"} • {inv.paymentMethod}
                                 </div>
                               </div>
-                              <span className="font-mono text-[#FACC15] text-[11px] font-semibold">
+                              <span className="font-mono text-[#36251D] text-[11px] font-semibold">
                                 {formatCurrency(inv.grandTotal || inv.total || 0)}
                               </span>
                             </div>
@@ -462,10 +462,10 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
               </div>
 
               {/* Actions Bar */}
-              <div className="mt-4 pt-3 border-t border-[#27272A] flex items-center justify-between gap-2 text-xs">
+              <div className="mt-4 pt-3 border-t border-[#D9C8B3] flex items-center justify-between gap-2 text-xs">
                 <button
                   onClick={() => setSelectedCustomerForModal(cust)}
-                  className="inline-flex items-center gap-1 font-bold text-[#FACC15] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 font-bold text-[#36251D] hover:underline cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" /> Full Formula
                 </button>
@@ -482,7 +482,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                   {onGoToBooking && (
                     <button
                       onClick={() => onGoToBooking(cust.name, cust.phone)}
-                      className="px-2.5 py-1.5 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#F8FAFC] rounded-lg text-[11px] font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] rounded-lg text-[11px] font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
                     >
                       <Calendar className="w-3 h-3" /> Book
                     </button>
@@ -491,7 +491,7 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                   {onGoToPos && (
                     <button
                       onClick={() => onGoToPos(cust.id)}
-                      className="px-2.5 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] rounded-lg text-[11px] font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] rounded-lg text-[11px] font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
                     >
                       <Receipt className="w-3 h-3" /> Bill
                     </button>
@@ -518,48 +518,48 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
       {/* Add Client Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
-              <h3 className="font-serif font-bold text-[#F8FAFC] text-base">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+              <h3 className="font-serif font-bold text-[#36251D] text-base">
                 Create Client Profile & Technical Record
               </h3>
-              <button onClick={() => setShowAddModal(false)} className="text-[#71717A] hover:text-[#F8FAFC] cursor-pointer">
+              <button onClick={() => setShowAddModal(false)} className="text-[#9A8678] hover:text-[#36251D] cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddSubmit} noValidate className="mt-4 space-y-3 text-xs">
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Full Client Name *</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Full Client Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Shalini Roy"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-bold"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Phone Number *</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Phone Number *</label>
                   <input
                     type="tel"
                     required
                     value={newPhone}
                     onChange={(e) => setNewPhone(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Email</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Email</label>
                   <input
                     type="email"
                     placeholder="client@mail.com"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-medium"
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-medium"
                   />
                 </div>
               </div>
@@ -568,13 +568,13 @@ export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) 
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-2.5 bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] font-bold rounded-xl border border-[#27272A] cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] font-bold rounded-xl border border-[#D9C8B3] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold rounded-xl shadow-md shadow-[#FACC15]/10 cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold rounded-xl shadow-md shadow-[#FACC15]/10 cursor-pointer"
                 >
                   Create Profile
                 </button>

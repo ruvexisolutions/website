@@ -102,7 +102,7 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-7 sm:p-9 shadow-sm">
+    <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-7 sm:p-9 shadow-sm">
       {isSuccess ? (
         <div className="text-center py-4 space-y-5">
           <div className="w-12 h-12 rounded-full bg-[#10B981]/10 border border-[#10B981]/20 text-[#10B981] mx-auto flex items-center justify-center">
@@ -110,10 +110,10 @@ function ResetPasswordForm() {
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#36251D]">
               Password updated
             </h2>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed max-w-sm mx-auto">
+            <p className="text-sm text-[#756257] leading-relaxed max-w-sm mx-auto">
               Your password has been changed successfully. You can now sign in with your new credentials.
             </p>
           </div>
@@ -121,7 +121,7 @@ function ResetPasswordForm() {
           <div className="pt-4">
             <Link
               href="/login"
-              className="w-full h-11 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
+              className="w-full h-11 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
             >
               Sign In to RUVEXI
             </Link>
@@ -130,13 +130,13 @@ function ResetPasswordForm() {
       ) : (
         <>
           <div className="mb-6">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-[#FACC15] font-mono text-[10px] mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-[#36251D] font-mono text-[10px] mb-2">
               <span>Link valid for 60 minutes</span>
             </div>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#36251D]">
               Create a new password
             </h2>
-            <p className="text-sm text-[#A1A1AA] mt-1.5 leading-relaxed">
+            <p className="text-sm text-[#756257] mt-1.5 leading-relaxed">
               Choose a strong password with at least 6 characters.
             </p>
           </div>
@@ -151,7 +151,7 @@ function ResetPasswordForm() {
                 <span className="leading-relaxed block">{errors.general}</span>
                 <Link
                   href="/forgot-password"
-                  className="inline-block text-[#FACC15] hover:underline font-medium"
+                  className="inline-block text-[#36251D] hover:underline font-medium"
                 >
                   Request a new reset link →
                 </Link>
@@ -182,23 +182,23 @@ function ResetPasswordForm() {
               {newPassword && (
                 <div className="mt-2 space-y-1.5 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-[#71717A]">Password Strength</span>
+                    <span className="text-[#9A8678]">Password Strength</span>
                     <span className={`font-semibold ${strength.text}`}>{strength.label}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-1.5 h-1">
                     <div
                       className={`rounded-full transition-all ${
-                        strength.score >= 1 ? strength.color : "bg-[#27272A]"
+                        strength.score >= 1 ? strength.color : "bg-[#E4CFB7]"
                       }`}
                     />
                     <div
                       className={`rounded-full transition-all ${
-                        strength.score >= 2 ? strength.color : "bg-[#27272A]"
+                        strength.score >= 2 ? strength.color : "bg-[#E4CFB7]"
                       }`}
                     />
                     <div
                       className={`rounded-full transition-all ${
-                        strength.score >= 3 ? strength.color : "bg-[#27272A]"
+                        strength.score >= 3 ? strength.color : "bg-[#E4CFB7]"
                       }`}
                     />
                   </div>
@@ -230,10 +230,10 @@ function ResetPasswordForm() {
             </div>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#27272A] text-center text-xs text-[#A1A1AA]">
+          <div className="mt-6 pt-5 border-t border-[#D9C8B3] text-center text-xs text-[#756257]">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 text-[#A1A1AA] hover:text-[#F8FAFC] transition-colors focus:outline-none focus:underline"
+              className="inline-flex items-center gap-1.5 text-[#756257] hover:text-[#36251D] transition-colors focus:outline-none focus:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to sign in</span>
@@ -255,7 +255,7 @@ export default function ResetPasswordPage() {
     >
       <Suspense
         fallback={
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-9 text-center text-[#A1A1AA] text-sm">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-9 text-center text-[#756257] text-sm">
             Loading reset form...
           </div>
         }

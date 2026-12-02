@@ -648,16 +648,16 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
   };
 
   return (
-    <div className="space-y-5 text-[#F8FAFC]">
+    <div className="space-y-5 text-[#36251D]">
       {/* ============================================================ */}
       {/* 1. COMPACT TOP BANNER (Reduced by ~25%) */}
       {/* ============================================================ */}
       <section
         aria-label="Front Desk Terminal Header"
-        className="relative overflow-hidden bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl shadow-sm"
+        className="relative overflow-hidden bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl shadow-sm"
       >
         <div
-          className="absolute top-0 right-0 w-64 h-64 bg-[#FACC15]/[0.03] rounded-full blur-3xl pointer-events-none"
+          className="absolute top-0 right-0 w-64 h-64 bg-[#36251D]/[0.03] rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         />
 
@@ -670,11 +670,11 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                 <img
                   src={(salon as any).logoUrl}
                   alt={`${salon.name} logo`}
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-[#27272A] shadow-md"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-[#D9C8B3] shadow-md"
                 />
               ) : (
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#1A1A0E] border border-[#FACC15]/30 flex items-center justify-center shadow-md">
-                  <span className="text-[#FACC15] font-black text-xl sm:text-2xl leading-none select-none">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#1A1A0E] border border-[#36251D]/30 flex items-center justify-center shadow-md">
+                  <span className="text-[#36251D] font-black text-xl sm:text-2xl leading-none select-none">
                     {(salon.name || "S")
                       .split(" ")
                       .map((w: string) => w[0])
@@ -688,13 +688,13 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
             {/* Brand text */}
             <div className="space-y-1.5">
-              <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#FACC15] leading-tight">
+              <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#36251D] leading-tight">
                 {salon.name || "Your Salon"}
               </h1>
-              <p className="text-[11px] font-mono uppercase tracking-widest text-[#A1A1AA]">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-[#756257]">
                 Front Desk
               </p>
-              <p className="text-xs sm:text-sm text-[#A1A1AA] font-normal max-w-xl">
+              <p className="text-xs sm:text-sm text-[#756257] font-normal max-w-xl">
                 Manage arrivals, services, and checkout in one place.
               </p>
             </div>
@@ -704,21 +704,21 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
           <div className="flex flex-wrap items-center gap-2.5 sm:self-center">
             <button
               onClick={() => openWalkInModal()}
-              className="px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FACC15]/40"
+              className="px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#36251D]/40"
               title="Add Walk-in Customer (Press N)"
             >
-              <Plus className="w-4 h-4 text-[#080808]" />
+              <Plus className="w-4 h-4 text-[#F2E7D5]" />
               <span>Add Walk-in Customer</span>
-              <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[9px] font-mono bg-black/15 text-[#080808] rounded border border-black/10 font-bold">
+              <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[9px] font-mono bg-black/15 text-[#F2E7D5] rounded border border-black/10 font-bold">
                 N
               </kbd>
             </button>
 
             <button
               onClick={() => onNavigateTab("pos")}
-              className="px-4 py-2.5 bg-[#171717] hover:bg-[#1E1E1E] text-[#F8FAFC] font-medium text-xs rounded-xl border border-[#27272A] hover:border-[#FACC15]/40 transition-colors flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FACC15]/20"
+              className="px-4 py-2.5 bg-[#E8D8C4] hover:bg-[#1E1E1E] text-[#36251D] font-medium text-xs rounded-xl border border-[#D9C8B3] hover:border-[#36251D]/40 transition-colors flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#36251D]/20"
             >
-              <Receipt className="w-4 h-4 text-[#FACC15]" />
+              <Receipt className="w-4 h-4 text-[#36251D]" />
               <span>Quick Bill</span>
             </button>
           </div>
@@ -739,23 +739,23 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               setFilterStatus(filterStatus === "Waiting" ? "All" : "Waiting");
             }
           }}
-          className={`bg-[#151515] p-4 sm:p-5 rounded-2xl cursor-pointer border transition-all ${
+          className={`bg-[#E8D8C4] p-4 sm:p-5 rounded-2xl cursor-pointer border transition-all ${
             filterStatus === "Waiting"
-              ? "border-[#60A5FA] bg-[#181818] ring-1 ring-[#60A5FA]/30"
-              : "border-[#27272A] hover:border-[#3F3F46]"
+              ? "border-[#60A5FA] bg-[#E8D8C4] ring-1 ring-[#60A5FA]/30"
+              : "border-[#D9C8B3] hover:border-[#3F3F46]"
           }`}
           title="Filter queue by waiting customers"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#756257]">
               WAITING
             </span>
             <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-semibold text-[#F8FAFC] mt-2 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-[#36251D] mt-2 tabular-nums">
             {waitingCount}
           </div>
-          <p className="text-xs text-[#A1A1AA] font-normal mt-1">Ready to be seated</p>
+          <p className="text-xs text-[#756257] font-normal mt-1">Ready to be seated</p>
         </div>
 
         {/* In Service Card */}
@@ -768,23 +768,23 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               setFilterStatus(filterStatus === "In-Service" ? "All" : "In-Service");
             }
           }}
-          className={`bg-[#151515] p-4 sm:p-5 rounded-2xl cursor-pointer border transition-all ${
+          className={`bg-[#E8D8C4] p-4 sm:p-5 rounded-2xl cursor-pointer border transition-all ${
             filterStatus === "In-Service"
-              ? "border-[#FACC15] bg-[#181818] ring-1 ring-[#FACC15]/30"
-              : "border-[#27272A] hover:border-[#3F3F46]"
+              ? "border-[#36251D] bg-[#E8D8C4] ring-1 ring-[#36251D]/30"
+              : "border-[#D9C8B3] hover:border-[#3F3F46]"
           }`}
           title="Filter queue by customers currently receiving services"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#756257]">
               IN SERVICE
             </span>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FACC15] animate-pulse" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#36251D] animate-pulse" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-semibold text-[#FACC15] mt-2 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-[#36251D] mt-2 tabular-nums">
             {inServiceCount}
           </div>
-          <p className="text-xs text-[#A1A1AA] font-normal mt-1">Services in progress</p>
+          <p className="text-xs text-[#756257] font-normal mt-1">Services in progress</p>
         </div>
 
         {/* Completed Today Card */}
@@ -797,15 +797,15 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               setFilterStatus(filterStatus === "Completed" ? "All" : "Completed");
             }
           }}
-          className={`bg-[#151515] p-4 sm:p-5 rounded-2xl cursor-pointer border transition-all ${
+          className={`bg-[#E8D8C4] p-4 sm:p-5 rounded-2xl cursor-pointer border transition-all ${
             filterStatus === "Completed"
-              ? "border-[#10B981] bg-[#181818] ring-1 ring-[#10B981]/30"
-              : "border-[#27272A] hover:border-[#3F3F46]"
+              ? "border-[#10B981] bg-[#E8D8C4] ring-1 ring-[#10B981]/30"
+              : "border-[#D9C8B3] hover:border-[#3F3F46]"
           }`}
           title="Filter queue by today's completed visits"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#756257]">
               COMPLETED TODAY
             </span>
             <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" aria-hidden="true" />
@@ -813,7 +813,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
           <div className="text-2xl sm:text-3xl font-semibold text-[#10B981] mt-2 tabular-nums">
             {completedCount}
           </div>
-          <p className="text-xs text-[#A1A1AA] font-normal mt-1">View completed visits</p>
+          <p className="text-xs text-[#756257] font-normal mt-1">View completed visits</p>
         </div>
       </section>
 
@@ -823,38 +823,38 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left ~70%: Customer Queue (Dominant Work Area) */}
         <section aria-label="Customer Queue" className="lg:col-span-8 space-y-4">
-          <div className="bg-[#151515] border border-[#27272A] p-5 sm:p-6 rounded-2xl space-y-4">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl space-y-4">
             {/* Queue Header & Search Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#27272A]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
               <div>
-                <h2 className="text-lg font-semibold text-[#F8FAFC] tracking-tight">
+                <h2 className="text-lg font-semibold text-[#36251D] tracking-tight">
                   Customer Queue
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[#756257]">
                   Track arrivals, service progress, and checkout.
                 </p>
               </div>
 
               {/* Search Bar */}
               <div className="relative max-w-xs w-full">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9A8678]" />
                 <input
                   ref={searchInputRef}
                   type="text"
                   placeholder="Search customer, stylist (Press /)"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-9 py-2 text-xs bg-[#111111] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15]"
+                  className="w-full pl-9 pr-9 py-2 text-xs bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] focus:ring-1 focus:ring-[#36251D]"
                 />
                 {!searchQuery && (
-                  <kbd className="hidden sm:block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[9px] font-mono bg-[#181818] text-[#71717A] rounded border border-[#27272A] pointer-events-none">
+                  <kbd className="hidden sm:block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[9px] font-mono bg-[#E8D8C4] text-[#9A8678] rounded border border-[#D9C8B3] pointer-events-none">
                     /
                   </kbd>
                 )}
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#F8FAFC]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9A8678] hover:text-[#36251D]"
                     title="Clear search"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -871,8 +871,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                   onClick={() => setFilterStatus(st)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                     filterStatus === st
-                      ? "bg-[#FACC15] text-[#080808] border-[#FACC15] font-semibold"
-                      : "bg-[#111111] text-[#A1A1AA] border-[#27272A] hover:text-[#F8FAFC] hover:border-[#3F3F46]"
+                      ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] font-semibold"
+                      : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3] hover:text-[#36251D] hover:border-[#3F3F46]"
                   }`}
                 >
                   {st}
@@ -885,19 +885,19 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               searchQuery || filterStatus !== "All" ? (
                 /* Empty Filter Result State */
                 <div className="text-center py-12 px-4 space-y-3">
-                  <div className="w-10 h-10 rounded-full bg-[#111111] border border-[#27272A] text-[#71717A] mx-auto flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-[#FBF8F2] border border-[#D9C8B3] text-[#9A8678] mx-auto flex items-center justify-center">
                     <Filter className="w-4 h-4" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-sm font-medium text-[#F8FAFC]">No customers match this filter</h3>
-                    <p className="text-xs text-[#A1A1AA]">Try adjusting your search query or reset the filter status.</p>
+                    <h3 className="text-sm font-medium text-[#36251D]">No customers match this filter</h3>
+                    <p className="text-xs text-[#756257]">Try adjusting your search query or reset the filter status.</p>
                   </div>
                   <button
                     onClick={() => {
                       setFilterStatus("All");
                       setSearchQuery("");
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181818] border border-[#27272A] text-xs text-[#FACC15] hover:bg-[#202020] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-xs text-[#36251D] hover:bg-[#D9C8B3] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Clear Filter</span>
@@ -906,26 +906,26 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               ) : (
                 /* Empty Queue State */
                 <div className="text-center py-12 px-4 space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#111111] border border-[#27272A] text-[#FACC15] mx-auto flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FBF8F2] border border-[#D9C8B3] text-[#36251D] mx-auto flex items-center justify-center shadow-sm">
                     <Armchair className="w-6 h-6" />
                   </div>
                   <div className="space-y-1 max-w-sm mx-auto">
-                    <h3 className="text-base font-semibold text-[#F8FAFC]">No customers in the queue</h3>
-                    <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                    <h3 className="text-base font-semibold text-[#36251D]">No customers in the queue</h3>
+                    <p className="text-xs text-[#756257] leading-relaxed">
                       Add a walk-in customer or check in an existing appointment to get started.
                     </p>
                   </div>
                   <div className="flex items-center justify-center gap-2.5 pt-1">
                     <button
                       onClick={() => openWalkInModal()}
-                      className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-xs rounded-xl shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-xs rounded-xl shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Walk-in Customer</span>
                     </button>
                     <button
                       onClick={() => onNavigateTab("calendar")}
-                      className="px-4 py-2 bg-[#181818] hover:bg-[#202020] text-[#F8FAFC] border border-[#27272A] font-medium text-xs rounded-xl transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] border border-[#D9C8B3] font-medium text-xs rounded-xl transition-colors cursor-pointer"
                     >
                       View Appointments
                     </button>
@@ -944,10 +944,10 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       key={apt.id}
                       className={`p-3.5 sm:p-4 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 ${
                         isInChair
-                          ? "bg-[#171717] border-[#FACC15]/30 hover:border-[#FACC15]/50"
+                          ? "bg-[#E8D8C4] border-[#36251D]/30 hover:border-[#36251D]/50"
                           : isWaiting
-                          ? "bg-[#171717] border-[#60A5FA]/30 hover:border-[#60A5FA]/50"
-                          : "bg-[#141414] border-[#27272A] opacity-80"
+                          ? "bg-[#E8D8C4] border-[#60A5FA]/30 hover:border-[#60A5FA]/50"
+                          : "bg-[#FBF8F2] border-[#D9C8B3] opacity-80"
                       }`}
                     >
                       {/* Left: Customer Info */}
@@ -962,7 +962,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                             <div
                               className={`w-10 h-10 rounded-xl overflow-hidden shrink-0 mt-0.5 border ${
                                 isInChair
-                                  ? "border-[#FACC15]/50 ring-2 ring-[#FACC15]/20"
+                                  ? "border-[#36251D]/50 ring-2 ring-[#36251D]/20"
                                   : isWaiting
                                   ? "border-[#60A5FA]/50 ring-2 ring-[#60A5FA]/20"
                                   : "border-[#10B981]/50"
@@ -979,13 +979,13 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-medium text-sm text-[#F8FAFC] truncate">
+                            <span className="font-medium text-sm text-[#36251D] truncate">
                               {apt.customerName}
                             </span>
                             <span
                               className={`text-[9px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider ${
                                 isInChair
-                                  ? "bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30"
+                                  ? "bg-[#36251D]/15 text-[#36251D] border border-[#36251D]/30"
                                   : isWaiting
                                   ? "bg-[#60A5FA]/15 text-[#60A5FA] border border-[#60A5FA]/30"
                                   : "bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30"
@@ -999,26 +999,26 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                                 ? 0
                                 : Math.max(5, (waitIdx + 1) * 12);
                               return (
-                                <span className="text-[10px] font-mono text-[#FACC15] bg-[#FACC15]/10 px-2 py-0.5 rounded border border-[#FACC15]/25 flex items-center gap-1">
-                                  <Clock className="w-3 h-3 text-[#FACC15]" />
+                                <span className="text-[10px] font-mono text-[#36251D] bg-[#36251D]/10 px-2 py-0.5 rounded border border-[#36251D]/25 flex items-center gap-1">
+                                  <Clock className="w-3 h-3 text-[#36251D]" />
                                   {estWait === 0 ? "Chair Ready · Seat Now" : `Est. Wait: ~${estWait}m`}
                                 </span>
                               );
                             })()}
-                            <span className="text-[10px] text-[#71717A] font-mono">
+                            <span className="text-[10px] text-[#9A8678] font-mono">
                               {apt.notes?.includes("Walk-in") ? "Walk-in" : "Appointment"}
                             </span>
                           </div>
 
-                          <div className="text-xs text-[#A1A1AA] flex flex-wrap items-center gap-1.5">
-                            <span className="text-[#F8FAFC]">{apt.serviceName}</span>
+                          <div className="text-xs text-[#756257] flex flex-wrap items-center gap-1.5">
+                            <span className="text-[#36251D]">{apt.serviceName}</span>
                             <span>•</span>
-                            <span>Stylist: <span className="text-[#F8FAFC] font-medium">{apt.staffName}</span></span>
+                            <span>Stylist: <span className="text-[#36251D] font-medium">{apt.staffName}</span></span>
                             <span>•</span>
-                            <span className="font-mono text-[#FACC15]">{formatCurrency(apt.price)}</span>
+                            <span className="font-mono text-[#36251D]">{formatCurrency(apt.price)}</span>
                           </div>
 
-                          <div className="text-[11px] text-[#71717A] flex items-center gap-2 font-mono">
+                          <div className="text-[11px] text-[#9A8678] flex items-center gap-2 font-mono">
                             <span>{maskPhone(apt.customerPhone)}</span>
                             <span>•</span>
                             <span>Arrival: {apt.time || "10:30 AM"}</span>
@@ -1045,7 +1045,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                                 updateAppointmentStatus(apt.id, "In-Service");
                                 showToast(`${apt.customerName} seated in chair with ${apt.staffName}!`);
                               }}
-                              className="px-3.5 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-xs rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                              className="px-3.5 py-1.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-xs rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
                             >
                               <PlayCircle className="w-3.5 h-3.5" />
                               <span>Seat Customer</span>
@@ -1071,18 +1071,18 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
                             <button
                               onClick={() => handleOpenServicesModal(apt)}
-                              className="px-3 py-1.5 bg-[#111111] hover:bg-[#1A1A1A] text-[#F8FAFC] border border-[#27272A] font-medium text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-1.5 bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#36251D] border border-[#D9C8B3] font-medium text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                               title="Add or update services performed"
                             >
-                              <Scissors className="w-3.5 h-3.5 text-[#A1A1AA]" />
+                              <Scissors className="w-3.5 h-3.5 text-[#756257]" />
                               <span>Services</span>
                             </button>
 
                             <button
                               onClick={() => handleOpenBillingModal(apt)}
-                              className="px-3.5 py-1.5 bg-[#10B981] hover:bg-[#0D9468] text-[#080808] font-semibold text-xs rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                              className="px-3.5 py-1.5 bg-[#10B981] hover:bg-[#0D9468] text-[#F2E7D5] font-semibold text-xs rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
                             >
-                              <QrCode className="w-3.5 h-3.5 text-[#080808]" />
+                              <QrCode className="w-3.5 h-3.5 text-[#F2E7D5]" />
                               <span>Generate Bill</span>
                             </button>
                           </>
@@ -1104,7 +1104,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                                 "_blank"
                               );
                             }}
-                            className="px-3 py-1.5 bg-[#111111] hover:bg-[#1A1A1A] text-[#10B981] font-mono text-xs rounded-lg border border-[#27272A] hover:border-[#10B981]/40 transition-colors flex items-center gap-1.5 cursor-pointer"
+                            className="px-3 py-1.5 bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#10B981] font-mono text-xs rounded-lg border border-[#D9C8B3] hover:border-[#10B981]/40 transition-colors flex items-center gap-1.5 cursor-pointer"
                           >
                             <MessageSquare className="w-3.5 h-3.5" />
                             <span>WhatsApp Receipt</span>
@@ -1121,15 +1121,15 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
         {/* Right ~30%: Actionable Chair Availability Panel */}
         <aside aria-label="Chair Availability Board" className="lg:col-span-4 space-y-4">
-          <div className="bg-[#151515] border border-[#27272A] p-5 rounded-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div>
-                <h3 className="text-base font-semibold text-[#F8FAFC]">Chair Availability</h3>
-                <p className="text-[11px] text-[#A1A1AA] font-mono mt-0.5">
+                <h3 className="text-base font-semibold text-[#36251D]">Chair Availability</h3>
+                <p className="text-[11px] text-[#756257] font-mono mt-0.5">
                   {availableChairsCount} Available · {occupiedChairsCount} Occupied · {totalChairs} Total
                 </p>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#111111] text-[#10B981] border border-[#27272A]">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FBF8F2] text-[#10B981] border border-[#D9C8B3]">
                 Live Floor
               </span>
             </div>
@@ -1158,10 +1158,10 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     tabIndex={0}
                     className={`p-3 rounded-xl border transition-all text-left cursor-pointer ${
                       isOcc
-                        ? "bg-[#171717] border-[#FACC15]/40 hover:border-[#FACC15]"
+                        ? "bg-[#E8D8C4] border-[#36251D]/40 hover:border-[#36251D]"
                         : isAvail
-                        ? "bg-[#171717] border-[#10B981]/30 hover:border-[#10B981]"
-                        : "bg-[#111111] border-[#27272A] opacity-60"
+                        ? "bg-[#E8D8C4] border-[#10B981]/30 hover:border-[#10B981]"
+                        : "bg-[#FBF8F2] border-[#D9C8B3] opacity-60"
                     }`}
                     title={
                       isAvail && waitingVisits.length > 0
@@ -1173,16 +1173,16 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       <div className="flex items-center gap-1.5">
                         <Armchair
                           className={`w-3.5 h-3.5 ${
-                            isOcc ? "text-[#FACC15]" : isAvail ? "text-[#10B981]" : "text-[#71717A]"
+                            isOcc ? "text-[#36251D]" : isAvail ? "text-[#10B981]" : "text-[#9A8678]"
                           }`}
                         />
-                        <span className="font-semibold text-xs text-[#F8FAFC]">
+                        <span className="font-semibold text-xs text-[#36251D]">
                           Chair #{chair.chairNumber}
                         </span>
                       </div>
                       <span
                         className={`w-2 h-2 rounded-full ${
-                          isOcc ? "bg-[#FACC15] animate-pulse" : isAvail ? "bg-[#10B981]" : "bg-[#71717A]"
+                          isOcc ? "bg-[#36251D] animate-pulse" : isAvail ? "bg-[#10B981]" : "bg-[#71717A]"
                         }`}
                         aria-hidden="true"
                       />
@@ -1191,22 +1191,22 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     <div className="text-[11px] leading-tight">
                       {isOcc ? (
                         <>
-                          <div className="text-[#FACC15] font-medium truncate">
+                          <div className="text-[#36251D] font-medium truncate">
                             {chair.appointment?.customerName || "In Service"}
                           </div>
-                          <div className="text-[#71717A] text-[10px] truncate mt-0.5">
+                          <div className="text-[#9A8678] text-[10px] truncate mt-0.5">
                             Stylist: {chair.stylist || "Assigned"}
                           </div>
                         </>
                       ) : isAvail ? (
                         <>
                           <div className="text-[#10B981] font-medium">Available</div>
-                          <div className="text-[#71717A] text-[10px] truncate mt-0.5">
+                          <div className="text-[#9A8678] text-[10px] truncate mt-0.5">
                             {waitingVisits.length > 0 ? "Click to seat waiting" : "Ready for client"}
                           </div>
                         </>
                       ) : (
-                        <div className="text-[#71717A]">Unavailable</div>
+                        <div className="text-[#9A8678]">Unavailable</div>
                       )}
                     </div>
                   </div>
@@ -1215,12 +1215,12 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             </div>
 
             {/* Feature 2: Fair Stylist Turn Queue & Floor Equity */}
-            <div className="pt-2 border-t border-[#27272A] space-y-2">
+            <div className="pt-2 border-t border-[#D9C8B3] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] flex items-center gap-1">
-                  <ArrowUpDown className="w-3 h-3 text-[#FACC15]" /> Fair Turn Rotation
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678] flex items-center gap-1">
+                  <ArrowUpDown className="w-3 h-3 text-[#36251D]" /> Fair Turn Rotation
                 </span>
-                <span className="text-[9px] font-mono text-[#FACC15] bg-[#FACC15]/10 px-1.5 py-0.5 rounded border border-[#FACC15]/20">
+                <span className="text-[9px] font-mono text-[#36251D] bg-[#36251D]/10 px-1.5 py-0.5 rounded border border-[#36251D]/20">
                   Floor Equity
                 </span>
               </div>
@@ -1237,23 +1237,23 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       className={`p-2 rounded-lg border flex items-center justify-between text-xs transition-colors ${
                         isNextUp
                           ? "bg-amber-500/10 border-amber-500/40 ring-1 ring-amber-500/30"
-                          : "bg-[#111111] border-[#27272A]"
+                          : "bg-[#FBF8F2] border-[#D9C8B3]"
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-6 h-6 rounded-md bg-[#181818] border border-[#27272A] flex items-center justify-center text-[10px] font-bold text-[#F8FAFC]">
+                        <div className="w-6 h-6 rounded-md bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-center text-[10px] font-bold text-[#36251D]">
                           {s.name.charAt(0)}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-medium text-[#F8FAFC] truncate text-[11px]">{s.name}</span>
+                            <span className="font-medium text-[#36251D] truncate text-[11px]">{s.name}</span>
                             {isNextUp && (
                               <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-400 text-slate-950">
                                 Next Up
                               </span>
                             )}
                           </div>
-                          <div className="text-[9px] text-[#71717A] truncate font-mono">
+                          <div className="text-[9px] text-[#9A8678] truncate font-mono">
                             {turns} turns today • {s.specialty?.[0] || s.role}
                           </div>
                         </div>
@@ -1261,7 +1261,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
                       <div>
                         {isBusy ? (
-                          <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30">
+                          <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-[#36251D]/15 text-[#36251D] border border-[#36251D]/30">
                             In Service
                           </span>
                         ) : isClockedIn ? (
@@ -1269,7 +1269,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                             Available
                           </span>
                         ) : (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono text-[#71717A]">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono text-[#9A8678]">
                             Off Shift
                           </span>
                         )}
@@ -1288,21 +1288,21 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       {/* ============================================================ */}
       {showWalkInModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151515] border border-[#27272A] text-[#F8FAFC] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div>
-                <h3 className="text-lg font-semibold text-[#F8FAFC]">
+                <h3 className="text-lg font-semibold text-[#36251D]">
                   Front Desk Customer Check-In
                 </h3>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[#756257]">
                   Select an existing customer or create a new one, pick services, and appoint to a chair.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowWalkInModal(false)}
-                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#1A1A1A] text-[#71717A] hover:text-[#F8FAFC] border border-[#27272A] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#9A8678] hover:text-[#36251D] border border-[#D9C8B3] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1310,17 +1310,17 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
             {/* Step 1: Ask Existing Customer vs New Customer */}
             <div className="space-y-2">
-              <label className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA] block">
+              <label className="text-[11px] font-mono uppercase tracking-wider text-[#756257] block">
                 1. Existing Customer or New Customer?
               </label>
-              <div className="grid grid-cols-2 gap-2 p-1 bg-[#111111] border border-[#27272A] rounded-xl">
+              <div className="grid grid-cols-2 gap-2 p-1 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl">
                 <button
                   type="button"
                   onClick={() => setCustomerMode("existing")}
                   className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     customerMode === "existing"
-                      ? "bg-[#FACC15] text-[#080808] shadow-sm font-bold"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      ? "bg-[#36251D] text-[#F2E7D5] shadow-sm font-bold"
+                      : "text-[#756257] hover:text-[#36251D]"
                   }`}
                 >
                   <Search className="w-3.5 h-3.5" />
@@ -1334,8 +1334,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                   }}
                   className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     customerMode === "new"
-                      ? "bg-[#60A5FA] text-[#080808] shadow-sm font-bold"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      ? "bg-[#60A5FA] text-[#F2E7D5] shadow-sm font-bold"
+                      : "text-[#756257] hover:text-[#36251D]"
                   }`}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1348,20 +1348,20 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             {customerMode === "existing" && (
               <div className="space-y-3 animate-in fade-in">
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
                   <input
                     type="text"
                     placeholder="Search database by name or phone number..."
                     value={lookupInput}
                     onChange={(e) => setLookupInput(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-[#111111] border border-[#27272A] rounded-xl text-xs font-medium text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full pl-10 pr-4 py-2.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs font-medium text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                     autoFocus
                   />
                 </div>
 
                 {/* Selected Customer Banner OR Scrollable DB List */}
                 {detectedCustomer ? (
-                  <div className="p-3.5 rounded-xl bg-[#111111] border border-[#10B981]/50 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#10B981]/50 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 text-[#10B981] font-mono text-xs font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1370,7 +1370,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       <button
                         type="button"
                         onClick={() => setDetectedCustomer(null)}
-                        className="text-[11px] font-medium text-[#FACC15] hover:underline cursor-pointer"
+                        className="text-[11px] font-medium text-[#36251D] hover:underline cursor-pointer"
                       >
                         Change Customer
                       </button>
@@ -1378,16 +1378,16 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="text-sm font-semibold text-[#F8FAFC] flex items-center gap-2">
+                        <div className="text-sm font-semibold text-[#36251D] flex items-center gap-2">
                           <span>{detectedCustomer.name}</span>
                           {detectedCustomer.gender && (
-                            <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#181818] border border-[#27272A] text-[#A1A1AA]">
+                            <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#E8D8C4] border border-[#D9C8B3] text-[#756257]">
                               {detectedCustomer.gender}
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[#A1A1AA] font-mono mt-0.5">
-                          {detectedCustomer.phone} • Preferred: <span className="text-[#FACC15]">{detectedCustomer.preferredStaff || "Any Stylist"}</span>
+                        <div className="text-xs text-[#756257] font-mono mt-0.5">
+                          {detectedCustomer.phone} • Preferred: <span className="text-[#36251D]">{detectedCustomer.preferredStaff || "Any Stylist"}</span>
                         </div>
                       </div>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
@@ -1405,7 +1405,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     )}
                   </div>
                 ) : (
-                  <div className="bg-[#111111] border border-[#27272A] rounded-xl overflow-hidden">
+                  <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl overflow-hidden">
                     {filteredDbCustomers.length > 0 ? (
                       <div className="max-h-44 overflow-y-auto divide-y divide-[#27272A]/60">
                         {filteredDbCustomers.slice(0, 20).map((cust) => (
@@ -1413,22 +1413,22 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                             key={cust.id}
                             type="button"
                             onClick={() => handleSelectExistingCustomer(cust)}
-                            className="w-full px-3.5 py-2.5 flex items-center justify-between hover:bg-[#181818] text-left transition-colors cursor-pointer"
+                            className="w-full px-3.5 py-2.5 flex items-center justify-between hover:bg-[#E8D8C4] text-left transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="w-7 h-7 rounded-lg bg-[#1C1C1C] border border-[#27272A] flex items-center justify-center text-xs font-bold text-[#FACC15] shrink-0">
+                              <div className="w-7 h-7 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-center text-xs font-bold text-[#36251D] shrink-0">
                                 {cust.name.charAt(0).toUpperCase()}
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-semibold text-[#F8FAFC] truncate flex items-center gap-1.5">
+                                <div className="text-xs font-semibold text-[#36251D] truncate flex items-center gap-1.5">
                                   <span>{cust.name}</span>
                                   {cust.gender && (
-                                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-[#181818] text-[#A1A1AA] border border-[#27272A]">
+                                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3]">
                                       {cust.gender}
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[11px] text-[#71717A] font-mono truncate">
+                                <div className="text-[11px] text-[#9A8678] font-mono truncate">
                                   {cust.phone || "No phone"}
                                 </div>
                               </div>
@@ -1441,7 +1441,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       </div>
                     ) : (
                       <div className="p-4 text-center space-y-2">
-                        <p className="text-xs text-[#A1A1AA]">
+                        <p className="text-xs text-[#756257]">
                           {customers.length === 0
                             ? "No customers in database yet."
                             : `No existing customer found matching "${lookupInput}".`}
@@ -1463,41 +1463,41 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
             {/* MODE B: CREATE NEW CUSTOMER RIGHT HERE */}
             {customerMode === "new" && (
-              <div className="p-4 rounded-xl bg-[#111111] border border-[#60A5FA]/40 space-y-3 animate-in fade-in">
+              <div className="p-4 rounded-xl bg-[#FBF8F2] border border-[#60A5FA]/40 space-y-3 animate-in fade-in">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-[#60A5FA] font-mono text-xs font-semibold">
                     <User className="w-3.5 h-3.5" />
                     <span>Create New Customer</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#71717A]">Saved to CRM automatically</span>
+                  <span className="text-[10px] font-mono text-[#9A8678]">Saved to CRM automatically</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-medium text-[#A1A1AA]">Full Name *</label>
+                    <label className="text-[11px] font-medium text-[#756257]">Full Name *</label>
                     <input
                       type="text"
                       placeholder="e.g. Priya Sharma"
                       value={walkInName}
                       onChange={(e) => setWalkInName(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#60A5FA]"
+                      className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#60A5FA]"
                       autoFocus
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[11px] font-medium text-[#A1A1AA]">Phone Number *</label>
+                    <label className="text-[11px] font-medium text-[#756257]">Phone Number *</label>
                     <input
                       type="tel"
                       placeholder="+91 98765 43210"
                       value={walkInPhone}
                       onChange={(e) => setWalkInPhone(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#60A5FA] font-mono"
+                      className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#60A5FA] font-mono"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-[#A1A1AA] block">Gender *</label>
+                  <label className="text-[11px] font-medium text-[#756257] block">Gender *</label>
                   <div className="grid grid-cols-3 gap-2">
                     {(["female", "male", "other"] as const).map((g) => (
                       <button
@@ -1506,8 +1506,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                         onClick={() => setWalkInGender(g)}
                         className={`py-2 rounded-xl text-xs font-semibold capitalize border transition-all cursor-pointer ${
                           walkInGender === g
-                            ? "bg-[#60A5FA] text-[#080808] border-[#60A5FA] font-bold"
-                            : "bg-[#151515] text-[#A1A1AA] border-[#27272A] hover:text-[#F8FAFC]"
+                            ? "bg-[#60A5FA] text-[#F2E7D5] border-[#60A5FA] font-bold"
+                            : "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3] hover:text-[#36251D]"
                         }`}
                       >
                         {g}
@@ -1523,11 +1523,11 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               {/* Step 2: Multi-Select Services */}
               <div className="space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
+                  <label className="text-[11px] font-mono uppercase tracking-wider text-[#756257]">
                     2. Select Category & Services
                   </label>
                   {walkInServices.length > 0 && (
-                    <span className="text-[11px] font-mono text-[#FACC15] font-semibold">
+                    <span className="text-[11px] font-mono text-[#36251D] font-semibold">
                       {walkInServices.length} selected •{" "}
                       {formatCurrency(
                         services
@@ -1545,7 +1545,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     placeholder="Search services in catalog..."
                     value={walkInSearch}
                     onChange={(e) => setWalkInSearch(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-[#111111] border border-[#27272A] rounded-lg text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3 py-1.5 text-xs bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
 
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
@@ -1558,8 +1558,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                           onClick={() => setWalkInCatFilter(cat)}
                           className={`px-2.5 py-1 rounded-lg whitespace-nowrap text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
                             walkInCatFilter === cat
-                              ? "bg-[#FACC15] text-[#080808]"
-                              : "bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] border border-[#27272A]"
+                              ? "bg-[#36251D] text-[#F2E7D5]"
+                              : "bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3]"
                           }`}
                         >
                           <span>{cat}</span>
@@ -1584,17 +1584,17 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                           onClick={() => handleToggleWalkInService(s.name)}
                           className={`p-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 cursor-pointer ${
                             isSel
-                              ? "bg-[#FACC15]/15 border-[#FACC15] text-[#F8FAFC]"
-                              : "bg-[#111111] border-[#27272A] text-[#A1A1AA] hover:border-[#3F3F46]"
+                              ? "bg-[#36251D]/15 border-[#36251D] text-[#36251D]"
+                              : "bg-[#FBF8F2] border-[#D9C8B3] text-[#756257] hover:border-[#3F3F46]"
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-[9px] font-mono uppercase tracking-wider text-[#FACC15]/70">{s.category}</div>
-                            <div className="text-xs font-semibold text-[#F8FAFC] truncate">{s.name}</div>
-                            <div className="text-[10px] font-mono text-[#71717A]">{s.durationMinutes} min</div>
+                            <div className="text-[9px] font-mono uppercase tracking-wider text-[#36251D]/70">{s.category}</div>
+                            <div className="text-xs font-semibold text-[#36251D] truncate">{s.name}</div>
+                            <div className="text-[10px] font-mono text-[#9A8678]">{s.durationMinutes} min</div>
                           </div>
                           <div className="text-right shrink-0">
-                            <div className="text-xs font-mono font-bold text-[#FACC15]">{formatCurrency(s.price)}</div>
+                            <div className="text-xs font-mono font-bold text-[#36251D]">{formatCurrency(s.price)}</div>
                             {isSel && <div className="text-[9px] font-mono text-[#10B981]">Selected</div>}
                           </div>
                         </button>
@@ -1602,13 +1602,13 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     })}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 bg-[#111111] border border-[#27272A] rounded-xl">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl">
                     <input
                       type="text"
                       placeholder="Service Name (e.g. Haircut)"
                       value={customWalkInServiceName}
                       onChange={(e) => setCustomWalkInServiceName(e.target.value)}
-                      className="px-3 py-2 bg-[#151515] border border-[#27272A] rounded-lg text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                     <input
                       type="number"
@@ -1616,7 +1616,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       placeholder="Price (₹)"
                       value={customWalkInServicePrice || ""}
                       onChange={(e) => setCustomWalkInServicePrice(Number(e.target.value) || 0)}
-                      className="px-3 py-2 bg-[#151515] border border-[#27272A] rounded-lg text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg text-xs font-mono text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
                 )}
@@ -1624,16 +1624,16 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
               {/* Step 3: Stylist & Appoint to Chair */}
               <div className="space-y-2.5">
-                <label className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA] block">
+                <label className="text-[11px] font-mono uppercase tracking-wider text-[#756257] block">
                   3. Assign Stylist & Appoint to Chair
                 </label>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-medium text-[#A1A1AA]">Stylist</label>
+                  <label className="text-[11px] font-medium text-[#756257]">Stylist</label>
                   <select
                     value={walkInStaff}
                     onChange={(e) => setWalkInStaff(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#111111] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   >
                     {staff.length > 0 ? (
                       staff.map((s) => {
@@ -1641,20 +1641,20 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                         const isNext = s.name === nextUpStylist;
                         const turns = stylistTurns[s.name] || 0;
                         return (
-                          <option key={s.id} value={s.name} className="bg-[#151515]">
+                          <option key={s.id} value={s.name} className="bg-[#E8D8C4]">
                             {isNext ? "Next Up: " : ""}{s.name} ({isFree ? "Free" : "Busy"} • {turns} turns)
                           </option>
                         );
                       })
                     ) : (
-                      <option value="House Stylist" className="bg-[#151515]">House Stylist</option>
+                      <option value="House Stylist" className="bg-[#E8D8C4]">House Stylist</option>
                     )}
                   </select>
                 </div>
 
                 {/* Visual Chair Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-medium text-[#A1A1AA]">Select Chair</label>
+                  <label className="text-[11px] font-medium text-[#756257]">Select Chair</label>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                     {chairAssignments.map((c) => {
                       const isSelected = walkInChair === c.chairNumber;
@@ -1666,10 +1666,10 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                           onClick={() => setWalkInChair(c.chairNumber)}
                           className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-[#FACC15] text-[#080808] border-[#FACC15] font-bold"
+                              ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] font-bold"
                               : isOcc
-                              ? "bg-[#111111] text-[#71717A] border-amber-500/30 opacity-70"
-                              : "bg-[#111111] text-[#F8FAFC] border-[#27272A] hover:border-[#10B981]"
+                              ? "bg-[#FBF8F2] text-[#9A8678] border-amber-500/30 opacity-70"
+                              : "bg-[#FBF8F2] text-[#36251D] border-[#D9C8B3] hover:border-[#10B981]"
                           }`}
                         >
                           <div className="text-xs font-bold flex items-center justify-center gap-1">
@@ -1678,7 +1678,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                           </div>
                           <div
                             className={`text-[9px] font-mono mt-0.5 ${
-                              isSelected ? "text-[#080808]" : isOcc ? "text-amber-400" : "text-[#10B981]"
+                              isSelected ? "text-[#F2E7D5]" : isOcc ? "text-amber-400" : "text-[#10B981]"
                             }`}
                           >
                             {isOcc ? "Busy" : "Available"}
@@ -1691,17 +1691,17 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#27272A]">
+              <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#D9C8B3]">
                 <button
                   type="button"
                   onClick={() => setShowWalkInModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#111111] transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-medium text-[#756257] hover:text-[#36251D] hover:bg-[#FBF8F2] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] transition-colors cursor-pointer flex items-center gap-1.5 shadow-md"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] transition-colors cursor-pointer flex items-center gap-1.5 shadow-md"
                 >
                   <Armchair className="w-4 h-4" />
                   <span>
@@ -1719,19 +1719,19 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       {/* ============================================================ */}
       {serviceModalApt && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151515] border border-[#27272A] text-[#F8FAFC] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div>
-                <h3 className="text-base font-semibold text-[#F8FAFC]">
+                <h3 className="text-base font-semibold text-[#36251D]">
                   Services Taken • {serviceModalApt.customerName}
                 </h3>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[#756257]">
                   Select all services provided during this appointment session.
                 </p>
               </div>
               <button
                 onClick={() => setServiceModalApt(null)}
-                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#1A1A1A] text-[#71717A] hover:text-[#F8FAFC] border border-[#27272A] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#9A8678] hover:text-[#36251D] border border-[#D9C8B3] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1739,8 +1739,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#A1A1AA]">Select Category & Services:</label>
-                <span className="text-[11px] font-mono text-[#FACC15]">{selectedServiceList.length} selected</span>
+                <label className="text-xs font-medium text-[#756257]">Select Category & Services:</label>
+                <span className="text-[11px] font-mono text-[#36251D]">{selectedServiceList.length} selected</span>
               </div>
 
               {/* Category Filter & Search */}
@@ -1750,7 +1750,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                   placeholder="Search service name..."
                   value={serviceModalSearch}
                   onChange={(e) => setServiceModalSearch(e.target.value)}
-                  className="w-full px-3 py-1.5 text-xs bg-[#111111] border border-[#27272A] rounded-lg text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
 
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
@@ -1763,8 +1763,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                         onClick={() => setServiceModalCatFilter(cat)}
                         className={`px-2.5 py-1 rounded-lg whitespace-nowrap text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
                           serviceModalCatFilter === cat
-                            ? "bg-[#FACC15] text-[#080808]"
-                            : "bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] border border-[#27272A]"
+                            ? "bg-[#36251D] text-[#F2E7D5]"
+                            : "bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3]"
                         }`}
                       >
                         <span>{cat}</span>
@@ -1788,15 +1788,15 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                       onClick={() => handleToggleService(srv.name)}
                       className={`p-2.5 rounded-xl text-xs text-left border transition-all flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? "bg-[#181818] text-[#FACC15] border-[#FACC15] font-semibold"
-                          : "bg-[#111111] text-[#A1A1AA] border-[#27272A] hover:border-[#3F3F46]"
+                          ? "bg-[#E8D8C4] text-[#36251D] border-[#36251D] font-semibold"
+                          : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3] hover:border-[#3F3F46]"
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="text-[9px] font-mono uppercase text-[#FACC15]/70">{srv.category}</div>
-                        <div className="truncate font-semibold text-[#F8FAFC]">{srv.name}</div>
+                        <div className="text-[9px] font-mono uppercase text-[#36251D]/70">{srv.category}</div>
+                        <div className="truncate font-semibold text-[#36251D]">{srv.name}</div>
                       </div>
-                      <span className="font-mono text-[11px] shrink-0 ml-1 text-[#FACC15]">
+                      <span className="font-mono text-[11px] shrink-0 ml-1 text-[#36251D]">
                         {formatCurrency(srv.price)}
                       </span>
                     </button>
@@ -1805,9 +1805,9 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#111111] border border-[#27272A] flex items-center justify-between font-mono">
-              <span className="text-xs text-[#A1A1AA]">Updated Session Total:</span>
-              <span className="text-base text-[#FACC15] font-semibold">
+            <div className="p-3 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] flex items-center justify-between font-mono">
+              <span className="text-xs text-[#756257]">Updated Session Total:</span>
+              <span className="text-base text-[#36251D] font-semibold">
                 {formatCurrency(
                   selectedServiceList.reduce((acc, sName) => {
                     const match = services.find((s) => s.name === sName);
@@ -1817,16 +1817,16 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </span>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#27272A]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#D9C8B3]">
               <button
                 onClick={() => setServiceModalApt(null)}
-                className="px-3.5 py-2 text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#111111] rounded-xl cursor-pointer"
+                className="px-3.5 py-2 text-xs font-medium text-[#756257] hover:text-[#36251D] hover:bg-[#FBF8F2] rounded-xl cursor-pointer"
               >
                 Close
               </button>
               <button
                 onClick={handleSaveServicesAndProceedToBill}
-                className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-semibold text-xs rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-xs rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer"
               >
                 <Receipt className="w-3.5 h-3.5" />
                 <span>Proceed to Billing</span>
@@ -1841,28 +1841,28 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       {/* ============================================================ */}
       {billingApt && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151515] border border-[#27272A] text-[#F8FAFC] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div>
-                <h3 className="text-base font-semibold text-[#F8FAFC]">
+                <h3 className="text-base font-semibold text-[#36251D]">
                   Checkout • {billingApt.customerName}
                 </h3>
-                <p className="text-xs text-[#A1A1AA]">{billingApt.serviceName}</p>
+                <p className="text-xs text-[#756257]">{billingApt.serviceName}</p>
               </div>
               <button
                 onClick={() => setBillingApt(null)}
-                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#1A1A1A] text-[#71717A] hover:text-[#F8FAFC] border border-[#27272A] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#9A8678] hover:text-[#36251D] border border-[#D9C8B3] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#111111] border border-[#27272A] flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] flex items-center justify-between">
               <div>
-                <span className="text-[10px] text-[#71717A] block uppercase font-mono tracking-wider">
+                <span className="text-[10px] text-[#9A8678] block uppercase font-mono tracking-wider">
                   Payable Amount
                 </span>
-                <span className="text-2xl font-semibold text-[#FACC15]">
+                <span className="text-2xl font-semibold text-[#36251D]">
                   {formatCurrency(finalBillAmount)}
                 </span>
               </div>
@@ -1870,23 +1870,23 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             </div>
 
             {/* Shop QR Display with Dynamic QR support */}
-            <div className="p-3.5 rounded-xl bg-[#111111] border border-[#27272A] flex flex-col sm:flex-row items-center gap-3.5">
+            <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] flex flex-col sm:flex-row items-center gap-3.5">
               <div className="w-24 h-24 bg-white p-1.5 rounded-xl flex flex-col items-center justify-center shrink-0 shadow-md">
                 {dynamicUpiQrUrl ? (
                   <img src={dynamicUpiQrUrl} alt="Counter UPI QR" className="w-20 h-20 object-contain block" />
                 ) : (
                   <>
                     <QrCode className="w-16 h-16 text-black" />
-                    <span className="text-[7px] font-mono uppercase text-slate-800 font-bold">UPI QR</span>
+                    <span className="text-[7px] font-mono uppercase text-[#36251D] font-bold">UPI QR</span>
                   </>
                 )}
               </div>
 
               <div className="space-y-1 text-center sm:text-left">
-                <div className="font-semibold text-xs text-[#F8FAFC]">
+                <div className="font-semibold text-xs text-[#36251D]">
                   {salon.name} Counter QR • {formatCurrency(payMethod === "Split" ? upiAmount : finalBillAmount)}
                 </div>
-                <div className="text-[11px] text-[#A1A1AA] font-mono">
+                <div className="text-[11px] text-[#756257] font-mono">
                   {salon.upiId ? `UPI ID: ${salon.upiId}` : "UPI ID not configured — set in Settings → Payments"}
                 </div>
                 <p className="text-[11px] text-[#10B981]">
@@ -1900,7 +1900,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             {/* Payment Method Selector (UPI / Cash / Split) */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <label className="font-medium text-[#A1A1AA]">Tender Type:</label>
+                <label className="font-medium text-[#756257]">Tender Type:</label>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {(["UPI", "Cash", "Split"] as const).map((method) => (
@@ -1922,8 +1922,8 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     }}
                     className={`py-2 px-2.5 rounded-xl text-xs font-mono uppercase transition-colors cursor-pointer border text-center ${
                       payMethod === method
-                        ? "bg-[#FACC15] text-[#080808] border-[#FACC15] font-bold"
-                        : "bg-[#111111] text-[#A1A1AA] border-[#27272A] hover:border-[#3F3F46]"
+                        ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] font-bold"
+                        : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3] hover:border-[#3F3F46]"
                     }`}
                   >
                     {method}
@@ -1934,9 +1934,9 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
             {/* Dynamic 2-Way Split Breakdown (Cash + UPI) */}
             {payMethod === "Split" && (
-              <div className="p-3.5 rounded-xl bg-[#111111] border border-[#FACC15]/30 space-y-3">
+              <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#36251D]/30 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#FACC15] font-bold">
+                  <span className="font-mono text-[#36251D] font-bold">
                     Multi-Tender Split Breakdown
                   </span>
                   <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
@@ -1952,23 +1952,23 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <label className="text-[10px] text-[#A1A1AA] font-mono block">Cash (₹)</label>
+                    <label className="text-[10px] text-[#756257] font-mono block">Cash (₹)</label>
                     <input
                       type="number"
                       min="0"
                       value={cashAmount || ""}
                       onChange={(e) => handleCashChange(Number(e.target.value) || 0)}
-                      className="w-full px-2.5 py-1.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-2.5 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] text-[#A1A1AA] font-mono block">UPI (₹)</label>
+                    <label className="text-[10px] text-[#756257] font-mono block">UPI (₹)</label>
                     <input
                       type="number"
                       min="0"
                       value={upiAmount || ""}
                       onChange={(e) => handleUpiChange(Number(e.target.value) || 0)}
-                      className="w-full px-2.5 py-1.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-2.5 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
                 </div>
@@ -1978,14 +1978,14 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                   <button
                     type="button"
                     onClick={() => setUpiAmount(Math.max(0, finalBillAmount - cashAmount))}
-                    className="px-2 py-0.5 rounded bg-[#181818] hover:bg-[#202020] text-[#FACC15] border border-[#27272A] cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] border border-[#D9C8B3] cursor-pointer"
                   >
                     Rest to UPI
                   </button>
                   <button
                     type="button"
                     onClick={() => setCashAmount(Math.max(0, finalBillAmount - upiAmount))}
-                    className="px-2 py-0.5 rounded bg-[#181818] hover:bg-[#202020] text-emerald-400 border border-[#27272A] cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-[#E8D8C4] hover:bg-[#D9C8B3] text-emerald-400 border border-[#D9C8B3] cursor-pointer"
                   >
                     Rest to Cash
                   </button>
@@ -1994,11 +1994,11 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             )}
 
             {/* Submit Button */}
-            <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#27272A]">
+            <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#D9C8B3]">
               <button
                 type="button"
                 onClick={() => setBillingApt(null)}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#111111] cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-medium text-[#756257] hover:text-[#36251D] hover:bg-[#FBF8F2] cursor-pointer"
               >
                 Back
               </button>
@@ -2006,7 +2006,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                 type="button"
                 onClick={handleCompleteBillAndSendWhatsApp}
                 disabled={payMethod === "Split" && cashAmount + upiAmount !== finalBillAmount}
-                className="px-4 py-2 bg-[#10B981] hover:bg-[#0D9468] disabled:opacity-40 disabled:cursor-not-allowed text-[#080808] font-semibold text-xs rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-[#10B981] hover:bg-[#0D9468] disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-semibold text-xs rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Complete & Send WhatsApp Bill</span>
@@ -2021,41 +2021,41 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       {/* ============================================================ */}
       {whatsappSentModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151515] border border-[#27272A] text-[#F8FAFC] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 flex items-center justify-center font-bold">
                   <Check className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-[#F8FAFC]">Visit Completed</h3>
-                  <p className="text-xs text-[#A1A1AA]">
+                  <h3 className="text-base font-semibold text-[#36251D]">Visit Completed</h3>
+                  <p className="text-xs text-[#756257]">
                     Receipt generated • Chair released for next client
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setWhatsappSentModal(null)}
-                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#1A1A1A] text-[#71717A] hover:text-[#F8FAFC] border border-[#27272A] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#9A8678] hover:text-[#36251D] border border-[#D9C8B3] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#111111] border border-[#10B981]/30 space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#10B981]/30 space-y-2">
               <div className="flex items-center gap-2 text-[#10B981] font-mono text-xs">
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp Notification:</span>
               </div>
-              <div className="p-3 bg-[#151515] rounded-xl text-xs text-[#F8FAFC] font-sans leading-relaxed whitespace-pre-line border border-[#27272A]">
+              <div className="p-3 bg-[#E8D8C4] rounded-xl text-xs text-[#36251D] font-sans leading-relaxed whitespace-pre-line border border-[#D9C8B3]">
                 {whatsappSentModal.messageText}
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#27272A]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#D9C8B3]">
               <button
                 onClick={() => setWhatsappSentModal(null)}
-                className="px-4 py-2 text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#111111] rounded-xl cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-[#756257] hover:text-[#36251D] hover:bg-[#FBF8F2] rounded-xl cursor-pointer"
               >
                 Done
               </button>
@@ -2082,45 +2082,45 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       {/* CHAIR DETAIL MODAL */}
       {selectedChairDetail && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151515] border border-[#27272A] text-[#F8FAFC] rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-3.5 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-2 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-3.5 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
               <div className="flex items-center gap-2">
-                <Armchair className="w-4 h-4 text-[#FACC15]" />
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                <Armchair className="w-4 h-4 text-[#36251D]" />
+                <h3 className="text-sm font-semibold text-[#36251D]">
                   Chair #{selectedChairDetail.chairNumber} Details
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedChairDetail(null)}
-                className="w-7 h-7 rounded-lg bg-[#111111] text-[#71717A] hover:text-[#F8FAFC] flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-[#FBF8F2] text-[#9A8678] hover:text-[#36251D] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-[#27272A]">
-                <span className="text-[#A1A1AA]">Status:</span>
+              <div className="flex justify-between py-1 border-b border-[#D9C8B3]">
+                <span className="text-[#756257]">Status:</span>
                 <span
                   className={`font-semibold ${
                     selectedChairDetail.status === "Occupied"
-                      ? "text-[#FACC15]"
+                      ? "text-[#36251D]"
                       : selectedChairDetail.status === "Available"
                       ? "text-[#10B981]"
-                      : "text-[#71717A]"
+                      : "text-[#9A8678]"
                   }`}
                 >
                   {selectedChairDetail.status}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#27272A]">
-                <span className="text-[#A1A1AA]">Assigned Stylist:</span>
-                <span className="text-[#F8FAFC] font-medium">{selectedChairDetail.stylist || "None"}</span>
+              <div className="flex justify-between py-1 border-b border-[#D9C8B3]">
+                <span className="text-[#756257]">Assigned Stylist:</span>
+                <span className="text-[#36251D] font-medium">{selectedChairDetail.stylist || "None"}</span>
               </div>
               {selectedChairDetail.appointment && (
-                <div className="flex justify-between py-1 border-b border-[#27272A]">
-                  <span className="text-[#A1A1AA]">Current Client:</span>
-                  <span className="text-[#FACC15] font-medium">
+                <div className="flex justify-between py-1 border-b border-[#D9C8B3]">
+                  <span className="text-[#756257]">Current Client:</span>
+                  <span className="text-[#36251D] font-medium">
                     {selectedChairDetail.appointment.customerName}
                   </span>
                 </div>
@@ -2130,7 +2130,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setSelectedChairDetail(null)}
-                className="px-3.5 py-1.5 bg-[#181818] hover:bg-[#202020] text-xs font-medium rounded-lg text-[#F8FAFC] border border-[#27272A] cursor-pointer"
+                className="px-3.5 py-1.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-xs font-medium rounded-lg text-[#36251D] border border-[#D9C8B3] cursor-pointer"
               >
                 Close
               </button>
@@ -2144,43 +2144,43 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
       {/* ============================================================ */}
       {inChairAddonApt && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151515] border border-[#27272A] text-[#F8FAFC] rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center">
                   <Scissors className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-[#F8FAFC]">Add In-Chair Service</h3>
-                  <p className="text-[11px] text-[#A1A1AA]">{inChairAddonApt.customerName} • In Service</p>
+                  <h3 className="text-base font-semibold text-[#36251D]">Add In-Chair Service</h3>
+                  <p className="text-[11px] text-[#756257]">{inChairAddonApt.customerName} • In Service</p>
                 </div>
               </div>
               <button
                 onClick={() => setInChairAddonApt(null)}
-                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#1A1A1A] text-[#71717A] hover:text-[#F8FAFC] border border-[#27272A] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-[#FBF8F2] hover:bg-[#1A1A1A] text-[#9A8678] hover:text-[#36251D] border border-[#D9C8B3] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3 bg-[#111111] rounded-xl border border-[#27272A] space-y-1 text-xs">
-              <span className="text-[#71717A] uppercase font-mono text-[10px]">Current Session:</span>
-              <div className="flex justify-between items-center text-[#F8FAFC] font-medium">
+            <div className="p-3 bg-[#FBF8F2] rounded-xl border border-[#D9C8B3] space-y-1 text-xs">
+              <span className="text-[#9A8678] uppercase font-mono text-[10px]">Current Session:</span>
+              <div className="flex justify-between items-center text-[#36251D] font-medium">
                 <span>{inChairAddonApt.serviceName}</span>
-                <span className="font-mono text-[#FACC15]">{formatCurrency(inChairAddonApt.price)}</span>
+                <span className="font-mono text-[#36251D]">{formatCurrency(inChairAddonApt.price)}</span>
               </div>
             </div>
 
             <div className="space-y-3 text-xs">
               <div className="space-y-1">
-                <label className="font-medium text-[#A1A1AA]">Select Add-on Service to Append</label>
+                <label className="font-medium text-[#756257]">Select Add-on Service to Append</label>
                 <select
                   value={addonServiceName}
                   onChange={(e) => setAddonServiceName(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#111111] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                 >
                   {services.map((s) => (
-                    <option key={s.id} value={s.name} className="bg-[#151515]">
+                    <option key={s.id} value={s.name} className="bg-[#E8D8C4]">
                       {s.name} (+{formatCurrency(s.price)} • {s.durationMinutes || 30}m)
                     </option>
                   ))}
@@ -2188,14 +2188,14 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </div>
 
               <div className="space-y-1">
-                <label className="font-medium text-[#A1A1AA]">Stylist Attribution</label>
+                <label className="font-medium text-[#756257]">Stylist Attribution</label>
                 <select
                   value={addonStaffName}
                   onChange={(e) => setAddonStaffName(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#111111] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                 >
                   {staff.map((st) => (
-                    <option key={st.id} value={st.name} className="bg-[#151515]">
+                    <option key={st.id} value={st.name} className="bg-[#E8D8C4]">
                       {st.name}
                     </option>
                   ))}

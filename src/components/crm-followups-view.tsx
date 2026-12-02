@@ -431,31 +431,31 @@ export function CrmFollowupsView() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-[#101010] border border-[#27272A] p-5 sm:p-6 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-5 sm:p-6 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center text-[#25D366] shadow-lg shrink-0">
             <MessageSquare className="w-6 h-6" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl font-serif font-bold text-[#F8FAFC] tracking-tight">
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
                 WhatsApp Messaging &amp; Templates
               </h1>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               Pick any customer • Auto-fill previous bill, booking, or offers with {salon.name} • Open directly on WhatsApp
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex flex-wrap bg-[#181818] p-1 rounded-xl border border-[#27272A] text-xs">
+          <div className="flex flex-wrap bg-[#E8D8C4] p-1 rounded-xl border border-[#D9C8B3] text-xs">
             <button
               onClick={() => setActiveTab("direct")}
               className={`px-3.5 py-1.5 font-bold rounded-lg transition-all cursor-pointer ${
                 activeTab === "direct"
-                  ? "bg-[#25D366] text-[#080808] shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#25D366] text-[#F2E7D5] shadow-sm"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               Direct WhatsApp Templates
@@ -464,8 +464,8 @@ export function CrmFollowupsView() {
               onClick={() => setActiveTab("campaigns")}
               className={`px-3.5 py-1.5 font-bold rounded-lg transition-all cursor-pointer ${
                 activeTab === "campaigns"
-                  ? "bg-[#FACC15] text-[#080808] shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               Retention Triggers ({pendingCount})
@@ -474,8 +474,8 @@ export function CrmFollowupsView() {
               onClick={() => setActiveTab("clients")}
               className={`px-3.5 py-1.5 font-bold rounded-lg transition-all cursor-pointer ${
                 activeTab === "clients"
-                  ? "bg-[#FACC15] text-[#080808] shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               Client Directory ({customers.length})
@@ -483,7 +483,7 @@ export function CrmFollowupsView() {
           </div>
           <button
             onClick={() => setShowNewModal(true)}
-            className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" /> New Trigger
           </button>
@@ -495,28 +495,28 @@ export function CrmFollowupsView() {
           {/* Left Column: Customer Picker + Template Picker */}
           <div className="lg:col-span-5 space-y-5">
             {/* Step 1: Select Customer */}
-            <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5 space-y-3.5 shadow-xl">
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5 space-y-3.5 shadow-xl">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-mono font-bold text-[#FACC15] uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-mono font-bold text-[#36251D] uppercase tracking-wider flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" />
                   <span>1. Select Customer</span>
                 </h3>
-                <span className="text-[11px] font-mono text-[#71717A]">{customers.length} in database</span>
+                <span className="text-[11px] font-mono text-[#9A8678]">{customers.length} in database</span>
               </div>
 
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
                 <input
                   type="text"
                   placeholder="Search by customer name or mobile..."
                   value={composerSearch}
                   onChange={(e) => setComposerSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
 
               {composerFilteredCustomers.length === 0 ? (
-                <div className="p-6 text-center bg-[#151515] border border-dashed border-[#27272A] rounded-xl text-xs text-[#71717A]">
+                <div className="p-6 text-center bg-[#E8D8C4] border border-dashed border-[#D9C8B3] rounded-xl text-xs text-[#9A8678]">
                   No customers found. Add a customer in Front Desk or Customers first.
                 </div>
               ) : (
@@ -530,26 +530,26 @@ export function CrmFollowupsView() {
                         onClick={() => setSelectedDirectCustomerId(cust.id)}
                         className={`w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                           isSelected
-                            ? "bg-[#181818] border-[#25D366] ring-1 ring-[#25D366]/30"
-                            : "bg-[#151515] border-[#27272A] hover:border-[#3F3F46]"
+                            ? "bg-[#E8D8C4] border-[#25D366] ring-1 ring-[#25D366]/30"
+                            : "bg-[#E8D8C4] border-[#D9C8B3] hover:border-[#3F3F46]"
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#F8FAFC] truncate flex items-center gap-1.5">
+                          <div className="text-xs font-bold text-[#36251D] truncate flex items-center gap-1.5">
                             <span>{cust.name}</span>
                             {cust.visitsCount > 0 && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#101010] border border-[#27272A] text-[#FACC15]">
+                              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#FBF8F2] border border-[#D9C8B3] text-[#36251D]">
                                 {cust.visitsCount}x
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] font-mono text-[#A1A1AA] mt-0.5">{cust.phone || "No phone"}</div>
+                          <div className="text-[11px] font-mono text-[#756257] mt-0.5">{cust.phone || "No phone"}</div>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="text-xs font-mono font-bold text-[#FACC15]">
+                          <div className="text-xs font-mono font-bold text-[#36251D]">
                             {formatCurrency(cust.totalSpent || 0)}
                           </div>
-                          <div className="text-[10px] text-[#71717A] truncate max-w-[110px]">
+                          <div className="text-[10px] text-[#9A8678] truncate max-w-[110px]">
                             {cust.lastService || "Client"}
                           </div>
                         </div>
@@ -561,8 +561,8 @@ export function CrmFollowupsView() {
             </div>
 
             {/* Step 2: Select Template */}
-            <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5 space-y-3 shadow-xl">
-              <h3 className="text-xs font-mono font-bold text-[#FACC15] uppercase tracking-wider flex items-center gap-1.5">
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5 space-y-3 shadow-xl">
+              <h3 className="text-xs font-mono font-bold text-[#36251D] uppercase tracking-wider flex items-center gap-1.5">
                 <Tag className="w-3.5 h-3.5" />
                 <span>2. Choose Message Template</span>
               </h3>
@@ -603,15 +603,15 @@ export function CrmFollowupsView() {
                       onClick={() => setTemplateKind(tpl.id)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         active
-                          ? "bg-[#FACC15]/10 border-[#FACC15] text-[#F8FAFC]"
-                          : "bg-[#151515] border-[#27272A] text-[#A1A1AA] hover:border-[#3F3F46]"
+                          ? "bg-[#36251D]/10 border-[#36251D] text-[#36251D]"
+                          : "bg-[#E8D8C4] border-[#D9C8B3] text-[#756257] hover:border-[#3F3F46]"
                       }`}
                     >
                       <div className="flex items-center gap-2 font-bold text-xs">
-                        <Icon className={`w-4 h-4 ${active ? "text-[#FACC15]" : "text-[#71717A]"}`} />
+                        <Icon className={`w-4 h-4 ${active ? "text-[#36251D]" : "text-[#9A8678]"}`} />
                         <span>{tpl.label}</span>
                       </div>
-                      <p className="text-[10px] text-[#71717A] mt-1">{tpl.desc}</p>
+                      <p className="text-[10px] text-[#9A8678] mt-1">{tpl.desc}</p>
                     </button>
                   );
                 })}
@@ -619,17 +619,17 @@ export function CrmFollowupsView() {
 
               {/* Contextual Record Pickers */}
               {templateKind === "bill" && customerInvoices.length > 0 && (
-                <div className="pt-2 border-t border-[#27272A]">
-                  <label className="text-[11px] font-mono text-[#A1A1AA] block mb-1">
+                <div className="pt-2 border-t border-[#D9C8B3]">
+                  <label className="text-[11px] font-mono text-[#756257] block mb-1">
                     Auto-filled from Previous Bill ({customerInvoices.length} found):
                   </label>
                   <select
                     value={activeInvoice?.id || ""}
                     onChange={(e) => setSelectedInvoiceId(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   >
                     {customerInvoices.map((inv) => (
-                      <option key={inv.id} value={inv.id} className="bg-[#151515]">
+                      <option key={inv.id} value={inv.id} className="bg-[#E8D8C4]">
                         {inv.invoiceNumber} • {formatCurrency(inv.total || inv.grandTotal || 0)} ({inv.date || inv.createdAt?.slice(0, 10)})
                       </option>
                     ))}
@@ -638,17 +638,17 @@ export function CrmFollowupsView() {
               )}
 
               {templateKind === "appointment" && customerAppointments.length > 0 && (
-                <div className="pt-2 border-t border-[#27272A]">
-                  <label className="text-[11px] font-mono text-[#A1A1AA] block mb-1">
+                <div className="pt-2 border-t border-[#D9C8B3]">
+                  <label className="text-[11px] font-mono text-[#756257] block mb-1">
                     Auto-filled from Booking ({customerAppointments.length} found):
                   </label>
                   <select
                     value={activeAppointment?.id || ""}
                     onChange={(e) => setSelectedAppointmentId(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] font-mono"
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
                   >
                     {customerAppointments.map((apt) => (
-                      <option key={apt.id} value={apt.id} className="bg-[#151515]">
+                      <option key={apt.id} value={apt.id} className="bg-[#E8D8C4]">
                         {apt.serviceName} • {apt.time} ({apt.staffName})
                       </option>
                     ))}
@@ -657,8 +657,8 @@ export function CrmFollowupsView() {
               )}
 
               {templateKind === "offer" && (
-                <div className="pt-2 border-t border-[#27272A] space-y-2">
-                  <label className="text-[11px] font-mono text-[#A1A1AA] block">
+                <div className="pt-2 border-t border-[#D9C8B3] space-y-2">
+                  <label className="text-[11px] font-mono text-[#756257] block">
                     Customize Offer Headline:
                   </label>
                   <input
@@ -666,7 +666,7 @@ export function CrmFollowupsView() {
                     value={offerText}
                     onChange={(e) => setOfferText(e.target.value)}
                     placeholder="e.g. 20% OFF on Keratin & Hair Spa"
-                    className="w-full px-3 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   />
                   <div className="flex flex-wrap gap-1.5">
                     {[
@@ -678,7 +678,7 @@ export function CrmFollowupsView() {
                         key={preset}
                         type="button"
                         onClick={() => setOfferText(preset)}
-                        className="px-2 py-1 rounded-lg bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[10px] text-[#A1A1AA] hover:text-[#FACC15] cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[10px] text-[#756257] hover:text-[#36251D] cursor-pointer"
                       >
                         {preset}
                       </button>
@@ -690,20 +690,20 @@ export function CrmFollowupsView() {
           </div>
 
           {/* Right Column: Auto-filled Preview + Direct wa.me Dispatch */}
-          <div className="lg:col-span-7 bg-[#101010] border border-[#27272A] rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#27272A]">
+          <div className="lg:col-span-7 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#D9C8B3]">
               <div>
-                <h3 className="text-sm font-serif font-bold text-[#F8FAFC] flex items-center gap-2">
+                <h3 className="text-sm font-serif font-bold text-[#36251D] flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-[#25D366]" />
                   <span>3. Review &amp; Send Directly on WhatsApp</span>
                 </h3>
-                <p className="text-[11px] text-[#71717A] mt-0.5">
+                <p className="text-[11px] text-[#9A8678] mt-0.5">
                   Automatically opens that customer&apos;s WhatsApp chat with everything filled in
                 </p>
               </div>
               {directCustomer && (
-                <div className="px-3 py-1.5 rounded-xl bg-[#151515] border border-[#27272A] text-xs font-mono flex items-center gap-2 w-fit">
-                  <span className="text-[#A1A1AA]">To:</span>
+                <div className="px-3 py-1.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] text-xs font-mono flex items-center gap-2 w-fit">
+                  <span className="text-[#756257]">To:</span>
                   <span className="text-[#25D366] font-bold">
                     {directCustomer.name} ({directCustomer.phone || "No number"})
                   </span>
@@ -712,26 +712,26 @@ export function CrmFollowupsView() {
             </div>
 
             {!directCustomer ? (
-              <div className="py-12 text-center text-xs text-[#71717A]">
+              <div className="py-12 text-center text-xs text-[#9A8678]">
                 Select a customer from the left to generate their personalized WhatsApp message.
               </div>
             ) : (
               <>
                 {/* WhatsApp Bubble Preview */}
                 <div
-                  className="rounded-2xl border border-[#27272A] p-4 sm:p-5 space-y-3"
+                  className="rounded-2xl border border-[#D9C8B3] p-4 sm:p-5 space-y-3"
                   style={{
                     backgroundColor: "#0b141a",
                     backgroundImage: "radial-gradient(#1e293b 1px, transparent 1px)",
                     backgroundSize: "16px 16px",
                   }}
                 >
-                  <div className="flex items-center justify-between text-[11px] text-[#8696a0] font-mono border-b border-white/10 pb-2">
-                    <span className="font-bold text-white">{salon.name}</span>
+                  <div className="flex items-center justify-between text-[11px] text-[#8696a0] font-mono border-b border-[#D9C8B3] pb-2">
+                    <span className="font-bold text-[#36251D]">{salon.name}</span>
                     <span>wa.me/{directWhatsAppDigits || "—"}</span>
                   </div>
 
-                  <div className="ml-auto bg-[#005c4b] text-white p-3.5 rounded-xl rounded-tr-none max-w-lg shadow-lg">
+                  <div className="ml-auto bg-[#005c4b] text-[#36251D] p-3.5 rounded-xl rounded-tr-none max-w-lg shadow-lg">
                     <p className="whitespace-pre-line text-xs leading-relaxed font-sans">{directMessage}</p>
                     <div className="flex items-center justify-end gap-1 text-[9px] text-[#d1d5db]/70 mt-1.5 font-mono">
                       <span>Ready to send</span>
@@ -742,14 +742,14 @@ export function CrmFollowupsView() {
 
                 {/* Editable Message Box */}
                 <div>
-                  <label className="text-[11px] font-mono font-bold text-[#A1A1AA] block mb-1.5 uppercase tracking-wider">
+                  <label className="text-[11px] font-mono font-bold text-[#756257] block mb-1.5 uppercase tracking-wider">
                     Edit Message Before Sending (Auto-Filled):
                   </label>
                   <textarea
                     rows={8}
                     value={directMessage}
                     onChange={(e) => setDirectMessage(e.target.value)}
-                    className="w-full p-3.5 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#25D366] leading-relaxed font-sans"
+                    className="w-full p-3.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#25D366] leading-relaxed font-sans"
                   />
                 </div>
 
@@ -758,9 +758,9 @@ export function CrmFollowupsView() {
                   <button
                     type="button"
                     onClick={() => handleCopyMessage(directMessage)}
-                    className="sm:w-44 py-3 px-4 bg-[#181818] hover:bg-[#27272A] text-[#F8FAFC] font-bold text-xs rounded-xl border border-[#27272A] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="sm:w-44 py-3 px-4 bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] font-bold text-xs rounded-xl border border-[#D9C8B3] flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
-                    <Copy className="w-4 h-4 text-[#FACC15]" />
+                    <Copy className="w-4 h-4 text-[#36251D]" />
                     <span>Copy Text</span>
                   </button>
 
@@ -768,7 +768,7 @@ export function CrmFollowupsView() {
                     type="button"
                     disabled={!directWhatsAppDigits || !directMessage.trim()}
                     onClick={() => handleOpenDirectWhatsApp(directCustomer.phone, directMessage)}
-                    className="flex-1 py-3 px-5 bg-[#25D366] hover:bg-[#20ba59] disabled:opacity-50 text-[#080808] font-bold text-xs rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="flex-1 py-3 px-5 bg-[#25D366] hover:bg-[#20ba59] disabled:opacity-50 text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>
@@ -785,11 +785,11 @@ export function CrmFollowupsView() {
           {/* Left Column: Scheduled Trigger Queue */}
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between px-1">
-              <h3 className="text-sm font-serif font-bold text-[#F8FAFC] tracking-tight">
+              <h3 className="text-sm font-serif font-bold text-[#36251D] tracking-tight">
                 Scheduled Retention Triggers ({followUps.length})
               </h3>
-              <span className="text-xs text-[#71717A] font-mono">
-                <b className="text-[#F8FAFC]">{pendingCount}</b> pending •{" "}
+              <span className="text-xs text-[#9A8678] font-mono">
+                <b className="text-[#36251D]">{pendingCount}</b> pending •{" "}
                 <b className="text-emerald-400">{sentCount}</b> sent
               </span>
             </div>
@@ -803,10 +803,10 @@ export function CrmFollowupsView() {
                   <div
                     key={campaign.id}
                     onClick={() => handleSelectCampaign(campaign)}
-                    className={`bg-[#151515] border p-5 rounded-xl transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`bg-[#E8D8C4] border p-5 rounded-xl transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "border-[#FACC15] ring-1 ring-[#FACC15]/30 shadow-lg bg-[#181818]"
-                        : "border-[#27272A] hover:border-[#27272A]/80 hover:bg-[#181818]/40"
+                        ? "border-[#36251D] ring-1 ring-[#36251D]/30 shadow-lg bg-[#E8D8C4]"
+                        : "border-[#D9C8B3] hover:border-[#D9C8B3]/80 hover:bg-[#E8D8C4]/40"
                     }`}
                   >
                     <div>
@@ -819,7 +819,7 @@ export function CrmFollowupsView() {
                                 : campaign.campaignType === "color_touchup"
                                 ? "bg-purple-500/10 text-purple-400 border border-purple-500/30"
                                 : campaign.campaignType === "win_back"
-                                ? "bg-amber-500/10 text-[#FACC15] border border-[#FACC15]/30"
+                                ? "bg-amber-500/10 text-[#36251D] border border-[#36251D]/30"
                                 : "bg-rose-500/10 text-rose-400 border border-rose-500/30"
                             }`}
                           >
@@ -830,13 +830,13 @@ export function CrmFollowupsView() {
                           </span>
 
                           <div>
-                            <span className="text-xs font-bold text-[#F8FAFC] tracking-tight">
+                            <span className="text-xs font-bold text-[#36251D] tracking-tight">
                               {campaign.campaignType === "24h_feedback" && "24h Post-Care & Review Request"}
                               {campaign.campaignType === "color_touchup" && "21-Day Refresh & Root Touch-up"}
                               {campaign.campaignType === "win_back" && "45-Day Inactive Win-Back Alert"}
                               {campaign.campaignType === "birthday_offer" && "Celebration Glamour Voucher"}
                             </span>
-                            <span className="text-[10px] text-[#71717A] block font-mono">
+                            <span className="text-[10px] text-[#9A8678] block font-mono">
                               Triggered by: {campaign.serviceTrigger}
                             </span>
                           </div>
@@ -846,7 +846,7 @@ export function CrmFollowupsView() {
                           className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${
                             isSent
                               ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1"
-                              : "bg-[#181818] text-[#71717A] border border-[#27272A]"
+                              : "bg-[#E8D8C4] text-[#9A8678] border border-[#D9C8B3]"
                           }`}
                         >
                           {isSent && <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />}
@@ -856,26 +856,26 @@ export function CrmFollowupsView() {
 
                       <div className="mt-3.5 flex items-center justify-between">
                         <div>
-                          <h4 className="text-sm font-bold text-[#F8FAFC]">{campaign.customerName}</h4>
-                          <p className="text-xs text-[#71717A] font-mono">{campaign.customerPhone}</p>
+                          <h4 className="text-sm font-bold text-[#36251D]">{campaign.customerName}</h4>
+                          <p className="text-xs text-[#9A8678] font-mono">{campaign.customerPhone}</p>
                         </div>
                         {campaign.discountOffer && (
-                          <span className="text-[10px] font-mono font-bold text-[#FACC15] bg-[#181818] border border-[#27272A] px-2.5 py-0.5 rounded-full">
+                          <span className="text-[10px] font-mono font-bold text-[#36251D] bg-[#E8D8C4] border border-[#D9C8B3] px-2.5 py-0.5 rounded-full">
                             🎁 {campaign.discountOffer}
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-3 bg-[#101010] p-3 rounded-lg border border-[#27272A] text-xs text-[#A1A1AA] line-clamp-2 italic leading-relaxed">
+                      <div className="mt-3 bg-[#FBF8F2] p-3 rounded-lg border border-[#D9C8B3] text-xs text-[#756257] line-clamp-2 italic leading-relaxed">
                         &ldquo;{campaign.suggestedMessage}&rdquo;
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#27272A] flex items-center justify-between text-xs">
-                      <span className="text-[#71717A] flex items-center gap-1 font-mono text-[11px]">
-                        <Calendar className="w-3.5 h-3.5 text-[#71717A]" /> {campaign.scheduledFor}
+                    <div className="mt-4 pt-3 border-t border-[#D9C8B3] flex items-center justify-between text-xs">
+                      <span className="text-[#9A8678] flex items-center gap-1 font-mono text-[11px]">
+                        <Calendar className="w-3.5 h-3.5 text-[#9A8678]" /> {campaign.scheduledFor}
                       </span>
-                      <span className="font-bold text-[#FACC15] flex items-center gap-1">
+                      <span className="font-bold text-[#36251D] flex items-center gap-1">
                         Preview &amp; Dispatch <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
@@ -887,9 +887,9 @@ export function CrmFollowupsView() {
 
           {/* Right Column: AMOLED Smartphone Mockup */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
+            <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-emerald-400" /> WhatsApp Preview
                 </h3>
                 <span className="text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
@@ -898,28 +898,28 @@ export function CrmFollowupsView() {
               </div>
 
               {/* iPhone AMOLED Frame */}
-              <div className="rounded-[2rem] overflow-hidden border-2 border-[#27272A] shadow-2xl bg-[#0b141a] relative max-w-sm mx-auto w-full">
-                <div className="bg-[#080808] h-4 w-24 mx-auto rounded-b-lg flex items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-[#151515] border border-[#27272A]"></div>
+              <div className="rounded-[2rem] overflow-hidden border-2 border-[#D9C8B3] shadow-2xl bg-[#0b141a] relative max-w-sm mx-auto w-full">
+                <div className="bg-[#F2E7D5] h-4 w-24 mx-auto rounded-b-lg flex items-center justify-center">
+                  <div className="w-2 h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3]"></div>
                 </div>
 
                 {/* WhatsApp Chat Top Bar */}
-                <div className="bg-[#1f2c34] text-white px-4 py-2.5 flex items-center justify-between border-b border-[#27272A]">
+                <div className="bg-[#1f2c34] text-[#36251D] px-4 py-2.5 flex items-center justify-between border-b border-[#D9C8B3]">
                   <div className="flex items-center gap-2.5">
                     <div className="relative">
                       <img
                         src={salon.logo || salon.logoUrl || "/images/ruvexi-logo.png"}
                         alt="Salon Avatar"
-                        className="w-8 h-8 rounded-full object-cover border border-[#27272A]"
+                        className="w-8 h-8 rounded-full object-cover border border-[#D9C8B3]"
                       />
                       <span className="w-2 h-2 rounded-full bg-emerald-400 absolute bottom-0 right-0 border border-[#1f2c34]"></span>
                     </div>
                     <div>
-                      <div className="text-xs font-bold flex items-center gap-1 text-white">
+                      <div className="text-xs font-bold flex items-center gap-1 text-[#36251D]">
                         {salon.name.slice(0, 22)}
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
                       </div>
-                      <p className="text-[10px] text-[#71717A] font-mono">Official Salon Account</p>
+                      <p className="text-[10px] text-[#9A8678] font-mono">Official Salon Account</p>
                     </div>
                   </div>
                   <span className="text-[10px] text-emerald-400 font-mono">Encrypted</span>
@@ -939,7 +939,7 @@ export function CrmFollowupsView() {
                   </div>
 
                   {/* Outgoing WhatsApp Bubble */}
-                  <div className="self-end bg-[#005c4b] text-white p-3.5 rounded-xl rounded-tr-none max-w-[92%] shadow-lg text-xs space-y-2">
+                  <div className="self-end bg-[#005c4b] text-[#36251D] p-3.5 rounded-xl rounded-tr-none max-w-[92%] shadow-lg text-xs space-y-2">
                     <p className="whitespace-pre-line leading-relaxed text-[11px] font-sans">
                       {customDraft}
                     </p>
@@ -954,25 +954,25 @@ export function CrmFollowupsView() {
 
               {/* Dynamic Tag Insertion Bar */}
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#71717A] block mb-1.5 uppercase tracking-wider">
+                <span className="text-[11px] font-mono font-bold text-[#9A8678] block mb-1.5 uppercase tracking-wider">
                   Personalization Tokens:
                 </span>
                 <div className="flex flex-wrap gap-1.5 text-xs">
                   <button
                     onClick={() => insertSmartTag("{name}")}
-                    className="px-2.5 py-1 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#FACC15] rounded-lg text-[10px] font-mono cursor-pointer"
+                    className="px-2.5 py-1 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] rounded-lg text-[10px] font-mono cursor-pointer"
                   >
                     + {"{name}"}
                   </button>
                   <button
                     onClick={() => insertSmartTag("{stylist}")}
-                    className="px-2.5 py-1 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#FACC15] rounded-lg text-[10px] font-mono cursor-pointer"
+                    className="px-2.5 py-1 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] rounded-lg text-[10px] font-mono cursor-pointer"
                   >
                     + {"{stylist}"}
                   </button>
                   <button
                     onClick={() => insertSmartTag(salon.name)}
-                    className="px-2.5 py-1 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#FACC15] rounded-lg text-[10px] font-mono cursor-pointer"
+                    className="px-2.5 py-1 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] rounded-lg text-[10px] font-mono cursor-pointer"
                   >
                     + {salon.name}
                   </button>
@@ -982,7 +982,7 @@ export function CrmFollowupsView() {
               {/* Editable Draft Area */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-mono font-bold text-[#A1A1AA]">
+                  <label className="text-xs font-mono font-bold text-[#756257]">
                     Customize Message Content:
                   </label>
                   <button
@@ -1001,9 +1001,9 @@ export function CrmFollowupsView() {
                         setCustomDraft(res.message);
                       }
                     }}
-                    className="text-[10px] font-mono text-[#FACC15] hover:text-[#EAB308] flex items-center gap-1 font-bold disabled:opacity-40 cursor-pointer"
+                    className="text-[10px] font-mono text-[#36251D] hover:text-[#EAB308] flex items-center gap-1 font-bold disabled:opacity-40 cursor-pointer"
                   >
-                    <Sparkles className="w-3 h-3 text-[#FACC15]" />
+                    <Sparkles className="w-3 h-3 text-[#36251D]" />
                     <span>{isGeneratingAiMsg ? "Gemini AI Composing..." : "Re-write with Gemini AI"}</span>
                   </button>
                 </div>
@@ -1011,7 +1011,7 @@ export function CrmFollowupsView() {
                   rows={4}
                   value={customDraft}
                   onChange={(e) => setCustomDraft(e.target.value)}
-                  className="w-full p-3 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] leading-relaxed font-sans"
+                  className="w-full p-3 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] leading-relaxed font-sans"
                 />
               </div>
 
@@ -1024,7 +1024,7 @@ export function CrmFollowupsView() {
                       handleOpenDirectWhatsApp(selectedFollowUp.customerPhone, customDraft);
                       sendFollowUp(selectedFollowUp.id);
                     }}
-                    className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#20ba59] text-[#080808] font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#20ba59] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>Open Directly in WhatsApp ({selectedFollowUp.customerPhone})</span>
@@ -1038,7 +1038,7 @@ export function CrmFollowupsView() {
                     isSendingViaMeta ||
                     !selectedFollowUp
                   }
-                  className="w-full py-3 px-4 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-50 text-[#080808] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full py-3 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-50 text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>
@@ -1074,27 +1074,27 @@ export function CrmFollowupsView() {
         </div>
       ) : (
         /* Client Directory Tab */
-        <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-6 space-y-4 shadow-xl">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-              <h3 className="font-serif font-bold text-[#F8FAFC] text-base">VIP &amp; Loyal Customer Directory</h3>
-              <p className="text-xs text-[#71717A]">Click WhatsApp on any customer to auto-fill their bill, booking, or offer</p>
+              <h3 className="font-serif font-bold text-[#36251D] text-base">VIP &amp; Loyal Customer Directory</h3>
+              <p className="text-xs text-[#9A8678]">Click WhatsApp on any customer to auto-fill their bill, booking, or offer</p>
             </div>
             <div className="relative w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
               <input
                 type="text"
                 placeholder="Search clients by name, tag or phone..."
                 value={clientSearch}
                 onChange={(e) => setClientSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151515] text-[#71717A] font-mono text-[11px] uppercase tracking-wider border-b border-[#27272A]">
+              <thead className="bg-[#E8D8C4] text-[#9A8678] font-mono text-[11px] uppercase tracking-wider border-b border-[#D9C8B3]">
                 <tr>
                   <th className="py-3.5 px-4">Client Name</th>
                   <th className="py-3.5 px-4">Contact</th>
@@ -1106,33 +1106,33 @@ export function CrmFollowupsView() {
               </thead>
               <tbody className="divide-y divide-[#27272A]">
                 {filteredCustomers.map((cust) => (
-                  <tr key={cust.id} className="hover:bg-[#181818] transition-colors">
+                  <tr key={cust.id} className="hover:bg-[#E8D8C4] transition-colors">
                     <td className="py-4 px-4">
-                      <div className="font-bold text-[#F8FAFC] flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-[#FACC15]" />
+                      <div className="font-bold text-[#36251D] flex items-center gap-1.5">
+                        <User className="w-3.5 h-3.5 text-[#36251D]" />
                         {cust.name}
                       </div>
-                      <span className="text-[11px] text-[#71717A]">{cust.gender}</span>
+                      <span className="text-[11px] text-[#9A8678]">{cust.gender}</span>
                     </td>
 
-                    <td className="py-4 px-4 text-[#A1A1AA]">
+                    <td className="py-4 px-4 text-[#756257]">
                       <div className="font-mono">{cust.phone}</div>
-                      <span className="text-[11px] text-[#71717A]">{cust.email}</span>
+                      <span className="text-[11px] text-[#9A8678]">{cust.email}</span>
                     </td>
 
                     <td className="py-4 px-4">
-                      <div className="font-bold text-[#FACC15] font-mono">{formatCurrency(cust.totalSpent)}</div>
-                      <span className="text-[11px] text-[#71717A] font-mono">{cust.visitsCount} visits</span>
+                      <div className="font-bold text-[#36251D] font-mono">{formatCurrency(cust.totalSpent)}</div>
+                      <span className="text-[11px] text-[#9A8678] font-mono">{cust.visitsCount} visits</span>
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#181818] text-[#FACC15] border border-[#27272A] flex items-center gap-1 w-fit">
-                        <Crown className="w-3 h-3 text-[#FACC15] fill-[#FACC15]" />
+                      <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] flex items-center gap-1 w-fit">
+                        <Crown className="w-3 h-3 text-[#36251D] fill-[#FACC15]" />
                         {cust.loyaltyPoints} Pts
                       </span>
                     </td>
 
-                    <td className="py-4 px-4 font-bold text-[#F8FAFC]">{cust.preferredStaff || "Any Stylist"}</td>
+                    <td className="py-4 px-4 font-bold text-[#36251D]">{cust.preferredStaff || "Any Stylist"}</td>
 
                     <td className="py-4 px-4">
                       <button
@@ -1158,24 +1158,24 @@ export function CrmFollowupsView() {
       {/* New Follow-up Campaign Modal */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
-              <h3 className="font-serif font-bold text-[#F8FAFC] text-base">Schedule Retention Trigger</h3>
-              <button onClick={() => setShowNewModal(false)} className="text-[#71717A] hover:text-[#F8FAFC] cursor-pointer">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+              <h3 className="font-serif font-bold text-[#36251D] text-base">Schedule Retention Trigger</h3>
+              <button onClick={() => setShowNewModal(false)} className="text-[#9A8678] hover:text-[#36251D] cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateNewCampaign} className="mt-4 space-y-3.5 text-xs">
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Select Client</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Select Client</label>
                 <select
                   value={selectedCustomerId}
                   onChange={(e) => setSelectedCustomerId(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] font-bold text-[#F8FAFC]"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-bold text-[#36251D]"
                 >
                   {customers.map((c) => (
-                    <option key={c.id} value={c.id} className="bg-[#151515] text-[#F8FAFC]">
+                    <option key={c.id} value={c.id} className="bg-[#E8D8C4] text-[#36251D]">
                       {c.name} ({c.phone}) - {c.lastService}
                     </option>
                   ))}
@@ -1183,37 +1183,37 @@ export function CrmFollowupsView() {
               </div>
 
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Trigger Objective</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Trigger Objective</label>
                 <select
                   value={campaignType}
                   onChange={(e: any) => setCampaignType(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl focus:outline-none focus:border-[#FACC15] font-bold text-[#F8FAFC]"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-bold text-[#36251D]"
                 >
-                  <option value="24h_feedback" className="bg-[#151515] text-[#F8FAFC]">24h Post-Care &amp; Review Request</option>
-                  <option value="color_touchup" className="bg-[#151515] text-[#F8FAFC]">Color &amp; Keratin Touch-up Reminder</option>
-                  <option value="win_back" className="bg-[#151515] text-[#F8FAFC]">45-Day Win-Back Re-activation</option>
-                  <option value="birthday_offer" className="bg-[#151515] text-[#F8FAFC]">Birthday Celebration Special</option>
+                  <option value="24h_feedback" className="bg-[#E8D8C4] text-[#36251D]">24h Post-Care &amp; Review Request</option>
+                  <option value="color_touchup" className="bg-[#E8D8C4] text-[#36251D]">Color &amp; Keratin Touch-up Reminder</option>
+                  <option value="win_back" className="bg-[#E8D8C4] text-[#36251D]">45-Day Win-Back Re-activation</option>
+                  <option value="birthday_offer" className="bg-[#E8D8C4] text-[#36251D]">Birthday Celebration Special</option>
                 </select>
               </div>
 
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Attached Privilege Offer</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Attached Privilege Offer</label>
                 <input
                   type="text"
                   value={discountOffer}
                   onChange={(e) => setDiscountOffer(e.target.value)}
                   placeholder="e.g. 15% VIP code or Free Treatment"
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] block mb-1">Message Body</label>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Message Body</label>
                 <textarea
                   rows={3}
                   value={messageTemplate}
                   onChange={(e) => setMessageTemplate(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#151515] border border-[#27272A] rounded-xl text-[#F8FAFC] focus:outline-none focus:border-[#FACC15] leading-relaxed font-sans"
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] leading-relaxed font-sans"
                 />
               </div>
 
@@ -1221,13 +1221,13 @@ export function CrmFollowupsView() {
                 <button
                   type="button"
                   onClick={() => setShowNewModal(false)}
-                  className="flex-1 py-2.5 bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] font-bold rounded-xl border border-[#27272A] cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] font-bold rounded-xl border border-[#D9C8B3] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold rounded-xl shadow-md shadow-[#FACC15]/10 cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold rounded-xl shadow-md shadow-[#FACC15]/10 cursor-pointer"
                 >
                   Schedule Trigger
                 </button>

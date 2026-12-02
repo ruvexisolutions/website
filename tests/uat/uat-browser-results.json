@@ -1,0 +1,4 @@
+{
+  "status": "BLOCKED \u2014 UAT ENVIRONMENT NOT CONFIGURED",
+  "reason": "RUVEXI_ENV=uat and NEXT_PUBLIC_APP_ENV=uat must both be set."
+}

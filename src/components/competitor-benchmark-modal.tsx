@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import {
@@ -82,13 +82,13 @@ export function CompetitorBenchmarkModal({ onClose }: CompetitorBenchmarkModalPr
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-md p-2.5 sm:p-4 animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#36251D]/75 backdrop-blur-md p-2.5 sm:p-4 animate-in fade-in">
       <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-4xl max-h-[92vh] overflow-y-auto flex flex-col">
         {/* Header */}
         <div className="p-4 sm:p-6 bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="absolute top-5 right-5 p-2 rounded-full bg-[#E8D8C4] hover:bg-white/20 text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -100,7 +100,7 @@ export function CompetitorBenchmarkModal({ onClose }: CompetitorBenchmarkModalPr
           <h2 className="text-2xl font-black tracking-tight">
             Ruvexi Solutions vs Market Platforms
           </h2>
-          <p className="text-xs text-slate-300 mt-1 max-w-xl">
+          <p className="text-xs text-[#756257] mt-1 max-w-xl">
             Built with the ergonomics of <b>Salonist</b> and <b>Fresha</b>, with zero marketplace fees, native WhatsApp automation, and lightning-fast GST & UPI billing.
           </p>
         </div>
@@ -163,7 +163,7 @@ export function CompetitorBenchmarkModal({ onClose }: CompetitorBenchmarkModalPr
           </div>
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl shadow-md transition-all self-end sm:self-auto cursor-pointer"
+            className="px-6 py-2.5 bg-slate-900 hover:bg-[#241710] text-white font-extrabold text-xs rounded-xl shadow-md transition-all self-end sm:self-auto cursor-pointer"
           >
             Got it, Return to Workspace
           </button>

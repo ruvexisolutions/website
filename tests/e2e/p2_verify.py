@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 BASE_URL = os.environ.get("RUVEXI_BASE_URL", "http://127.0.0.1:3000")
 ROOT_DIR = Path(__file__).resolve().parents[2]
-SCREENSHOT_DIR = ROOT_DIR / "screenshots" / "p2"
+SCREENSHOT_DIR = ROOT_DIR / "screenshots" / "cream-espresso-redesign"
 RESULTS_PATH = ROOT_DIR / "tests" / "e2e" / "p2-results.json"
 
 ALL_PUBLIC_ROUTES = [
@@ -65,6 +65,7 @@ VIEWPORTS = [
     (390, 844),
     (430, 932),
     (768, 1024),
+    (1024, 768),
     (1280, 800),
     (1440, 900),
     (1920, 1080),

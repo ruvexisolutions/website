@@ -110,11 +110,11 @@ function FeedbackFormContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] flex flex-col justify-between font-sans text-slate-800 p-4 sm:p-6 selection:bg-slate-900 selection:text-white">
+    <div className="min-h-screen bg-[#faf9f6] flex flex-col justify-between font-sans text-[#36251D] p-4 sm:p-6 selection:bg-slate-900 selection:text-white">
       <div className="max-w-md w-full mx-auto my-auto py-6 space-y-6">
         {/* Salon Brand Header */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-slate-950 text-white font-black text-xl flex items-center justify-center mx-auto shadow-md">
+          <div className="w-14 h-14 rounded-2xl bg-[#36251D] text-white font-black text-xl flex items-center justify-center mx-auto shadow-md">
             {(activeSalon?.name || "R").charAt(0).toUpperCase()}
           </div>
           <div>
@@ -186,7 +186,7 @@ function FeedbackFormContent() {
                       className={`w-8 h-8 ${
                         star <= serviceRating
                           ? "fill-amber-400 text-amber-500"
-                          : "text-slate-200 hover:text-slate-300"
+                          : "text-slate-200 hover:text-[#756257]"
                       }`}
                     />
                   </button>
@@ -224,7 +224,7 @@ function FeedbackFormContent() {
                       onClick={() => setFriendlinessRating(item.rating)}
                       className={`p-2.5 rounded-xl border flex flex-col items-center gap-1 transition-all ${
                         isSelected
-                          ? "bg-slate-950 text-white border-slate-950 shadow-xs"
+                          ? "bg-[#36251D] text-white border-[#36251D] shadow-xs"
                           : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300"
                       }`}
                     >
@@ -279,7 +279,7 @@ function FeedbackFormContent() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full py-3.5 bg-slate-950 hover:bg-slate-800 text-white font-extrabold text-xs rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 tactile-btn"
+              className="w-full py-3.5 bg-[#36251D] hover:bg-[#241710] text-white font-extrabold text-xs rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 tactile-btn"
             >
               <span>Submit 10-Second Feedback</span>
               <ArrowRight className="w-4 h-4" />
@@ -339,7 +339,7 @@ function FeedbackFormContent() {
       </div>
 
       {/* Footer */}
-      <footer className="text-center text-[11px] text-slate-400 py-2">
+      <footer className="text-center text-[11px] text-[#9A8678] py-2">
         Powered by Ruvexi Solutions Salon OS • Private & Verified Feedback
       </footer>
     </div>

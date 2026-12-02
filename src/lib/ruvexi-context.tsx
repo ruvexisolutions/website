@@ -2134,7 +2134,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-white ml-2 text-xs font-bold"
+              className="text-[#9A8678] hover:text-[#36251D] ml-2 text-xs font-bold"
             >
               ✕
             </button>

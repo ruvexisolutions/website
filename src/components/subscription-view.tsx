@@ -180,24 +180,24 @@ export function SubscriptionView() {
   return (
     <div className="space-y-8 animate-in fade-in duration-200">
       {/* Top Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#171717] via-[#121212] to-[#0A0A0A] border border-[#27272A] rounded-3xl p-6 sm:p-8 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FACC15]/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#171717] via-[#121212] to-[#0A0A0A] border border-[#D9C8B3] rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#36251D]/10 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-[#A1A1AA]">
-                Workspace: <span className="text-white font-medium">{salon.name}</span>
+              <span className="text-xs font-mono text-[#756257]">
+                Workspace: <span className="text-[#36251D] font-medium">{salon.name}</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#36251D] tracking-tight">
               {isPaidActive
                 ? `Ruvexi ${((salon.subscriptionPlan as string) || "PRO").toUpperCase()} Membership`
                 : `${trialDaysLeft} Days Remaining in Free Receptionist Trial`}
             </h1>
 
-            <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#756257] max-w-xl leading-relaxed">
               {isPaidActive
                 ? "Your salon has full operational authority including unlimited branch management, custom WhatsApp Cloud API integration, GST tax invoicing, and staff commission ledgers."
                 : "During the 7-day trial, your Front Desk Receptionist has unlimited access to daily customer intake, appointment booking, chair allocations, and POS checkout."}
@@ -205,17 +205,17 @@ export function SubscriptionView() {
           </div>
 
           <div className="flex items-center gap-4 bg-[#1F1F23]/80 border border-[#2E2E35] rounded-2xl p-4 shrink-0 shadow-lg">
-            <div className="w-12 h-12 rounded-xl bg-[#FACC15]/15 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15]">
+            <div className="w-12 h-12 rounded-xl bg-[#36251D]/15 border border-[#36251D]/30 flex items-center justify-center text-[#36251D]">
               <Clock className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase text-[#71717A] tracking-wider">
+              <div className="text-[11px] font-mono uppercase text-[#9A8678] tracking-wider">
                 Access State
               </div>
-              <div className="text-base font-bold text-white">
+              <div className="text-base font-bold text-[#36251D]">
                 {isPaidActive ? "PRO UNLIMITED" : `${trialDaysLeft} Days Active`}
               </div>
-              <div className="text-[11px] text-[#A1A1AA]">
+              <div className="text-[11px] text-[#756257]">
                 {isPaidActive
                   ? "Plan: Paid Active"
                   : salon.trialEndsAt
@@ -230,15 +230,15 @@ export function SubscriptionView() {
       {/* Trial Feature Matrix (Permitted vs Restricted) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Permitted Features */}
-        <div className="bg-[#121212] border border-[#27272A] rounded-2xl p-6 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#222226]">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                 <Check className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">Receptionist Trial Access</h3>
-                <p className="text-[11px] text-[#71717A]">Active & ready for salon floor testing</p>
+                <h3 className="text-sm font-bold text-[#36251D]">Receptionist Trial Access</h3>
+                <p className="text-[11px] text-[#9A8678]">Active & ready for salon floor testing</p>
               </div>
             </div>
             <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
@@ -275,15 +275,15 @@ export function SubscriptionView() {
         </div>
 
         {/* Restricted Features (Manager Only / Paid Plan Required) */}
-        <div className="bg-[#121212] border border-[#27272A] rounded-2xl p-6 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#222226]">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
                 <Lock className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">Manager Restricted Settings</h3>
-                <p className="text-[11px] text-[#71717A]">
+                <h3 className="text-sm font-bold text-[#36251D]">Manager Restricted Settings</h3>
+                <p className="text-[11px] text-[#9A8678]">
                   {isPaidActive ? "Unlocked in active plan" : "Locked during 7-day trial"}
                 </p>
               </div>
@@ -297,7 +297,7 @@ export function SubscriptionView() {
             </span>
           </div>
 
-          <ul className="space-y-3 text-xs text-[#A1A1AA]">
+          <ul className="space-y-3 text-xs text-[#756257]">
             <li className="flex items-center gap-2.5">
               {isPaidActive ? (
                 <Check className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -345,10 +345,10 @@ export function SubscriptionView() {
       {/* Subscription Plans */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-serif font-bold text-white tracking-tight">
+          <h2 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
             Choose Your Salon Operating Tier
           </h2>
-          <p className="text-xs text-[#71717A]">
+          <p className="text-xs text-[#9A8678]">
             Select a plan to unlock multi-branch expansion, verified WhatsApp receipts, and tax ledgers.
           </p>
         </div>
@@ -359,44 +359,44 @@ export function SubscriptionView() {
             onClick={() => setSelectedPlan("pro")}
             className={`cursor-pointer rounded-2xl p-6 border transition-all duration-200 relative ${
               selectedPlan === "pro"
-                ? "bg-[#18181B] border-[#FACC15] shadow-2xl ring-1 ring-[#FACC15]"
-                : "bg-[#121212] border-[#27272A] hover:border-[#3F3F46]"
+                ? "bg-[#E8D8C4] border-[#36251D] shadow-2xl ring-1 ring-[#36251D]"
+                : "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#3F3F46]"
             }`}
           >
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#FACC15] font-bold">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#36251D] font-bold">
                 Professional Atelier
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#36251D]/15 text-[#36251D] border border-[#36251D]/30">
                 Most Popular
               </span>
             </div>
 
             <div className="mb-4">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-serif font-bold text-white">₹3,499</span>
-                <span className="text-xs text-[#71717A]">/ month</span>
+                <span className="text-3xl font-serif font-bold text-[#36251D]">₹3,499</span>
+                <span className="text-xs text-[#9A8678]">/ month</span>
               </div>
-              <p className="text-xs text-[#A1A1AA] mt-1">
+              <p className="text-xs text-[#756257] mt-1">
                 Perfect for standalone luxury salons, aesthetic clinics, and high-volume studios.
               </p>
             </div>
 
             <div className="space-y-2.5 text-xs text-[#D4D4D8] mb-6">
               <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#FACC15]" />
+                <Check className="w-4 h-4 text-[#36251D]" />
                 <span>Up to 3 branch studios</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#FACC15]" />
+                <Check className="w-4 h-4 text-[#36251D]" />
                 <span>Unlimited receptionist & manager logins</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#FACC15]" />
+                <Check className="w-4 h-4 text-[#36251D]" />
                 <span>Official Meta WhatsApp Cloud API bill dispatch</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#FACC15]" />
+                <Check className="w-4 h-4 text-[#36251D]" />
                 <span>GST auto-invoicing & quarterly compliance reports</span>
               </div>
             </div>
@@ -407,7 +407,7 @@ export function SubscriptionView() {
                 handleRazorpaySubscription("pro");
               }}
               disabled={isUpgrading}
-              className="w-full py-3 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
             >
               {isUpgrading && selectedPlan === "pro" ? (
                 <span>Processing Razorpay Checkout...</span>
@@ -426,8 +426,8 @@ export function SubscriptionView() {
             onClick={() => setSelectedPlan("enterprise")}
             className={`cursor-pointer rounded-2xl p-6 border transition-all duration-200 relative ${
               selectedPlan === "enterprise"
-                ? "bg-[#18181B] border-[#FACC15] shadow-2xl ring-1 ring-[#FACC15]"
-                : "bg-[#121212] border-[#27272A] hover:border-[#3F3F46]"
+                ? "bg-[#E8D8C4] border-[#36251D] shadow-2xl ring-1 ring-[#36251D]"
+                : "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#3F3F46]"
             }`}
           >
             <div className="flex items-center justify-between mb-4">
@@ -441,10 +441,10 @@ export function SubscriptionView() {
 
             <div className="mb-4">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-serif font-bold text-white">₹8,999</span>
-                <span className="text-xs text-[#71717A]">/ month</span>
+                <span className="text-3xl font-serif font-bold text-[#36251D]">₹8,999</span>
+                <span className="text-xs text-[#9A8678]">/ month</span>
               </div>
-              <p className="text-xs text-[#A1A1AA] mt-1">
+              <p className="text-xs text-[#756257] mt-1">
                 For salon chains, franchise networks, and multi-city beauty atelier groups.
               </p>
             </div>
@@ -474,7 +474,7 @@ export function SubscriptionView() {
                 handleRazorpaySubscription("enterprise");
               }}
               disabled={isUpgrading}
-              className="w-full py-3 rounded-xl bg-[#27272A] hover:bg-[#3F3F46] text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#E4CFB7] hover:bg-[#3F3F46] text-[#36251D] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isUpgrading && selectedPlan === "enterprise" ? (
                 <span>Processing Razorpay Checkout...</span>
@@ -493,58 +493,58 @@ export function SubscriptionView() {
       {/* Manual Plan Activation Modal (when Razorpay automated billing isn't active) */}
       {manualModalPlan && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
-          <div className="w-full max-w-md bg-[#101010] border border-[#27272A] rounded-2xl p-6 space-y-5 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-[#27272A] pb-4">
+          <div className="w-full max-w-md bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-[#D9C8B3] pb-4">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#FACC15]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#36251D]">
                   Direct Salon Plan Activation
                 </span>
-                <h3 className="text-lg font-serif font-bold text-white mt-0.5">
+                <h3 className="text-lg font-serif font-bold text-[#36251D] mt-0.5">
                   Activate {manualModalPlan === "enterprise" ? "Enterprise (₹8,999/mo)" : "Pro (₹3,499/mo)"}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setManualModalPlan(null)}
-                className="p-1.5 rounded-lg bg-[#18181B] text-[#A1A1AA] hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {conciergeUpiId && (
-              <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] flex items-center gap-4">
+              <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center gap-4">
                 {manualQrUrl ? (
                   <img src={manualQrUrl} alt="Platform UPI QR" className="w-20 h-20 rounded-lg bg-white p-1 shrink-0" />
                 ) : (
-                  <div className="w-20 h-20 rounded-lg bg-[#18181B] flex items-center justify-center shrink-0">
-                    <QrCode className="w-8 h-8 text-[#FACC15]" />
+                  <div className="w-20 h-20 rounded-lg bg-[#E8D8C4] flex items-center justify-center shrink-0">
+                    <QrCode className="w-8 h-8 text-[#36251D]" />
                   </div>
                 )}
                 <div className="space-y-1 min-w-0">
-                  <div className="text-[11px] font-mono uppercase text-[#A1A1AA]">Pay via UPI</div>
-                  <div className="text-xs font-mono font-bold text-white truncate">{conciergeUpiId}</div>
-                  <div className="text-[11px] text-[#71717A]">
-                    Amount: <span className="text-[#FACC15] font-mono font-bold">{manualModalPlan === "enterprise" ? "₹8,999" : "₹3,499"}</span>
+                  <div className="text-[11px] font-mono uppercase text-[#756257]">Pay via UPI</div>
+                  <div className="text-xs font-mono font-bold text-[#36251D] truncate">{conciergeUpiId}</div>
+                  <div className="text-[11px] text-[#9A8678]">
+                    Amount: <span className="text-[#36251D] font-mono font-bold">{manualModalPlan === "enterprise" ? "₹8,999" : "₹3,499"}</span>
                   </div>
                 </div>
               </div>
             )}
 
-            <div className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] space-y-2 text-xs">
+            <div className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#71717A]">Salon Name:</span>
-                <span className="font-semibold text-white">{salon.name}</span>
+                <span className="text-[#9A8678]">Salon Name:</span>
+                <span className="font-semibold text-[#36251D]">{salon.name}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[#71717A]">Salon ID:</span>
+                <span className="text-[#9A8678]">Salon ID:</span>
                 <button
                   type="button"
                   onClick={() => {
                     navigator.clipboard?.writeText(salon.id);
                     showToast("Salon ID copied!", "success");
                   }}
-                  className="font-mono text-[#FACC15] inline-flex items-center gap-1 hover:underline cursor-pointer"
+                  className="font-mono text-[#36251D] inline-flex items-center gap-1 hover:underline cursor-pointer"
                 >
                   <span>{salon.id}</span>
                   <Copy className="w-3 h-3" />
@@ -553,7 +553,7 @@ export function SubscriptionView() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] font-mono uppercase text-[#A1A1AA] block">
+              <label className="text-[11px] font-mono uppercase text-[#756257] block">
                 UPI UTR / Payment Reference (Optional)
               </label>
               <input
@@ -561,7 +561,7 @@ export function SubscriptionView() {
                 value={manualUtr}
                 onChange={(e) => setManualUtr(e.target.value)}
                 placeholder="e.g. 429108551234"
-                className="w-full px-3.5 py-2.5 bg-[#0B0B0B] border border-[#27272A] rounded-xl text-xs font-mono text-white focus:outline-none focus:border-[#FACC15]"
+                className="w-full px-3.5 py-2.5 bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] focus:outline-none focus:border-[#36251D]"
               />
             </div>
 
@@ -569,12 +569,12 @@ export function SubscriptionView() {
               <button
                 type="button"
                 onClick={handleSendManualRequest}
-                className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-[#080808] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Send Activation Request on WhatsApp</span>
               </button>
-              <p className="text-[11px] text-center text-[#71717A]">
+              <p className="text-[11px] text-center text-[#9A8678]">
                 Once verified, your plan is activated immediately across all terminals.
               </p>
             </div>

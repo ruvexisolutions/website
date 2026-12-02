@@ -123,39 +123,39 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
   const firstName = formattedName.split(" ")[0];
 
   return (
-    <div className="space-y-6 text-[#F8FAFC]">
+    <div className="space-y-6 text-[#36251D]">
       {/* ============================================================ */}
       {/* PAGE HEADER: Current Salon / Branch, Trial & Quick Actions */}
       {/* ============================================================ */}
-      <div className="relative overflow-hidden bg-[#101010] border border-[#27272A] p-6 sm:p-8 rounded-2xl shadow-xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#FACC15]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden bg-[#FBF8F2] border border-[#D9C8B3] p-6 sm:p-8 rounded-2xl shadow-xl">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#36251D]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 space-y-5">
           {/* Top Status & Active Studio Switcher / Trial Row */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151515] border border-[#27272A] text-xs">
-                <span className="text-[#FACC15] font-semibold">{greeting}, {firstName} 👋</span>
-                <span className="text-white/20">•</span>
-                <span className="text-[#A1A1AA] font-mono text-[11px]">{todayDateString}</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-xs">
+                <span className="text-[#36251D] font-semibold">{greeting}, {firstName} 👋</span>
+                <span className="text-[#36251D]/20">•</span>
+                <span className="text-[#756257] font-mono text-[11px]">{todayDateString}</span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Active Studio & Switch Location */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151515] border border-[#27272A]">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8D8C4] border border-[#D9C8B3]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
                   Active Studio:
                 </span>
-                <span className="text-[11px] font-medium text-[#F8FAFC] flex items-center gap-1">
-                  <Building2 className="w-3 h-3 text-[#FACC15]" />
+                <span className="text-[11px] font-medium text-[#36251D] flex items-center gap-1">
+                  <Building2 className="w-3 h-3 text-[#36251D]" />
                   {salon.city || activeBranch || salon.branch}
                 </span>
                 {onOpenSwitchLocation && (
                   <button
                     type="button"
                     onClick={onOpenSwitchLocation}
-                    className="ml-1 text-[9px] font-mono uppercase text-[#FACC15] bg-[#FACC15]/10 hover:bg-[#FACC15]/20 px-2 py-0.5 rounded-full border border-[#FACC15]/25 cursor-pointer transition-colors"
+                    className="ml-1 text-[9px] font-mono uppercase text-[#36251D] bg-[#36251D]/10 hover:bg-[#36251D]/20 px-2 py-0.5 rounded-full border border-[#36251D]/25 cursor-pointer transition-colors"
                     title="Switch or Add Studio Locations"
                   >
                     Switch Location
@@ -174,19 +174,19 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                 <img
                   src={salon.logoUrl || salon.logo}
                   alt={salon.name}
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-[#FACC15]/40 shrink-0 bg-[#090909]"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-[#36251D]/40 shrink-0 bg-[#090909]"
                 />
               ) : (
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 flex items-center justify-center text-[#FACC15] font-bold text-lg shrink-0 font-serif">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] font-bold text-lg shrink-0 font-serif">
                   {salon.name ? salon.name.substring(0, 2).toUpperCase() : "RV"}
                 </div>
               )}
 
               <div className="space-y-1">
-                <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#F8FAFC] tracking-tight">
+                <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#36251D] tracking-tight">
                   {salon.name}
                 </h1>
-                <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed font-light">
+                <p className="text-xs sm:text-sm text-[#756257] max-w-2xl leading-relaxed font-light">
                   {salon.branch} • Active center control panel. Monitor live styling chairs, real-time POS collections, and staff yield.
                 </p>
               </div>
@@ -195,14 +195,14 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => onNavigateTab("frontdesk")}
-                className="px-4 py-2.5 bg-[#151515] hover:bg-[#1C1C1C] text-[#F8FAFC] font-semibold text-xs rounded-xl border border-[#27272A] hover:border-[#FACC15]/50 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 bg-[#E8D8C4] hover:bg-[#E8D8C4] text-[#36251D] font-semibold text-xs rounded-xl border border-[#D9C8B3] hover:border-[#36251D]/50 transition-all flex items-center gap-2 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                 <span>Front Desk Counter</span>
               </button>
               <button
                 onClick={() => onNavigateTab("pos")}
-                className="px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Receipt className="w-4 h-4" />
                 <span>Quick POS Bill</span>
@@ -219,7 +219,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
         {[
           { id: "frontdesk", label: "Front Desk", icon: CheckCircle2, accent: "text-[#10B981]" },
           { id: "calendar", label: "Appointment Calendar", icon: Calendar, accent: "text-[#60A5FA]" },
-          { id: "pos", label: "Live POS", icon: Receipt, accent: "text-[#FACC15]" },
+          { id: "pos", label: "Live POS", icon: Receipt, accent: "text-[#36251D]" },
           { id: "customers", label: "Customer CRM", icon: Users, accent: "text-purple-400" },
           { id: "services", label: "Services Menu", icon: Scissors, accent: "text-[#F59E0B]" },
           { id: "inventory", label: "Stock & Products", icon: Boxes, accent: "text-[#F87171]" },
@@ -229,9 +229,9 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
             <button
               key={mod.id}
               onClick={() => onNavigateTab(mod.id)}
-              className="p-3 rounded-xl border border-[#27272A] bg-[#101010] hover:bg-[#151515] hover:border-[#323236] transition-all flex items-center gap-3 text-xs font-medium text-[#F8FAFC] text-left cursor-pointer group shadow-sm"
+              className="p-3 rounded-xl border border-[#D9C8B3] bg-[#FBF8F2] hover:bg-[#E8D8C4] hover:border-[#D9C8B3] transition-all flex items-center gap-3 text-xs font-medium text-[#36251D] text-left cursor-pointer group shadow-sm"
             >
-              <div className="p-2 rounded-lg bg-[#151515] border border-[#27272A] group-hover:border-[#FACC15]/30 transition-colors">
+              <div className="p-2 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] group-hover:border-[#36251D]/30 transition-colors">
                 <Icon className={`w-4 h-4 ${mod.accent}`} />
               </div>
               <span className="leading-tight font-sans text-xs">{mod.label}</span>
@@ -247,44 +247,44 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
         {/* 1. Today's Revenue */}
         <div
           onClick={() => onNavigateTab("pos")}
-          className="bg-[#101010] border border-[#27272A] hover:border-[#FACC15]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
+          className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#36251D]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
               Today's Revenue
             </span>
-            <span className="p-1.5 bg-[#151515] text-[#FACC15] rounded-lg border border-[#27272A]">
+            <span className="p-1.5 bg-[#E8D8C4] text-[#36251D] rounded-lg border border-[#D9C8B3]">
               <DollarSign className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="font-mono text-xl sm:text-2xl text-[#FACC15] font-semibold mt-2.5 tracking-tight tabular-nums">
+          <div className="font-mono text-xl sm:text-2xl text-[#36251D] font-semibold mt-2.5 tracking-tight tabular-nums">
             {formatCurrency(totalTodayRevenue)}
           </div>
-          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#27272A]/80">
+          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
             <span className="text-[#10B981] font-mono text-[10px] flex items-center gap-1">
               <ArrowUpRight className="w-3 h-3" /> Live
             </span>
-            <span className="text-[#71717A] font-mono text-[10px]">{paidTodayInvoices.length} Bills paid</span>
+            <span className="text-[#9A8678] font-mono text-[10px]">{paidTodayInvoices.length} Bills paid</span>
           </div>
         </div>
 
         {/* 2. Appointments Today */}
         <div
           onClick={() => onNavigateTab("calendar")}
-          className="bg-[#101010] border border-[#27272A] hover:border-[#60A5FA]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
+          className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#60A5FA]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
               Appointments Today
             </span>
-            <span className="p-1.5 bg-[#151515] text-[#60A5FA] rounded-lg border border-[#27272A]">
+            <span className="p-1.5 bg-[#E8D8C4] text-[#60A5FA] rounded-lg border border-[#D9C8B3]">
               <Calendar className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="font-mono text-xl sm:text-2xl text-[#F8FAFC] font-semibold mt-2.5 tracking-tight tabular-nums">
+          <div className="font-mono text-xl sm:text-2xl text-[#36251D] font-semibold mt-2.5 tracking-tight tabular-nums">
             {todayAppointments.length}
           </div>
-          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#27272A]/80">
+          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
             <span className="text-[#60A5FA] font-mono text-[10px]">
               {inServiceAppointments} in-chair
             </span>
@@ -295,47 +295,47 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
         {/* 3. Customers Served */}
         <div
           onClick={() => onNavigateTab("customers")}
-          className="bg-[#101010] border border-[#27272A] hover:border-purple-500/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
+          className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-purple-500/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
               Customers Served
             </span>
-            <span className="p-1.5 bg-[#151515] text-purple-400 rounded-lg border border-[#27272A]">
+            <span className="p-1.5 bg-[#E8D8C4] text-purple-400 rounded-lg border border-[#D9C8B3]">
               <Users className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="font-mono text-xl sm:text-2xl text-[#F8FAFC] font-semibold mt-2.5 tracking-tight tabular-nums">
+          <div className="font-mono text-xl sm:text-2xl text-[#36251D] font-semibold mt-2.5 tracking-tight tabular-nums">
             {customersServedCount}
           </div>
-          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#27272A]/80">
-            <span className="text-[#A1A1AA] font-mono text-[10px]">Clients In</span>
-            <span className="text-[#71717A] text-[10px] group-hover:text-[#F8FAFC]">CRM →</span>
+          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
+            <span className="text-[#756257] font-mono text-[10px]">Clients In</span>
+            <span className="text-[#9A8678] text-[10px] group-hover:text-[#36251D]">CRM →</span>
           </div>
         </div>
 
         {/* 4. Pending Payments */}
         <div
           onClick={() => onNavigateTab("pos")}
-          className="bg-[#101010] border border-[#27272A] hover:border-[#F59E0B]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
+          className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#F59E0B]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
               Pending Payments
             </span>
-            <span className="p-1.5 bg-[#151515] text-[#F59E0B] rounded-lg border border-[#27272A]">
+            <span className="p-1.5 bg-[#E8D8C4] text-[#F59E0B] rounded-lg border border-[#D9C8B3]">
               <Receipt className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="font-mono text-xl sm:text-2xl text-[#F8FAFC] font-semibold mt-2.5 tracking-tight tabular-nums">
+          <div className="font-mono text-xl sm:text-2xl text-[#36251D] font-semibold mt-2.5 tracking-tight tabular-nums">
             {pendingInvoices.length > 0 ? (
               <span className="text-[#F59E0B]">{formatCurrency(pendingPaymentsAmount)}</span>
             ) : (
               <span className="text-[#10B981]">₹0</span>
             )}
           </div>
-          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#27272A]/80">
-            <span className="text-[#71717A] font-mono text-[10px]">
+          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
+            <span className="text-[#9A8678] font-mono text-[10px]">
               {pendingInvoices.length} Unsettled
             </span>
             <span className="text-[#10B981] font-mono text-[10px]">
@@ -347,37 +347,37 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
         {/* 5. Active Staff */}
         <div
           onClick={() => onNavigateTab("staff")}
-          className="bg-[#101010] border border-[#27272A] hover:border-[#10B981]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
+          className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#10B981]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
               Active Staff
             </span>
-            <span className="p-1.5 bg-[#151515] text-[#10B981] rounded-lg border border-[#27272A]">
+            <span className="p-1.5 bg-[#E8D8C4] text-[#10B981] rounded-lg border border-[#D9C8B3]">
               <Users className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="font-mono text-xl sm:text-2xl text-[#F8FAFC] font-semibold mt-2.5 tracking-tight tabular-nums">
+          <div className="font-mono text-xl sm:text-2xl text-[#36251D] font-semibold mt-2.5 tracking-tight tabular-nums">
             {clockedInStaff.length}{" "}
-            <span className="text-xs font-sans font-light text-[#71717A]">/ {staff.length}</span>
+            <span className="text-xs font-sans font-light text-[#9A8678]">/ {staff.length}</span>
           </div>
-          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#27272A]/80">
+          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
             <span className="text-[#10B981] font-mono text-[10px]">Clocked in</span>
-            <span className="text-[#71717A] text-[10px] group-hover:text-[#F8FAFC]">Team →</span>
+            <span className="text-[#9A8678] text-[10px] group-hover:text-[#36251D]">Team →</span>
           </div>
         </div>
 
         {/* 6. Inventory Alerts */}
         <div
           onClick={() => onNavigateTab("inventory")}
-          className="bg-[#101010] border border-[#27272A] hover:border-[#F87171]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
+          className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#F87171]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
               Inventory Alerts
             </span>
             <span
-              className={`p-1.5 rounded-lg border border-[#27272A] ${
+              className={`p-1.5 rounded-lg border border-[#D9C8B3] ${
                 lowStockItems.length > 0 ? "bg-[#F87171]/10 text-[#F87171]" : "bg-[#10B981]/10 text-[#10B981]"
               }`}
             >
@@ -391,11 +391,11 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
               <span className="text-[#10B981]">Healthy</span>
             )}
           </div>
-          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#27272A]/80">
+          <div className="flex items-center justify-between text-xs mt-3 pt-2.5 border-t border-[#D9C8B3]/80">
             <span className={`text-[10px] font-mono ${lowStockItems.length > 0 ? "text-[#F87171]" : "text-[#10B981]"}`}>
               {lowStockItems.length > 0 ? "Reorder needed" : "All SKUs safe"}
             </span>
-            <span className="text-[#71717A] font-mono text-[10px]">{inventory.length} SKUs</span>
+            <span className="text-[#9A8678] font-mono text-[10px]">{inventory.length} SKUs</span>
           </div>
         </div>
       </div>
@@ -405,17 +405,17 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
       {/* ============================================================ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Live Stylist Chair Schedule */}
-        <div className="lg:col-span-7 bg-[#101010] border border-[#27272A] rounded-2xl p-6 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+        <div className="lg:col-span-7 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
             <div className="flex items-center gap-2.5">
-              <Calendar className="w-4 h-4 text-[#FACC15]" />
-              <h3 className="font-serif text-lg font-normal text-[#F8FAFC] tracking-tight">
+              <Calendar className="w-4 h-4 text-[#36251D]" />
+              <h3 className="font-serif text-lg font-normal text-[#36251D] tracking-tight">
                 Live Stylist Chair Schedule
               </h3>
             </div>
             <button
               onClick={() => onNavigateTab("calendar")}
-              className="text-xs font-mono text-[#FACC15] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-mono text-[#36251D] hover:underline flex items-center gap-1 cursor-pointer"
             >
               Full Calendar <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -423,12 +423,12 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
 
           <div className="space-y-2.5">
             {appointments.length === 0 ? (
-              <div className="text-center py-10 bg-[#151515] rounded-xl border border-dashed border-[#27272A] p-6 space-y-2">
-                <Clock className="w-8 h-8 text-[#71717A] mx-auto" />
-                <p className="text-xs text-[#A1A1AA]">No scheduled appointments for today yet.</p>
+              <div className="text-center py-10 bg-[#E8D8C4] rounded-xl border border-dashed border-[#D9C8B3] p-6 space-y-2">
+                <Clock className="w-8 h-8 text-[#9A8678] mx-auto" />
+                <p className="text-xs text-[#756257]">No scheduled appointments for today yet.</p>
                 <button
                   onClick={() => onNavigateTab("calendar")}
-                  className="px-3 py-1.5 rounded-lg bg-[#FACC15] text-[#080808] font-bold text-xs"
+                  className="px-3 py-1.5 rounded-lg bg-[#36251D] text-[#F2E7D5] font-bold text-xs"
                 >
                   Book Walk-in Appointment
                 </button>
@@ -439,28 +439,28 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                 return (
                   <div
                     key={apt.id}
-                    className="p-3.5 rounded-xl border border-[#27272A] bg-[#151515] hover:bg-[#1C1C1C] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-3.5 rounded-xl border border-[#D9C8B3] bg-[#E8D8C4] hover:bg-[#E8D8C4] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3">
                       {/* Workstation / Chair Pill */}
                       <div className="w-16 text-center shrink-0">
-                        <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#181818] border border-[#27272A] text-[#FACC15] block mb-1">
+                        <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] block mb-1">
                           Chair {chairNumber}
                         </span>
-                        <span className="text-xs font-bold text-[#F8FAFC] font-mono">
+                        <span className="text-xs font-bold text-[#36251D] font-mono">
                           {apt.time}
                         </span>
                       </div>
 
-                      <div className="h-8 w-px bg-[#27272A] hidden sm:block" />
+                      <div className="h-8 w-px bg-[#E4CFB7] hidden sm:block" />
 
                       <div className="min-w-0">
-                        <h4 className="text-xs font-semibold text-[#F8FAFC] truncate">
+                        <h4 className="text-xs font-semibold text-[#36251D] truncate">
                           {apt.serviceName}
                         </h4>
-                        <p className="text-[11px] text-[#71717A] mt-0.5 font-light">
-                          Client: <span className="text-[#A1A1AA] font-normal">{apt.customerName}</span> • Stylist:{" "}
-                          <span className="text-[#FACC15] font-normal">{apt.staffName}</span>
+                        <p className="text-[11px] text-[#9A8678] mt-0.5 font-light">
+                          Client: <span className="text-[#756257] font-normal">{apt.customerName}</span> • Stylist:{" "}
+                          <span className="text-[#36251D] font-normal">{apt.staffName}</span>
                         </p>
                       </div>
                     </div>
@@ -471,7 +471,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                           apt.status === "Completed"
                             ? "bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30"
                             : apt.status === "In-Service"
-                            ? "bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/30 animate-pulse"
+                            ? "bg-[#36251D]/15 text-[#36251D] border-[#36251D]/30 animate-pulse"
                             : "bg-[#60A5FA]/15 text-[#60A5FA] border-[#60A5FA]/30"
                         }`}
                       >
@@ -483,7 +483,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                           onClick={() => {
                             updateAppointmentStatus(apt.id, "Completed");
                           }}
-                          className="px-2 py-1 rounded-lg bg-[#10B981] hover:bg-emerald-600 text-[#080808] font-bold text-[10px] transition-colors"
+                          className="px-2 py-1 rounded-lg bg-[#10B981] hover:bg-emerald-600 text-[#F2E7D5] font-bold text-[10px] transition-colors"
                           title="Mark service finished"
                         >
                           Complete
@@ -492,7 +492,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
 
                       <button
                         onClick={() => onNavigateTab("pos")}
-                        className="px-2 py-1 rounded-lg bg-[#181818] hover:bg-[#27272A] text-[#F8FAFC] text-[10px] border border-[#27272A] transition-colors"
+                        className="px-2 py-1 rounded-lg bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] text-[10px] border border-[#D9C8B3] transition-colors"
                         title="Checkout at POS"
                       >
                         Bill
@@ -508,24 +508,24 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
         {/* Right Column: Stylist Productivity & Live Low Stock Alert */}
         <div className="lg:col-span-5 space-y-6">
           {/* Stylist Productivity */}
-          <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div className="flex items-center gap-2">
-                <Scissors className="w-4 h-4 text-[#FACC15]" />
-                <h3 className="font-serif text-lg font-normal text-[#F8FAFC]">
+                <Scissors className="w-4 h-4 text-[#36251D]" />
+                <h3 className="font-serif text-lg font-normal text-[#36251D]">
                   Stylist Productivity
                 </h3>
               </div>
               {/* Date-Range Selector */}
-              <div className="flex items-center gap-1 bg-[#151515] p-1 rounded-xl border border-[#27272A] text-[10px] font-mono">
+              <div className="flex items-center gap-1 bg-[#E8D8C4] p-1 rounded-xl border border-[#D9C8B3] text-[10px] font-mono">
                 {(["today", "week", "month"] as const).map((r) => (
                   <button
                     key={r}
                     onClick={() => setProductivityRange(r)}
                     className={`px-2 py-0.5 rounded-lg uppercase transition-all ${
                       productivityRange === r
-                        ? "bg-[#FACC15] text-[#080808] font-bold"
-                        : "text-[#71717A] hover:text-[#F8FAFC]"
+                        ? "bg-[#36251D] text-[#F2E7D5] font-bold"
+                        : "text-[#9A8678] hover:text-[#36251D]"
                     }`}
                   >
                     {r}
@@ -554,24 +554,24 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                 return (
                   <div
                     key={st.id}
-                    className="flex items-center justify-between text-xs p-3 rounded-xl bg-[#151515] border border-[#27272A] hover:border-[#323236] transition-all"
+                    className="flex items-center justify-between text-xs p-3 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] hover:border-[#D9C8B3] transition-all"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={st.avatar}
                         alt={st.name}
-                        className="w-9 h-9 rounded-xl object-cover border border-[#27272A] shrink-0"
+                        className="w-9 h-9 rounded-xl object-cover border border-[#D9C8B3] shrink-0"
                       />
                       <div className="min-w-0">
-                        <div className="font-semibold text-[#F8FAFC] truncate">{st.name}</div>
-                        <span className="text-[10px] text-[#71717A] font-mono block">
+                        <div className="font-semibold text-[#36251D] truncate">{st.name}</div>
+                        <span className="text-[10px] text-[#9A8678] font-mono block">
                           {calculatedServices} services • {st.commissionRate}% comm
                         </span>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="font-mono text-[#FACC15] font-semibold tabular-nums">
+                      <div className="font-mono text-[#36251D] font-semibold tabular-nums">
                         {formatCurrency(calculatedRevenue)}
                       </div>
                       <span className="text-[10px] text-[#10B981] font-mono tabular-nums">
@@ -586,14 +586,14 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
 
           {/* Urgent Low Stock Alerts */}
           {lowStockItems.length > 0 && (
-            <div className="bg-[#101010] border border-[#F87171]/30 rounded-2xl p-6 space-y-3.5 shadow-xl">
-              <div className="flex items-center justify-between pb-2 border-b border-[#27272A]">
+            <div className="bg-[#FBF8F2] border border-[#F87171]/30 rounded-2xl p-6 space-y-3.5 shadow-xl">
+              <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
                 <h4 className="font-mono text-xs text-[#F87171] flex items-center gap-2 uppercase tracking-wider font-semibold">
                   <AlertTriangle className="w-3.5 h-3.5" /> Reorder Alerts ({lowStockItems.length})
                 </h4>
                 <button
                   onClick={() => onNavigateTab("inventory")}
-                  className="text-xs text-[#FACC15] hover:underline font-mono cursor-pointer"
+                  className="text-xs text-[#36251D] hover:underline font-mono cursor-pointer"
                 >
                   Restock →
                 </button>
@@ -603,13 +603,13 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                 {lowStockItems.slice(0, 3).map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between text-xs bg-[#151515] p-3 rounded-xl border border-[#27272A]"
+                    className="flex items-center justify-between text-xs bg-[#E8D8C4] p-3 rounded-xl border border-[#D9C8B3]"
                   >
                     <div>
-                      <span className="font-medium text-[#F8FAFC] block truncate max-w-[190px]">
+                      <span className="font-medium text-[#36251D] block truncate max-w-[190px]">
                         {item.name}
                       </span>
-                      <span className="text-[10px] text-[#71717A] font-mono">SKU: {item.sku}</span>
+                      <span className="text-[10px] text-[#9A8678] font-mono">SKU: {item.sku}</span>
                     </div>
                     <span className="text-[11px] font-mono text-[#F87171] bg-[#F87171]/10 px-2 py-0.5 rounded-md border border-[#F87171]/20">
                       {item.currentStock} {item.unit} left

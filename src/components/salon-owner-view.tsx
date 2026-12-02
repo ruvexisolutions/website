@@ -384,29 +384,29 @@ export function SalonOwnerView() {
   return (
     <div className="space-y-6">
       {/* Top Banner - Salon Owner Master Dashboard */}
-      <div className="bg-[#101010] border border-[#27272A] p-6 sm:p-8 rounded-2xl shadow-xl">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 sm:p-8 rounded-2xl shadow-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818] text-[#FACC15] text-xs font-mono font-bold border border-[#27272A]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8D8C4] text-[#36251D] text-xs font-mono font-bold border border-[#D9C8B3]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Owner Console • {salon.name}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-[#F8FAFC]">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-[#36251D]">
               Business & Worker Intelligence
             </h1>
-            <p className="text-xs sm:text-sm text-[#71717A] max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#9A8678] max-w-2xl">
               Track services given by each stylist, multi-chair yields, best vs slow services, and query the Salon AI Advisor.
             </p>
           </div>
 
           {/* Time range switcher: This Week vs This Month */}
-          <div className="flex items-center bg-[#181818] border border-[#27272A] p-1.5 rounded-xl self-start lg:self-auto text-xs">
+          <div className="flex items-center bg-[#E8D8C4] border border-[#D9C8B3] p-1.5 rounded-xl self-start lg:self-auto text-xs">
             <button
               onClick={() => setTimeRange("week")}
               className={`px-4 py-2 rounded-lg font-bold transition-all cursor-pointer ${
                 timeRange === "week"
-                  ? "bg-[#FACC15] text-[#080808] shadow-md"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-[#F2E7D5] shadow-md"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               This Week
@@ -415,8 +415,8 @@ export function SalonOwnerView() {
               onClick={() => setTimeRange("month")}
               className={`px-4 py-2 rounded-lg font-bold transition-all cursor-pointer ${
                 timeRange === "month"
-                  ? "bg-[#FACC15] text-[#080808] shadow-md"
-                  : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  ? "bg-[#36251D] text-[#F2E7D5] shadow-md"
+                  : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
               This Month
@@ -428,16 +428,16 @@ export function SalonOwnerView() {
       {/* 4 Top KPI Cards for the Salon Owner */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Revenue */}
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider">
               {isMonth ? "Monthly Sales Pacing" : "Weekly Sales Pacing"}
             </span>
-            <span className="p-2 rounded-lg bg-[#181818] text-[#FACC15] border border-[#27272A]">
+            <span className="p-2 rounded-lg bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
               <DollarSign className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#FACC15] mt-2">
+          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D] mt-2">
             {formatCurrency(totalMonthRevenue)}
           </div>
           <div className="flex items-center gap-1.5 mt-2 text-xs font-mono font-bold text-emerald-400">
@@ -447,57 +447,57 @@ export function SalonOwnerView() {
         </div>
 
         {/* Total Appointments / Customers Handled */}
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider">
               {isMonth ? "Monthly Client Count" : "Weekly Client Count"}
             </span>
-            <span className="p-2 rounded-lg bg-[#181818] text-[#FACC15] border border-[#27272A]">
+            <span className="p-2 rounded-lg bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
               <Users className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#F8FAFC] mt-2">
+          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D] mt-2">
             {totalAppointmentsCount} Clients
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-xs font-mono text-[#A1A1AA]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#FACC15]" />
+          <div className="flex items-center gap-1.5 mt-2 text-xs font-mono text-[#756257]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#36251D]" />
             <span>Avg Bill: {formatCurrency(avgBillSize)}</span>
           </div>
         </div>
 
         {/* Repeat Customer Retention */}
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider">
               Repeat Client Rate
             </span>
-            <span className="p-2 rounded-lg bg-[#181818] text-[#FACC15] border border-[#27272A]">
+            <span className="p-2 rounded-lg bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
               <HeartHandshake className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#FACC15] mt-2">
+          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D] mt-2">
             {repeatClientPercentage}% Returning
           </div>
-          <p className="text-xs text-[#71717A] mt-2 font-mono">
+          <p className="text-xs text-[#9A8678] mt-2 font-mono">
             68 of 100 clients return within 40 days
           </p>
         </div>
 
         {/* Salon Stock Health */}
-        <div className="bg-[#151515] border border-[#27272A] p-5 rounded-xl">
+        <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider">
               Low Stock Warnings
             </span>
             <span
               className={`p-2 rounded-lg border ${
-                lowStockItems.length > 0 ? "bg-rose-500/10 text-rose-400 border-rose-500/30" : "bg-[#181818] text-emerald-400 border-[#27272A]"
+                lowStockItems.length > 0 ? "bg-rose-500/10 text-rose-400 border-rose-500/30" : "bg-[#E8D8C4] text-emerald-400 border-[#D9C8B3]"
               }`}
             >
               <Boxes className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#F8FAFC] mt-2">
+          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D] mt-2">
             {lowStockItems.length} Items Low
           </div>
           <p className="text-xs font-mono mt-2 text-rose-400">
@@ -507,22 +507,22 @@ export function SalonOwnerView() {
       </div>
 
       {/* GEMINI AI REVENUE OPTIMIZER & STRATEGY PANEL */}
-      <div className="bg-gradient-to-r from-[#121212] to-[#181818] border border-[#FACC15]/30 p-6 rounded-2xl shadow-xl space-y-3">
+      <div className="bg-gradient-to-r from-[#121212] to-[#181818] border border-[#36251D]/30 p-6 rounded-2xl shadow-xl space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/40 text-[#FACC15] flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 text-[#FACC15]" />
+            <div className="w-10 h-10 rounded-xl bg-[#36251D]/10 border border-[#36251D]/40 text-[#36251D] flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-[#36251D]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-serif font-bold text-[#F8FAFC]">
+                <h3 className="text-base font-serif font-bold text-[#36251D]">
                   Gemini AI Revenue Copilot & Growth Optimizer
                 </h3>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/30">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#36251D]/20 text-[#36251D] border border-[#36251D]/30">
                   Google Gemini 1.5
                 </span>
               </div>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#756257]">
                 Run instant AI audit on your seat occupancy, ticket sizes, and slow slots to unlock incremental salon profit.
               </p>
             </div>
@@ -531,7 +531,7 @@ export function SalonOwnerView() {
           <button
             onClick={handleGenerateCopilotInsights}
             disabled={isGeneratingInsights}
-            className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-50 text-[#080808] font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer shrink-0"
+            className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] disabled:opacity-50 text-[#F2E7D5] font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer shrink-0"
           >
             <Sparkles className={`w-3.5 h-3.5 ${isGeneratingInsights ? "animate-spin" : ""}`} />
             <span>{isGeneratingInsights ? "Analyzing Ledger..." : "Generate AI Growth Strategies"}</span>
@@ -539,8 +539,8 @@ export function SalonOwnerView() {
         </div>
 
         {copilotInsights && (
-          <div className="mt-3 p-4 rounded-xl bg-[#080808]/80 border border-[#27272A] text-xs text-[#E4E4E7] space-y-2 whitespace-pre-line leading-relaxed font-sans animate-in fade-in">
-            <div className="text-[11px] font-mono font-bold text-[#FACC15] uppercase tracking-wider flex items-center gap-1.5">
+          <div className="mt-3 p-4 rounded-xl bg-[#F2E7D5]/80 border border-[#D9C8B3] text-xs text-[#36251D] space-y-2 whitespace-pre-line leading-relaxed font-sans animate-in fade-in">
+            <div className="text-[11px] font-mono font-bold text-[#36251D] uppercase tracking-wider flex items-center gap-1.5">
               <Lightbulb className="w-3.5 h-3.5" />
               <span>Gemini Strategic Action Plan:</span>
             </div>
@@ -550,23 +550,23 @@ export function SalonOwnerView() {
       </div>
 
       {/* SALON OWNER AI CHATBOT SECTION */}
-      <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#27272A]">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/30 text-[#FACC15] flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 text-[#36251D] flex items-center justify-center shadow-md">
               <Bot className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-serif font-bold text-[#F8FAFC]">
+                <h2 className="text-base sm:text-lg font-serif font-bold text-[#36251D]">
                   Salon Owner AI Advisor
                 </h2>
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A]">
-                  <Sparkles className="w-3 h-3 text-[#FACC15]" />
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
+                  <Sparkles className="w-3 h-3 text-[#36251D]" />
                   Live Chatbot
                 </span>
               </div>
-              <p className="text-xs text-[#71717A]">
+              <p className="text-xs text-[#9A8678]">
                 Ask concise questions about your stylists, sales, services, or inventory and get instant answers.
               </p>
             </div>
@@ -584,7 +584,7 @@ export function SalonOwnerView() {
               ]);
               showToast("Chatbot reset to initial state.");
             }}
-            className="text-xs font-mono text-[#71717A] hover:text-[#F8FAFC] flex items-center gap-1 self-start sm:self-auto px-2.5 py-1 rounded-lg border border-[#27272A] hover:bg-[#181818] transition-colors cursor-pointer"
+            className="text-xs font-mono text-[#9A8678] hover:text-[#36251D] flex items-center gap-1 self-start sm:self-auto px-2.5 py-1 rounded-lg border border-[#D9C8B3] hover:bg-[#E8D8C4] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Clear Chat</span>
@@ -593,7 +593,7 @@ export function SalonOwnerView() {
 
         {/* 1-Tap Quick Question Chips */}
         <div className="space-y-1.5">
-          <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
             Tap to ask instantly:
           </span>
           <div className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-thin">
@@ -601,9 +601,9 @@ export function SalonOwnerView() {
               <button
                 key={qText}
                 onClick={() => handleSendChat(qText)}
-                className="px-3 py-1.5 rounded-lg bg-[#151515] border border-[#27272A] hover:border-[#FACC15]/40 hover:bg-[#181818] text-[#A1A1AA] hover:text-[#F8FAFC] text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] hover:border-[#36251D]/40 hover:bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
-                <Lightbulb className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
+                <Lightbulb className="w-3.5 h-3.5 text-[#36251D] shrink-0" />
                 <span>{qText}</span>
               </button>
             ))}
@@ -611,7 +611,7 @@ export function SalonOwnerView() {
         </div>
 
         {/* Messages Stream Box */}
-        <div className="bg-[#080808] rounded-xl border border-[#27272A] p-4 space-y-3.5 max-h-80 overflow-y-auto">
+        <div className="bg-[#F2E7D5] rounded-xl border border-[#D9C8B3] p-4 space-y-3.5 max-h-80 overflow-y-auto">
           {chatMessages.map((msg) => {
             const isUser = msg.sender === "user";
             return (
@@ -620,7 +620,7 @@ export function SalonOwnerView() {
                 className={`flex gap-3 ${isUser ? "justify-end" : "justify-start"} animate-in fade-in duration-200`}
               >
                 {!isUser && (
-                  <div className="w-7 h-7 rounded-lg bg-[#181818] border border-[#27272A] text-[#FACC15] flex items-center justify-center shrink-0 text-xs font-bold">
+                  <div className="w-7 h-7 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center shrink-0 text-xs font-bold">
                     <Bot className="w-4 h-4" />
                   </div>
                 )}
@@ -628,14 +628,14 @@ export function SalonOwnerView() {
                 <div
                   className={`max-w-xl rounded-xl px-4 py-3 text-xs leading-relaxed ${
                     isUser
-                      ? "bg-[#FACC15] text-[#080808] font-bold"
-                      : "bg-[#151515] text-[#F8FAFC] border border-[#27272A]"
+                      ? "bg-[#36251D] text-[#F2E7D5] font-bold"
+                      : "bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]"
                   }`}
                 >
                   <div className="whitespace-pre-line font-sans">{msg.text}</div>
 
                   {msg.quickAction && (
-                    <div className="mt-2.5 pt-2 border-t border-[#27272A] flex items-center gap-2">
+                    <div className="mt-2.5 pt-2 border-t border-[#D9C8B3] flex items-center gap-2">
                       <button
                         onClick={() => {
                           if (msg.quickAction?.actionType === "reorder") {
@@ -646,7 +646,7 @@ export function SalonOwnerView() {
                             showToast("Viewing stylist ledger.");
                           }
                         }}
-                        className="px-3 py-1 bg-[#181818] hover:bg-[#27272A] text-[#FACC15] border border-[#27272A] font-bold text-[11px] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1 bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] border border-[#D9C8B3] font-bold text-[11px] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <Sparkles className="w-3 h-3" />
                         <span>{msg.quickAction.label}</span>
@@ -656,7 +656,7 @@ export function SalonOwnerView() {
 
                   <div
                     className={`text-[9px] mt-1 text-right font-mono ${
-                      isUser ? "text-[#080808]/70" : "text-[#71717A]"
+                      isUser ? "text-[#F2E7D5]/70" : "text-[#9A8678]"
                     }`}
                   >
                     {msg.time}
@@ -664,7 +664,7 @@ export function SalonOwnerView() {
                 </div>
 
                 {isUser && (
-                  <div className="w-7 h-7 rounded-lg bg-[#FACC15] text-[#080808] flex items-center justify-center shrink-0 text-xs font-bold">
+                  <div className="w-7 h-7 rounded-lg bg-[#36251D] text-[#F2E7D5] flex items-center justify-center shrink-0 text-xs font-bold">
                     <Crown className="w-4 h-4" />
                   </div>
                 )}
@@ -674,11 +674,11 @@ export function SalonOwnerView() {
 
           {isAiThinking && (
             <div className="flex gap-3 justify-start animate-in fade-in">
-              <div className="w-7 h-7 rounded-lg bg-[#181818] border border-[#27272A] text-[#FACC15] flex items-center justify-center shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center shrink-0">
                 <Bot className="w-4 h-4 animate-spin" />
               </div>
-              <div className="bg-[#151515] border border-[#27272A] rounded-xl px-4 py-2.5 text-xs text-[#71717A] flex items-center gap-2 font-mono">
-                <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-ping"></span>
+              <div className="bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl px-4 py-2.5 text-xs text-[#9A8678] flex items-center gap-2 font-mono">
+                <span className="w-2 h-2 rounded-full bg-[#36251D] animate-ping"></span>
                 <span>AI is analyzing salon ledger...</span>
               </div>
             </div>
@@ -701,13 +701,13 @@ export function SalonOwnerView() {
               placeholder="Ask a concise question (e.g. 'How much did Priya earn this week?' or 'What is our profit margin?')"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              className="w-full pl-4 pr-10 py-3 bg-[#151515] border border-[#27272A] rounded-xl text-xs font-medium text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+              className="w-full pl-4 pr-10 py-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-medium text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
             />
           </div>
           <button
             type="submit"
             disabled={!chatInput.trim() || isAiThinking}
-            className="px-5 py-3 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-50 text-[#080808] font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="px-5 py-3 bg-[#36251D] hover:bg-[#241710] disabled:opacity-50 text-[#F2E7D5] font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <span>Ask</span>
             <Send className="w-3.5 h-3.5" />
@@ -716,26 +716,26 @@ export function SalonOwnerView() {
       </div>
 
       {/* SECTION 1: WORKER PERFORMANCE */}
-      <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#27272A]">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-serif font-bold text-[#F8FAFC]">Worker Performance & Sales</h2>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A] text-xs font-mono">
+              <h2 className="text-lg font-serif font-bold text-[#36251D]">Worker Performance & Sales</h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] text-xs font-mono">
                 {timeRange === "month" ? "Per Month" : "Per Week"}
               </span>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               See exactly how many services each worker gave, how many clients they served, and how much money they brought to your salon.
             </p>
           </div>
         </div>
 
         {/* Worker Table */}
-        <div className="overflow-x-auto rounded-xl border border-[#27272A]">
+        <div className="overflow-x-auto rounded-xl border border-[#D9C8B3]">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#151515] border-b border-[#27272A] text-[#71717A] font-mono uppercase text-[10px] tracking-wider">
+              <tr className="bg-[#E8D8C4] border-b border-[#D9C8B3] text-[#9A8678] font-mono uppercase text-[10px] tracking-wider">
                 <th className="py-3.5 px-4">Worker / Stylist</th>
                 <th className="py-3.5 px-4">Services Given</th>
                 <th className="py-3.5 px-4">Customers Handled</th>
@@ -747,37 +747,37 @@ export function SalonOwnerView() {
             </thead>
             <tbody className="divide-y divide-[#27272A] font-medium">
               {workerAnalytics.map((w) => (
-                <tr key={w.id} className="hover:bg-[#181818] transition-colors">
+                <tr key={w.id} className="hover:bg-[#E8D8C4] transition-colors">
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
                       <img
                         src={w.avatar}
                         alt={w.name}
-                        className="w-9 h-9 rounded-lg object-cover border border-[#27272A] shrink-0"
+                        className="w-9 h-9 rounded-lg object-cover border border-[#D9C8B3] shrink-0"
                       />
                       <div>
-                        <div className="font-bold text-[#F8FAFC] text-xs">{w.name}</div>
-                        <div className="text-[10px] text-[#71717A]">{w.role}</div>
+                        <div className="font-bold text-[#36251D] text-xs">{w.name}</div>
+                        <div className="text-[10px] text-[#9A8678]">{w.role}</div>
                       </div>
                     </div>
                   </td>
 
                   <td className="py-3.5 px-4">
-                    <div className="font-bold text-[#F8FAFC] text-sm font-mono">
+                    <div className="font-bold text-[#36251D] text-sm font-mono">
                       {w.servicesGiven}
                     </div>
-                    <div className="text-[10px] text-[#71717A] font-mono">completed</div>
+                    <div className="text-[10px] text-[#9A8678] font-mono">completed</div>
                   </td>
 
                   <td className="py-3.5 px-4">
-                    <div className="font-bold text-[#FACC15] text-sm font-mono">
+                    <div className="font-bold text-[#36251D] text-sm font-mono">
                       {w.customersHandled}
                     </div>
-                    <div className="text-[10px] text-[#71717A] font-mono">clients in chair</div>
+                    <div className="text-[10px] text-[#9A8678] font-mono">clients in chair</div>
                   </td>
 
                   <td className="py-3.5 px-4">
-                    <div className="font-bold text-[#F8FAFC] text-sm font-mono">
+                    <div className="font-bold text-[#36251D] text-sm font-mono">
                       {formatCurrency(w.revenueGenerated)}
                     </div>
                     <div className="text-[10px] text-emerald-400 font-mono">
@@ -786,22 +786,22 @@ export function SalonOwnerView() {
                   </td>
 
                   <td className="py-3.5 px-4">
-                    <div className="font-bold text-[#FACC15] text-xs font-mono">
+                    <div className="font-bold text-[#36251D] text-xs font-mono">
                       {formatCurrency(w.commissionEarned)}
                     </div>
-                    <div className="text-[10px] text-[#71717A] font-mono">
+                    <div className="text-[10px] text-[#9A8678] font-mono">
                       Rate: {w.commissionRate}%
                     </div>
                   </td>
 
                   <td className="py-3.5 px-4">
-                    <span className="px-2.5 py-1 rounded-full bg-[#181818] text-[#A1A1AA] border border-[#27272A] text-[11px] font-mono font-bold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3] text-[11px] font-mono font-bold">
                       {w.topService}
                     </span>
                   </td>
 
                   <td className="py-3.5 px-4 text-center">
-                    <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#181818] border border-[#27272A] text-[#FACC15] font-bold text-xs font-mono">
+                    <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] font-bold text-xs font-mono">
                       <Star className="w-3 h-3 fill-[#FACC15]" />
                       <span>{w.rating}</span>
                     </div>
@@ -816,17 +816,17 @@ export function SalonOwnerView() {
       {/* SECTION 2: BEST SERVICES VS WORST SERVICES */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* BEST SERVICES */}
-        <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold">
                 <Flame className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-sm sm:text-base text-[#F8FAFC]">
+                <h3 className="font-serif font-bold text-sm sm:text-base text-[#36251D]">
                   Best Performing Services
                 </h3>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="text-[11px] text-[#9A8678]">
                   Highest bookings & maximum revenue for your salon.
                 </p>
               </div>
@@ -840,15 +840,15 @@ export function SalonOwnerView() {
             {bestServices.map((bs: any, index: number) => (
               <div
                 key={bs.id}
-                className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] hover:border-emerald-500/40 transition-all flex items-center justify-between gap-3"
+                className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] hover:border-emerald-500/40 transition-all flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#181818] border border-[#27272A] text-[#FACC15] flex items-center justify-center font-bold text-xs font-mono shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center font-bold text-xs font-mono shrink-0">
                     #{index + 1}
                   </div>
                   <div>
-                    <div className="font-bold text-xs text-[#F8FAFC]">{bs.name}</div>
-                    <div className="text-[10px] text-[#71717A] font-mono flex items-center gap-2 mt-0.5">
+                    <div className="font-bold text-xs text-[#36251D]">{bs.name}</div>
+                    <div className="text-[10px] text-[#9A8678] font-mono flex items-center gap-2 mt-0.5">
                       <span>{bs.category}</span>
                       <span>•</span>
                       <span className="text-emerald-400">{bs.trend}</span>
@@ -857,10 +857,10 @@ export function SalonOwnerView() {
                 </div>
 
                 <div className="text-right shrink-0">
-                  <div className="font-mono font-bold text-[#FACC15] text-xs">
+                  <div className="font-mono font-bold text-[#36251D] text-xs">
                     {formatCurrency(bs.revenue)}
                   </div>
-                  <div className="text-[10px] text-[#71717A] font-mono">
+                  <div className="text-[10px] text-[#9A8678] font-mono">
                     {bs.bookings} bookings
                   </div>
                 </div>
@@ -870,22 +870,22 @@ export function SalonOwnerView() {
         </div>
 
         {/* WORST / SLOW SERVICES */}
-        <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-[#FACC15]/30 text-[#FACC15] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-[#36251D]/30 text-[#36251D] flex items-center justify-center font-bold">
                 <AlertTriangle className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-sm sm:text-base text-[#F8FAFC]">
+                <h3 className="font-serif font-bold text-sm sm:text-base text-[#36251D]">
                   Slow / Underperforming Services
                 </h3>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="text-[11px] text-[#9A8678]">
                   Services with lowest demand & practical owner advice.
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#181818] text-[#FACC15] border border-[#27272A]">
+            <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
               Needs Attention
             </span>
           </div>
@@ -894,17 +894,17 @@ export function SalonOwnerView() {
             {slowServices.map((ss: any, index: number) => (
               <div
                 key={ss.id}
-                className="p-3.5 rounded-xl bg-[#151515] border border-[#27272A] hover:border-[#FACC15]/40 transition-all space-y-2"
+                className="p-3.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] hover:border-[#36251D]/40 transition-all space-y-2"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <div className="font-bold text-xs text-[#F8FAFC]">{ss.name}</div>
-                    <div className="text-[10px] text-[#71717A] font-mono">
+                    <div className="font-bold text-xs text-[#36251D]">{ss.name}</div>
+                    <div className="text-[10px] text-[#9A8678] font-mono">
                       {ss.category} • {ss.issue}
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-bold text-[#FACC15] text-xs font-mono">
+                    <div className="font-bold text-[#36251D] text-xs font-mono">
                       {formatCurrency(ss.revenue)}
                     </div>
                     <div className="text-[10px] text-rose-400 font-mono">
@@ -913,8 +913,8 @@ export function SalonOwnerView() {
                   </div>
                 </div>
 
-                <div className="p-2 rounded-lg bg-[#080808] border border-[#27272A] text-[11px] text-[#A1A1AA] flex items-start gap-1.5 font-medium">
-                  <span className="font-bold text-[#FACC15] shrink-0 font-mono">💡 Advice:</span>
+                <div className="p-2 rounded-lg bg-[#F2E7D5] border border-[#D9C8B3] text-[11px] text-[#756257] flex items-start gap-1.5 font-medium">
+                  <span className="font-bold text-[#36251D] shrink-0 font-mono">💡 Advice:</span>
                   <span>{ss.ownerTip}</span>
                 </div>
               </div>
@@ -924,13 +924,13 @@ export function SalonOwnerView() {
       </div>
 
       {/* SECTION 3: SALON STOCK OVERVIEW */}
-      <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-4 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#27272A]">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
           <div>
-            <h3 className="font-serif font-bold text-sm sm:text-base text-[#F8FAFC]">
+            <h3 className="font-serif font-bold text-sm sm:text-base text-[#36251D]">
               Salon Stock & Supply Alerts
             </h3>
-            <p className="text-xs text-[#71717A]">
+            <p className="text-xs text-[#9A8678]">
               Check shampoo bottles, hair color tubes, and retail creams so your stylists never run out.
             </p>
           </div>
@@ -946,7 +946,7 @@ export function SalonOwnerView() {
               window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
               showToast("WhatsApp stock reorder draft opened!");
             }}
-            className="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+            className="px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Order Stock via WhatsApp</span>
@@ -961,12 +961,12 @@ export function SalonOwnerView() {
                 key={item.id}
                 className={`p-4 rounded-xl border transition-all ${
                   isLow
-                    ? "bg-[#151515] border-rose-500/40"
-                    : "bg-[#151515] border-[#27272A]"
+                    ? "bg-[#E8D8C4] border-rose-500/40"
+                    : "bg-[#E8D8C4] border-[#D9C8B3]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#181818] text-[#A1A1AA] border border-[#27272A]">
+                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3]">
                     {item.usageType}
                   </span>
                   {isLow ? (
@@ -981,26 +981,26 @@ export function SalonOwnerView() {
                 </div>
 
                 <div className="mt-3">
-                  <div className="font-bold text-xs text-[#F8FAFC] truncate">
+                  <div className="font-bold text-xs text-[#36251D] truncate">
                     {item.name}
                   </div>
-                  <div className="text-[10px] text-[#71717A] font-mono">{item.brand}</div>
+                  <div className="text-[10px] text-[#9A8678] font-mono">{item.brand}</div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between text-xs pt-2 border-t border-[#27272A] font-mono">
+                <div className="mt-3 flex items-center justify-between text-xs pt-2 border-t border-[#D9C8B3] font-mono">
                   <div>
-                    <span className="text-[#71717A] text-[10px] block">Current Units</span>
+                    <span className="text-[#9A8678] text-[10px] block">Current Units</span>
                     <span
                       className={`font-bold text-sm ${
-                        isLow ? "text-rose-400" : "text-[#FACC15]"
+                        isLow ? "text-rose-400" : "text-[#36251D]"
                       }`}
                     >
                       {item.currentStock} {item.unit}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[#71717A] text-[10px] block">Min Limit</span>
-                    <span className="font-bold text-[#A1A1AA] text-sm">
+                    <span className="text-[#9A8678] text-[10px] block">Min Limit</span>
+                    <span className="font-bold text-[#756257] text-sm">
                       {item.minThreshold} {item.unit}
                     </span>
                   </div>
@@ -1012,25 +1012,25 @@ export function SalonOwnerView() {
       </div>
 
       {/* SECTION 4: CLIENT FEEDBACK & RATINGS */}
-      <div className="bg-[#101010] border border-[#27272A] p-6 rounded-2xl space-y-6 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#27272A]">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-6 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-serif font-bold text-base sm:text-lg text-[#F8FAFC]">
+              <h3 className="font-serif font-bold text-base sm:text-lg text-[#36251D]">
                 Customer Feedback & Staff Ratings
               </h3>
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 Live WhatsApp Feed
               </span>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#9A8678] mt-0.5">
               Ratings and notes tapped by clients right after their visit from WhatsApp bills.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#71717A]">Total Reviews:</span>
-            <span className="px-3 py-1 rounded-full bg-[#181818] border border-[#27272A] text-[#FACC15] font-mono font-bold text-xs">
+            <span className="text-xs font-mono text-[#9A8678]">Total Reviews:</span>
+            <span className="px-3 py-1 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] font-mono font-bold text-xs">
               {totalFeedbackCount} Verified
             </span>
           </div>
@@ -1038,15 +1038,15 @@ export function SalonOwnerView() {
 
         {/* 4 Scoreboard Numbers */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] space-y-1">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+          <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-1">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
               Overall Salon Rating
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-2xl sm:text-3xl font-mono font-bold text-[#F8FAFC]">
+              <span className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D]">
                 {computedAvgRating > 0 ? computedAvgRating.toFixed(1) : "—"}
               </span>
-              <div className="flex text-[#FACC15]">
+              <div className="flex text-[#36251D]">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star
                     key={s}
@@ -1057,13 +1057,13 @@ export function SalonOwnerView() {
                 ))}
               </div>
             </div>
-            <p className="text-[11px] text-[#71717A] font-mono">
+            <p className="text-[11px] text-[#9A8678] font-mono">
               {totalFeedbackCount > 0 ? `From ${totalFeedbackCount} submitted reviews` : "Awaiting first client review"}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] space-y-1">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+          <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-1">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
               Staff Friendliness Score
             </span>
             <div className="text-2xl sm:text-3xl font-mono font-bold text-emerald-400">
@@ -1075,37 +1075,37 @@ export function SalonOwnerView() {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] space-y-1">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+          <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-1">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
               Stylist Service Quality
             </span>
-            <div className="text-2xl sm:text-3xl font-mono font-bold text-[#FACC15]">
+            <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D]">
               4.9 ★
             </div>
-            <p className="text-[11px] text-[#71717A] font-mono">Precise haircuts & color work</p>
+            <p className="text-[11px] text-[#9A8678] font-mono">Precise haircuts & color work</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] space-y-1">
-            <span className="text-[10px] font-mono font-bold text-[#71717A] uppercase tracking-wider block">
+          <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-1">
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
               Salon Hygiene & Ambience
             </span>
-            <div className="text-2xl sm:text-3xl font-mono font-bold text-[#F8FAFC]">
+            <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D]">
               4.8 ★
             </div>
-            <p className="text-[11px] text-[#71717A] font-mono">Loved music, coffee & vibe</p>
+            <p className="text-[11px] text-[#9A8678] font-mono">Loved music, coffee & vibe</p>
           </div>
         </div>
 
         {/* Worker-by-Worker Customer Feedback Table */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider">
+          <h4 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider">
             Worker-by-Worker Client Satisfaction
           </h4>
 
-          <div className="overflow-x-auto rounded-xl border border-[#27272A]">
+          <div className="overflow-x-auto rounded-xl border border-[#D9C8B3]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#151515] border-b border-[#27272A] text-[#71717A] font-mono uppercase text-[10px] tracking-wider">
+                <tr className="bg-[#E8D8C4] border-b border-[#D9C8B3] text-[#9A8678] font-mono uppercase text-[10px] tracking-wider">
                   <th className="py-3 px-4">Worker / Stylist</th>
                   <th className="py-3 px-4">Service Rating</th>
                   <th className="py-3 px-4">Staff Friendliness</th>
@@ -1115,13 +1115,13 @@ export function SalonOwnerView() {
               </thead>
               <tbody className="divide-y divide-[#27272A] font-medium">
                 {workerAnalytics.map((w) => (
-                  <tr key={w.id} className="hover:bg-[#181818] transition-colors">
-                    <td className="py-3 px-4 font-bold text-[#F8FAFC] flex items-center gap-2.5">
-                      <img src={w.avatar} alt={w.name} className="w-7 h-7 rounded-lg object-cover border border-[#27272A]" />
+                  <tr key={w.id} className="hover:bg-[#E8D8C4] transition-colors">
+                    <td className="py-3 px-4 font-bold text-[#36251D] flex items-center gap-2.5">
+                      <img src={w.avatar} alt={w.name} className="w-7 h-7 rounded-lg object-cover border border-[#D9C8B3]" />
                       <span>{w.name}</span>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="inline-flex items-center gap-1 font-mono font-bold text-[#FACC15] bg-[#181818] border border-[#27272A] px-2 py-0.5 rounded-md">
+                      <div className="inline-flex items-center gap-1 font-mono font-bold text-[#36251D] bg-[#E8D8C4] border border-[#D9C8B3] px-2 py-0.5 rounded-md">
                         <Star className="w-3 h-3 fill-[#FACC15]" />
                         <span>{w.rating} / 5.0</span>
                       </div>
@@ -1129,11 +1129,11 @@ export function SalonOwnerView() {
                     <td className="py-3 px-4 text-emerald-400 font-mono font-bold">
                       99% Friendly
                     </td>
-                    <td className="py-3 px-4 text-[#A1A1AA] font-mono">
+                    <td className="py-3 px-4 text-[#756257] font-mono">
                       {feedbacks.filter((f) => f.staffName === w.name).length} reviews
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded-full bg-[#181818] border border-[#27272A] text-[#A1A1AA] text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#756257] text-[10px] font-mono">
                         "Great listener, gentle hands ✨"
                       </span>
                     </td>
@@ -1146,59 +1146,59 @@ export function SalonOwnerView() {
 
         {/* Improvements & Recent Feedback */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] space-y-3">
-            <h4 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-              <Lightbulb className="w-3.5 h-3.5 text-[#FACC15]" />
+          <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-3">
+            <h4 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+              <Lightbulb className="w-3.5 h-3.5 text-[#36251D]" />
               <span>What Clients Say We Can Improve</span>
             </h4>
 
             <div className="space-y-2 text-xs">
               <div>
-                <div className="flex justify-between font-bold text-[#A1A1AA] mb-1 text-[11px]">
+                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
                   <span>Everything was perfect & loved styling ✨</span>
                   <span className="font-mono text-emerald-400">86%</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#181818] border border-[#27272A] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: "86%" }}></div>
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between font-bold text-[#A1A1AA] mb-1 text-[11px]">
+                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
                   <span>Very polite & courteous staff 💖</span>
                   <span className="font-mono text-emerald-400">94%</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#181818] border border-[#27272A] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: "94%" }}></div>
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between font-bold text-[#A1A1AA] mb-1 text-[11px]">
+                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
                   <span>Slight wait time during peak hours (5-10m) ⏱️</span>
-                  <span className="font-mono text-[#FACC15]">12%</span>
+                  <span className="font-mono text-[#36251D]">12%</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#181818] border border-[#27272A] overflow-hidden">
-                  <div className="h-full bg-[#FACC15] rounded-full" style={{ width: "12%" }}></div>
+                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
+                  <div className="h-full bg-[#36251D] rounded-full" style={{ width: "12%" }}></div>
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between font-bold text-[#A1A1AA] mb-1 text-[11px]">
+                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
                   <span>Music a bit loud on Saturday evenings 🎵</span>
-                  <span className="font-mono text-[#71717A]">5%</span>
+                  <span className="font-mono text-[#9A8678]">5%</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#181818] border border-[#27272A] overflow-hidden">
-                  <div className="h-full bg-[#27272A] rounded-full" style={{ width: "5%" }}></div>
+                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
+                  <div className="h-full bg-[#E4CFB7] rounded-full" style={{ width: "5%" }}></div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Live Recent Feedback Stream */}
-          <div className="p-4 rounded-xl bg-[#151515] border border-[#27272A] space-y-3">
-            <h4 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-              <MessageSquare className="w-3.5 h-3.5 text-[#FACC15]" />
+          <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-3">
+            <h4 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+              <MessageSquare className="w-3.5 h-3.5 text-[#36251D]" />
               <span>Recent WhatsApp Feedback Entries</span>
             </h4>
 
@@ -1206,16 +1206,16 @@ export function SalonOwnerView() {
               {feedbacks.slice(0, 3).map((fb) => (
                 <div
                   key={fb.id}
-                  className="p-3 rounded-lg bg-[#080808] border border-[#27272A] space-y-1.5"
+                  className="p-3 rounded-lg bg-[#F2E7D5] border border-[#D9C8B3] space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="font-bold text-xs text-[#F8FAFC]">
+                    <div className="font-bold text-xs text-[#36251D]">
                       {fb.customerName}{" "}
-                      <span className="font-normal text-[#71717A]">
+                      <span className="font-normal text-[#9A8678]">
                         • styled by {fb.staffName}
                       </span>
                     </div>
-                    <div className="flex items-center text-[#FACC15] text-[10px] font-bold font-mono">
+                    <div className="flex items-center text-[#36251D] text-[10px] font-bold font-mono">
                       <span>{fb.serviceRating} ★</span>
                     </div>
                   </div>
@@ -1224,7 +1224,7 @@ export function SalonOwnerView() {
                     {(fb.improvementTags || fb.tags || []).map((tag: any, tIdx: number) => (
                       <span
                         key={tIdx}
-                        className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-[#181818] text-emerald-400 border border-emerald-500/20"
+                        className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-[#E8D8C4] text-emerald-400 border border-emerald-500/20"
                       >
                         {tag}
                       </span>
@@ -1232,12 +1232,12 @@ export function SalonOwnerView() {
                   </div>
 
                   {fb.comment && (
-                    <p className="text-[11px] text-[#A1A1AA] italic">
+                    <p className="text-[11px] text-[#756257] italic">
                       "{fb.comment}"
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between text-[10px] text-[#71717A] pt-1 border-t border-[#27272A] font-mono">
+                  <div className="flex items-center justify-between text-[10px] text-[#9A8678] pt-1 border-t border-[#D9C8B3] font-mono">
                     <span>{fb.date}</span>
                     <button
                       type="button"
@@ -1264,9 +1264,9 @@ export function SalonOwnerView() {
                           "_blank"
                         );
                       }}
-                      className="text-[#FACC15] hover:underline cursor-pointer flex items-center gap-1"
+                      className="text-[#36251D] hover:underline cursor-pointer flex items-center gap-1"
                     >
-                      <Sparkles className="w-3 h-3 text-[#FACC15]" />
+                      <Sparkles className="w-3 h-3 text-[#36251D]" />
                       <span>AI WhatsApp Reply →</span>
                     </button>
                   </div>

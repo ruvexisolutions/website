@@ -11,7 +11,7 @@ interface RuvexiLogoProps {
 
 export function RuvexiLogo({
   className = "",
-  variant = "full",
+  variant = "dark",
   size = "md",
   showSubtitle = true,
 }: RuvexiLogoProps) {
@@ -24,34 +24,35 @@ export function RuvexiLogo({
 
   const currentSize = sizeMap[size];
 
-  // Icon-only variant: just the diamond star mark
+  // Icon-only variant: diamond star mark in Espresso
   if (variant === "icon") {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        {/* Diamond star — same as the small mark in the logo */}
         <svg
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="w-8 h-8"
+          aria-hidden="true"
         >
           <path
             d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"
-            fill="white"
+            fill="#36251D"
           />
         </svg>
       </div>
     );
   }
 
-  // Determine text colour based on variant
-  const isLight = variant === "light" || variant === "full";
-  const mainTextColor = isLight ? "text-white" : "text-slate-950";
-  const subTextColor = isLight ? "text-white/70" : "text-slate-500";
+  // "light" renders Cream (#F2E7D5) for Deep Espresso (#241710 / #36251D) backgrounds
+  // "dark" / "full" / "horizontal" renders Espresso (#36251D) for Cream & Ivory backgrounds
+  const isOnDark = variant === "light";
+  const mainTextColor = isOnDark ? "text-[#F2E7D5]" : "text-[#36251D]";
+  const subTextColor = isOnDark ? "text-[#E4CFB7]" : "text-[#756257]";
+  const accentStroke = isOnDark ? "#E4CFB7" : "#A97843";
 
   return (
     <div className={`flex flex-col items-start select-none leading-none ${className}`}>
-      {/* RUVEXI — with green accent above the I */}
       <div className="relative flex items-baseline">
         <span
           className={`font-bold tracking-widest uppercase ${mainTextColor} ${currentSize.text}`}
@@ -59,9 +60,7 @@ export function RuvexiLogo({
         >
           RUVEX
         </span>
-        {/* The "I" with the green accent mark above it */}
         <span className="relative inline-flex flex-col items-center">
-          {/* Green accent / tick mark */}
           <svg
             width={currentSize.accentW}
             height={currentSize.accentH}
@@ -69,11 +68,11 @@ export function RuvexiLogo({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             className="absolute -top-[0.6em] left-1/2 -translate-x-1/2"
+            aria-hidden="true"
           >
-            {/* Acute accent shape pointing up-right */}
             <path
               d="M1 8 L5 1"
-              stroke="#22c55e"
+              stroke={accentStroke}
               strokeWidth="1.8"
               strokeLinecap="round"
             />
@@ -87,10 +86,9 @@ export function RuvexiLogo({
         </span>
       </div>
 
-      {/* SOLUTIONS subtitle */}
       {showSubtitle && (
         <span
-          className={`tracking-[0.35em] uppercase font-light ${subTextColor} ${currentSize.sub} mt-0.5`}
+          className={`tracking-[0.35em] uppercase font-medium ${subTextColor} ${currentSize.sub} mt-0.5`}
         >
           SOLUTIONS
         </span>

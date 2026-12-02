@@ -107,10 +107,10 @@ export function MetaEmbeddedSignupModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#241710]/70 backdrop-blur-md p-4 animate-in fade-in">
       <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
         {/* Official Meta Header */}
-        <div className="bg-[#1877F2] text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div className="bg-[#1877F2] text-[#36251D] px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-black text-sm">
               f
@@ -120,12 +120,12 @@ export function MetaEmbeddedSignupModal({
                 <h3 className="font-extrabold text-sm tracking-wide">Meta WhatsApp Embedded Signup</h3>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/20 font-bold">Tech Provider</span>
               </div>
-              <p className="text-[11px] text-white/80">Connect your official salon phone number in 60 seconds</p>
+              <p className="text-[11px] text-[#36251D]">Connect your official salon phone number in 60 seconds</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-[#36251D] hover:text-[#36251D] hover:bg-[#E8D8C4] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -133,22 +133,22 @@ export function MetaEmbeddedSignupModal({
 
         {/* Step Indicator */}
         <div className="grid grid-cols-4 border-b border-slate-100 bg-slate-50 text-[11px] font-bold text-center">
-          <div className={`py-2.5 border-b-2 ${step >= 1 ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-slate-400"}`}>
+          <div className={`py-2.5 border-b-2 ${step >= 1 ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-[#9A8678]"}`}>
             1. Meta Account
           </div>
-          <div className={`py-2.5 border-b-2 ${step >= 2 ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-slate-400"}`}>
+          <div className={`py-2.5 border-b-2 ${step >= 2 ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-[#9A8678]"}`}>
             2. Brand Profile
           </div>
-          <div className={`py-2.5 border-b-2 ${step >= 3 ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-slate-400"}`}>
+          <div className={`py-2.5 border-b-2 ${step >= 3 ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-[#9A8678]"}`}>
             3. OTP Verification
           </div>
-          <div className={`py-2.5 border-b-2 ${step >= 4 ? "border-emerald-600 text-emerald-600" : "border-transparent text-slate-400"}`}>
+          <div className={`py-2.5 border-b-2 ${step >= 4 ? "border-emerald-600 text-emerald-600" : "border-transparent text-[#9A8678]"}`}>
             4. Live Verified ✓
           </div>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto flex-1 space-y-5 text-slate-800">
+        <div className="p-6 overflow-y-auto flex-1 space-y-5 text-[#36251D]">
           {/* STEP 1: Connect Business Manager */}
           {step === 1 && (
             <div className="space-y-4 text-center py-2">
@@ -166,7 +166,7 @@ export function MetaEmbeddedSignupModal({
               </div>
 
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left space-y-2 text-xs">
-                <div className="flex items-center gap-2 font-bold text-slate-800">
+                <div className="flex items-center gap-2 font-bold text-[#36251D]">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span>Meta Official Partnership Benefits</span>
                 </div>
@@ -180,7 +180,7 @@ export function MetaEmbeddedSignupModal({
 
               <button
                 onClick={handleStartVerification}
-                className="w-full py-3.5 bg-[#1877F2] hover:bg-[#166fe5] text-white font-extrabold text-xs rounded-xl shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-3.5 bg-[#1877F2] hover:bg-[#166fe5] text-[#36251D] font-extrabold text-xs rounded-xl shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <span>Continue with Facebook Business Login</span>
                 <ArrowRight className="w-4 h-4" />
@@ -208,13 +208,13 @@ export function MetaEmbeddedSignupModal({
                     onChange={(e) => setBusinessName(e.target.value)}
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-bold"
                   />
-                  <span className="text-[10px] text-slate-400 mt-1 block">Must match your salon signage, trade license, or GSTIN.</span>
+                  <span className="text-[10px] text-[#9A8678] mt-1 block">Must match your salon signage, trade license, or GSTIN.</span>
                 </div>
 
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Official Salon Phone Number</label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-[#9A8678] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
@@ -224,7 +224,7 @@ export function MetaEmbeddedSignupModal({
                       className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono font-bold"
                     />
                   </div>
-                  <span className="text-[10px] text-slate-400 mt-1 block">Number must be capable of receiving a 6-digit SMS or voice call OTP.</span>
+                  <span className="text-[10px] text-[#9A8678] mt-1 block">Number must be capable of receiving a 6-digit SMS or voice call OTP.</span>
                 </div>
 
                 <div>
@@ -247,7 +247,7 @@ export function MetaEmbeddedSignupModal({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-[#1877F2] hover:bg-[#166fe5] text-white font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#1877F2] hover:bg-[#166fe5] text-[#36251D] font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Send 6-Digit Verification Code</span>
                   <ArrowRight className="w-4 h-4" />
@@ -266,7 +266,7 @@ export function MetaEmbeddedSignupModal({
               <div className="space-y-1">
                 <h4 className="text-base font-black text-slate-900">Complete Meta OAuth Exchange</h4>
                 <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                  Enter your Meta <span className="font-mono font-bold text-slate-800">Phone Number ID</span> and authorization code for <span className="font-mono font-bold text-slate-800">{displayPhone}</span>.
+                  Enter your Meta <span className="font-mono font-bold text-[#36251D]">Phone Number ID</span> and authorization code for <span className="font-mono font-bold text-[#36251D]">{displayPhone}</span>.
                 </p>
               </div>
 
@@ -340,7 +340,7 @@ export function MetaEmbeddedSignupModal({
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-200/60">
                   <span className="text-slate-500">Sender Phone ID:</span>
-                  <span className="font-mono text-slate-800 font-bold">{phoneNumberIdInput || "Configured"}</span>
+                  <span className="font-mono text-[#36251D] font-bold">{phoneNumberIdInput || "Configured"}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-200/60">
                   <span className="text-slate-500">Quality Rating:</span>
@@ -382,7 +382,7 @@ export function MetaEmbeddedSignupModal({
 
               <button
                 onClick={onClose}
-                className="w-full py-3 bg-slate-950 hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl transition-all cursor-pointer"
+                className="w-full py-3 bg-[#36251D] hover:bg-[#241710] text-white font-extrabold text-xs rounded-xl transition-all cursor-pointer"
               >
                 Done & Return to Salon Console
               </button>

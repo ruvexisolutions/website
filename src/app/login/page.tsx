@@ -254,24 +254,24 @@ export default function LoginPage() {
       imageSrc="/images/spa-wellness.webp"
       imageAlt="Luxury salon front desk"
     >
-      <div className="bg-[#101010] border border-[#27272A] rounded-2xl p-7 sm:p-9 shadow-sm">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-7 sm:p-9 shadow-sm">
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#36251D]">
               Welcome Back
             </h2>
             <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/20 font-semibold">
               Salon Management Platform
             </span>
           </div>
-          <p className="text-xs text-[#A1A1AA] mt-1.5">
+          <p className="text-xs text-[#756257] mt-1.5">
             Sign in to manage your salon
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="grid grid-cols-2 p-1 bg-[#18181B] border border-[#27272A] rounded-xl mb-6">
+        <div className="grid grid-cols-2 p-1 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl mb-6">
           <button
             type="button"
             onClick={() => {
@@ -280,7 +280,7 @@ export default function LoginPage() {
             }}
             className={`py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${authMode === "manager"
                 ? "bg-[#22C55E] text-black shadow-sm font-bold"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                : "text-[#756257] hover:text-[#36251D]"
               }`}
           >
             <Crown className="w-3.5 h-3.5" />
@@ -294,7 +294,7 @@ export default function LoginPage() {
             }}
             className={`py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${authMode === "receptionist"
                 ? "bg-[#22C55E] text-black shadow-sm font-bold"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                : "text-[#756257] hover:text-[#36251D]"
               }`}
           >
             <Headphones className="w-3.5 h-3.5" />
@@ -396,7 +396,7 @@ export default function LoginPage() {
                     required
                     autoFocus
                   />
-                  <span className="text-[11px] text-[#71717A] block">
+                  <span className="text-[11px] text-[#9A8678] block">
                     A 6-digit one-time passcode will be delivered to your registered email.
                   </span>
                 </div>
@@ -422,11 +422,11 @@ export default function LoginPage() {
               </form>
             ) : (
               <form onSubmit={handleVerifyEmailOtp} className="space-y-4 animate-in fade-in duration-150">
-                <div className="bg-[#18181B] border border-[#27272A] rounded-xl p-3 flex items-center justify-between text-xs">
+                <div className="bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl p-3 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="text-[#A1A1AA]">
-                      Code sent to <span className="text-white font-medium">{managerEmail}</span>
+                    <span className="text-[#756257]">
+                      Code sent to <span className="text-[#36251D] font-medium">{managerEmail}</span>
                     </span>
                   </div>
                   <button
@@ -459,7 +459,7 @@ export default function LoginPage() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-[#71717A]">
+                <div className="flex items-center justify-between text-xs text-[#9A8678]">
                   <button
                     type="button"
                     onClick={() => {
@@ -467,7 +467,7 @@ export default function LoginPage() {
                       setOtpSent(false);
                       setErrors({});
                     }}
-                    className="text-[#A1A1AA] hover:text-[#F8FAFC] cursor-pointer"
+                    className="text-[#756257] hover:text-[#36251D] cursor-pointer"
                   >
                     Use password instead
                   </button>
@@ -525,12 +525,12 @@ export default function LoginPage() {
               />
 
               <div className="flex items-center justify-between mt-3 text-xs">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-[#A1A1AA] hover:text-[#F8FAFC]">
+                <label className="flex items-center gap-2 cursor-pointer select-none text-[#756257] hover:text-[#36251D]">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded bg-[#0B0B0B] border border-[#27272A] text-[#22C55E] focus:ring-[#22C55E] cursor-pointer accent-[#22C55E]"
+                    className="w-3.5 h-3.5 rounded bg-[#F2E7D5] border border-[#D9C8B3] text-[#22C55E] focus:ring-[#22C55E] cursor-pointer accent-[#22C55E]"
                   />
                   <span>Remember me</span>
                 </label>
@@ -555,10 +555,10 @@ export default function LoginPage() {
         {/* OR DIVIDER */}
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#27272A]" />
+            <div className="w-full border-t border-[#D9C8B3]" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-[#101010] px-3 text-[#71717A] font-mono tracking-wider">
+            <span className="bg-[#FBF8F2] px-3 text-[#9A8678] font-mono tracking-wider">
               or
             </span>
           </div>
@@ -569,7 +569,7 @@ export default function LoginPage() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={isGoogleLoading || isLoading}
-          className="w-full py-2.5 px-4 rounded-xl border border-[#27272A] bg-[#18181B] hover:bg-[#202024] text-[#F8FAFC] text-xs font-semibold flex items-center justify-center gap-2.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-xl border border-[#D9C8B3] bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] text-xs font-semibold flex items-center justify-center gap-2.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
             <path
@@ -593,7 +593,7 @@ export default function LoginPage() {
         </button>
 
         {/* Footer Links */}
-        <div className="mt-6 pt-4 border-t border-[#27272A] text-center text-xs text-[#A1A1AA]">
+        <div className="mt-6 pt-4 border-t border-[#D9C8B3] text-center text-xs text-[#756257]">
           Don't have an account?{" "}
           <Link
             href="/signup"

@@ -8,11 +8,11 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#060706] text-white selection:bg-[#22C55E]/30 selection:text-[#22C55E]">
+    <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] selection:bg-[#22C55E]/30 selection:text-[#22C55E]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#060706]/80 border-b border-white/[0.08]">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F2E7D5]/90 border-b border-[#D9C8B3]">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group text-sm text-slate-400 hover:text-white transition-colors">
+          <Link href="/" className="flex items-center gap-2 group text-sm text-[#9A8678] hover:text-[#36251D] transition-colors">
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Home</span>
           </Link>
@@ -22,7 +22,7 @@ export default function TermsPage() {
           </div>
           <Link
             href="/login"
-            className="text-xs font-semibold px-4 py-2 rounded-full border border-white/10 hover:border-[#22C55E]/50 hover:bg-[#22C55E]/10 transition-colors"
+            className="text-xs font-semibold px-4 py-2 rounded-full border border-[#D9C8B3] hover:border-[#22C55E]/50 hover:bg-[#22C55E]/10 transition-colors"
           >
             Owner Portal
           </Link>
@@ -37,27 +37,27 @@ export default function TermsPage() {
             <span>Legal Documentation</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Terms and Conditions</h1>
-          <p className="text-slate-400 text-sm">
+          <p className="text-[#9A8678] text-sm">
             Last updated: November 2026 • Governing SaaS Platform Agreement for Independent Salons, Spas & Grooming Ateliers
           </p>
         </div>
 
-        <div className="space-y-10 text-slate-300 text-sm leading-relaxed">
-          <section className="bg-[#101311] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <div className="space-y-10 text-[#756257] text-sm leading-relaxed">
+          <section className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#36251D] flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[#22C55E]" />
               1. Agreement to Terms
             </h2>
             <p>
-              These Terms and Conditions constitute a legally binding agreement between you, whether personally or on behalf of an entity (“Salon Owner”, “Operator”, or “You”), and <strong className="text-white">RUVEXI Solutions</strong> (“Company”, “we”, “us”, or “our”), concerning your access to and use of the RUVEXI web dashboard, mobile applications, and POS point-of-sale systems.
+              These Terms and Conditions constitute a legally binding agreement between you, whether personally or on behalf of an entity (“Salon Owner”, “Operator”, or “You”), and <strong className="text-[#36251D]">RUVEXI Solutions</strong> (“Company”, “we”, “us”, or “our”), concerning your access to and use of the RUVEXI web dashboard, mobile applications, and POS point-of-sale systems.
             </p>
             <p>
               By signing in, accessing, or deploying the software at your establishment, you confirm that you have read, understood, and agreed to be bound by all of these terms.
             </p>
           </section>
 
-          <section className="bg-[#101311] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <section className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#36251D] flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[#22C55E]" />
               2. Salon Operations, Billing & POS
             </h2>
@@ -69,8 +69,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section className="bg-[#101311] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <section className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#36251D] flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[#22C55E]" />
               3. Subscription Plans & Payments
             </h2>
@@ -82,8 +82,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section className="bg-[#101311] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <section className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#36251D] flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[#22C55E]" />
               4. Data Ownership & Security
             </h2>
@@ -95,17 +95,17 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section className="bg-[#101311] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <section className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#36251D] flex items-center gap-2">
               <Mail className="w-5 h-5 text-[#22C55E]" />
               5. Support & Grievance Redressal
             </h2>
             <p>
               For questions regarding these Terms, billing inquiries, or SLA requests, please reach our official support desk:
             </p>
-            <div className="bg-[#141815] border border-white/[0.08] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#FFFDF9] border border-[#D9C8B3] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-white font-semibold">Official Support Email</p>
+                <p className="text-[#36251D] font-semibold">Official Support Email</p>
                 <p className="text-[#22C55E] font-mono text-sm">ruvexisolutions@gmail.com</p>
               </div>
               <a

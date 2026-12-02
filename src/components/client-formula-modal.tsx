@@ -70,19 +70,19 @@ export function ClientFormulaModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2.5 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#101010] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#27272A] w-full max-w-3xl max-h-[92vh] overflow-y-auto flex flex-col text-[#F8FAFC]">
+      <div className="bg-[#FBF8F2] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#D9C8B3] w-full max-w-3xl max-h-[92vh] overflow-y-auto flex flex-col text-[#36251D]">
         {/* Header with VIP Badge */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#080808] via-[#101010] to-[#151515] text-white border-b border-[#27272A] relative">
+        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#080808] via-[#101010] to-[#151515] text-white border-b border-[#D9C8B3] relative">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-[#181818] hover:bg-[#27272A] text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+            className="absolute top-5 right-5 p-2 rounded-full bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-10">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#181818] border border-[#FACC15]/30 flex items-center justify-center font-serif font-black text-2xl text-[#FACC15] shadow-xl shadow-black/50">
+              <div className="w-16 h-16 rounded-2xl bg-[#E8D8C4] border border-[#36251D]/30 flex items-center justify-center font-serif font-black text-2xl text-[#36251D] shadow-xl shadow-black/50">
                 {customer.name
                   .split(" ")
                   .map((n: string) => n[0])
@@ -90,25 +90,25 @@ export function ClientFormulaModal({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-serif text-xl font-bold tracking-tight text-[#F8FAFC]">{customer.name}</h2>
+                  <h2 className="font-serif text-xl font-bold tracking-tight text-[#36251D]">{customer.name}</h2>
                   <span
                     className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 uppercase tracking-wider ${
                       customer.vipTier === "Platinum VIP"
-                        ? "bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/40"
-                        : "bg-[#FACC15]/10 text-[#FACC15] border border-[#FACC15]/20"
+                        ? "bg-[#36251D]/20 text-[#36251D] border border-[#36251D]/40"
+                        : "bg-[#36251D]/10 text-[#36251D] border border-[#36251D]/20"
                     }`}
                   >
                     <Crown className="w-3 h-3 fill-current" />
                     {customer.vipTier || "Gold VIP"}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-[#A1A1AA]">
+                <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-[#756257]">
                   <span className="flex items-center gap-1 font-mono">
-                    <Phone className="w-3.5 h-3.5 text-[#FACC15]" /> {customer.phone}
+                    <Phone className="w-3.5 h-3.5 text-[#36251D]" /> {customer.phone}
                   </span>
                   <span className="text-[#3F3F46]">•</span>
                   <span className="flex items-center gap-1">
-                    <Mail className="w-3.5 h-3.5 text-[#A1A1AA]" /> {customer.email}
+                    <Mail className="w-3.5 h-3.5 text-[#756257]" /> {customer.email}
                   </span>
                 </div>
               </div>
@@ -125,33 +125,33 @@ export function ClientFormulaModal({
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 pt-5 border-t border-[#27272A] text-xs">
-            <div className="bg-[#151515] rounded-xl p-2.5 border border-[#27272A]">
-              <span className="text-[#A1A1AA] block text-[10px] uppercase font-bold tracking-wider">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 pt-5 border-t border-[#D9C8B3] text-xs">
+            <div className="bg-[#E8D8C4] rounded-xl p-2.5 border border-[#D9C8B3]">
+              <span className="text-[#756257] block text-[10px] uppercase font-bold tracking-wider">
                 Lifetime Spend
               </span>
-              <span className="text-base font-bold text-[#FACC15] font-mono">
+              <span className="text-base font-bold text-[#36251D] font-mono">
                 {formatCurrency(customer.totalSpent)}
               </span>
             </div>
-            <div className="bg-[#151515] rounded-xl p-2.5 border border-[#27272A]">
-              <span className="text-[#A1A1AA] block text-[10px] uppercase font-bold tracking-wider">
+            <div className="bg-[#E8D8C4] rounded-xl p-2.5 border border-[#D9C8B3]">
+              <span className="text-[#756257] block text-[10px] uppercase font-bold tracking-wider">
                 Total Visits
               </span>
-              <span className="text-base font-bold text-[#F8FAFC] font-mono">
+              <span className="text-base font-bold text-[#36251D] font-mono">
                 {customer.visitsCount} times
               </span>
             </div>
-            <div className="bg-[#151515] rounded-xl p-2.5 border border-[#27272A]">
-              <span className="text-[#A1A1AA] block text-[10px] uppercase font-bold tracking-wider">
+            <div className="bg-[#E8D8C4] rounded-xl p-2.5 border border-[#D9C8B3]">
+              <span className="text-[#756257] block text-[10px] uppercase font-bold tracking-wider">
                 Loyalty Points
               </span>
               <span className="text-base font-bold text-amber-300 font-mono">
                 {customer.loyaltyPoints} pts
               </span>
             </div>
-            <div className="bg-[#151515] rounded-xl p-2.5 border border-[#27272A]">
-              <span className="text-[#A1A1AA] block text-[10px] uppercase font-bold tracking-wider">
+            <div className="bg-[#E8D8C4] rounded-xl p-2.5 border border-[#D9C8B3]">
+              <span className="text-[#756257] block text-[10px] uppercase font-bold tracking-wider">
                 Rebooking Cycle
               </span>
               <span className="text-base font-bold text-emerald-400 font-mono">
@@ -196,21 +196,21 @@ export function ClientFormulaModal({
           </div>
 
           {/* Technical Formula Card */}
-          <div className="bg-[#151515] rounded-2xl p-5 border border-[#27272A]">
-            <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
+          <div className="bg-[#E8D8C4] rounded-2xl p-5 border border-[#D9C8B3]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#FACC15]" />
-                <h3 className="font-serif font-bold text-[#F8FAFC] text-sm">
+                <Sparkles className="w-4 h-4 text-[#36251D]" />
+                <h3 className="font-serif font-bold text-[#36251D] text-sm">
                   Technical Color & Treatment Formula Card
                 </h3>
               </div>
-              <span className="text-[11px] font-mono text-[#A1A1AA]">
+              <span className="text-[11px] font-mono text-[#756257]">
                 Stylist: {customer.preferredStaff}
               </span>
             </div>
 
             <form onSubmit={handleSaveFormula} className="mt-3 space-y-3">
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#756257]">
                 Keep precision records of dyes, developer ratios, processing durations, and finishing serums for consistent results across chair visits.
               </p>
 
@@ -219,11 +219,11 @@ export function ClientFormulaModal({
                 value={formulaText}
                 onChange={(e) => setFormulaText(e.target.value)}
                 placeholder="e.g. Roots: Wella KP 6/1 (30g) + 20 Vol (30g) • Balayage: Blondor + 20 Vol • Toner: Color Touch 9/16"
-                className="w-full p-3.5 bg-[#080808] border border-[#27272A] rounded-xl text-xs font-mono font-medium focus:border-[#FACC15] focus:outline-none text-[#F8FAFC] placeholder-[#52525B]"
+                className="w-full p-3.5 bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl text-xs font-mono font-medium focus:border-[#36251D] focus:outline-none text-[#36251D] placeholder-[#52525B]"
               />
 
               <div className="flex items-center justify-between">
-                <span className="text-[11px] text-[#71717A] italic">
+                <span className="text-[11px] text-[#9A8678] italic">
                   Changes save to customer history record.
                 </span>
                 <button
@@ -238,23 +238,23 @@ export function ClientFormulaModal({
           </div>
 
           {/* Salon Concierge Notes & Preferences */}
-          <div className="p-4 rounded-2xl bg-[#151515] border border-[#27272A] flex items-start gap-3">
-            <Coffee className="w-5 h-5 text-[#FACC15] mt-0.5 shrink-0" />
+          <div className="p-4 rounded-2xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-start gap-3">
+            <Coffee className="w-5 h-5 text-[#36251D] mt-0.5 shrink-0" />
             <div className="text-xs">
-              <h4 className="font-bold text-[#F8FAFC]">Concierge & Beverage Preference</h4>
-              <p className="text-[#A1A1AA] mt-0.5">{customer.notes}</p>
+              <h4 className="font-bold text-[#36251D]">Concierge & Beverage Preference</h4>
+              <p className="text-[#756257] mt-0.5">{customer.notes}</p>
             </div>
           </div>
 
           {/* Visit History & Receipts */}
           <div>
-            <h4 className="font-serif font-bold text-[#F8FAFC] text-xs uppercase tracking-wider mb-3 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#FACC15]" />
+            <h4 className="font-serif font-bold text-[#36251D] text-xs uppercase tracking-wider mb-3 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[#36251D]" />
               Visit History & Receipts ({customerInvoices.length})
             </h4>
 
             {customerInvoices.length === 0 ? (
-              <p className="text-xs text-[#A1A1AA] italic bg-[#151515] p-4 rounded-xl border border-[#27272A]">
+              <p className="text-xs text-[#756257] italic bg-[#E8D8C4] p-4 rounded-xl border border-[#D9C8B3]">
                 Last recorded service: {customer.lastService} on {customer.lastVisitDate}
               </p>
             ) : (
@@ -262,26 +262,26 @@ export function ClientFormulaModal({
                 {customerInvoices.map((inv) => (
                   <div
                     key={inv.id}
-                    className="p-3.5 rounded-xl border border-[#27272A] bg-[#151515] flex items-center justify-between text-xs hover:border-[#FACC15]/40 transition-colors"
+                    className="p-3.5 rounded-xl border border-[#D9C8B3] bg-[#E8D8C4] flex items-center justify-between text-xs hover:border-[#36251D]/40 transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-[#F8FAFC] font-mono">
+                        <span className="font-bold text-[#36251D] font-mono">
                           {inv.invoiceNumber}
                         </span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                           {inv.status}
                         </span>
                       </div>
-                      <p className="text-[#A1A1AA] text-[11px] mt-0.5">
+                      <p className="text-[#756257] text-[11px] mt-0.5">
                         {inv.date} • {inv.items?.map((i: any) => i.name).join(", ")}
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="font-bold text-[#FACC15] font-mono text-sm block">
+                      <span className="font-bold text-[#36251D] font-mono text-sm block">
                         {formatCurrency(inv.total)}
                       </span>
-                      <span className="text-[10px] text-[#71717A] font-medium">
+                      <span className="text-[10px] text-[#9A8678] font-medium">
                         via {inv.paymentMethod}
                       </span>
                     </div>
@@ -293,10 +293,10 @@ export function ClientFormulaModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 bg-[#080808] border-t border-[#27272A] flex justify-end">
+        <div className="p-4 bg-[#F2E7D5] border-t border-[#D9C8B3] flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-[#181818] hover:bg-[#27272A] text-[#F8FAFC] text-xs font-semibold rounded-xl border border-[#27272A] transition-colors cursor-pointer"
+            className="px-5 py-2 bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] text-xs font-semibold rounded-xl border border-[#D9C8B3] transition-colors cursor-pointer"
           >
             Close Profile
           </button>

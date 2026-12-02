@@ -323,6 +323,30 @@
     },
     {
       "route": "/",
+      "viewport": "1024x768",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/login",
+      "viewport": "1024x768",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/overview",
+      "viewport": "1024x768",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/pos",
+      "viewport": "1024x768",
+      "overflowPx": 0,
+      "ok": true
+    },
+    {
+      "route": "/",
       "viewport": "1280x800",
       "overflowPx": 0,
       "ok": true

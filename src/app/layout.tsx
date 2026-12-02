@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#090d16",
+  themeColor: "#F2E7D5",
 };
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#09090b] text-slate-100 font-sans selection:bg-amber-200 selection:text-slate-950 antialiased">
+      <body className="min-h-screen bg-[#F2E7D5] text-[#36251D] font-sans selection:bg-[#E4CFB7] selection:text-[#36251D] antialiased">
         <RuvexiProvider>
           {children}
         </RuvexiProvider>

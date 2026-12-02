@@ -252,19 +252,19 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      <div className="bg-[#101010] border border-[#27272A] rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200 text-slate-100">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200 text-slate-100">
         {/* Step Progress Indicators */}
         {step < 4 && (
-          <div className="space-y-3 pb-3 border-b border-[#27272A]">
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#A1A1AA]">
-              <span className="text-[#FACC15] font-bold">
+          <div className="space-y-3 pb-3 border-b border-[#D9C8B3]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#756257]">
+              <span className="text-[#36251D] font-bold">
                 Step {step} of 3: {step === 1 ? "Studio & First Branch" : step === 2 ? "Billing & Payout Setup" : "Add First Service"}
               </span>
               <span>{step === 1 ? "33%" : step === 2 ? "66%" : "100%"} Complete</span>
             </div>
-            <div className="w-full h-1.5 bg-[#181818] rounded-full overflow-hidden flex">
+            <div className="w-full h-1.5 bg-[#E8D8C4] rounded-full overflow-hidden flex">
               <div
-                className="h-full bg-[#FACC15] transition-all duration-300 rounded-full"
+                className="h-full bg-[#36251D] transition-all duration-300 rounded-full"
                 style={{ width: `${(step / 3) * 100}%` }}
               />
             </div>
@@ -287,23 +287,23 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
         {step === 1 && (
           <div className="space-y-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FACC15]/10 border border-[#FACC15]/30 text-[10px] font-mono font-bold text-[#FACC15] uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#36251D]/10 border border-[#36251D]/30 text-[10px] font-mono font-bold text-[#36251D] uppercase tracking-wider">
                 <Sparkles className="w-3 h-3" />
                 <span>First-Time Studio Setup</span>
               </div>
-              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#F8FAFC]">
+              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#36251D]">
                 Set Up Your Salon & First Branch
               </h2>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#756257]">
                 Enter your core salon identity and primary outlet details.
               </p>
             </div>
 
             {/* Salon Name & Logo */}
-            <div className="p-4 bg-[#151515] border border-[#27272A] rounded-2xl space-y-4">
+            <div className="p-4 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="shrink-0 flex items-center gap-3">
-                  <div className="w-20 h-20 rounded-2xl bg-[#101010] border border-dashed border-[#27272A] flex items-center justify-center overflow-hidden relative group">
+                  <div className="w-20 h-20 rounded-2xl bg-[#FBF8F2] border border-dashed border-[#D9C8B3] flex items-center justify-center overflow-hidden relative group">
                     {logoUrl ? (
                       <>
                         <img src={logoUrl} alt="Logo" className="w-full h-full object-cover" />
@@ -316,13 +316,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                         </button>
                       </>
                     ) : (
-                      <ImagePlus className="w-7 h-7 text-[#71717A]" />
+                      <ImagePlus className="w-7 h-7 text-[#9A8678]" />
                     )}
                   </div>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="sm:hidden px-3 py-1.5 bg-[#181818] border border-[#27272A] rounded-lg text-[11px] font-semibold text-[#FACC15]"
+                    className="sm:hidden px-3 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg text-[11px] font-semibold text-[#36251D]"
                   >
                     Upload Logo
                   </button>
@@ -330,8 +330,8 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
 
                 <div className="flex-1 space-y-2">
                   <div>
-                    <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                      <Building2 className="w-3.5 h-3.5 text-[#FACC15]" />
+                    <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                      <Building2 className="w-3.5 h-3.5 text-[#36251D]" />
                       <span>Salon / Studio Name *</span>
                     </label>
                     <input
@@ -339,7 +339,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                       placeholder="e.g. Aura Luxury Hair & Spa"
                       value={salonName}
                       onChange={(e) => setSalonName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-[#101010] border border-[#27272A] rounded-xl text-sm font-bold text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                      className="w-full px-3.5 py-2.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-sm font-bold text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                     />
                   </div>
 
@@ -347,7 +347,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-3 py-1.5 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] rounded-lg text-[11px] font-semibold text-[#FACC15] inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] rounded-lg text-[11px] font-semibold text-[#36251D] inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Upload className="w-3 h-3" />
                       <span>{logoUrl ? "Change Logo" : "Upload Logo"}</span>
@@ -355,7 +355,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                     <button
                       type="button"
                       onClick={() => setShowUrlInput((p) => !p)}
-                      className="px-2.5 py-1.5 text-[11px] text-[#A1A1AA] hover:text-[#F8FAFC] cursor-pointer"
+                      className="px-2.5 py-1.5 text-[11px] text-[#756257] hover:text-[#36251D] cursor-pointer"
                     >
                       {showUrlInput ? "Hide URL" : "Paste URL"}
                     </button>
@@ -377,16 +377,16 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="https://example.com/logo.png"
                   value={logoUrl.startsWith("data:") ? "" : logoUrl}
                   onChange={(e) => setLogoUrl(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#101010] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               )}
             </div>
 
             {/* First Branch Name & Capacity */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 bg-[#151515] border border-[#27272A] rounded-2xl space-y-1.5">
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#FACC15]" />
+              <div className="p-3.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl space-y-1.5">
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#36251D]" />
                   <span>First Branch / Outlet Name *</span>
                 </label>
                 <input
@@ -394,13 +394,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="e.g. Flagship Studio / Chikmagalur"
                   value={branchName}
                   onChange={(e) => setBranchName(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#101010] border border-[#27272A] rounded-xl text-xs font-bold text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs font-bold text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
 
-              <div className="p-3.5 bg-[#151515] border border-[#27272A] rounded-2xl space-y-1.5">
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                  <Armchair className="w-3.5 h-3.5 text-[#FACC15]" />
+              <div className="p-3.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl space-y-1.5">
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                  <Armchair className="w-3.5 h-3.5 text-[#36251D]" />
                   <span>Chairs / Stations *</span>
                 </label>
                 <div className="flex items-center gap-2">
@@ -410,7 +410,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                     max={100}
                     value={chairs || ""}
                     onChange={(e) => setChairs(Number(e.target.value))}
-                    className="w-16 px-2.5 py-1.5 bg-[#101010] border border-[#27272A] rounded-xl text-xs font-mono font-bold text-[#FACC15] focus:outline-none focus:border-[#FACC15]"
+                    className="w-16 px-2.5 py-1.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs font-mono font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   />
                   <div className="flex flex-wrap gap-1">
                     {CHAIR_PRESETS.slice(0, 3).map((preset) => (
@@ -420,8 +420,8 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                         onClick={() => setChairs(preset)}
                         className={`px-2 py-1 rounded-md text-[10px] font-mono font-bold border cursor-pointer ${
                           chairs === preset
-                            ? "bg-[#FACC15] text-[#080808] border-[#FACC15]"
-                            : "bg-[#101010] text-[#A1A1AA] border-[#27272A]"
+                            ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D]"
+                            : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3]"
                         }`}
                       >
                         {preset}
@@ -435,8 +435,8 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
             {/* Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                  <Phone className="w-3.5 h-3.5 text-[#FACC15]" />
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <Phone className="w-3.5 h-3.5 text-[#36251D]" />
                   <span>Contact Phone Number *</span>
                 </label>
                 <input
@@ -444,13 +444,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="+91 98765 43210"
                   value={businessPhone}
                   onChange={(e) => setBusinessPhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs font-mono text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                  <Mail className="w-3.5 h-3.5 text-[#FACC15]" />
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <Mail className="w-3.5 h-3.5 text-[#36251D]" />
                   <span>Business Email *</span>
                 </label>
                 <input
@@ -458,15 +458,15 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="contact@yoursalon.com"
                   value={businessEmail}
                   onChange={(e) => setBusinessEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
             </div>
 
             {/* Location */}
-            <div className="p-4 bg-[#151515] border border-[#27272A] rounded-2xl space-y-2.5">
-              <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#FACC15]" />
+            <div className="p-4 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl space-y-2.5">
+              <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#36251D]" />
                 <span>Outlet Location & Street Address *</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -475,14 +475,14 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="City (e.g. Chikmagalur)"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#101010] border border-[#27272A] rounded-xl text-xs font-bold text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs font-bold text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
                 <input
                   type="text"
                   placeholder="Street / Area / Landmark"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="sm:col-span-2 w-full px-3 py-2 bg-[#101010] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="sm:col-span-2 w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
             </div>
@@ -491,7 +491,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="button"
                 onClick={handleNextFromStep1}
-                className="w-full py-3 px-5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#FACC15]/10"
+                className="w-full py-3 px-5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#FACC15]/10"
               >
                 <span>Continue to Billing & Payout Setup</span>
                 <ArrowRight className="w-4 h-4" />
@@ -510,16 +510,16 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 <QrCode className="w-3 h-3" />
                 <span>Direct Settlement Configuration</span>
               </div>
-              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#F8FAFC]">
+              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#36251D]">
                 Billing & Payout Details
               </h2>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#756257]">
                 Set up your UPI ID so customer payments credit directly into your salon account at 0% platform fee.
               </p>
             </div>
 
             {/* UPI ID - Mandatory */}
-            <div className="p-4 bg-[#151515] border border-emerald-500/40 rounded-2xl space-y-3">
+            <div className="p-4 bg-[#E8D8C4] border border-emerald-500/40 rounded-2xl space-y-3">
               <div className="flex items-center justify-between">
                 <label className="font-mono text-[11px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <QrCode className="w-4 h-4 text-emerald-400" />
@@ -535,17 +535,17 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 placeholder="e.g. yoursalon@okaxis or 8296294666@ybl"
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
-                className="w-full px-3.5 py-3 bg-[#101010] border border-[#27272A] rounded-xl text-sm font-mono font-bold text-emerald-300 placeholder-[#71717A] focus:outline-none focus:border-emerald-500"
+                className="w-full px-3.5 py-3 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-sm font-mono font-bold text-emerald-300 placeholder-[#9A8678] focus:outline-none focus:border-emerald-500"
               />
-              <p className="text-[11px] text-[#A1A1AA] leading-relaxed">
+              <p className="text-[11px] text-[#756257] leading-relaxed">
                 This UPI ID is rendered as a dynamic QR code on all printed thermal receipts and WhatsApp invoices. Customers scan & pay directly to you.
               </p>
             </div>
 
             {/* UPI Payee Name */}
             <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                <Building2 className="w-3.5 h-3.5 text-[#FACC15]" />
+              <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <Building2 className="w-3.5 h-3.5 text-[#36251D]" />
                 <span>Account / Payee Name (Appears on GPay / PhonePe)</span>
               </label>
               <input
@@ -553,13 +553,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 placeholder="e.g. OLG Professional Unisex Salon"
                 value={upiPayeeName}
                 onChange={(e) => setUpiPayeeName(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs font-bold text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-bold text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
               />
             </div>
 
             {/* GSTIN (Optional) */}
             <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+              <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
                 <span>GSTIN Number (Optional)</span>
               </label>
               <input
@@ -567,13 +567,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 placeholder="e.g. 29ABCDE1234F1Z5"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs font-mono text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
               />
             </div>
 
             {/* Payment Instructions */}
             <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+              <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
                 <span>Checkout Payment Note</span>
               </label>
               <input
@@ -581,7 +581,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 placeholder="e.g. Cash, UPI, and Cards accepted at front desk"
                 value={paymentInstructions}
                 onChange={(e) => setPaymentInstructions(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#151515] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
               />
             </div>
 
@@ -589,7 +589,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="py-3 px-4 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#A1A1AA] font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer"
+                className="py-3 px-4 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#756257] font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -597,7 +597,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="button"
                 onClick={handleNextFromStep2}
-                className="flex-1 py-3 px-5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#FACC15]/10"
+                className="flex-1 py-3 px-5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#FACC15]/10"
               >
                 <span>Continue to Add First Service</span>
                 <ArrowRight className="w-4 h-4" />
@@ -616,19 +616,19 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 <Scissors className="w-3 h-3" />
                 <span>Menu Catalog Requirement</span>
               </div>
-              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#F8FAFC]">
+              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#36251D]">
                 Add Your First Service
               </h2>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#756257]">
                 Add at least one service so your front desk POS can immediately bill walk-in customers.
               </p>
             </div>
 
-            <div className="p-4 bg-[#151515] border border-[#27272A] rounded-2xl space-y-3.5">
+            <div className="p-4 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl space-y-3.5">
               {/* Service Name */}
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                  <Scissors className="w-3.5 h-3.5 text-[#FACC15]" />
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <Scissors className="w-3.5 h-3.5 text-[#36251D]" />
                   <span>Service Name *</span>
                 </label>
                 <input
@@ -637,13 +637,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="e.g. Classic Haircut & Wash"
                   value={serviceName}
                   onChange={(e) => setServiceName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#101010] border border-[#27272A] rounded-xl text-sm font-bold text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-sm font-bold text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
 
               {/* Category Pills */}
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
                   <span>Category *</span>
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -654,8 +654,8 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                       onClick={() => setServiceCategory(cat)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
                         serviceCategory === cat
-                          ? "bg-[#FACC15] text-[#080808] border-[#FACC15] font-bold"
-                          : "bg-[#101010] text-[#A1A1AA] border-[#27272A] hover:border-[#FACC15]/40"
+                          ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] font-bold"
+                          : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3] hover:border-[#36251D]/40"
                       }`}
                     >
                       {cat}
@@ -667,8 +667,8 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               {/* Price & Duration */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                    <IndianRupee className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                    <IndianRupee className="w-3.5 h-3.5 text-[#36251D]" />
                     <span>Price (₹) *</span>
                   </label>
                   <input
@@ -679,13 +679,13 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                     placeholder="450"
                     value={servicePrice}
                     onChange={(e) => setServicePrice(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#101010] border border-[#27272A] rounded-xl text-sm font-mono font-bold text-[#FACC15] focus:outline-none focus:border-[#FACC15]"
+                    className="w-full px-3.5 py-2.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-sm font-mono font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                    <Clock className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                    <Clock className="w-3.5 h-3.5 text-[#36251D]" />
                     <span>Duration (Minutes) *</span>
                   </label>
                   <div className="flex items-center gap-1.5">
@@ -696,7 +696,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                       required
                       value={serviceDuration}
                       onChange={(e) => setServiceDuration(Number(e.target.value))}
-                      className="w-20 px-2.5 py-2 bg-[#101010] border border-[#27272A] rounded-xl text-xs font-mono font-bold text-[#F8FAFC] focus:outline-none focus:border-[#FACC15]"
+                      className="w-20 px-2.5 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs font-mono font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
                     />
                     <div className="flex gap-1">
                       {DURATION_PRESETS.slice(1, 4).map((d) => (
@@ -706,8 +706,8 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                           onClick={() => setServiceDuration(d)}
                           className={`px-2 py-1.5 rounded-lg text-[10px] font-mono border cursor-pointer ${
                             serviceDuration === d
-                              ? "bg-[#FACC15] text-[#080808] border-[#FACC15] font-bold"
-                              : "bg-[#101010] text-[#A1A1AA] border-[#27272A]"
+                              ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] font-bold"
+                              : "bg-[#FBF8F2] text-[#756257] border-[#D9C8B3]"
                           }`}
                         >
                           {d}m
@@ -720,7 +720,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
 
               {/* Description */}
               <div>
-                <label className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <label className="font-mono text-[11px] text-[#756257] uppercase tracking-wider flex items-center gap-1.5 mb-1">
                   <span>Service Description (Optional)</span>
                 </label>
                 <input
@@ -728,7 +728,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                   placeholder="Brief description of the service"
                   value={serviceDescription}
                   onChange={(e) => setServiceDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#101010] border border-[#27272A] rounded-xl text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#FACC15]"
+                  className="w-full px-3.5 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                 />
               </div>
             </div>
@@ -737,7 +737,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="py-3 px-4 bg-[#181818] hover:bg-[#27272A] border border-[#27272A] text-[#A1A1AA] font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer"
+                className="py-3 px-4 bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#756257] font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -745,7 +745,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex-1 py-3 px-5 bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-60 text-[#080808] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#FACC15]/10"
+                className="flex-1 py-3 px-5 bg-[#36251D] hover:bg-[#241710] disabled:opacity-60 text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#FACC15]/10"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isSaving ? "Saving Studio Setup..." : "Complete Setup & Launch"}</span>
@@ -769,27 +769,27 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Ready for Billing!</span>
               </div>
-              <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#F8FAFC] tracking-tight">
+              <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#36251D] tracking-tight">
                 You're Ready for Billing!
               </h2>
-              <p className="text-xs text-[#A1A1AA] max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-[#756257] max-w-md mx-auto leading-relaxed">
                 Your first branch, direct UPI settlements, and initial service catalog are successfully linked. Register your first customer on Ruvexi to create your first invoice!
               </p>
             </div>
 
             {/* Quick Summary Pill Card */}
-            <div className="p-4 bg-[#151515] border border-[#27272A] rounded-2xl text-left space-y-2 text-xs">
-              <div className="flex items-center justify-between py-1 border-b border-[#27272A]/60">
-                <span className="text-[#A1A1AA]">Salon & Branch:</span>
-                <span className="font-bold text-[#F8FAFC]">{salonName} ({branchName})</span>
+            <div className="p-4 bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl text-left space-y-2 text-xs">
+              <div className="flex items-center justify-between py-1 border-b border-[#D9C8B3]/60">
+                <span className="text-[#756257]">Salon & Branch:</span>
+                <span className="font-bold text-[#36251D]">{salonName} ({branchName})</span>
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-[#27272A]/60">
-                <span className="text-[#A1A1AA]">Direct UPI:</span>
+              <div className="flex items-center justify-between py-1 border-b border-[#D9C8B3]/60">
+                <span className="text-[#756257]">Direct UPI:</span>
                 <span className="font-mono font-bold text-emerald-400">{upiId}</span>
               </div>
               <div className="flex items-center justify-between py-1">
-                <span className="text-[#A1A1AA]">First Service:</span>
-                <span className="font-bold text-[#FACC15]">{serviceName} • ₹{servicePrice}</span>
+                <span className="text-[#756257]">First Service:</span>
+                <span className="font-bold text-[#36251D]">{serviceName} • ₹{servicePrice}</span>
               </div>
             </div>
 
@@ -798,7 +798,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="button"
                 onClick={() => onComplete("register_customer")}
-                className="w-full py-3.5 px-6 bg-gradient-to-r from-[#FACC15] to-amber-400 hover:from-amber-400 hover:to-amber-500 text-[#080808] font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2.5 cursor-pointer shadow-xl shadow-[#FACC15]/20 transition-all hover:scale-[1.01]"
+                className="w-full py-3.5 px-6 bg-gradient-to-r from-[#FACC15] to-amber-400 hover:from-amber-400 hover:to-amber-500 text-[#F2E7D5] font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2.5 cursor-pointer shadow-xl shadow-[#FACC15]/20 transition-all hover:scale-[1.01]"
               >
                 <UserPlus className="w-5 h-5 text-black" />
                 <span>Register Your First Customer</span>
@@ -807,7 +807,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               <button
                 type="button"
                 onClick={() => onComplete("explore")}
-                className="w-full py-2.5 px-4 text-xs font-semibold text-[#A1A1AA] hover:text-[#F8FAFC] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 text-xs font-semibold text-[#756257] hover:text-[#36251D] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>Go to Dashboard</span>

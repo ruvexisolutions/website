@@ -334,7 +334,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               label: "POS Billing & Checkout",
               icon: Receipt,
               badge: "Quick",
-              badgeColor: "bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/30",
+              badgeColor: "bg-[#36251D]/15 text-[#36251D] border-[#36251D]/30",
             },
             {
               id: "customers" as TabType,
@@ -386,7 +386,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               label: "Subscription & Trial",
               icon: ShieldCheck,
               badge: salon.subscriptionStatus === "trial" ? "Trial" : "Pro",
-              badgeColor: "bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/30",
+              badgeColor: "bg-[#36251D]/15 text-[#36251D] border-[#36251D]/30",
             },
           ],
         },
@@ -414,7 +414,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               label: "POS Billing & Checkout",
               icon: Receipt,
               badge: "Quick",
-              badgeColor: "bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/30",
+              badgeColor: "bg-[#36251D]/15 text-[#36251D] border-[#36251D]/30",
             },
             {
               id: "customers" as TabType,
@@ -487,17 +487,17 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#080808] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-[#151515] border border-[#27272A] flex items-center justify-center text-[#FACC15] mb-4 shadow-xl">
+      <div className="min-h-screen bg-[#F2E7D5] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-16 h-16 rounded-2xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-center text-[#36251D] mb-4 shadow-xl">
           <Lock className="w-8 h-8" />
         </div>
-        <h2 className="font-serif text-xl font-bold text-[#F8FAFC] mb-2">Access Restricted</h2>
-        <p className="text-xs text-[#71717A] max-w-sm mb-6 leading-relaxed">
+        <h2 className="font-serif text-xl font-bold text-[#36251D] mb-2">Access Restricted</h2>
+        <p className="text-xs text-[#9A8678] max-w-sm mb-6 leading-relaxed">
           Authentication is required to access the Ruvexi management operating system. Please sign in with your credentials.
         </p>
         <Link
           href="/login"
-          className="px-6 py-2.5 rounded-xl bg-[#FACC15] text-[#080808] font-bold text-xs hover:bg-[#EAB308] transition-all shadow-md"
+          className="px-6 py-2.5 rounded-xl bg-[#36251D] text-[#F2E7D5] font-bold text-xs hover:bg-[#241710] transition-all shadow-md"
         >
           Proceed to Sign In
         </Link>
@@ -506,17 +506,17 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   }
 
   return (
-    <div className="min-h-screen bg-[#080808] flex flex-col font-sans text-[#F8FAFC] antialiased selection:bg-[#FACC15]/30 selection:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F2E7D5] flex flex-col font-sans text-[#36251D] antialiased selection:bg-[#36251D]/30 selection:text-[#36251D]">
       <div className="flex-1 flex min-h-screen">
         {/* ============================================================ */}
         {/* DESKTOP SIDE NAVIGATION BAR */}
         {/* ============================================================ */}
         <aside
-          className={`hidden lg:flex bg-[#101010] border-r border-[#27272A] flex-col justify-between shrink-0 h-screen sticky top-0 z-30 shadow-2xl transition-all duration-200 ${isSidebarCollapsed ? "w-20" : "w-64 xl:w-72"
+          className={`hidden lg:flex bg-[#FBF8F2] border-r border-[#D9C8B3] flex-col justify-between shrink-0 h-screen sticky top-0 z-30 shadow-2xl transition-all duration-200 ${isSidebarCollapsed ? "w-20" : "w-64 xl:w-72"
             }`}
         >
           {/* Top Brand & Branch Header */}
-          <div className="p-4 border-b border-[#27272A] space-y-3.5">
+          <div className="p-4 border-b border-[#D9C8B3] space-y-3.5">
             {/* Salon Brand Title with Ruvexi Logo & Collapse Toggle */}
             <div className="flex items-center justify-between">
               <Link href="/" className="hover:opacity-90 transition-opacity">
@@ -525,24 +525,24 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                     <img
                       src={salon.logoUrl || salon.logo}
                       alt={salon.name}
-                      className="w-9 h-9 rounded-xl object-cover border border-[#FACC15]/40 shadow-sm"
+                      className="w-9 h-9 rounded-xl object-cover border border-[#36251D]/40 shadow-sm"
                     />
                   ) : (
-                    <div className="w-9 h-9 rounded-xl bg-[#151515] border border-[#27272A] flex items-center justify-center text-[#FACC15] font-black text-sm">
+                    <div className="w-9 h-9 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] flex items-center justify-center text-[#36251D] font-black text-sm">
                       {salon.name ? salon.name.substring(0, 2).toUpperCase() : "BC"}
                     </div>
                   )
                 ) : (
-                  <RuvexiLogo size="sm" variant="light" showSubtitle={true} />
+                  <RuvexiLogo size="sm" variant="dark" showSubtitle={true} />
                 )}
               </Link>
               <button
                 onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                className="p-1.5 rounded-lg text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#1C1C1C] transition-colors"
+                className="p-1.5 rounded-lg text-[#9A8678] hover:text-[#36251D] hover:bg-[#E8D8C4] transition-colors"
                 title={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
               >
                 {isSidebarCollapsed ? (
-                  <PanelLeft className="w-4 h-4 text-[#FACC15]" />
+                  <PanelLeft className="w-4 h-4 text-[#36251D]" />
                 ) : (
                   <PanelLeftClose className="w-4 h-4" />
                 )}
@@ -555,7 +555,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
             {navSections.map((section) => (
               <div key={section.title} className="space-y-1">
                 {!isSidebarCollapsed && (
-                  <div className="px-3 text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+                  <div className="px-3 text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
                     {section.title}
                   </div>
                 )}
@@ -572,15 +572,15 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                           isSidebarCollapsed ? "justify-center px-0 py-2.5" : "justify-between px-3 py-2"
                         } rounded-xl text-xs font-medium transition-all text-left cursor-pointer ${
                           isActive
-                            ? "bg-[#171717] text-[#F8FAFC] border-l-2 border-[#FACC15] shadow-sm font-semibold"
-                            : "text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#171717]/60"
+                            ? "bg-[#36251D] text-[#F2E7D5] shadow-sm font-semibold"
+                            : "text-[#756257] hover:text-[#36251D] hover:bg-[#E8D8C4]"
                         }`}
                         title={item.label}
                       >
                         <div className="flex items-center gap-2.5">
                           <Icon
                             className={`w-4 h-4 shrink-0 ${
-                              isActive ? "text-[#FACC15]" : "text-[#71717A]"
+                              isActive ? "text-[#F2E7D5]" : "text-[#9A8678]"
                             }`}
                           />
                           {!isSidebarCollapsed && <span>{item.label}</span>}
@@ -588,7 +588,9 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                         {!isSidebarCollapsed && item.badge && (
                           <span
                             className={`text-[9px] font-mono px-1.5 py-0.5 rounded-full border ${
-                              item.badgeColor || "bg-[#181818] text-[#A1A1AA] border-[#27272A]"
+                              isActive
+                                ? "bg-[#241710] text-[#F2E7D5] border-[#756257]/40"
+                                : item.badgeColor || "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3]"
                             }`}
                           >
                             {item.badge}
@@ -603,15 +605,15 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
           </div>
 
           {/* Bottom Footer Info & Real Authenticated User Profile */}
-          <div className="p-3 border-t border-[#27272A] bg-[#080808] space-y-2">
+          <div className="p-3 border-t border-[#D9C8B3] bg-[#F2E7D5] space-y-2">
             {/* Authenticated User Card */}
             <div
               className={`flex items-center ${
                 isSidebarCollapsed ? "justify-center p-1.5" : "justify-between p-2.5"
-              } bg-[#151515] border border-[#27272A] rounded-xl shadow-sm`}
+              } bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl shadow-sm`}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-7 h-7 rounded-lg bg-[#FACC15] text-[#080808] flex items-center justify-center text-xs font-black shrink-0 overflow-hidden">
+                <div className="w-7 h-7 rounded-lg bg-[#36251D] text-[#F2E7D5] flex items-center justify-center text-xs font-black shrink-0 overflow-hidden">
                   {user?.avatar && (user.avatar.startsWith("http") || user.avatar.startsWith("/") || user.avatar.startsWith("data:")) ? (
                     <img
                       src={user.avatar}
@@ -625,7 +627,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                 </div>
                 {!isSidebarCollapsed && (
                   <div className="min-w-0">
-                    <div className="font-medium text-xs text-[#F8FAFC] truncate">
+                    <div className="font-medium text-xs text-[#36251D] truncate">
                       {user?.name || roleConfig.shortTitle}
                     </div>
                     <div className="flex items-center gap-1.5 mt-0.5">
@@ -639,7 +641,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               {!isSidebarCollapsed && (
                 <button
                   onClick={handleLogout}
-                  className="p-1.5 rounded-lg text-[#71717A] hover:text-[#F87171] hover:bg-[#F87171]/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#9A8678] hover:text-[#F87171] hover:bg-[#F87171]/10 transition-colors cursor-pointer"
                   title="Sign out of Ruvexi"
                   aria-label="Sign out of Ruvexi"
                 >
@@ -650,13 +652,13 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
             {/* Quick Links (when expanded) */}
             {!isSidebarCollapsed && user?.role === "admin" && (
-              <div className="flex items-center justify-end text-[11px] text-[#71717A] font-medium px-1">
+              <div className="flex items-center justify-end text-[11px] text-[#9A8678] font-medium px-1">
                 <Link
                   href="/admin"
-                  className="text-[#FACC15] hover:text-[#EAB308] font-bold flex items-center gap-1 transition-colors"
+                  className="text-[#36251D] hover:text-[#EAB308] font-bold flex items-center gap-1 transition-colors"
                   title="Ruvexi Platform Super Admin Hub"
                 >
-                  <ShieldCheck className="w-3 h-3 text-[#FACC15]" />
+                  <ShieldCheck className="w-3 h-3 text-[#36251D]" />
                   <span>Super Admin</span>
                 </Link>
               </div>
@@ -669,28 +671,28 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
         {/* ============================================================ */}
         {mobileMenuOpen && (
           <div className="lg:hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex">
-            <div className="bg-[#101010] border-r border-[#27272A] text-[#F8FAFC] w-72 max-w-[85vw] h-full flex flex-col justify-between p-4 shadow-2xl animate-in slide-in-from-left duration-200">
+            <div className="bg-[#FBF8F2] border-r border-[#D9C8B3] text-[#36251D] w-72 max-w-[85vw] h-full flex flex-col justify-between p-4 shadow-2xl animate-in slide-in-from-left duration-200">
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#27272A]">
-                  <RuvexiLogo size="sm" variant="light" showSubtitle={true} />
+                <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+                  <RuvexiLogo size="sm" variant="dark" showSubtitle={true} />
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-1.5 rounded-lg text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#151515] cursor-pointer"
+                    className="p-1.5 rounded-lg text-[#9A8678] hover:text-[#36251D] hover:bg-[#E8D8C4] cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Active Studio Card in Mobile Drawer */}
-                <div className="bg-[#151515] border border-[#27272A] rounded-xl p-2.5 space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+                <div className="bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl p-2.5 space-y-1">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
                     Active Studio
                   </span>
-                  <div className="font-medium text-xs text-[#F8FAFC] truncate font-sans">
+                  <div className="font-medium text-xs text-[#36251D] truncate font-sans">
                     {salon.name}
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA] font-light">
-                    <Building2 className="w-3 h-3 text-[#FACC15] shrink-0" />
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#756257] font-light">
+                    <Building2 className="w-3 h-3 text-[#36251D] shrink-0" />
                     <span className="truncate">{salon.city || selectedBranch}</span>
                   </div>
                 </div>
@@ -701,7 +703,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                     handleSelectTab("pos");
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#080808] font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Receipt className="w-4 h-4 shrink-0" />
                   <span>Quick POS Bill</span>
@@ -711,7 +713,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                 <div className="space-y-3 overflow-y-auto max-h-[50vh]">
                   {navSections.map((sec) => (
                     <div key={sec.title} className="space-y-1">
-                      <div className="text-[10px] font-bold text-[#71717A] uppercase tracking-wider font-mono">
+                      <div className="text-[10px] font-bold text-[#9A8678] uppercase tracking-wider font-mono">
                         {sec.title}
                       </div>
                       <div className="space-y-1">
@@ -728,16 +730,22 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                               }}
                               className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                                 isActive
-                                  ? "bg-[#171717] text-[#F8FAFC] border-l-2 border-[#FACC15]"
-                                  : "text-[#A1A1AA] hover:bg-[#171717]/60 hover:text-[#F8FAFC]"
+                                  ? "bg-[#36251D] text-[#F2E7D5]"
+                                  : "text-[#756257] hover:bg-[#E8D8C4] hover:text-[#36251D]"
                               }`}
                             >
                               <div className="flex items-center gap-2.5">
-                                <Icon className={`w-4 h-4 ${isActive ? "text-[#FACC15]" : "text-[#71717A]"}`} />
+                                <Icon className={`w-4 h-4 ${isActive ? "text-[#F2E7D5]" : "text-[#9A8678]"}`} />
                                 <span>{item.label}</span>
                               </div>
                               {item.badge && (
-                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-[#151515] text-[#A1A1AA] border border-[#27272A]">
+                                <span
+                                  className={`text-[9px] font-mono px-1.5 py-0.5 rounded-full border ${
+                                    isActive
+                                      ? "bg-[#241710] text-[#F2E7D5] border-[#756257]/40"
+                                      : "bg-[#E8D8C4] text-[#756257] border-[#D9C8B3]"
+                                  }`}
+                                >
                                   {item.badge}
                                 </span>
                               )}
@@ -751,14 +759,14 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               </div>
 
               {/* Bottom of Mobile Drawer */}
-              <div className="pt-3 border-t border-[#27272A] space-y-2">
-                <div className="flex items-center justify-between text-[11px] text-[#71717A] px-1">
-                  <span className="text-[#F8FAFC] font-medium">{user?.name || "Receptionist"}</span>
+              <div className="pt-3 border-t border-[#D9C8B3] space-y-2">
+                <div className="flex items-center justify-between text-[11px] text-[#9A8678] px-1">
+                  <span className="text-[#36251D] font-medium">{user?.name || "Receptionist"}</span>
                 </div>
 
                 <button
                   onClick={handleLogout}
-                  className="w-full py-2 text-[#F87171] hover:bg-[#F87171]/10 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 text-[#A64D42] hover:bg-[#A64D42]/10 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>
@@ -771,24 +779,24 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
         {/* ============================================================ */}
         {/* MAIN BODY AREA & TOP CONSOLE BAR */}
         {/* ============================================================ */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#09090B]">
-          {/* Unified Obsidian & Champagne Application Header */}
-          <header className="sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 bg-[#09090B]/95 backdrop-blur border-b border-[#2B2B32] flex items-center justify-between gap-3">
+        <div className="flex-1 flex flex-col min-w-0 bg-[#F2E7D5]">
+          {/* Unified Cream & Espresso Application Header */}
+          <header className="sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 bg-[#F2E7D5]/95 backdrop-blur border-b border-[#D9C8B3] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 rounded-lg bg-[#141418] border border-[#2B2B32] text-[#F5F1E8] hover:border-[#D6B875] transition-colors cursor-pointer"
+                className="lg:hidden p-2 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] text-[#36251D] hover:border-[#36251D] transition-colors cursor-pointer"
                 aria-label="Open navigation menu"
               >
                 <Menu className="w-4 h-4" />
               </button>
               <div className="min-w-0">
-                <h1 className="font-serif text-lg sm:text-xl font-semibold text-[#F5F1E8] truncate leading-tight">
+                <h1 className="font-serif text-lg sm:text-xl font-semibold text-[#36251D] truncate leading-tight">
                   {getActiveTabTitle()}
                 </h1>
               </div>
-              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#141418] border border-[#2B2B32] text-[#A1A1AA] truncate max-w-[180px]">
+              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FBF8F2] border border-[#D9C8B3] text-[#756257] truncate max-w-[180px]">
                 {selectedBranch}
               </span>
             </div>
@@ -797,31 +805,31 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-[#141418] border border-[#2B2B32] text-xs text-[#A1A1AA] hover:text-[#F5F1E8] hover:border-[#D6B875]/60 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] text-xs text-[#756257] hover:text-[#36251D] hover:border-[#36251D]/60 transition-colors cursor-pointer"
                 aria-label="Global search"
               >
-                <Search className="w-3.5 h-3.5 text-[#D6B875]" />
+                <Search className="w-3.5 h-3.5 text-[#36251D]" />
                 <span>Search</span>
-                <kbd className="text-[10px] font-mono text-[#71717A] bg-[#202026] px-1.5 py-0.5 rounded">Ctrl+K</kbd>
+                <kbd className="text-[10px] font-mono text-[#9A8678] bg-[#FFFDF9] px-1.5 py-0.5 rounded">Ctrl+K</kbd>
               </button>
 
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
                   syncStatus === "synced" || isBackendConnected
-                    ? "bg-[#22C55E]/10 text-[#22C55E] border-[#22C55E]/25"
+                    ? "bg-[#526B55]/10 text-[#526B55] border-[#526B55]/25"
                     : syncStatus === "syncing"
-                    ? "bg-[#D6B875]/10 text-[#D6B875] border-[#D6B875]/25"
-                    : "bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/25"
+                    ? "bg-[#36251D]/10 text-[#36251D] border-[#36251D]/25"
+                    : "bg-[#A97843]/10 text-[#A97843] border-[#A97843]/25"
                 }`}
                 title="Backend synchronization status"
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     syncStatus === "synced" || isBackendConnected
-                      ? "bg-[#22C55E]"
+                      ? "bg-[#526B55]"
                       : syncStatus === "syncing"
-                      ? "bg-[#D6B875] animate-pulse"
-                      : "bg-[#F59E0B]"
+                      ? "bg-[#36251D] animate-pulse"
+                      : "bg-[#A97843]"
                   }`}
                 />
                 <span>
@@ -883,20 +891,20 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
       {/* Global Command Search Modal (Ctrl+K) */}
       {isSearchOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-center pt-12 sm:pt-20 p-4">
-          <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-[#151515] border border-[#27272A] rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
-            <div className="p-3 border-b border-[#27272A] flex items-center gap-3">
-              <Search className="w-5 h-5 text-[#FACC15]" />
+          <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-[#E8D8C4] border border-[#D9C8B3] rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
+            <div className="p-3 border-b border-[#D9C8B3] flex items-center gap-3">
+              <Search className="w-5 h-5 text-[#36251D]" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search customers, services, stock or jump to tabs..."
-                className="flex-1 bg-transparent border-0 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none"
+                className="flex-1 bg-transparent border-0 text-sm text-[#36251D] placeholder-[#9A8678] focus:outline-none"
               />
               <button
                 onClick={() => setIsSearchOpen(false)}
-                className="p-1 rounded-lg text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#1C1C1C]"
+                className="p-1 rounded-lg text-[#9A8678] hover:text-[#36251D] hover:bg-[#E8D8C4]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -905,7 +913,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
             <div className="p-3 space-y-3 max-h-96 overflow-y-auto text-xs">
               {searchQuery.trim() === "" ? (
                 <div className="space-y-2">
-                  <div className="text-[10px] font-mono uppercase text-[#71717A] tracking-wider px-2">
+                  <div className="text-[10px] font-mono uppercase text-[#9A8678] tracking-wider px-2">
                     Quick Navigation
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -925,9 +933,9 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                             handleSelectTab(item.id as TabType);
                             setIsSearchOpen(false);
                           }}
-                          className="flex items-center gap-2 p-2 rounded-xl bg-[#181818] hover:bg-[#1C1C1C] border border-[#27272A] text-left text-[#F8FAFC] transition-colors"
+                          className="flex items-center gap-2 p-2 rounded-xl bg-[#E8D8C4] hover:bg-[#E8D8C4] border border-[#D9C8B3] text-left text-[#36251D] transition-colors"
                         >
-                          <Icon className="w-4 h-4 text-[#FACC15]" />
+                          <Icon className="w-4 h-4 text-[#36251D]" />
                           <span>{item.label}</span>
                         </button>
                       );
@@ -938,7 +946,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                 <div className="space-y-4">
                   {filteredCustomersSearch.length > 0 && (
                     <div>
-                      <div className="text-[10px] font-mono uppercase text-[#71717A] tracking-wider px-2 mb-1">
+                      <div className="text-[10px] font-mono uppercase text-[#9A8678] tracking-wider px-2 mb-1">
                         Customers
                       </div>
                       {filteredCustomersSearch.map((c) => (
@@ -948,13 +956,13 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                             handleSelectTab("customers");
                             setIsSearchOpen(false);
                           }}
-                          className="p-2 rounded-xl hover:bg-[#1C1C1C] cursor-pointer flex items-center justify-between text-[#F8FAFC]"
+                          className="p-2 rounded-xl hover:bg-[#E8D8C4] cursor-pointer flex items-center justify-between text-[#36251D]"
                         >
                           <div>
                             <div className="font-semibold">{c.name}</div>
-                            <div className="text-[11px] text-[#71717A]">{c.phone}</div>
+                            <div className="text-[11px] text-[#9A8678]">{c.phone}</div>
                           </div>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] border border-[#27272A] text-[#FACC15]">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D]">
                             {c.vipTier || "Client"}
                           </span>
                         </div>
@@ -964,7 +972,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
                   {filteredServicesSearch.length > 0 && (
                     <div>
-                      <div className="text-[10px] font-mono uppercase text-[#71717A] tracking-wider px-2 mb-1">
+                      <div className="text-[10px] font-mono uppercase text-[#9A8678] tracking-wider px-2 mb-1">
                         Services
                       </div>
                       {filteredServicesSearch.map((s) => (
@@ -974,13 +982,13 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                             handleSelectTab("services");
                             setIsSearchOpen(false);
                           }}
-                          className="p-2 rounded-xl hover:bg-[#1C1C1C] cursor-pointer flex items-center justify-between text-[#F8FAFC]"
+                          className="p-2 rounded-xl hover:bg-[#E8D8C4] cursor-pointer flex items-center justify-between text-[#36251D]"
                         >
                           <div>
                             <div className="font-semibold">{s.name}</div>
-                            <div className="text-[11px] text-[#71717A]">{s.category} • {s.durationMinutes} mins</div>
+                            <div className="text-[11px] text-[#9A8678]">{s.category} • {s.durationMinutes} mins</div>
                           </div>
-                          <span className="font-mono text-[#FACC15]">
+                          <span className="font-mono text-[#36251D]">
                             {formatCurrency(s.price)}
                           </span>
                         </div>
@@ -990,7 +998,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
                   {filteredInventorySearch.length > 0 && (
                     <div>
-                      <div className="text-[10px] font-mono uppercase text-[#71717A] tracking-wider px-2 mb-1">
+                      <div className="text-[10px] font-mono uppercase text-[#9A8678] tracking-wider px-2 mb-1">
                         Products & Stock
                       </div>
                       {filteredInventorySearch.map((i) => (
@@ -1000,13 +1008,13 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                             handleSelectTab("inventory");
                             setIsSearchOpen(false);
                           }}
-                          className="p-2 rounded-xl hover:bg-[#1C1C1C] cursor-pointer flex items-center justify-between text-[#F8FAFC]"
+                          className="p-2 rounded-xl hover:bg-[#E8D8C4] cursor-pointer flex items-center justify-between text-[#36251D]"
                         >
                           <div>
                             <div className="font-semibold">{i.name}</div>
-                            <div className="text-[11px] text-[#71717A]">SKU: {i.sku}</div>
+                            <div className="text-[11px] text-[#9A8678]">SKU: {i.sku}</div>
                           </div>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181818] border border-[#27272A] text-[#10B981]">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E8D8C4] border border-[#D9C8B3] text-[#10B981]">
                             {i.currentStock} in stock
                           </span>
                         </div>
@@ -1017,7 +1025,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   {filteredCustomersSearch.length === 0 &&
                     filteredServicesSearch.length === 0 &&
                     filteredInventorySearch.length === 0 && (
-                      <div className="text-center py-6 text-[#71717A]">
+                      <div className="text-center py-6 text-[#9A8678]">
                         No matching results found for "{searchQuery}".
                       </div>
                     )}
@@ -1025,7 +1033,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
               )}
             </div>
 
-            <div className="p-2.5 bg-[#101010] border-t border-[#27272A] flex items-center justify-between text-[11px] text-[#71717A] px-4 font-mono">
+            <div className="p-2.5 bg-[#FBF8F2] border-t border-[#D9C8B3] flex items-center justify-between text-[11px] text-[#9A8678] px-4 font-mono">
               <span>Press ESC to close</span>
               <span>Ruvexi Command Engine</span>
             </div>
