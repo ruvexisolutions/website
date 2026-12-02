@@ -388,15 +388,42 @@ export function ServicesView() {
                   {service.description}
                 </p>
 
-                {(service.materialUsed || service.averageMaterialUsed) && (
-                  <div className="mt-2.5 px-2.5 py-1.5 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] flex items-center gap-1.5 text-[11px] text-[#756257]">
-                    <Package className="w-3.5 h-3.5 text-[#36251D] shrink-0" />
-                    <span className="truncate">
-                      <span className="text-[#9A8678]">Material:</span>{" "}
-                      <span className="text-[#36251D] font-medium font-mono">{service.materialUsed || service.averageMaterialUsed}</span>
-                    </span>
-                  </div>
-                )}
+                {(service.materialUsed || service.averageMaterialUsed || service.materialItemId) && (() => {
+                  const linkedItem = service.materialItemId
+                    ? inventory.find((i) => i.id === service.materialItemId)
+                    : undefined;
+                  const usageQty = Number(service.materialQuantity || 0);
+                  const stockLeft = linkedItem ? Number(linkedItem.currentStock || 0) : null;
+                  const estServicesLeft =
+                    stockLeft !== null && usageQty > 0 ? Math.floor(stockLeft / usageQty) : null;
+                  const isLow = estServicesLeft !== null && estServicesLeft <= 3;
+
+                  return (
+                    <div className="mt-2.5 px-2.5 py-1.5 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] space-y-1 text-[11px] text-[#756257]">
+                      <div className="flex items-center gap-1.5">
+                        <Package className="w-3.5 h-3.5 text-[#36251D] shrink-0" />
+                        <span className="truncate">
+                          <span className="text-[#9A8678]">Avg Usage:</span>{" "}
+                          <span className="text-[#36251D] font-medium font-mono">
+                            {service.materialUsed || service.averageMaterialUsed || `${usageQty} ${service.materialUnit || "ml"}`}
+                          </span>
+                        </span>
+                      </div>
+                      {linkedItem && stockLeft !== null && (
+                        <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-[#D9C8B3]/60">
+                          <span className="text-[#756257] truncate">
+                            Left: <strong className="text-[#36251D]">{stockLeft} {linkedItem.unit}</strong>
+                          </span>
+                          {estServicesLeft !== null && (
+                            <span className={`font-bold ${isLow ? "text-[#A64D42]" : "text-[#526B55]"}`}>
+                              ~{estServicesLeft} services left
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             </div>
 
@@ -642,16 +669,46 @@ export function ServicesView() {
                 <div className="flex items-center justify-between">
                   <label className="font-mono text-[11px] text-[#36251D] font-bold flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5" />
-                    <span>Average Material Used (Stock Monitor)</span>
+                    <span>Avg Product Usage (Optional)</span>
                   </label>
-                  <span className="text-[10px] text-[#9A8678] font-mono">Inventory Link</span>
+                  <span className="text-[10px] text-[#526B55] font-mono font-bold">Auto-calculates Stock Left</span>
                 </div>
+
+                {inventory && inventory.length > 0 && (
+                  <div>
+                    <select
+                      value={newMaterialItemId}
+                      onChange={(e) => {
+                        const itemId = e.target.value;
+                        setNewMaterialItemId(itemId);
+                        const matched = inventory.find((i) => i.id === itemId);
+                        if (matched) {
+                          const qty = newMaterialQuantity || 1;
+                          const unit = matched.unit || newMaterialUnit;
+                          if (matched.unit) setNewMaterialUnit(matched.unit);
+                          if (!newMaterialQuantity) setNewMaterialQuantity(1);
+                          setNewMaterialUsed(`${matched.name} (${qty} ${unit})`);
+                        } else {
+                          setNewMaterialUsed("");
+                        }
+                      }}
+                      className="w-full px-2.5 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                    >
+                      <option value="">-- Link Salon Product (Optional) --</option>
+                      {inventory.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name} ({item.brand}) • {item.currentStock} {item.unit} left
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
                     <input
                       type="text"
-                      placeholder="e.g. Keratin Serum or Majirel 60ml"
+                      placeholder="Product note (e.g. Keratin Serum)"
                       value={newMaterialUsed}
                       onChange={(e) => setNewMaterialUsed(e.target.value)}
                       className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
@@ -667,7 +724,10 @@ export function ServicesView() {
                       onChange={(e) => {
                         const val = Number(e.target.value);
                         setNewMaterialQuantity(val);
-                        if (!newMaterialUsed && val > 0) {
+                        const matched = inventory.find((i) => i.id === newMaterialItemId);
+                        if (matched && val > 0) {
+                          setNewMaterialUsed(`${matched.name} (${val} ${newMaterialUnit})`);
+                        } else if (!newMaterialUsed && val > 0) {
                           setNewMaterialUsed(`${val} ${newMaterialUnit}`);
                         }
                       }}
@@ -687,31 +747,17 @@ export function ServicesView() {
                   </div>
                 </div>
 
-                {inventory && inventory.length > 0 && (
-                  <div className="pt-1">
-                    <span className="text-[10px] text-[#9A8678] block mb-1">Or link to salon stock item:</span>
-                    <select
-                      value={newMaterialItemId}
-                      onChange={(e) => {
-                        const itemId = e.target.value;
-                        setNewMaterialItemId(itemId);
-                        const matched = inventory.find((i) => i.id === itemId);
-                        if (matched) {
-                          setNewMaterialUsed(`${matched.name} (${newMaterialQuantity || 1} ${matched.unit || newMaterialUnit})`);
-                          if (matched.unit) setNewMaterialUnit(matched.unit);
-                        }
-                      }}
-                      className="w-full px-2.5 py-1.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-[11px] text-[#756257] focus:outline-none focus:border-[#36251D]"
-                    >
-                      <option value="">-- Select from Inventory Catalog (Optional) --</option>
-                      {inventory.map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {item.name} ({item.brand}) • {item.currentStock} {item.unit} in stock
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
+                {newMaterialItemId && (() => {
+                  const matched = inventory.find((i) => i.id === newMaterialItemId);
+                  if (!matched) return null;
+                  const qty = newMaterialQuantity || 1;
+                  const estLeft = qty > 0 ? Math.floor((matched.currentStock || 0) / qty) : 0;
+                  return (
+                    <div className="p-2.5 rounded-lg bg-[#FBF8F2] border border-[#526B55]/30 text-[11px] text-[#526B55] font-mono">
+                      POS billing will auto-deduct <strong>{qty} {newMaterialUnit}</strong> from <strong>{matched.name}</strong> ({matched.currentStock} {matched.unit} left → ~{estLeft} services remaining).
+                    </div>
+                  );
+                })()}
 
                 <p className="text-[10px] text-[#9A8678] leading-relaxed">
                   Ruvexi monitors this quantity to forecast backbar product depletion whenever this service is completed.
