@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED — UAT ENVIRONMENT NOT CONFIGURED",
+  "timestamp": "2026-12-02T11:50:09.044Z",
+  "reason": "Explicit UAT mode required: set RUVEXI_ENV=uat and NEXT_PUBLIC_APP_ENV=uat.",
+  "details": {
+    "RUVEXI_ENV": "(unset)",
+    "NEXT_PUBLIC_APP_ENV": "(unset)"
+  },
+  "tests": []
+}

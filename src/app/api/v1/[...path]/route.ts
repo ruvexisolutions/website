@@ -1,11 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const PROD_BACKEND_HOST = "api.ruvexisolutions.com";
+const APP_ENV = (process.env.NEXT_PUBLIC_APP_ENV || process.env.RUVEXI_ENV || "").trim().toLowerCase();
+
 const BACKEND_URL =
   process.env.BACKEND_INTERNAL_URL ||
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/v1\/?$/, "") ||
-  "https://api.ruvexisolutions.com";
+  (APP_ENV === "uat" ? "" : `https://${PROD_BACKEND_HOST}`);
 
 async function proxyHandler(req: NextRequest, { params }: { params: { path: string[] } }) {
+  if (APP_ENV === "uat" && (!BACKEND_URL || BACKEND_URL.includes(PROD_BACKEND_HOST))) {
+    return NextResponse.json(
+      { error: "UAT_CONFIG_ERROR: UAT backend URL is missing or points to production." },
+      { status: 500 }
+    );
+  }
   const path = params.path ? params.path.join("/") : "";
   const search = req.nextUrl.search || "";
   const targetUrl = `${BACKEND_URL}/api/v1/${path}${search}`;
@@ -32,7 +41,7 @@ async function proxyHandler(req: NextRequest, { params }: { params: { path: stri
       method: req.method,
       headers,
       body,
-      // @ts-ignore
+      // @ts-expect-error Node fetch supports duplex for streamed request bodies
       duplex: "half",
     });
 

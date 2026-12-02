@@ -1,0 +1,112 @@
+name: RUVEXI Website CI
+
+on:
+  push:
+    branches:
+      - feature/premium-ui-ux-transformation
+  pull_request:
+    branches:
+      - main
+      - feature/premium-ui-ux-transformation
+  workflow_dispatch:
+    inputs:
+      run_live_uat:
+        description: "Run live UAT suite (requires isolated UAT secrets configured in GitHub Environment 'uat')"
+        type: boolean
+        default: false
+
+jobs:
+  verify:
+    name: TypeScript, ESLint, Build & P2 Playwright Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies via lockfile
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: ESLint (non-interactive)
+        run: npm run lint
+
+      - name: Production build (with non-production CI placeholders)
+        env:
+          NEXT_PUBLIC_APP_ENV: ci
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key-0000000000
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8000/api/v1
+          BACKEND_INTERNAL_URL: http://127.0.0.1:8000
+        run: npm run build
+
+      - name: Setup Python & Playwright Chromium
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright & Chromium
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install chromium
+
+      - name: Run P2 Playwright Regression & Smoke Suite
+        env:
+          NEXT_PUBLIC_APP_ENV: ci
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key-0000000000
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8000/api/v1
+          BACKEND_INTERNAL_URL: http://127.0.0.1:8000
+        run: |
+          npx next start -p 3000 -H 127.0.0.1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/login >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:e2e
+
+  live_uat:
+    name: Controlled Live UAT (Isolated Environment Only)
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_uat == true
+    runs-on: ubuntu-latest
+    environment: uat
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies via lockfile
+        run: npm ci
+
+      - name: Run Controlled UAT API Gate & Integration Suite
+        env:
+          RUVEXI_ENV: uat
+          NEXT_PUBLIC_APP_ENV: uat
+          UAT_WEBSITE_URL: ${{ vars.UAT_WEBSITE_URL }}
+          NEXT_PUBLIC_API_URL: ${{ vars.UAT_API_BASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.UAT_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.UAT_SUPABASE_ANON_KEY }}
+          UAT_SALON_A_ID: ${{ vars.UAT_SALON_A_ID }}
+          UAT_SALON_B_ID: ${{ vars.UAT_SALON_B_ID }}
+          UAT_OWNER_EMAIL: ${{ secrets.UAT_OWNER_EMAIL }}
+          UAT_OWNER_PASSWORD: ${{ secrets.UAT_OWNER_PASSWORD }}
+          UAT_OWNER_B_EMAIL: ${{ secrets.UAT_OWNER_B_EMAIL }}
+          UAT_OWNER_B_PASSWORD: ${{ secrets.UAT_OWNER_B_PASSWORD }}
+          UAT_RECEPTIONIST_EMAIL: ${{ secrets.UAT_RECEPTIONIST_EMAIL }}
+          UAT_RECEPTIONIST_PASSWORD: ${{ secrets.UAT_RECEPTIONIST_PASSWORD }}
+        run: npm run test:uat

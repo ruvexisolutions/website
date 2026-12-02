@@ -4,14 +4,21 @@
  */
 
 const LIVE_BACKEND_URL = "https://api.ruvexisolutions.com/api/v1";
+const PROD_BACKEND_HOST = "api.ruvexisolutions.com";
+const APP_ENV = (process.env.NEXT_PUBLIC_APP_ENV || "").trim().toLowerCase();
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  (typeof window !== "undefined" && window.location.origin.includes("3000")
-    ? (process.env.NEXT_PUBLIC_API_URL || LIVE_BACKEND_URL)
-    : LIVE_BACKEND_URL);
+  APP_ENV === "uat"
+    ? (process.env.NEXT_PUBLIC_API_URL || "").trim()
+    : process.env.NEXT_PUBLIC_API_URL ||
+      (typeof window !== "undefined" && window.location.origin.includes("3000")
+        ? process.env.NEXT_PUBLIC_API_URL || LIVE_BACKEND_URL
+        : LIVE_BACKEND_URL);
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  if (APP_ENV === "uat" && (!API_BASE_URL || API_BASE_URL.includes(PROD_BACKEND_HOST))) {
+    throw new Error("UAT_CONFIG_ERROR: NEXT_PUBLIC_API_URL is missing or points to production.");
+  }
   const url = `${API_BASE_URL}${endpoint}`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",

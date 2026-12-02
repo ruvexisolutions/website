@@ -12,9 +12,18 @@ export function setDynamicSupabaseConfig(url: string, key: string) {
   }
 }
 
+const PROD_SUPABASE_HOST = "jpkxwdwjrgerdqxjxesw.supabase.co";
+const APP_ENV = (process.env.NEXT_PUBLIC_APP_ENV || "").trim().toLowerCase();
+
 export const isSupabaseConfigured = (): boolean => {
-  const url = dynamicSupabaseUrl || process.env.NEXT_PUBLIC_SUPABASE_URL || "https://jpkxwdwjrgerdqxjxesw.supabase.co";
+  const url =
+    dynamicSupabaseUrl ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    (APP_ENV === "uat" ? "" : `https://${PROD_SUPABASE_HOST}`);
   const key = dynamicSupabaseAnonKey || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (APP_ENV === "uat" && (!url || url.includes(PROD_SUPABASE_HOST))) {
+    return false;
+  }
   return Boolean(
     url &&
     key &&
@@ -25,7 +34,10 @@ export const isSupabaseConfigured = (): boolean => {
 };
 
 export function createClient() {
-  const supabaseUrl = dynamicSupabaseUrl || process.env.NEXT_PUBLIC_SUPABASE_URL || "https://jpkxwdwjrgerdqxjxesw.supabase.co";
+  const supabaseUrl =
+    dynamicSupabaseUrl ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    (APP_ENV === "uat" ? "" : `https://${PROD_SUPABASE_HOST}`);
   const supabaseAnonKey = dynamicSupabaseAnonKey || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
   if (typeof window !== "undefined") {

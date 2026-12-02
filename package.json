@@ -7,7 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:e2e": "python tests/e2e/p2_verify.py",
+    "test:uat": "node tests/uat/run-uat.mjs",
+    "test:uat:browser": "python tests/uat/uat_browser.py"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.0.5",
@@ -36,6 +39,8 @@
     "@types/react": "^18.3.2",
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3",
     "typescript": "^5.4.5"
