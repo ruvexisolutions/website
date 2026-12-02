@@ -1,12 +1,7 @@
-# RUVEXI P4 — Multi-Tenant Security & RBAC Certification Report
+# RUVEXI P4.4 — Multi-Tenant Security Report
 
 - **Gate Status:** **BLOCKED — UAT ENVIRONMENT IDENTITY NOT VERIFIED**
-- **Live Multi-Tenant API Tests Executed:** **0**
-- **Live Backend RBAC API Tests Executed:** **0**
-
-## Blocked Security Categories
-1. **Customer, Appointment, Staff, Service, Inventory, Invoice Cross-Tenant Isolation:** Requires two independently seeded UAT salons (`uat_salon_alpha`, `uat_salon_beta`) on an isolated UAT FastAPI + UAT Supabase deployment.
-2. **IDOR & Parameter Manipulation Tests:** Blocked until UAT backend `/health` confirms `environment: "uat"`.
-3. **Backend Role Authorization (Owner / Manager / Receptionist):** Blocked until UAT role accounts are seeded in UAT Supabase Auth and UAT PostgreSQL.
-
-*Client-side `localStorage` tenant isolation (`Ruvexi_${salonId}_*`) and Receptionist UI restrictions remain verified in P2 (`tests/e2e/p2_verify.py`), but frontend checks do not substitute for live backend enforcement.*
+- **Live UAT Tests:** `0` passed / all cross-tenant Salon Alpha vs Salon Beta & IDOR API tests blocked pending UAT provisioning.
+- **Mocked Tests (P2):** `7/7` client `localStorage` tenant cache isolation & stale-response race tests passed (`tests/e2e/p2_verify.py`).
+- **Local Tests (P4.2):** Cross-tenant `GET /api/v1/customers?salon_id=salon_b` exclusion and `PUT`/`DELETE /api/v1/customers/{id}` (`403`/`404`) passed against local SQLite (`tests/test_p4_2_uat_hardening.py` + `test_tenant_branch_security_s1_03.py`).
+- **Failed Tests:** `0`
