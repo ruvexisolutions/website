@@ -123,8 +123,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       (branchUpiId ? true : (salon.paymentSettings?.upiEnabled ?? (salon as any).upiEnabled ?? false))
   );
 
-  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "UPI">(isUpiAvailable ? "UPI" : "CASH");
+  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "UPI" | "SPLIT" | "PENDING">(isUpiAvailable ? "UPI" : "CASH");
   const [cashTendered, setCashTendered] = useState<number>(0);
+  const [splitCashAmount, setSplitCashAmount] = useState<number>(0);
+  const [splitUpiAmount, setSplitUpiAmount] = useState<number>(0);
+  const [splitUpiConfirmed, setSplitUpiConfirmed] = useState<boolean>(false);
+  const [pendingReason, setPendingReason] = useState<string>("");
   const [upiQrDataUrl, setUpiQrDataUrl] = useState<string>("");
   const [upiIntentUri, setUpiIntentUri] = useState<string>("");
   const [copiedUpi, setCopiedUpi] = useState<boolean>(false);
@@ -411,10 +415,39 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         transactionReference: trimmedUtr || undefined,
         explicitVerification: true,
       });
+    } else if (paymentMethod === "SPLIT") {
+      const cashPart = Number(splitCashAmount || 0);
+      const upiPart = Number(splitUpiAmount || 0);
+      if (cashPart < 0 || upiPart < 0 || Math.abs(cashPart + upiPart - grandTotal) > 0.01) {
+        setCheckoutError(
+          `Split Cash (${formatCurrency(cashPart)}) + UPI (${formatCurrency(upiPart)}) must equal total bill ${formatCurrency(grandTotal)}.`
+        );
+        return;
+      }
+      if (upiPart > 0 && !splitUpiConfirmed) {
+        setCheckoutError("Please confirm that the UPI portion has been received.");
+        return;
+      }
+      finalizeCheckout("Split", {
+        status: "paid",
+        amountReceived: grandTotal,
+        changeGiven: 0,
+        paymentBreakdown: { cash: cashPart, upi: upiPart },
+        splitDetails: { cash: cashPart, upi: upiPart },
+        transactionReference: `BC-SPLIT-${Date.now().toString().slice(-6)}`,
+      });
+    } else if (paymentMethod === "PENDING") {
+      finalizeCheckout("Pending", {
+        status: "pending",
+        amountReceived: 0,
+        changeGiven: 0,
+        notes: pendingReason.trim() || "Customer payment pending",
+        transactionReference: `BC-PEND-${Date.now().toString().slice(-6)}`,
+      });
     }
   };
 
-  const finalizeCheckout = (method: "CASH" | "UPI", extraDetails: any = {}) => {
+  const finalizeCheckout = (method: "CASH" | "UPI" | "Split" | "Pending", extraDetails: any = {}) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
     setCheckoutError(null);
@@ -462,9 +495,11 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         status: status,
         amountReceived,
         changeGiven,
+        paymentBreakdown: extraDetails.paymentBreakdown,
+        splitDetails: extraDetails.splitDetails,
         paymentReference: txnRef,
         transactionReference: txnRef,
-        notes: txnRef ? `${method} Ref: ${txnRef}` : undefined,
+        notes: extraDetails.notes || (txnRef ? `${method} Ref: ${txnRef}` : undefined),
         loyaltyPointsEarned: pointsEarned,
         loyaltyPointsBalance: balancePoints,
       } as any);
@@ -479,6 +514,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       setDiscountCode("");
       setDiscountMessage("");
       setCashTendered(0);
+      setSplitCashAmount(0);
+      setSplitUpiAmount(0);
+      setSplitUpiConfirmed(false);
+      setPendingReason("");
       setUpiConfirmedByStaff(false);
       setManualUtr("");
 
@@ -486,6 +525,8 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       if (status === "paid") {
         playPaymentAlertSound("success");
         showToast(`Payment of ${formatCurrency(grandTotal)} confirmed via ${method}!`, "success");
+      } else {
+        showToast(`Bill saved as Pending (${formatCurrency(grandTotal)} unpaid).`, "info");
       }
 
       // Open Printable/Viewable Invoice Modal
@@ -1288,6 +1329,79 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       </p>
                     </div>
                   </div>
+
+                  {/* SPLIT (CASH + UPI) CARD */}
+                  <div
+                    onClick={() => {
+                      setPaymentMethod("SPLIT");
+                      setCheckoutError(null);
+                      const halfCash = Math.floor(grandTotal / 2);
+                      setSplitCashAmount(halfCash);
+                      setSplitUpiAmount(Math.max(0, grandTotal - halfCash));
+                    }}
+                    className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                      paymentMethod === "SPLIT"
+                        ? "bg-[#E8D8C4] border-[#36251D] ring-1 ring-[#36251D] shadow-lg"
+                        : "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#36251D]/50 opacity-85"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D]">
+                        <Split className="w-5 h-5" />
+                      </div>
+                      {paymentMethod === "SPLIT" && (
+                        <span className="w-5 h-5 rounded-full bg-[#36251D] text-[#F2E7D5] flex items-center justify-center">
+                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2.5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-sm font-bold text-[#36251D]">Split</span>
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#E8D8C4] text-[#36251D]">
+                          Cash + UPI
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#9A8678] mt-0.5 leading-tight">
+                        Part Cash at counter + part UPI transfer.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* PENDING (UNPAID) CARD */}
+                  <div
+                    onClick={() => {
+                      setPaymentMethod("PENDING");
+                      setCheckoutError(null);
+                    }}
+                    className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                      paymentMethod === "PENDING"
+                        ? "bg-[#E8D8C4] border-[#A97843] ring-1 ring-[#A97843] shadow-lg"
+                        : "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#A97843]/60 opacity-85"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-[#A97843]/15 border border-[#A97843]/30 flex items-center justify-center text-[#A97843]">
+                        <Clock className="w-5 h-5" />
+                      </div>
+                      {paymentMethod === "PENDING" && (
+                        <span className="w-5 h-5 rounded-full bg-[#A97843] text-[#FFFDF9] flex items-center justify-center">
+                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2.5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-sm font-bold text-[#36251D]">Pending</span>
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#A97843]/15 text-[#A97843]">
+                          Unpaid
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#9A8678] mt-0.5 leading-tight">
+                        Save bill as Pending if customer didn&apos;t pay yet.
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 {!isUpiAvailable && (
@@ -1564,6 +1678,123 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       <span>Save as Pending Bill</span>
                     </button>
                   </div>
+                </div>
+              )}
+
+              {/* FLOW C: SPLIT PAYMENT (CASH + UPI ONLY) */}
+              {paymentMethod === "SPLIT" && (
+                <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl space-y-4 animate-in fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
+                    <span className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                      <Split className="w-4 h-4 text-[#36251D]" /> Split Payment (Cash + UPI)
+                    </span>
+                    <span className="text-xs font-mono font-bold text-[#36251D]">
+                      Bill: {formatCurrency(grandTotal)}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-mono font-bold text-[#756257] block mb-1">
+                        Cash Amount (₹)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={grandTotal}
+                        value={splitCashAmount}
+                        onChange={(e) => {
+                          const c = Math.max(0, Math.min(grandTotal, Number(e.target.value) || 0));
+                          setSplitCashAmount(c);
+                          setSplitUpiAmount(Math.max(0, grandTotal - c));
+                        }}
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3] text-sm font-mono font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-mono font-bold text-[#756257] block mb-1">
+                        UPI Amount (₹)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={grandTotal}
+                        value={splitUpiAmount}
+                        onChange={(e) => {
+                          const u = Math.max(0, Math.min(grandTotal, Number(e.target.value) || 0));
+                          setSplitUpiAmount(u);
+                          setSplitCashAmount(Math.max(0, grandTotal - u));
+                        }}
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3] text-sm font-mono font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                      />
+                    </div>
+                  </div>
+
+                  {splitUpiAmount > 0 && (
+                    <label className="flex items-center gap-2 p-2.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] text-xs font-semibold text-[#36251D] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={splitUpiConfirmed}
+                        onChange={(e) => setSplitUpiConfirmed(e.target.checked)}
+                        className="rounded border-[#D9C8B3]"
+                      />
+                      <span>Confirm {formatCurrency(splitUpiAmount)} UPI received</span>
+                    </label>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handleCheckout(false)}
+                    disabled={
+                      cart.length === 0 ||
+                      isSubmitting ||
+                      Math.abs(splitCashAmount + splitUpiAmount - grandTotal) > 0.01 ||
+                      (splitUpiAmount > 0 && !splitUpiConfirmed)
+                    }
+                    className="w-full py-3.5 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-5 h-5" />
+                    <span>
+                      Confirm Split ({formatCurrency(splitCashAmount)} Cash + {formatCurrency(splitUpiAmount)} UPI)
+                    </span>
+                  </button>
+                </div>
+              )}
+
+              {/* FLOW D: PENDING (CUSTOMER DID NOT PAY YET) */}
+              {paymentMethod === "PENDING" && (
+                <div className="p-4 bg-[#FBF8F2] border border-[#A97843]/40 rounded-2xl space-y-4 animate-in fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
+                    <span className="text-xs font-mono font-bold text-[#A97843] uppercase tracking-wider flex items-center gap-1.5">
+                      <Clock className="w-4 h-4" /> Pending / Pay Later Bill
+                    </span>
+                    <span className="text-xs font-mono font-bold text-[#36251D]">
+                      Due: {formatCurrency(grandTotal)}
+                    </span>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-mono font-bold text-[#756257] block mb-1">
+                      Reason / Note (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Customer will pay via UPI later tonight"
+                      value={pendingReason}
+                      onChange={(e) => setPendingReason(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3] text-xs text-[#36251D] focus:outline-none focus:border-[#A97843]"
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCheckout(true)}
+                    disabled={cart.length === 0 || isSubmitting}
+                    className="w-full py-3.5 px-4 bg-[#A97843] hover:bg-[#8E6234] disabled:opacity-40 disabled:cursor-not-allowed text-[#FFFDF9] font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <Clock className="w-5 h-5" />
+                    <span>Save as Pending Bill ({formatCurrency(grandTotal)})</span>
+                  </button>
                 </div>
               )}
             </div>
