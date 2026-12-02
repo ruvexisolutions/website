@@ -89,8 +89,8 @@ export function StaffView() {
   // Form State for new staff
   const [name, setName] = useState("");
   const [role, setRole] = useState("Senior Hair Stylist");
-  const [specialties, setSpecialties] = useState("Balayage, Keratin Therapy");
-  const [phone, setPhone] = useState("+91 98");
+  const [specialties, setSpecialties] = useState("");
+  const [phone, setPhone] = useState("");
   const [commissionRate, setCommissionRate] = useState(15);
   const [avatar, setAvatar] = useState(
     "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80"

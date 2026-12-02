@@ -4,65 +4,45 @@
 
 @layer base {
   :root {
-    --background: 215 28% 97%;
-    --foreground: 222 47% 11%;
+    --background: 240 10% 3.9%;
+    --foreground: 42 36% 94%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 240 9% 8.6%;
+    --card-foreground: 42 36% 94%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 240 9% 13.7%;
+    --popover-foreground: 42 36% 94%;
 
-    --primary: 224 76% 48%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 42 54% 65%;
+    --primary-foreground: 240 10% 3.9%;
 
-    --secondary: 215 25% 95%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 240 9% 13.7%;
+    --secondary-foreground: 42 36% 94%;
 
-    --muted: 215 20% 95%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 240 9% 13.7%;
+    --muted-foreground: 240 5% 65%;
 
-    --accent: 258 90% 66%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 42 54% 65%;
+    --accent-foreground: 240 10% 3.9%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 42 36% 94%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 224 76% 48%;
+    --border: 240 7% 18.2%;
+    --input: 240 7% 18.2%;
+    --ring: 42 54% 65%;
 
-    --radius: 1rem;
-  }
+    --radius: 0.75rem;
 
-  .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 47% 7%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 7%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 33% 15%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 33% 15%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 258 90% 66%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 16%;
-    --input: 217 33% 16%;
-    --ring: 224 76% 48%;
+    --ruvexi-bg: #09090B;
+    --ruvexi-surface: #141418;
+    --ruvexi-elevated: #202026;
+    --ruvexi-hover: #27272F;
+    --ruvexi-border: #2B2B32;
+    --ruvexi-champagne: #D6B875;
+    --ruvexi-text: #F5F1E8;
+    --ruvexi-secondary: #A1A1AA;
+    --ruvexi-muted: #71717A;
   }
 }
 
@@ -93,29 +73,39 @@
   background: #343438;
 }
 
-/* Luxury card with subtle hairline border and soft ambient shadow */
-.luxury-card {
-  background: #151515;
-  border: 1px solid #27272A;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.luxury-card:hover {
-  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-  border-color: #323236;
-}
-
-/* BillCare Core Surface Utility Tokens */
-.billcare-card {
-  background: #151515;
-  border: 1px solid #27272A;
+/* RUVEXI Obsidian & Champagne Surface Tokens */
+.luxury-card,
+.ruvexi-card {
+  background: #141418;
+  border: 1px solid #2B2B32;
   border-radius: 0.75rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.billcare-surface {
-  background: #181818;
-  border: 1px solid #27272A;
+.luxury-card:hover,
+.ruvexi-card:hover {
+  box-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.6);
+  border-color: #3A3A44;
+}
+
+.ruvexi-surface {
+  background: #202026;
+  border: 1px solid #2B2B32;
+}
+
+:focus-visible {
+  outline: 2px solid #D6B875;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .billcare-gold-glow {

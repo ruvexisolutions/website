@@ -105,6 +105,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     appointments,
     logout,
     isBackendConnected,
+    syncStatus,
     showToast,
   } = useRuvexi();
 
@@ -118,7 +119,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState(salon.branch || "Flagship Studio - Bandra West");
+  const [selectedBranch, setSelectedBranch] = useState(salon.branch || salon.city || "Main Branch");
   const [isZenotiModalOpen, setIsZenotiModalOpen] = useState(false);
   const [showOwnerOnboarding, setShowOwnerOnboarding] = useState(false);
   const [currentTime, setCurrentTime] = useState<string>("");
@@ -231,10 +232,26 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
   const handleSelectTab = (tabId: TabType) => {
     setActiveTab(tabId);
+    setMobileMenuOpen(false);
     if (typeof window !== "undefined" && tabToPathMap[tabId]) {
       window.history.pushState(null, "", tabToPathMap[tabId]);
     }
   };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const pathToTab = Object.fromEntries(
+      Object.entries(tabToPathMap).map(([k, v]) => [v, k as TabType])
+    );
+    const onPopState = () => {
+      const matched = pathToTab[window.location.pathname];
+      if (matched && canAccessTab(user?.role, matched)) {
+        setActiveTab(matched);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [user?.role]);
 
   const totalTodayRevenue = invoices.reduce((acc, inv) => acc + (inv.total || inv.grandTotal || 0), 0);
   const clockedInStaffCount = staff.filter((s) => s.isClockedIn || s.status === "clocked_in").length;
@@ -741,18 +758,69 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
         {/* ============================================================ */}
         {/* MAIN BODY AREA & TOP CONSOLE BAR */}
         {/* ============================================================ */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#080808]">
-          {/* Mobile Menu Trigger (Floating on small screens when sidebar is hidden) */}
-          <div className="lg:hidden fixed top-4 right-4 z-40">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="p-2.5 rounded-xl bg-[#101010]/90 backdrop-blur-md border border-[#27272A] text-[#F8FAFC] shadow-lg hover:border-[#FACC15] transition-colors cursor-pointer"
-              aria-label="Open navigation menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-          </div>
+        <div className="flex-1 flex flex-col min-w-0 bg-[#09090B]">
+          {/* Unified Obsidian & Champagne Application Header */}
+          <header className="sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 bg-[#09090B]/95 backdrop-blur border-b border-[#2B2B32] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                className="lg:hidden p-2 rounded-lg bg-[#141418] border border-[#2B2B32] text-[#F5F1E8] hover:border-[#D6B875] transition-colors cursor-pointer"
+                aria-label="Open navigation menu"
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+              <div className="min-w-0">
+                <h1 className="font-serif text-lg sm:text-xl font-semibold text-[#F5F1E8] truncate leading-tight">
+                  {getActiveTabTitle()}
+                </h1>
+              </div>
+              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#141418] border border-[#2B2B32] text-[#A1A1AA] truncate max-w-[180px]">
+                {selectedBranch}
+              </span>
+            </div>
 
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(true)}
+                className="hidden sm:inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-[#141418] border border-[#2B2B32] text-xs text-[#A1A1AA] hover:text-[#F5F1E8] hover:border-[#D6B875]/60 transition-colors cursor-pointer"
+                aria-label="Global search"
+              >
+                <Search className="w-3.5 h-3.5 text-[#D6B875]" />
+                <span>Search</span>
+                <kbd className="text-[10px] font-mono text-[#71717A] bg-[#202026] px-1.5 py-0.5 rounded">Ctrl+K</kbd>
+              </button>
+
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                  syncStatus === "synced" || isBackendConnected
+                    ? "bg-[#22C55E]/10 text-[#22C55E] border-[#22C55E]/25"
+                    : syncStatus === "syncing"
+                    ? "bg-[#D6B875]/10 text-[#D6B875] border-[#D6B875]/25"
+                    : "bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/25"
+                }`}
+                title="Backend synchronization status"
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    syncStatus === "synced" || isBackendConnected
+                      ? "bg-[#22C55E]"
+                      : syncStatus === "syncing"
+                      ? "bg-[#D6B875] animate-pulse"
+                      : "bg-[#F59E0B]"
+                  }`}
+                />
+                <span>
+                  {syncStatus === "synced" || isBackendConnected
+                    ? "Synced"
+                    : syncStatus === "syncing"
+                    ? "Syncing"
+                    : "Offline"}
+                </span>
+              </span>
+            </div>
+          </header>
 
           {/* Main Module Content View guarded by Role-Based Feature Isolation */}
           <main className="flex-1 w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 min-h-screen">

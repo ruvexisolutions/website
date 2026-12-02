@@ -1,8 +1,8 @@
 {
-  "name": "billcare-saas",
+  "name": "ruvexi-website",
   "version": "1.0.0",
   "private": true,
-  "description": "BillCare Solution - Modern Salon & Spa Management SaaS Platform",
+  "description": "RUVEXI Solutions - Modern Salon & Spa Management SaaS Platform",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

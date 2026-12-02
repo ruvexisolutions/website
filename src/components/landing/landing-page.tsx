@@ -189,12 +189,12 @@ export function LandingPage() {
     },
     {
       q: "What happens if our salon loses WiFi connectivity during rush hours?",
-      a: "Ruvexi is built as an offline-resilient Progressive Web App (PWA). You can continue ringing up cash sales, viewing formulas, and booking chairs uninterrupted. Everything auto-synchronizes the second your connection returns.",
+      a: "Ruvexi runs on fast, cloud-synchronized Next.js web infrastructure backed by PostgreSQL and Railway APIs, so your front desk, calendar, and billing stay consistent across devices.",
     },
   ];
 
   return (
-    <div className="bg-[#09090b] text-slate-100 font-sans selection:bg-amber-200 selection:text-slate-950 min-h-screen">
+    <div className="bg-[#09090b] text-slate-100 font-sans selection:bg-amber-200 selection:text-slate-950 min-h-screen overflow-x-hidden">
       {/* Main Header */}
       <header className="sticky top-0 z-50 bg-[#09090b]/90 backdrop-blur-2xl border-b border-white/[0.08] transition-all">
         <div className="w-full px-6 sm:px-8 lg:px-12">
@@ -1011,7 +1011,7 @@ export function LandingPage() {
                 </div>
                 <div className="flex items-start gap-3">
                   <span className="font-mono text-slate-400">03</span>
-                  <span><strong className="text-white font-medium">Offline Resilience:</strong> Ring up sales even if broadband drops — folios auto-sync the moment connectivity returns.</span>
+                  <span><strong className="text-white font-medium">Real-Time Cloud Sync:</strong> Ring up sales, update chairs, and reconcile GST invoices directly against your live salon database.</span>
                 </div>
               </div>
             </div>

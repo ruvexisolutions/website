@@ -282,6 +282,8 @@ interface RuvexiContextType {
   salon: Salon;
   isAuthenticated: boolean;
   isBackendConnected: boolean;
+  syncStatus: "idle" | "syncing" | "synced" | "error";
+  lastSyncedAt: string | null;
   login: (email: string, password: string) => Promise<{ success: boolean; user?: User; error?: string }>;
   signup: (
     userData: { name: string; email: string; phone: string; password?: string },
@@ -464,7 +466,31 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const [feedbacks, setFeedbacks] = useState<any[]>(INITIAL_FEEDBACKS);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const [isBackendConnected, setIsBackendConnected] = useState<boolean>(false);
+  const [syncStatus, setSyncStatus] = useState<"idle" | "syncing" | "synced" | "error">("idle");
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [currentShift, setCurrentShift] = useState<CashRegisterShift | null>(null);
+
+  const clearTenantStorage = () => {
+    if (typeof window === "undefined") return;
+    const tenantKeys = [
+      "Ruvexi_salon",
+      "Ruvexi_customers",
+      "Ruvexi_services",
+      "Ruvexi_staff",
+      "Ruvexi_inventory",
+      "Ruvexi_appointments",
+      "Ruvexi_invoices",
+      "Ruvexi_followups",
+      "Ruvexi_feedbacks",
+      "Ruvexi_current_shift",
+      "Ruvexi_needs_onboarding",
+    ];
+    for (const k of tenantKeys) {
+      try {
+        localStorage.removeItem(k);
+      } catch {}
+    }
+  };
 
   // Helper to persist data to localStorage
   const persist = (key: string, data: any) => {
@@ -481,11 +507,14 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     const token = localStorage.getItem("Ruvexi_token");
     if (!token) return;
 
+    setSyncStatus("syncing");
     RuvexiApi
       .getBootstrap()
       .then((data) => {
         if (!data) return;
         setIsBackendConnected(true);
+        setSyncStatus("synced");
+        setLastSyncedAt(new Date().toISOString());
 
         if (data.salon) {
           setSalon((prev) => {
@@ -539,7 +568,9 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .catch((err) => {
-        console.info("Ruvexi: Connected via offline cached data:", err.message);
+        setIsBackendConnected(false);
+        setSyncStatus("error");
+        console.info("Ruvexi: Backend sync unavailable:", err.message);
       });
 
     RuvexiApi
@@ -844,10 +875,24 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setUser(null);
+    setSalon(DEFAULT_SALON);
+    setCustomers([]);
+    setServices([]);
+    setStaff([]);
+    setInventory([]);
+    setAppointments([]);
+    setInvoices([]);
+    setFollowUps([]);
+    setFeedbacks([]);
+    setCurrentShift(null);
+    setIsBackendConnected(false);
+    setSyncStatus("idle");
+    setLastSyncedAt(null);
     signOutWithSupabase().catch(() => { });
     try {
       localStorage.removeItem("Ruvexi_user");
       localStorage.removeItem("Ruvexi_token");
+      clearTenantStorage();
     } catch (e) { }
     showToast("Signed out successfully from Ruvexi.", "info");
   };
@@ -1785,6 +1830,8 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         salon,
         isAuthenticated: !!user,
         isBackendConnected,
+        syncStatus,
+        lastSyncedAt,
         login,
         signup,
         logout,
