@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiApi } from "@/lib/api-client";
+import { StaffDetailView } from "./staff/staff-detail-view";
 import {
   Users,
   Clock,
@@ -33,11 +34,14 @@ import {
   Building2,
   ArrowRightLeft,
   Store,
+  BarChart3,
 } from "lucide-react";
 
 export function StaffView() {
-  const { user, salon, staff, feedbacks, toggleStaffStatus, updateStaff, updateStaffCommission, addStaffMember, showToast } = useRuvexi();
+  const { user, salon, staff, invoices, appointments, feedbacks, toggleStaffStatus, updateStaff, updateStaffCommission, addStaffMember, showToast } = useRuvexi();
   const isOwner = user?.role === "owner" || user?.role === "admin" || user?.role === "SALON_MANAGER";
+
+  const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
@@ -206,6 +210,29 @@ export function StaffView() {
     setTimeout(() => setHasCopied(false), 2500);
   };
 
+  const selectedMember = selectedStaffId
+    ? staff.find((s) => s.id === selectedStaffId) || null
+    : null;
+
+  if (selectedMember) {
+    const memberBranchName =
+      branches.find((b) => b.id === selectedMember.branchId)?.name ||
+      selectedMember.branchId ||
+      salon.branch ||
+      "Flagship Studio";
+    return (
+      <StaffDetailView
+        member={selectedMember}
+        branchName={memberBranchName}
+        invoices={invoices}
+        appointments={appointments}
+        feedbacks={feedbacks}
+        onBack={() => setSelectedStaffId(null)}
+        onToggleShift={toggleStaffStatus}
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Top Banner & Metrics */}
@@ -357,7 +384,13 @@ export function StaffView() {
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-bold text-[#36251D] truncate">{member.name}</h3>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedStaffId(member.id)}
+                      className="text-base font-bold text-[#36251D] hover:underline truncate text-left cursor-pointer"
+                    >
+                      {member.name}
+                    </button>
                     {/* Status Badge */}
                     <span
                       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider ${
@@ -444,7 +477,7 @@ export function StaffView() {
                   <span className="text-[10px] uppercase font-mono font-bold text-[#9A8678] block tracking-wider">
                     Commission
                   </span>
-                  <span className="text-xs font-mono font-bold text-emerald-400 mt-0.5 block">
+                  <span className="text-xs font-mono font-bold text-[#526B55] mt-0.5 block">
                     {formatCurrency(member.todayCommission || 0)}
                   </span>
                 </div>
@@ -486,14 +519,24 @@ export function StaffView() {
                 )}
               </div>
 
-              {/* Status Switcher Button */}
-              <button
-                onClick={() => toggleStaffStatus(member.id)}
-                className="px-3.5 py-1.5 text-xs font-bold bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
-              >
-                <Clock className="w-3.5 h-3.5 text-[#9A8678]" />
-                Toggle Shift
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedStaffId(member.id)}
+                  className="px-3 py-1.5 text-xs font-bold bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                  <BarChart3 className="w-3.5 h-3.5" />
+                  Daily / Weekly / Monthly
+                </button>
+                {/* Status Switcher Button */}
+                <button
+                  onClick={() => toggleStaffStatus(member.id)}
+                  className="px-3 py-1.5 text-xs font-bold bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-[#36251D] rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                  <Clock className="w-3.5 h-3.5 text-[#9A8678]" />
+                  Shift
+                </button>
+              </div>
             </div>
           </div>
         ))}
