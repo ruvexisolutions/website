@@ -123,7 +123,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       (branchUpiId ? true : (salon.paymentSettings?.upiEnabled ?? (salon as any).upiEnabled ?? false))
   );
 
-  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "UPI" | "SPLIT" | "PENDING">(isUpiAvailable ? "UPI" : "CASH");
+  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "UPI" | "SPLIT" | "PENDING" | "WALLET">(isUpiAvailable ? "UPI" : "CASH");
   const [cashTendered, setCashTendered] = useState<number>(0);
   const [splitCashAmount, setSplitCashAmount] = useState<number>(0);
   const [splitUpiAmount, setSplitUpiAmount] = useState<number>(0);
@@ -497,10 +497,26 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         notes: pendingReason.trim() || "Customer payment pending",
         transactionReference: `BC-PEND-${Date.now().toString().slice(-6)}`,
       });
+    } else if (paymentMethod === "WALLET") {
+      const bal = Number(selectedCustomer?.walletBalance || 0);
+      if (isWalkIn || !selectedCustomer) {
+        setCheckoutError("Wallet payment requires a registered customer.");
+        return;
+      }
+      if (bal < grandTotal) {
+        setCheckoutError(`Insufficient wallet balance (${formatCurrency(bal)}). Total bill is ${formatCurrency(grandTotal)}.`);
+        return;
+      }
+      finalizeCheckout("WALLET", {
+        status: "paid",
+        amountReceived: grandTotal,
+        changeGiven: 0,
+        transactionReference: `BC-WAL-${Date.now().toString().slice(-6)}`,
+      });
     }
   };
 
-  const finalizeCheckout = (method: "CASH" | "UPI" | "Split" | "Pending", extraDetails: any = {}) => {
+  const finalizeCheckout = (method: "CASH" | "UPI" | "Split" | "Pending" | "WALLET", extraDetails: any = {}) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
     setCheckoutError(null);
@@ -658,6 +674,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
                   <input
                     type="text"
+                    aria-label="Search services or retail products"
                     placeholder="Search services or retail products (e.g. Balayage, Olaplex, HydraFacial)..."
                     value={catalogSearch}
                     onChange={(e) => setCatalogSearch(e.target.value)}
@@ -1503,6 +1520,49 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       </p>
                     </div>
                   </div>
+
+                  {/* CUSTOMER WALLET CARD */}
+                  {!isWalkIn && selectedCustomer && (
+                    <div
+                      onClick={() => {
+                        if ((selectedCustomer.walletBalance || 0) >= grandTotal && grandTotal > 0) {
+                          setPaymentMethod("WALLET");
+                          setCheckoutError(null);
+                        }
+                      }}
+                      className={`sm:col-span-2 p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+                        paymentMethod === "WALLET"
+                          ? "bg-[#E8D8C4] border-[#36251D] ring-1 ring-[#36251D] shadow-lg"
+                          : (selectedCustomer.walletBalance || 0) >= grandTotal && grandTotal > 0
+                          ? "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#36251D]/50 cursor-pointer"
+                          : "bg-[#FBF8F2] border-[#D9C8B3] opacity-50 cursor-not-allowed"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D]">
+                          <Wallet className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-bold text-[#36251D]">Customer Wallet</span>
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#E8D8C4] text-[#36251D]">
+                              Balance: {formatCurrency(selectedCustomer.walletBalance || 0)}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#9A8678] mt-0.5">
+                            {(selectedCustomer.walletBalance || 0) >= grandTotal
+                              ? "Deduct full bill directly from client wallet balance."
+                              : "Insufficient wallet balance for this bill."}
+                          </p>
+                        </div>
+                      </div>
+                      {paymentMethod === "WALLET" && (
+                        <span className="w-5 h-5 rounded-full bg-[#36251D] text-[#F2E7D5] flex items-center justify-center shrink-0">
+                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {!isUpiAvailable && (
@@ -1898,6 +1958,29 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   </button>
                 </div>
               )}
+
+              {/* FLOW E: CUSTOMER WALLET PAYMENT */}
+              {paymentMethod === "WALLET" && selectedCustomer && (
+                <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl space-y-4 animate-in fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
+                    <span className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
+                      <Wallet className="w-4 h-4 text-[#36251D]" /> Wallet Deduction
+                    </span>
+                    <span className="text-xs font-mono font-bold text-[#526B55]">
+                      Available: {formatCurrency(selectedCustomer.walletBalance || 0)}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCheckout(false)}
+                    disabled={cart.length === 0 || isSubmitting || (selectedCustomer.walletBalance || 0) < grandTotal}
+                    className="w-full py-3.5 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-5 h-5" />
+                    <span>Pay {formatCurrency(grandTotal)} from Wallet</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1927,7 +2010,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <th className="py-3.5 px-4 text-center">Receipt Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#27272A]">
+              <tbody className="divide-y divide-[#D9C8B3]">
                 {invoices.map((inv) => (
                   <tr key={inv.id} className="hover:bg-[#E8D8C4] transition-colors">
                     <td className="py-4 px-4 font-mono font-bold text-[#36251D]">{inv.invoiceNumber}</td>
@@ -1940,9 +2023,16 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       {inv.items.map((i) => `${i.name} (x${i.quantity})`).join(", ")}
                     </td>
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
-                        {inv.paymentMethod}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
+                          {inv.paymentMethod}
+                        </span>
+                        {inv.status === "pending" && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#A97843]/15 text-[#A97843] border border-[#A97843]/30 uppercase">
+                            Pending
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="py-4 px-4 text-right font-extrabold text-[#36251D] font-mono text-sm">
                       {formatCurrency(inv.total)}
@@ -1950,9 +2040,13 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     <td className="py-4 px-4 text-center">
                       <button
                         onClick={() => setActiveInvoice(inv)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#36251D] bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] rounded-lg transition-colors cursor-pointer"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+                          inv.status === "pending"
+                            ? "bg-[#A97843] hover:bg-[#8E6234] text-[#FFFDF9]"
+                            : "text-[#36251D] bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3]"
+                        }`}
                       >
-                        <Printer className="w-3.5 h-3.5" /> View Receipt
+                        <Printer className="w-3.5 h-3.5" /> {inv.status === "pending" ? "Settle / Receipt" : "View Receipt"}
                       </button>
                     </td>
                   </tr>

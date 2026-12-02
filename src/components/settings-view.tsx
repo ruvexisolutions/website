@@ -193,7 +193,20 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
   const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) return;
+    const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      const msg = "Invalid logo format. Please upload a PNG, JPG, or WebP image.";
+      setPaymentError(msg);
+      if (logoInputRef.current) logoInputRef.current.value = "";
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      const msg = "Logo file size exceeds the 2MB limit. Please choose a smaller image.";
+      setPaymentError(msg);
+      if (logoInputRef.current) logoInputRef.current.value = "";
+      return;
+    }
+    setPaymentError(null);
     const reader = new FileReader();
     reader.onload = (ev) => {
       setLogoPreview(ev.target?.result as string);

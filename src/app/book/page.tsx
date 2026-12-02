@@ -15,9 +15,12 @@ function BookingContent() {
 
 export default function BookPage() {
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-slate-100 py-6 sm:py-10 px-3 sm:px-6 lg:px-8 selection:bg-[#36251D] selection:text-[#F2E7D5]">
+    <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] py-6 sm:py-10 px-3 sm:px-6 lg:px-8 selection:bg-[#36251D] selection:text-[#F2E7D5]">
       {/* Top Client Header */}
-      <div className="max-w-6xl mx-auto mb-6 flex items-center justify-end gap-3 px-1">
+      <div className="max-w-6xl mx-auto mb-6 flex items-center justify-between gap-3 px-1">
+        <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#36251D]">
+          Online Appointment Booking
+        </h1>
         <div className="flex items-center gap-3">
           <Link
             href="/login"
