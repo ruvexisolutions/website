@@ -123,7 +123,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       (branchUpiId ? true : (salon.paymentSettings?.upiEnabled ?? (salon as any).upiEnabled ?? false))
   );
 
-  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "UPI" | "SPLIT" | "PENDING" | "WALLET">(isUpiAvailable ? "UPI" : "CASH");
+  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "UPI" | "SPLIT" | "PENDING">(isUpiAvailable ? "UPI" : "CASH");
   const [cashTendered, setCashTendered] = useState<number>(0);
   const [splitCashAmount, setSplitCashAmount] = useState<number>(0);
   const [splitUpiAmount, setSplitUpiAmount] = useState<number>(0);
@@ -497,26 +497,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         notes: pendingReason.trim() || "Customer payment pending",
         transactionReference: `BC-PEND-${Date.now().toString().slice(-6)}`,
       });
-    } else if (paymentMethod === "WALLET") {
-      const bal = Number(selectedCustomer?.walletBalance || 0);
-      if (isWalkIn || !selectedCustomer) {
-        setCheckoutError("Wallet payment requires a registered customer.");
-        return;
-      }
-      if (bal < grandTotal) {
-        setCheckoutError(`Insufficient wallet balance (${formatCurrency(bal)}). Total bill is ${formatCurrency(grandTotal)}.`);
-        return;
-      }
-      finalizeCheckout("WALLET", {
-        status: "paid",
-        amountReceived: grandTotal,
-        changeGiven: 0,
-        transactionReference: `BC-WAL-${Date.now().toString().slice(-6)}`,
-      });
     }
   };
 
-  const finalizeCheckout = (method: "CASH" | "UPI" | "Split" | "Pending" | "WALLET", extraDetails: any = {}) => {
+  const finalizeCheckout = (method: "CASH" | "UPI" | "Split" | "Pending", extraDetails: any = {}) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
     setCheckoutError(null);
@@ -1520,49 +1504,6 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       </p>
                     </div>
                   </div>
-
-                  {/* CUSTOMER WALLET CARD */}
-                  {!isWalkIn && selectedCustomer && (
-                    <div
-                      onClick={() => {
-                        if ((selectedCustomer.walletBalance || 0) >= grandTotal && grandTotal > 0) {
-                          setPaymentMethod("WALLET");
-                          setCheckoutError(null);
-                        }
-                      }}
-                      className={`sm:col-span-2 p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
-                        paymentMethod === "WALLET"
-                          ? "bg-[#E8D8C4] border-[#36251D] ring-1 ring-[#36251D] shadow-lg"
-                          : (selectedCustomer.walletBalance || 0) >= grandTotal && grandTotal > 0
-                          ? "bg-[#FBF8F2] border-[#D9C8B3] hover:border-[#36251D]/50 cursor-pointer"
-                          : "bg-[#FBF8F2] border-[#D9C8B3] opacity-50 cursor-not-allowed"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D]">
-                          <Wallet className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-[#36251D]">Customer Wallet</span>
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#E8D8C4] text-[#36251D]">
-                              Balance: {formatCurrency(selectedCustomer.walletBalance || 0)}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-[#9A8678] mt-0.5">
-                            {(selectedCustomer.walletBalance || 0) >= grandTotal
-                              ? "Deduct full bill directly from client wallet balance."
-                              : "Insufficient wallet balance for this bill."}
-                          </p>
-                        </div>
-                      </div>
-                      {paymentMethod === "WALLET" && (
-                        <span className="w-5 h-5 rounded-full bg-[#36251D] text-[#F2E7D5] flex items-center justify-center shrink-0">
-                          <Check className="w-3.5 h-3.5 stroke-[3]" />
-                        </span>
-                      )}
-                    </div>
-                  )}
                 </div>
 
                 {!isUpiAvailable && (
@@ -1955,29 +1896,6 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   >
                     <Clock className="w-5 h-5" />
                     <span>Save as Pending Bill ({formatCurrency(grandTotal)})</span>
-                  </button>
-                </div>
-              )}
-
-              {/* FLOW E: CUSTOMER WALLET PAYMENT */}
-              {paymentMethod === "WALLET" && selectedCustomer && (
-                <div className="p-4 bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl space-y-4 animate-in fade-in">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#D9C8B3]">
-                    <span className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-1.5">
-                      <Wallet className="w-4 h-4 text-[#36251D]" /> Wallet Deduction
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[#526B55]">
-                      Available: {formatCurrency(selectedCustomer.walletBalance || 0)}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCheckout(false)}
-                    disabled={cart.length === 0 || isSubmitting || (selectedCustomer.walletBalance || 0) < grandTotal}
-                    className="w-full py-3.5 px-4 bg-[#36251D] hover:bg-[#241710] disabled:opacity-40 disabled:cursor-not-allowed text-[#F2E7D5] font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
-                  >
-                    <CheckCircle2 className="w-5 h-5" />
-                    <span>Pay {formatCurrency(grandTotal)} from Wallet</span>
                   </button>
                 </div>
               )}

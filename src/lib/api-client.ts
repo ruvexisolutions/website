@@ -450,5 +450,16 @@ export const RuvexiApi = {
       method: "POST",
       body: JSON.stringify(data),
     }),
+
+  // S2 AI Intelligence & Assistant
+  getAiInsightsOverview: () => request<any>("/ai/insights/overview"),
+  getAiCustomerOverview: () => request<any>("/ai/customers/overview"),
+  getAiAppointmentsOverview: () => request<any>("/ai/appointments/overview"),
+  getAiInventoryOverview: () => request<any>("/ai/inventory/overview"),
+  postAiAssistantChat: (message: string, conversationId?: string) =>
+    request<any>("/ai/assistant/chat", {
+      method: "POST",
+      body: JSON.stringify({ message, conversationId }),
+    }),
 };
 

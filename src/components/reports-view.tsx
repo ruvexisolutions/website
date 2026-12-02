@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils";
+import { AiIntelligencePanel } from "./ai/ai-intelligence-panel";
 import {
   BarChart3,
   TrendingUp,
@@ -420,7 +421,7 @@ export function ReportsView() {
                 <th className="py-3 px-4 text-right">Commission Earned</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#27272A]">
+            <tbody className="divide-y divide-[#D9C8B3]">
               {staffRows.map((st) => (
                 <tr key={st.id} className="hover:bg-[#E8D8C4] transition-colors">
                   <td className="py-3.5 px-4">
@@ -460,6 +461,8 @@ export function ReportsView() {
           </table>
         </div>
       </div>
+
+      <AiIntelligencePanel />
     </div>
   );
 }

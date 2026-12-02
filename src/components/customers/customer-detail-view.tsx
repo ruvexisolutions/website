@@ -193,8 +193,8 @@ export function CustomerDetailView({
         </div>
       </div>
 
-      {/* 5-Card KPI Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+      {/* 4-Card KPI Strip */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="bg-[#FFFDF9] border border-[#D9C8B3] rounded-xl p-4">
           <div className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
             Lifetime Spend
@@ -220,14 +220,6 @@ export function CustomerDetailView({
           </div>
         </div>
         <div className="bg-[#FFFDF9] border border-[#D9C8B3] rounded-xl p-4">
-          <div className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678] flex items-center justify-between">
-            Wallet <Wallet className="w-3.5 h-3.5 text-[#36251D]" />
-          </div>
-          <div className="text-xl font-mono font-bold text-[#36251D] mt-1">
-            {formatCurrency(customer.walletBalance || 0)}
-          </div>
-        </div>
-        <div className="bg-[#FFFDF9] border border-[#D9C8B3] rounded-xl p-4 col-span-2 md:col-span-1">
           <div className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
             Last Visit
           </div>
