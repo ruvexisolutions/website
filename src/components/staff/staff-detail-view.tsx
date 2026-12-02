@@ -73,21 +73,34 @@ function getAttributedInvoiceAmount(inv: Invoice, member: Staff): {
   itemNames: string[];
 } {
   const items = Array.isArray(inv.items) ? inv.items : [];
-  const matchedItems = items.filter(
-    (it) =>
+  const matchedItems = items.filter((it) => {
+    const list: Array<{ staffId?: string; staffName?: string }> = Array.isArray((it as any).staffList)
+      ? (it as any).staffList
+      : [];
+    const inList = list.some(
+      (st) =>
+        (st.staffId && st.staffId === member.id) ||
+        (st.staffName && st.staffName.toLowerCase() === member.name.toLowerCase())
+    );
+    return (
+      inList ||
       (it.staffId && it.staffId === member.id) ||
       (it.staffName && it.staffName.toLowerCase() === member.name.toLowerCase())
-  );
+    );
+  });
 
   const invoiceLevelMatch =
     (inv.staffId && inv.staffId === member.id) ||
     (inv.staffName && inv.staffName.toLowerCase() === member.name.toLowerCase());
 
   if (matchedItems.length > 0) {
-    const rev = matchedItems.reduce(
-      (sum, it) => sum + Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? 1))),
-      0
-    );
+    const rev = matchedItems.reduce((sum, it) => {
+      const fullAmt = Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? 1)));
+      const listLen = Array.isArray((it as any).staffList) && (it as any).staffList.length > 1
+        ? (it as any).staffList.length
+        : 1;
+      return sum + Math.round(fullAmt / listLen);
+    }, 0);
     const totalInv = Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0);
     const tipTotal = Number((inv as any).tipAmount ?? (inv as any).tip ?? 0);
     const tipShare = totalInv > 0 ? Math.round((tipTotal * rev) / totalInv) : 0;

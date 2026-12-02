@@ -327,7 +327,60 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
   const updateItemStaff = (index: number, newStaffId: string) => {
     const sName = staff.find((s) => s.id === newStaffId)?.name || "House";
     setCart((prev) =>
-      prev.map((item, idx) => (idx === index ? { ...item, staffId: newStaffId, staffName: sName } : item))
+      prev.map((item, idx) => {
+        if (idx !== index) return item;
+        const extras = Array.isArray((item as any).staffList)
+          ? (item as any).staffList.filter((st: any) => st.staffId !== item.staffId && st.staffId !== newStaffId)
+          : [];
+        const updatedList = [{ staffId: newStaffId, staffName: sName }, ...extras];
+        return {
+          ...item,
+          staffId: newStaffId,
+          staffName: updatedList.map((st) => st.staffName).join(", "),
+          staffList: updatedList,
+        };
+      })
+    );
+  };
+
+  const addExtraStylistToItem = (index: number, extraStaffId: string) => {
+    if (!extraStaffId) return;
+    const found = staff.find((s) => s.id === extraStaffId);
+    if (!found) return;
+    setCart((prev) =>
+      prev.map((item, idx) => {
+        if (idx !== index) return item;
+        const existingList: Array<{ staffId: string; staffName: string }> =
+          Array.isArray((item as any).staffList) && (item as any).staffList.length > 0
+            ? (item as any).staffList
+            : [{ staffId: item.staffId || "staff_house", staffName: item.staffName || "House" }];
+        if (existingList.some((st) => st.staffId === extraStaffId)) return item;
+        const updatedList = [...existingList, { staffId: found.id, staffName: found.name }];
+        return {
+          ...item,
+          staffName: updatedList.map((st) => st.staffName).join(", "),
+          staffList: updatedList,
+        };
+      })
+    );
+  };
+
+  const removeExtraStylistFromItem = (index: number, removeStaffId: string) => {
+    setCart((prev) =>
+      prev.map((item, idx) => {
+        if (idx !== index) return item;
+        const existingList: Array<{ staffId: string; staffName: string }> = Array.isArray((item as any).staffList)
+          ? (item as any).staffList
+          : [];
+        const updatedList = existingList.filter((st) => st.staffId !== removeStaffId);
+        const primary = updatedList[0] || { staffId: item.staffId || "staff_house", staffName: "House" };
+        return {
+          ...item,
+          staffId: primary.staffId,
+          staffName: updatedList.length > 0 ? updatedList.map((st) => st.staffName).join(", ") : primary.staffName,
+          staffList: updatedList,
+        };
+      })
     );
   };
 
@@ -1033,29 +1086,53 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         </div>
 
                         {/* Stylist Selector & Quantity controls */}
-                        <div className="flex items-center justify-between pt-2 border-t border-[#D9C8B3]">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] text-[#9A8678] font-semibold">Artist:</span>
-                            <select
-                              value={item.staffId}
-                              onChange={(e) => updateItemStaff(idx, e.target.value)}
-                              className="text-[11px] font-bold bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg px-2 py-0.5 text-[#36251D] focus:outline-none"
-                            >
-                              {staff.length === 0 ? (
-                                <option value="staff_house" className="bg-[#E8D8C4] text-[#36251D]">
-                                  House Stylist
-                                </option>
-                              ) : (
-                                staff.map((s) => (
-                                  <option key={s.id} value={s.id} className="bg-[#E8D8C4] text-[#36251D]">
-                                    {s.name} ({s.commissionRate}%)
+                        <div className="pt-2 border-t border-[#D9C8B3] space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[10px] text-[#9A8678] font-semibold">Artists:</span>
+                              <select
+                                value={item.staffId}
+                                onChange={(e) => updateItemStaff(idx, e.target.value)}
+                                className="text-[11px] font-bold bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg px-2 py-0.5 text-[#36251D] focus:outline-none"
+                              >
+                                {staff.length === 0 ? (
+                                  <option value="staff_house" className="bg-[#E8D8C4] text-[#36251D]">
+                                    House Stylist
                                   </option>
-                                ))
-                              )}
-                            </select>
-                          </div>
+                                ) : (
+                                  staff.map((s) => (
+                                    <option key={s.id} value={s.id} className="bg-[#E8D8C4] text-[#36251D]">
+                                      {s.name} ({s.commissionRate}%)
+                                    </option>
+                                  ))
+                                )}
+                              </select>
 
-                          <div className="flex items-center gap-2">
+                              {staff.length > 1 && (
+                                <select
+                                  value=""
+                                  onChange={(e) => addExtraStylistToItem(idx, e.target.value)}
+                                  aria-label="Add another stylist"
+                                  className="text-[10px] font-bold bg-[#FFFDF9] border border-dashed border-[#D9C8B3] rounded-lg px-2 py-0.5 text-[#756257] hover:text-[#36251D] focus:outline-none cursor-pointer"
+                                >
+                                  <option value="">+ Add Stylist</option>
+                                  {staff
+                                    .filter((s) => {
+                                      const list: Array<{ staffId: string }> = Array.isArray((item as any).staffList)
+                                        ? (item as any).staffList
+                                        : [{ staffId: item.staffId || "" }];
+                                      return !list.some((st) => st.staffId === s.id);
+                                    })
+                                    .map((s) => (
+                                      <option key={s.id} value={s.id}>
+                                        + {s.name}
+                                      </option>
+                                    ))}
+                                </select>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-2 shrink-0">
                             <div className="flex items-center bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg overflow-hidden">
                               <button
                                 onClick={() => updateQuantity(idx, -1)}
@@ -1071,13 +1148,37 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                                 <Plus className="w-3 h-3" />
                               </button>
                             </div>
-                            <button
-                              onClick={() => removeItem(idx)}
-                              className="p-1 text-[#9A8678] hover:text-rose-400 transition-colors"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                              <button
+                                onClick={() => removeItem(idx)}
+                                className="p-1 text-[#9A8678] hover:text-rose-400 transition-colors"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
                           </div>
+
+                          {Array.isArray((item as any).staffList) && (item as any).staffList.length > 1 && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {(item as any).staffList.map((st: { staffId: string; staffName: string }, sIdx: number) => (
+                                <span
+                                  key={st.staffId}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]"
+                                >
+                                  <span>{st.staffName}</span>
+                                  {sIdx > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() => removeExtraStylistFromItem(idx, st.staffId)}
+                                      className="text-[#756257] hover:text-[#A64D42] font-bold cursor-pointer"
+                                      aria-label={`Remove ${st.staffName}`}
+                                    >
+                                      ×
+                                    </button>
+                                  )}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}
