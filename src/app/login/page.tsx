@@ -4,13 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { RuvexiApi } from "@/lib/api-client";
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout";
 import { AuthInput } from "@/components/auth/auth-input";
 import { AuthButton } from "@/components/auth/auth-button";
-import { isSupabaseConfigured } from "@/lib/supabase/client";
 import {
-  requestSupabaseEmailOtp,
-  verifySupabaseEmailOtp,
   signInWithGoogle,
 } from "@/lib/supabase/auth";
 import {
@@ -120,27 +118,23 @@ export default function LoginPage() {
 
     setIsLoading(true);
     try {
-      if (isSupabaseConfigured()) {
-        const supaRes = await requestSupabaseEmailOtp(normalized);
-        if (supaRes.success) {
-          setOtpSent(true);
-          showToast(supaRes.message, "info");
-          setOtpCooldown(30);
-          if (otpTimerRef.current) clearInterval(otpTimerRef.current);
-          otpTimerRef.current = setInterval(() => {
-            setOtpCooldown((prev) => {
-              if (prev <= 1) {
-                if (otpTimerRef.current) clearInterval(otpTimerRef.current);
-                return 0;
-              }
-              return prev - 1;
-            });
-          }, 1000);
-        } else {
-          setErrors({ general: supaRes.error || "Failed to dispatch verification email. Please check credentials or sign in with password." });
-        }
+      const otpRes = await RuvexiApi.requestEmailOtp(normalized);
+      if (otpRes?.success) {
+        setOtpSent(true);
+        showToast(otpRes.message || `6-digit verification code sent to ${normalized}.`, "info");
+        setOtpCooldown(30);
+        if (otpTimerRef.current) clearInterval(otpTimerRef.current);
+        otpTimerRef.current = setInterval(() => {
+          setOtpCooldown((prev) => {
+            if (prev <= 1) {
+              if (otpTimerRef.current) clearInterval(otpTimerRef.current);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
       } else {
-        setErrors({ general: "Email OTP service is not configured. Please sign in with your account password." });
+        setErrors({ general: "Failed to dispatch verification email. Please check credentials or sign in with password." });
       }
     } catch (err: any) {
       setErrors({ general: err.message || "Unable to send login code. Please sign in with password." });
@@ -162,18 +156,14 @@ export default function LoginPage() {
     const normalized = managerEmail.toLowerCase().trim();
 
     try {
-      if (isSupabaseConfigured()) {
-        const supaRes = await verifySupabaseEmailOtp(normalized, otp);
-        if (supaRes.success && supaRes.user && supaRes.salon) {
-          setSession(supaRes.user, { ...salon, ...supaRes.salon } as any, supaRes.token);
-          showToast(`Welcome back, ${supaRes.user.name}! (Salon Manager)`, "success");
-          router.push("/overview");
-          return;
-        }
-        setErrors({ general: supaRes.error || "Invalid or expired verification code." });
-      } else {
-        setErrors({ general: "Email verification service is not active. Please sign in with password." });
+      const verifyRes = await RuvexiApi.verifyEmailOtp(normalized, otp.trim());
+      if (verifyRes?.user && verifyRes?.salon && verifyRes?.token) {
+        setSession(verifyRes.user, { ...salon, ...verifyRes.salon } as any, verifyRes.token);
+        showToast(`Welcome back, ${verifyRes.user.name}! (Salon Manager)`, "success");
+        router.push("/overview");
+        return;
       }
+      setErrors({ general: verifyRes?.error || "Invalid or expired verification code." });
     } catch (err: any) {
       setErrors({ general: err.message || "Verification failed. Please enter the correct code." });
     } finally {

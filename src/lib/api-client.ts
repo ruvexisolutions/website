@@ -90,6 +90,18 @@ export const RuvexiApi = {
       body: JSON.stringify(payload),
     }),
 
+  requestEmailOtp: (email: string) =>
+    request<{ success: boolean; message: string; dev_otp?: string }>("/auth/otp/request", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+
+  verifyEmailOtp: (email: string, otp: string) =>
+    request<any>("/auth/otp/verify", {
+      method: "POST",
+      body: JSON.stringify({ email, otp }),
+    }),
+
   // Salon Profile
   getSalon: () => request<any>("/salon"),
   updateSalon: (data: any) =>
