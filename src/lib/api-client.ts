@@ -446,6 +446,14 @@ export const RuvexiApi = {
         body: JSON.stringify(data),
       }
     ),
+  submitPublicConsultation: (salonSlug: string, data: any) =>
+    request<{ success: boolean; consultationCode: string; appointment: any; salon: any }>(
+      `/public/salons/${encodeURIComponent(salonSlug)}/consultation`,
+      {
+        method: "POST",
+        body: JSON.stringify(data),
+      }
+    ),
 
   // Master Admin (MASTER_ADMIN Role Only)
   adminGetSalons: () => request<{ salons: any[] }>("/admin/salons"),

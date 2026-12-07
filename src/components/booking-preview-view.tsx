@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils";
@@ -499,6 +500,15 @@ export function BookingPreviewView({
 
             {/* Direct Concierge Contact Pills */}
             <div className="flex flex-wrap items-center gap-2">
+              {targetSlug && (
+                <Link
+                  href={`/book/${encodeURIComponent(targetSlug)}/consultation`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#36251D] hover:bg-[#4A3329] text-[#F5ECE0] border border-[#D9C8B3]/40 transition-all shadow-md"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Book a Consultation</span>
+                </Link>
+              )}
               {cleanPhoneDigits && (
                 <a
                   href={`tel:${cleanPhoneDigits}`}
