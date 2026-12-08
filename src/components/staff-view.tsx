@@ -190,19 +190,23 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
 
   const handleGenerateInvite = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inviteEmail.trim() || !inviteEmail.includes("@")) {
-      showToast("Please provide a valid work email address", "error");
+    const contact = inviteEmail.trim();
+    const digits = contact.replace(/\D/g, "");
+    const isEmail = contact.includes("@") && contact.includes(".");
+    const isPhone = !contact.includes("@") && digits.length >= 10 && digits.length <= 15;
+    if (!isEmail && !isPhone) {
+      showToast("Please enter a valid 10-digit phone number or email address", "error");
       return;
     }
     setIsInviting(true);
     try {
-      const res = await RuvexiApi.createInvitation(inviteEmail.trim().toLowerCase(), selectedBranchId || undefined);
+      const res = await RuvexiApi.createInvitation(contact, selectedBranchId || undefined);
       if (res.success && res.inviteUrl) {
         const fullUrl = typeof window !== "undefined"
           ? `${window.location.origin}${res.inviteUrl}`
           : res.inviteUrl;
         setGeneratedLink(fullUrl);
-        showToast("Receptionist invite link generated successfully!", "success");
+        showToast(res.message || "Receptionist invite link generated successfully!", "success");
       } else {
         showToast(res.message || "Could not generate invitation", "error");
       }
@@ -711,23 +715,26 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
 
                 <div className="relative flex py-1 items-center">
                   <div className="flex-grow border-t border-[#D9C8B3]"></div>
-                  <span className="flex-shrink mx-2 text-[#9A8678] text-[10px] uppercase tracking-wider font-mono">OR Invite Specific Work Email</span>
+                  <span className="flex-shrink mx-2 text-[#9A8678] text-[10px] uppercase tracking-wider font-mono">OR Invite via Phone or Email</span>
                   <div className="flex-grow border-t border-[#D9C8B3]"></div>
                 </div>
 
                 <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Receptionist Work Email</label>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Staff Phone Number or Email</label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
-                      type="email"
+                      type="text"
                       required
-                      placeholder="receptionist@your-salon.com"
+                      placeholder="+91 98450 00000 or staff@your-salon.com"
                       value={inviteEmail}
                       onChange={(e) => setInviteEmail(e.target.value)}
                       className="w-full pl-10 pr-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono text-xs"
                     />
                   </div>
+                  <p className="text-[10px] text-[#9A8678] mt-1 font-mono">
+                    They&apos;ll set their own password on the link. If invited by phone, they&apos;ll add their email for OTP &amp; password reset.
+                  </p>
                 </div>
 
                 <div>

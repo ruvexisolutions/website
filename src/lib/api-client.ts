@@ -171,11 +171,24 @@ export const RuvexiApi = {
     }),
 
   // Staff Invitations & Receptionist Enrollment
-  createInvitation: (email: string, branchId?: string) =>
-    request<{ success: boolean; invitation: any; inviteUrl: string; message: string }>("/invitations", {
+  createInvitation: (contact: string, branchId?: string) => {
+    const trimmed = contact.trim();
+    const payload = trimmed.includes("@")
+      ? { email: trimmed.toLowerCase(), branchId }
+      : { phone: trimmed, branchId };
+    return request<{
+      success: boolean;
+      invitation: any;
+      inviteUrl: string;
+      inviteType?: "email" | "phone";
+      phone?: string | null;
+      emailSent?: boolean;
+      message: string;
+    }>("/invitations", {
       method: "POST",
-      body: JSON.stringify({ email, branchId }),
-    }),
+      body: JSON.stringify(payload),
+    });
+  },
   getInvitation: (token: string) =>
     request<any>(`/invitations/${token}`),
   requestInvitationOtp: (token: string, name?: string, email?: string) =>

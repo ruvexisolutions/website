@@ -29,7 +29,10 @@ export default function AcceptInvitationPage() {
   const [inviteData, setInviteData] = useState<{
     valid: boolean;
     isSalonLink?: boolean;
-    email: string;
+    email?: string | null;
+    phone?: string | null;
+    inviteType?: "email" | "phone";
+    requiresEmail?: boolean;
     salonName: string;
     salonId: string;
     branchId?: string;
@@ -61,6 +64,9 @@ export default function AcceptInvitationPage() {
         setInviteData(data);
         if (data.email) {
           setEmail(data.email);
+        }
+        if (data.phone) {
+          setPhone(data.phone);
         }
       } catch (err: any) {
         setError(err?.message || "Invitation link is invalid or has expired.");
@@ -254,10 +260,12 @@ export default function AcceptInvitationPage() {
                 </div>
               </div>
 
-              {/* Work Email Address (Editable so each staff member registers with their own email) */}
+              {/* Work / Recovery Email Address */}
               <div className="space-y-1.5">
                 <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
-                  Your Work Email Address
+                  {inviteData?.requiresEmail
+                    ? "Your Email Address (For OTP & Password Reset)"
+                    : "Your Work Email Address"}
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -266,12 +274,14 @@ export default function AcceptInvitationPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="receptionist@your-salon.com"
+                    placeholder="staff@your-salon.com"
                     className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
                   />
                 </div>
                 <span className="text-[10px] text-[#9A8678] block">
-                  Verification OTP code will be sent to this email.
+                  {inviteData?.requiresEmail
+                    ? "Required to receive your verification OTP and reset your password via email."
+                    : "Verification OTP code and password reset emails will be sent to this address."}
                 </span>
               </div>
 
