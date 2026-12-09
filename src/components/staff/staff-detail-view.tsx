@@ -12,7 +12,9 @@ import {
   Clock,
   Coffee,
   DollarSign,
+  Edit2,
   LogOut,
+  Mail,
   MessageSquare,
   Percent,
   Phone,
@@ -34,6 +36,7 @@ interface StaffDetailViewProps {
   feedbacks: any[];
   onBack: () => void;
   onToggleShift: (staffId: string) => void;
+  onEditStaff?: (member: Staff) => void;
 }
 
 function toIsoDate(d: Date): string {
@@ -134,6 +137,7 @@ export function StaffDetailView({
   feedbacks,
   onBack,
   onToggleShift,
+  onEditStaff,
 }: StaffDetailViewProps) {
   const todayIso = useMemo(() => toIsoDate(new Date()), []);
   const [period, setPeriod] = useState<PeriodMode>("daily");
@@ -400,6 +404,16 @@ export function StaffDetailView({
                 ? "On Break"
                 : "Clocked Out"}
             </span>
+            {onEditStaff && (
+              <button
+                type="button"
+                onClick={() => onEditStaff(member)}
+                className="px-3.5 py-1.5 text-xs font-bold bg-[#FFFDF9] hover:bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
+              >
+                <Edit2 className="w-3.5 h-3.5" />
+                Edit Staff
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onToggleShift(member.id)}
@@ -433,7 +447,10 @@ export function StaffDetailView({
               </p>
               <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#756257] mt-1.5">
                 <span className="inline-flex items-center gap-1">
-                  <Phone className="w-3 h-3" /> {member.phone || "N/A"}
+                  <Phone className="w-3 h-3" /> {member.phone || "No mobile"}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Mail className="w-3 h-3" /> {member.email || "No email"}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[#36251D] font-bold">
                   <Percent className="w-3 h-3" /> {member.commissionRate}% Commission

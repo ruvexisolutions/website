@@ -22,7 +22,7 @@ import { RuvexiApi } from "@/lib/api-client";
 export default function AcceptInvitationPage() {
   const params = useParams();
   const router = useRouter();
-  const { setSession, showToast } = useRuvexi();
+  const { user, setSession, showToast } = useRuvexi();
   const token = params?.token as string;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -40,6 +40,8 @@ export default function AcceptInvitationPage() {
     expiresAt: string;
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [requiresExistingLogin, setRequiresExistingLogin] = useState(false);
 
   // Form State
   const [name, setName] = useState("");
@@ -87,26 +89,50 @@ export default function AcceptInvitationPage() {
     return () => clearInterval(interval);
   }, [resendCooldown]);
 
-  // Step 1: Send OTP to Invited Email
+  // Step 1: Send OTP to Invited / Recovery Email
+  const isAuthenticatedInvitedUser =
+    !!user?.email &&
+    !!inviteData?.email &&
+    user.email.trim().toLowerCase() === inviteData.email.trim().toLowerCase();
+
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanEmail = email.trim().toLowerCase();
-    if (!name.trim()) {
-      showToast("Please enter your full name.", "error");
-      return;
+    setFormError(null);
+    setRequiresExistingLogin(false);
+    const cleanEmail = (
+      inviteData?.inviteType === "email" && inviteData?.email
+        ? inviteData.email
+        : email
+    ).trim().toLowerCase();
+
+    if (!isAuthenticatedInvitedUser) {
+      if (!name.trim()) {
+        const msg = "Please enter your full name.";
+        setFormError(msg);
+        showToast(msg, "error");
+        return;
+      }
+      if (password.length < 6) {
+        const msg = "Password must be at least 6 characters.";
+        setFormError(msg);
+        showToast(msg, "error");
+        return;
+      }
     }
     if (!cleanEmail || !cleanEmail.includes("@")) {
-      showToast("Please enter a valid work email address.", "error");
-      return;
-    }
-    if (password.length < 6) {
-      showToast("Password must be at least 6 characters.", "error");
+      const msg = "Please enter a valid work email address.";
+      setFormError(msg);
+      showToast(msg, "error");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const res = await RuvexiApi.requestInvitationOtp(token, name.trim(), cleanEmail);
+      const res = await RuvexiApi.requestInvitationOtp(
+        token,
+        name.trim() || user?.name || "Receptionist",
+        cleanEmail
+      );
       if (res?.success) {
         setStep("verify_otp");
         setResendCooldown(30);
@@ -115,10 +141,17 @@ export default function AcceptInvitationPage() {
         }
         showToast(res.message || `Verification code sent to ${cleanEmail}`, "success");
       } else {
-        showToast("Failed to send verification code. Please try again.", "error");
+        const msg = "Failed to send verification code. Please try again.";
+        setFormError(msg);
+        showToast(msg, "error");
       }
     } catch (err: any) {
-      showToast(err?.message || "Failed to send verification code. Please try again.", "error");
+      const msg = err?.message || "Failed to send verification code. Please try again.";
+      if (msg.toLowerCase().includes("sign in first")) {
+        setRequiresExistingLogin(true);
+      }
+      setFormError(msg);
+      showToast(msg, "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -127,10 +160,19 @@ export default function AcceptInvitationPage() {
   // Resend OTP
   const handleResendOtp = async () => {
     if (resendCooldown > 0 || isSubmitting) return;
-    const cleanEmail = email.trim().toLowerCase();
+    setFormError(null);
+    const cleanEmail = (
+      inviteData?.inviteType === "email" && inviteData?.email
+        ? inviteData.email
+        : email
+    ).trim().toLowerCase();
     setIsSubmitting(true);
     try {
-      const res = await RuvexiApi.requestInvitationOtp(token, name.trim(), cleanEmail);
+      const res = await RuvexiApi.requestInvitationOtp(
+        token,
+        name.trim() || user?.name || "Receptionist",
+        cleanEmail
+      );
       if (res?.success) {
         setResendCooldown(30);
         if (res.dev_otp) {
@@ -139,7 +181,9 @@ export default function AcceptInvitationPage() {
         showToast(res.message || "New verification code sent!", "success");
       }
     } catch (err: any) {
-      showToast(err?.message || "Could not resend verification code.", "error");
+      const msg = err?.message || "Could not resend verification code.";
+      setFormError(msg);
+      showToast(msg, "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -148,21 +192,28 @@ export default function AcceptInvitationPage() {
   // Step 2: Verify OTP and Complete Enrollment
   const handleVerifyAndComplete = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     const cleanOtp = otp.trim();
     if (cleanOtp.length < 6) {
-      showToast("Please enter the complete 6-digit verification code.", "error");
+      const msg = "Please enter the complete 6-digit verification code.";
+      setFormError(msg);
+      showToast(msg, "error");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const cleanEmail = email.trim().toLowerCase();
+      const cleanEmail = (
+        inviteData?.inviteType === "email" && inviteData?.email
+          ? inviteData.email
+          : email
+      ).trim().toLowerCase();
       const data = await RuvexiApi.acceptInvitation({
         token,
-        name: name.trim(),
+        name: isAuthenticatedInvitedUser ? (user?.name || name.trim() || "Receptionist") : name.trim(),
         email: cleanEmail,
         phone: phone.trim(),
-        password,
+        ...(isAuthenticatedInvitedUser ? {} : { password }),
         otp: cleanOtp,
       });
 
@@ -173,10 +224,17 @@ export default function AcceptInvitationPage() {
         showToast(data.message || "Account activated! Welcome to the Front Desk.", "success");
         router.push("/front-desk");
       } else {
-        showToast(data?.detail || "Failed to verify invitation", "error");
+        const msg = data?.detail || "Failed to verify invitation";
+        setFormError(msg);
+        showToast(msg, "error");
       }
     } catch (err: any) {
-      showToast(err?.message || "Verification failed. Please check the code and try again.", "error");
+      const msg = err?.message || "Verification failed. Please check the code and try again.";
+      if (msg.toLowerCase().includes("sign in first")) {
+        setRequiresExistingLogin(true);
+      }
+      setFormError(msg);
+      showToast(msg, "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -224,7 +282,7 @@ export default function AcceptInvitationPage() {
             /* STEP 1: Details Form */
             <form onSubmit={handleRequestOtp} className="space-y-4">
               <div className="text-center space-y-1 pb-2 border-b border-[#D9C8B3]">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px] font-semibold mb-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/10 border border-emerald-600/25 text-emerald-800 text-[11px] font-semibold mb-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Authorized Receptionist Portal</span>
                 </div>
@@ -265,17 +323,20 @@ export default function AcceptInvitationPage() {
                 <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
                   {inviteData?.requiresEmail
                     ? "Your Email Address (For OTP & Password Reset)"
-                    : "Your Work Email Address"}
+                    : inviteData?.inviteType === "email" && inviteData?.email
+                      ? "Invited Work Email Address"
+                      : "Your Work Email Address"}
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
+                    readOnly={inviteData?.inviteType === "email" && !!inviteData?.email}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="staff@your-salon.com"
-                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
+                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] read-only:opacity-80"
                   />
                 </div>
                 <span className="text-[10px] text-[#9A8678] block">
@@ -285,42 +346,64 @@ export default function AcceptInvitationPage() {
                 </span>
               </div>
 
-              {/* Phone */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
-                  Phone Number
-                </label>
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98450 00000"
-                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
-                  />
-                </div>
-              </div>
+              {!isAuthenticatedInvitedUser && (
+                <>
+                  {/* Phone */}
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
+                      Phone Number
+                    </label>
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+91 98450 00000"
+                        className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
+                      />
+                    </div>
+                  </div>
 
-              {/* Password */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
-                  Create Password
-                </label>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
-                  />
+                  {/* Password */}
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block">
+                      Create Password
+                    </label>
+                    <div className="relative">
+                      <Lock className="w-4 h-4 text-[#9A8678] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
+                      />
+                    </div>
+                    <span className="text-[10px] text-[#9A8678] block">Minimum 6 characters</span>
+                  </div>
+                </>
+              )}
+
+              {formError && (
+                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-700">
+                  {formError}
                 </div>
-                <span className="text-[10px] text-[#9A8678] block">Minimum 6 characters</span>
-              </div>
+              )}
+
+              {requiresExistingLogin && (
+                <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-600/30 text-xs text-[#36251D] space-y-2">
+                  <p>An account already exists for {email}. Please sign in first, then return to accept this invitation.</p>
+                  <Link
+                    href={`/login?next=/join/${token}`}
+                    className="inline-flex items-center gap-1.5 font-bold text-[#36251D] underline"
+                  >
+                    Sign In to Continue <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              )}
 
               <button
                 type="submit"
@@ -362,6 +445,24 @@ export default function AcceptInvitationPage() {
                 </div>
               )}
 
+              {formError && (
+                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-700">
+                  {formError}
+                </div>
+              )}
+
+              {requiresExistingLogin && (
+                <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-600/30 text-xs text-[#36251D] space-y-2">
+                  <p>An account already exists for {email}. Please sign in first, then return to accept this invitation.</p>
+                  <Link
+                    href={`/login?next=/join/${token}`}
+                    className="inline-flex items-center gap-1.5 font-bold text-[#36251D] underline"
+                  >
+                    Sign In to Continue <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              )}
+
               {/* OTP Input */}
               <div className="space-y-1.5">
                 <label className="text-[11px] font-mono text-[#756257] uppercase tracking-wider block text-center">
@@ -385,7 +486,10 @@ export default function AcceptInvitationPage() {
               <div className="flex items-center justify-between text-xs text-[#9A8678]">
                 <button
                   type="button"
-                  onClick={() => setStep("details")}
+                  onClick={() => {
+                    setFormError(null);
+                    setStep("details");
+                  }}
                   className="flex items-center gap-1 text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />

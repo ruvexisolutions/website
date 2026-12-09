@@ -204,7 +204,7 @@ export const RuvexiApi = {
       method: "POST",
       body: JSON.stringify({ token, name, email }),
     }),
-  acceptInvitation: (data: { token: string; name: string; phone?: string; password: string; otp?: string; email?: string }) =>
+  acceptInvitation: (data: { token: string; name?: string; phone?: string; password?: string; otp?: string; email?: string }) =>
     request<any>("/invitations/accept", {
       method: "POST",
       body: JSON.stringify(data),

@@ -316,7 +316,7 @@ interface RuvexiContextType {
   deleteService: (id: string) => void;
 
   addStaff: (data: any) => Staff;
-  updateStaff: (id: string, data: Partial<Staff>) => void;
+  updateStaff: (id: string, data: Partial<Staff>) => Promise<boolean>;
   deleteStaff: (id: string) => void;
   toggleClockInOut: (staffId: string) => void;
 
@@ -587,10 +587,12 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const activeSalonIdRef = useRef<string>("");
   const syncSeqRef = useRef<number>(0);
   const syncAbortRef = useRef<AbortController | null>(null);
+  const staffIdAliasRef = useRef<Record<string, string>>({});
 
   const resetInMemoryTenantData = (nextSalon: Salon = DEFAULT_SALON) => {
     const cleanSalon = nextSalon && nextSalon.id ? { ...DEFAULT_SALON, ...nextSalon } : DEFAULT_SALON;
     activeBranchIdRef.current = "";
+    staffIdAliasRef.current = {};
     setActiveBranchIdState("");
     setSalon(cleanSalon);
     setCustomers([]);
@@ -1275,7 +1277,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       phone: data.phone || "",
       email: data.email || "",
       role: data.role || "Stylist",
-      commissionRate: data.commissionRate || 15,
+      commissionRate: data.commissionRate ?? 15,
       isClockedIn: true,
       clockedInAt: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
       todayEarnings: 0,
@@ -1286,7 +1288,6 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       isActive: true,
       specialty: data.specialty || ["Hair Specialist"],
       status: "clocked_in",
-      rating: 5,
       ...data,
     };
     setStaff((prev) => {
@@ -1297,6 +1298,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     RuvexiApi.createStaff(newStaff)
       .then((saved) => {
         if (saved?.id) {
+          staffIdAliasRef.current[tempId] = saved.id;
           setStaff((prev) => {
             const updated = prev.map((s) => (s.id === tempId ? { ...s, ...saved } : s));
             persist("Ruvexi_staff", updated);
@@ -1319,23 +1321,52 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     return newStaff;
   };
 
-  const updateStaff = (id: string, data: Partial<Staff>) => {
+  const updateStaff = async (id: string, data: Partial<Staff>): Promise<boolean> => {
+    const realId = staffIdAliasRef.current[id] || id;
+    let previousSnapshot: Staff | undefined;
     setStaff((prev) => {
-      const updated = prev.map((s) => (s.id === id ? { ...s, ...data } : s));
+      previousSnapshot = prev.find((s) => s.id === id || s.id === realId);
+      const updated = prev.map((s) =>
+        s.id === id || s.id === realId ? { ...s, ...data } : s
+      );
       persist("Ruvexi_staff", updated);
       return updated;
     });
-    RuvexiApi.updateStaff(id, data).catch((err) => notifySyncError("Staff update", err));
-    showToast("Staff profile updated.");
+    try {
+      const saved = await RuvexiApi.updateStaff(realId, data);
+      if (saved?.id) {
+        setStaff((prev) => {
+          const updated = prev.map((s) =>
+            s.id === id || s.id === realId || s.id === saved.id ? { ...s, ...saved } : s
+          );
+          persist("Ruvexi_staff", updated);
+          return updated;
+        });
+      }
+      showToast("Staff profile updated.");
+      return true;
+    } catch (err: any) {
+      if (previousSnapshot) {
+        const snap = previousSnapshot;
+        setStaff((prev) => {
+          const updated = prev.map((s) => (s.id === id || s.id === realId ? snap : s));
+          persist("Ruvexi_staff", updated);
+          return updated;
+        });
+      }
+      notifySyncError("Staff update", err);
+      return false;
+    }
   };
 
   const deleteStaff = (id: string) => {
+    const realId = staffIdAliasRef.current[id] || id;
     setStaff((prev) => {
-      const updated = prev.filter((s) => s.id !== id);
+      const updated = prev.filter((s) => s.id !== id && s.id !== realId);
       persist("Ruvexi_staff", updated);
       return updated;
     });
-    RuvexiApi.deleteStaff(id).catch((err) => notifySyncError("Staff delete", err));
+    RuvexiApi.deleteStaff(realId).catch((err) => notifySyncError("Staff delete", err));
     showToast("Staff member removed from roster.", "info");
   };
 
