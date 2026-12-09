@@ -33,7 +33,7 @@ export function filterByBranch<T>(
   if (!isUserLocked && branchesCount <= 1) return items;
   return items.filter((item) => {
     const bId = (item as { branchId?: string | null }).branchId;
-    return !bId || bId === branchId;
+    return bId === branchId;
   });
 }
 
