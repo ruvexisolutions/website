@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock, EyeOff, Server, Mail } from "lucide-react";
+import { RuvexiLogo } from "@/components/brand/ruvexi-logo";
 
 export const metadata = {
   title: "Privacy Policy | RUVEXI Solutions",
@@ -16,10 +17,7 @@ export default function PrivacyPage() {
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Home</span>
           </Link>
-          <div className="flex items-center gap-1.5 font-bold tracking-[0.2em] text-sm">
-            <span>RUVEXI</span>
-            <span className="w-1.5 h-3 bg-[#22C55E] rounded-sm -mt-1" />
-          </div>
+          <RuvexiLogo size="sm" variant="dark" showSubtitle={false} />
           <Link
             href="/login"
             className="text-xs font-semibold px-4 py-2 rounded-full border border-[#D9C8B3] hover:border-[#22C55E]/50 hover:bg-[#22C55E]/10 transition-colors"

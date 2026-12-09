@@ -16,30 +16,23 @@ export function RuvexiLogo({
   showSubtitle = true,
 }: RuvexiLogoProps) {
   const sizeMap = {
-    sm: { text: "text-base", sub: "text-[8px]", accentW: 5, accentH: 7 },
-    md: { text: "text-xl", sub: "text-[10px]", accentW: 6, accentH: 9 },
-    lg: { text: "text-2xl", sub: "text-xs", accentW: 7, accentH: 11 },
-    xl: { text: "text-3xl", sub: "text-sm", accentW: 9, accentH: 14 },
+    sm: { text: "text-base", sub: "text-[8px]", accentW: 7, accentH: 7 },
+    md: { text: "text-xl", sub: "text-[10px]", accentW: 8, accentH: 8 },
+    lg: { text: "text-2xl", sub: "text-xs", accentW: 10, accentH: 10 },
+    xl: { text: "text-3xl", sub: "text-sm", accentW: 12, accentH: 12 },
   };
 
   const currentSize = sizeMap[size];
 
-  // Icon-only variant: diamond star mark in Espresso
+  // Icon-only variant: Cream & Espresso Ruvexi badge mark
   if (variant === "icon") {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-8 h-8"
-          aria-hidden="true"
-        >
-          <path
-            d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"
-            fill="#36251D"
-          />
-        </svg>
+        <img
+          src="/logo.png"
+          alt="Ruvexi Solutions"
+          className="w-8 h-8 rounded-lg object-cover"
+        />
       </div>
     );
   }
@@ -49,10 +42,10 @@ export function RuvexiLogo({
   const isOnDark = variant === "light";
   const mainTextColor = isOnDark ? "text-[#F2E7D5]" : "text-[#36251D]";
   const subTextColor = isOnDark ? "text-[#E4CFB7]" : "text-[#756257]";
-  const accentStroke = isOnDark ? "#E4CFB7" : "#A97843";
+  const accentFill = isOnDark ? "#E4CFB7" : "#B58450";
 
   return (
-    <div className={`flex flex-col items-start select-none leading-none ${className}`}>
+    <div className={`inline-flex flex-col items-center select-none leading-none ${className}`}>
       <div className="relative flex items-baseline">
         <span
           className={`font-bold tracking-widest uppercase ${mainTextColor} ${currentSize.text}`}
@@ -60,26 +53,21 @@ export function RuvexiLogo({
         >
           RUVEX
         </span>
-        <span className="relative inline-flex flex-col items-center">
+        <span className="relative inline-flex items-baseline justify-center">
           <svg
             width={currentSize.accentW}
             height={currentSize.accentH}
-            viewBox="0 0 6 9"
+            viewBox="0 0 8 8"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="absolute -top-[0.6em] left-1/2 -translate-x-1/2"
+            className="absolute -top-[0.44em] left-1/2 -translate-x-[35%]"
             aria-hidden="true"
           >
-            <path
-              d="M1 8 L5 1"
-              stroke={accentStroke}
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
+            <polygon points="4.5,0 8,0 3.5,8 0,8" fill={accentFill} />
           </svg>
           <span
-            className={`font-bold tracking-widest uppercase ${mainTextColor} ${currentSize.text}`}
-            style={{ letterSpacing: "0.18em" }}
+            className={`font-bold uppercase tracking-normal ${mainTextColor} ${currentSize.text}`}
+            style={{ fontFamily: "inherit", letterSpacing: 0 }}
           >
             I
           </span>
@@ -88,7 +76,7 @@ export function RuvexiLogo({
 
       {showSubtitle && (
         <span
-          className={`tracking-[0.35em] uppercase font-medium ${subTextColor} ${currentSize.sub} mt-0.5`}
+          className={`tracking-[0.35em] uppercase font-medium ${subTextColor} ${currentSize.sub} mt-1 pl-[0.35em]`}
         >
           SOLUTIONS
         </span>
