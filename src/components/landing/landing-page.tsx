@@ -212,67 +212,74 @@ export function LandingPage() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="bg-[#F2E7D5] text-[#36251D] font-sans selection:bg-[#36251D] selection:text-[#F2E7D5] min-h-screen overflow-x-hidden">
-      {/* Main Floating Glassmorphism Header */}
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pointer-events-none">
-        <div className="pointer-events-auto max-w-7xl mx-auto rounded-2xl overflow-hidden bg-[#FFFDF9]/55 backdrop-blur-xl backdrop-saturate-150 border border-[#FFFDF9]/75 ring-1 ring-[#D9C8B3]/55 shadow-[0_8px_32px_rgba(54,37,29,0.10),inset_0_1px_0_rgba(255,255,255,0.7)] transition-all duration-300">
-          <div className="px-4 sm:px-6">
-            <div className="flex items-center justify-between h-16">
-              {/* Brand Logo */}
-              <Link href="/" className="flex items-center gap-3 shrink-0 transition-transform hover:scale-[1.01]">
-                <RuvexiLogo size="md" variant="dark" showSubtitle={true} />
+      {/* Viewport Edge Scroll Progress Hairline */}
+      <div className="fixed top-0 inset-x-0 z-[60] pointer-events-none">
+        <ScrollProgressRule />
+      </div>
+
+      {/* Main Floating Glass Capsule Header */}
+      <header className="fixed top-3.5 sm:top-5 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none flex flex-col items-center">
+        <div className="pointer-events-auto w-full lg:w-auto max-w-5xl rounded-full bg-[#FFFDF9]/74 backdrop-blur-2xl backdrop-saturate-150 border border-[#36251D]/12 ring-1 ring-white/80 shadow-[0_12px_38px_-6px_rgba(54,37,29,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] px-3 sm:px-3.5 py-1.5 transition-all duration-300">
+          <div className="flex items-center justify-between gap-3 sm:gap-5 lg:gap-6">
+            {/* Compact Brand Mark */}
+            <Link
+              href="/"
+              className="flex items-center pl-2 sm:pl-2.5 pr-1 py-1 shrink-0 transition-transform hover:scale-[1.02]"
+              aria-label="RUVEXI Solutions homepage"
+            >
+              <RuvexiLogo size="sm" variant="dark" showSubtitle={false} />
+            </Link>
+
+            {/* Centered Navigation Pill Track (Title Case) */}
+            <nav
+              aria-label="Primary navigation"
+              className="hidden lg:flex items-center gap-0.5 rounded-full bg-[#E8D8C4]/50 border border-[#D9C8B3]/60 p-1 text-[13px] font-medium text-[#5C473C]"
+            >
+              {[
+                { href: "#studio-selector", label: "Salons" },
+                { href: "#sandbox", label: "Live POS" },
+                { href: "#workflows", label: "Features" },
+                { href: "#comparison", label: "Why Us" },
+                { href: "#pricing", label: "Pricing" },
+                { href: "#faq", label: "FAQ" },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="px-3.5 py-1.5 rounded-full hover:bg-[#FFFDF9]/90 hover:text-[#36251D] hover:shadow-sm transition-all whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Concentric Capsule Action Buttons & Mobile Hamburger */}
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/login"
+                className="px-4 py-2 text-xs font-medium text-[#36251D] rounded-full bg-[#FFFDF9]/65 hover:bg-[#FFFDF9] border border-[#36251D]/15 transition-all whitespace-nowrap"
+              >
+                Sign In
               </Link>
-
-              {/* Desktop Navigation Links with Simple Words */}
-              <nav className="hidden lg:flex items-center gap-7 text-xs tracking-wider uppercase font-medium text-[#5C473C]">
-                <a href="#studio-selector" className="hover:text-[#36251D] transition-colors">
-                  Salons
-                </a>
-                <a href="#sandbox" className="hover:text-[#36251D] transition-colors">
-                  Live POS
-                </a>
-                <a href="#workflows" className="hover:text-[#36251D] transition-colors">
-                  Features
-                </a>
-                <a href="#comparison" className="hover:text-[#36251D] transition-colors">
-                  Why Us
-                </a>
-                <a href="#pricing" className="hover:text-[#36251D] transition-colors">
-                  Pricing
-                </a>
-                <a href="#faq" className="hover:text-[#36251D] transition-colors">
-                  FAQ
-                </a>
-              </nav>
-
-              {/* Action Buttons & Mobile Hamburger */}
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                 <Link
-                  href="/login"
-                  className="px-3.5 py-2 text-xs tracking-wider uppercase font-medium text-[#5C473C] hover:text-[#36251D] rounded-lg hover:bg-[#FFFDF9]/70 transition-colors"
+                  href="/signup"
+                  className="inline-flex items-center px-4 sm:px-5 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-semibold text-xs tracking-wide rounded-full transition-colors shadow-sm whitespace-nowrap"
                 >
-                  Sign In
+                  Start Trial
                 </Link>
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-                  <Link
-                    href="/signup"
-                    className="inline-block px-3.5 py-2 sm:px-4 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs tracking-wider uppercase rounded-lg transition-all shadow-sm"
-                  >
-                    Start Trial
-                  </Link>
-                </motion.div>
+              </motion.div>
 
-                {/* Mobile Hamburger Toggle Button */}
-                <button
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden p-2 rounded-lg text-[#5C473C] hover:text-[#36251D] hover:bg-[#FFFDF9]/70 transition-colors cursor-pointer"
-                  aria-label="Toggle navigation menu"
-                >
-                  {mobileMenuOpen ? <X className="w-5 h-5 text-[#36251D]" /> : <Menu className="w-5 h-5" />}
-                </button>
-              </div>
+              {/* Mobile Hamburger Toggle Button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2 rounded-full text-[#36251D] bg-[#FFFDF9]/65 hover:bg-[#FFFDF9] border border-[#36251D]/12 transition-colors cursor-pointer"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X className="w-4 h-4 text-[#36251D]" /> : <Menu className="w-4 h-4" />}
+              </button>
             </div>
           </div>
-          <ScrollProgressRule />
         </div>
 
         {/* Mobile Navigation Drawer Dropdown */}
@@ -283,7 +290,7 @@ export function LandingPage() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-              className="pointer-events-auto lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-[#FBF8F2]/88 backdrop-blur-2xl backdrop-saturate-150 border border-[#FFFDF9]/80 ring-1 ring-[#D9C8B3]/60 shadow-2xl px-6 py-5 space-y-4"
+              className="pointer-events-auto lg:hidden mt-2 w-full max-w-5xl rounded-3xl bg-[#FBF8F2]/92 backdrop-blur-2xl backdrop-saturate-150 border border-[#36251D]/12 ring-1 ring-white/80 shadow-2xl px-6 py-5 space-y-4"
             >
               <nav className="flex flex-col space-y-3 text-xs uppercase tracking-wider font-medium text-[#756257]">
                 <a
@@ -352,7 +359,7 @@ export function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F2E7D5]">
+      <section ref={heroRef} className="relative pt-24 pb-16 md:pt-32 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F2E7D5]">
         {/* Architectural Cream & Espresso Atrium Backdrop with Scroll Parallax */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <motion.img
@@ -449,7 +456,7 @@ export function LandingPage() {
               <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#756257] mb-4">
                 Choose your salon type:
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-6 border-b border-[#D9C8B3] pb-4">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-6 border-b border-[#D9C8B3] pb-3">
                 {(Object.keys(STUDIO_PROFILES) as StudioType[]).map((key) => {
                   const item = STUDIO_PROFILES[key];
                   const isSelected = activeStudio === key;
@@ -469,7 +476,7 @@ export function LandingPage() {
                         <motion.span
                           layoutId="studio-active-tab"
                           transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                          className="absolute left-0 right-0 -bottom-[17px] h-[2px] bg-[#9E7651]"
+                          className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#9E7651]"
                         />
                       )}
                     </button>
