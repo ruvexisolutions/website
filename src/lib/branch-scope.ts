@@ -52,7 +52,7 @@ export function useBranchScope(user: unknown, activeBranch?: string, salonBranch
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeBranch]);
 
   const isUserLocked = Boolean((user as { branchId?: string } | null | undefined)?.branchId);
 

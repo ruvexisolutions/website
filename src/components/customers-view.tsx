@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
 import { CustomerProfile } from "@/lib/types";
 import { ClientFormulaModal } from "./client-formula-modal";
@@ -36,10 +37,36 @@ import {
 interface CustomersViewProps {
   onGoToPos?: (customerId: string) => void;
   onGoToBooking?: (customerName: string, customerPhone: string) => void;
+  activeBranch?: string;
 }
 
-export function CustomersView({ onGoToPos, onGoToBooking }: CustomersViewProps) {
-  const { salon, customers, invoices, appointments, feedbacks, addCustomer, updateCustomer, showToast, refreshWorkspace } = useRuvexi();
+export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: CustomersViewProps) {
+  const {
+    user,
+    salon,
+    customers: rawCustomers,
+    invoices: rawInvoices,
+    appointments: rawAppointments,
+    feedbacks,
+    addCustomer,
+    updateCustomer,
+    showToast,
+    refreshWorkspace,
+  } = useRuvexi();
+
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
+  const customers = useMemo(
+    () => filterByBranch(rawCustomers, effectiveBranchId, branches.length, isUserLocked),
+    [rawCustomers, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const invoices = useMemo(
+    () => filterByBranch(rawInvoices, effectiveBranchId, branches.length, isUserLocked),
+    [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const appointments = useMemo(
+    () => filterByBranch(rawAppointments, effectiveBranchId, branches.length, isUserLocked),
+    [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   const [detailCustomerId, setDetailCustomerId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");

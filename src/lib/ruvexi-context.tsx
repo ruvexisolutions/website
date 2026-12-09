@@ -294,6 +294,8 @@ interface RuvexiContextType {
   updateUser: (data: Partial<User>) => void;
   setSession: (user: User, salon: Salon, token?: string) => void;
   refreshWorkspace: () => void;
+  activeBranchId: string;
+  setActiveBranchId: (branchId: string) => void;
 
   // Real Data Collections
   customers: Customer[];
@@ -578,6 +580,8 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [currentShift, setCurrentShift] = useState<CashRegisterShift | null>(null);
   const [isAuthHydrated, setIsAuthHydrated] = useState<boolean>(false);
+  const [activeBranchId, setActiveBranchIdState] = useState<string>("");
+  const activeBranchIdRef = useRef<string>("");
 
   // Concurrency and tenant isolation guards
   const activeSalonIdRef = useRef<string>("");
@@ -678,7 +682,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   };
 
   // Sync directly from the FastAPI backend database with tenant & sequence guards
-  const hydrateFromBackend = (overrideSalonId?: string) => {
+  const hydrateFromBackend = (overrideSalonId?: string, overrideBranchId?: string) => {
     if (typeof window === "undefined") return;
     const token = safeStorageGet("Ruvexi_token");
     if (!token) {
@@ -691,10 +695,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     syncAbortRef.current = controller;
     const seq = ++syncSeqRef.current;
     const requestSalonId = String(overrideSalonId ?? activeSalonIdRef.current ?? "").trim();
+    const targetBranchId = String(
+      overrideBranchId !== undefined ? overrideBranchId : activeBranchIdRef.current || ""
+    ).trim() || undefined;
 
     setSyncStatus("syncing");
     RuvexiApi
-      .getBootstrap({ signal: controller.signal })
+      .getBootstrap({ signal: controller.signal, branchId: targetBranchId })
       .then((data) => {
         if (!data) return;
         if (syncSeqRef.current !== seq) return;
@@ -774,7 +781,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       });
 
     RuvexiApi
-      .getCurrentShift({ signal: controller.signal })
+      .getCurrentShift({ signal: controller.signal, branchId: targetBranchId })
       .then((data) => {
         if (syncSeqRef.current !== seq) return;
         const sid = activeSalonIdRef.current || requestSalonId;
@@ -782,9 +789,19 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         if (data && data.hasOpenShift && data.shift) {
           setCurrentShift(data.shift);
           persistForSalon(sid, "current_shift", data.shift);
+        } else {
+          setCurrentShift(null);
         }
       })
       .catch(() => {});
+  };
+
+  const setActiveBranchId = (nextBranchId: string) => {
+    const cleanId = String(nextBranchId || "").trim();
+    if (cleanId === activeBranchIdRef.current) return;
+    activeBranchIdRef.current = cleanId;
+    setActiveBranchIdState(cleanId);
+    hydrateFromBackend(undefined, cleanId);
   };
 
   useEffect(() => {
@@ -1103,6 +1120,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     const newCustomer: Customer = {
       id: tempId,
       salonId: salon.id,
+      ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
       name: data.name,
       phone: data.phone,
       email: data.email || "",
@@ -1244,6 +1262,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     const newStaff: Staff = {
       id: tempId,
       salonId: salon.id,
+      ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
       name: data.name,
       phone: data.phone || "",
       email: data.email || "",
@@ -1437,6 +1456,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     const newApt: Appointment = {
       id: tempId,
       salonId: salon.id,
+      ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
       customerId: data.customerId || "cst_walkin",
       customerName: data.customerName || "Walk-in Guest",
       customerPhone: data.customerPhone || "",
@@ -1565,6 +1585,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       id: tempId,
       invoiceNumber: invNumber,
       salonId: salon.id,
+      ...(activeBranchIdRef.current && !data.branchId ? { branchId: activeBranchIdRef.current } : {}),
       customerId: data.customerId || "cst_walkin",
       discountPercent: data.discountPercent ?? 0,
       discountAmount: data.discountAmount ?? data.discount ?? 0,
@@ -1805,7 +1826,11 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     setCurrentShift(newShift);
     persist("Ruvexi_current_shift", newShift);
     showToast(`Cash register opened with ₹${openingFloat.toLocaleString()} float!`, "success");
-    RuvexiApi.openRegisterShift({ openingFloat, notes }).catch(() => {});
+    RuvexiApi.openRegisterShift({
+      openingFloat,
+      notes,
+      ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
+    }).catch(() => {});
     return { success: true, shift: newShift };
   };
 
@@ -1822,9 +1847,14 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       notes: notes || `Shift closed with variance of ₹${variance}`,
     };
     setCurrentShift(null);
-    localStorage.removeItem("Ruvexi_current_shift");
+    safeStorageRemove(getTenantCacheKey(activeSalonIdRef.current || salon.id, "current_shift"));
+    safeStorageRemove("Ruvexi_current_shift");
     showToast(`Register shift closed! Variance: ₹${variance}`, variance === 0 ? "success" : "warning");
-    RuvexiApi.closeRegisterShift({ countedCash, notes }).catch(() => {});
+    RuvexiApi.closeRegisterShift({
+      countedCash,
+      notes,
+      ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
+    }).catch(() => {});
     return { success: true, shift: closedShift };
   };
 
@@ -2011,7 +2041,9 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         updateAppointmentStatus,
         deleteAppointment,
         updateInvoiceLocally,
-        refreshWorkspace: hydrateFromBackend,
+        refreshWorkspace: () => hydrateFromBackend(undefined, activeBranchIdRef.current || undefined),
+        activeBranchId,
+        setActiveBranchId,
 
         createInvoice,
         topUpCustomerWallet,

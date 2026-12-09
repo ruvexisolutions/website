@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import {
   Users,
@@ -34,15 +35,38 @@ interface OverviewViewProps {
 }
 
 export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch }: OverviewViewProps) {
-  const { salon, staff, inventory, followUps, invoices, appointments, updateAppointmentStatus, user } =
-    useRuvexi();
+  const {
+    salon,
+    staff: rawStaff,
+    inventory,
+    followUps,
+    invoices: rawInvoices,
+    appointments: rawAppointments,
+    updateAppointmentStatus,
+    user,
+  } = useRuvexi();
+
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
+  const staff = useMemo(
+    () => filterByBranch(rawStaff, effectiveBranchId, branches.length, isUserLocked),
+    [rawStaff, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const invoices = useMemo(
+    () => filterByBranch(rawInvoices, effectiveBranchId, branches.length, isUserLocked),
+    [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const appointments = useMemo(
+    () => filterByBranch(rawAppointments, effectiveBranchId, branches.length, isUserLocked),
+    [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   const [productivityRange, setProductivityRange] = useState<"today" | "week" | "month">("today");
   const [rangeReport, setRangeReport] = useState<any>(null);
 
   useEffect(() => {
     let active = true;
-    RuvexiApi.getReportsSummary(productivityRange)
+    setRangeReport(null);
+    RuvexiApi.getReportsSummary(productivityRange, effectiveBranchId)
       .then((res) => {
         if (active && res?.staffPerformance) setRangeReport(res);
       })
@@ -50,7 +74,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
     return () => {
       active = false;
     };
-  }, [productivityRange, invoices.length]);
+  }, [productivityRange, invoices.length, effectiveBranchId]);
 
   const todayIso = new Date().toISOString().split("T")[0];
 

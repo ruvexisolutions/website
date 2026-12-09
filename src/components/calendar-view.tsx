@@ -44,7 +44,7 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
     appointments: rawAppointments,
     staff: rawStaff,
     services,
-    customers,
+    customers: rawCustomers,
     invoices: rawInvoices,
     addCustomer,
     updateCustomer,
@@ -55,16 +55,20 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
 
   const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
   const appointments = React.useMemo(
-    () => filterByBranch(rawAppointments as any[], effectiveBranchId, branches.length, isUserLocked),
+    () => filterByBranch(rawAppointments, effectiveBranchId, branches.length, isUserLocked),
     [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
   );
   const staff = React.useMemo(
-    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, isUserLocked),
+    () => filterByBranch(rawStaff, effectiveBranchId, branches.length, isUserLocked),
     [rawStaff, effectiveBranchId, branches.length, isUserLocked]
   );
   const invoices = React.useMemo(
-    () => filterByBranch(rawInvoices as any[], effectiveBranchId, branches.length, isUserLocked),
+    () => filterByBranch(rawInvoices, effectiveBranchId, branches.length, isUserLocked),
     [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const customers = React.useMemo(
+    () => filterByBranch(rawCustomers, effectiveBranchId, branches.length, isUserLocked),
+    [rawCustomers, effectiveBranchId, branches.length, isUserLocked]
   );
 
   // View state: "day" (timeline matrix), "week" (7-day column view), or "cards"
@@ -96,7 +100,11 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
   }, [services, serviceName]);
 
   React.useEffect(() => {
-    if (staff.length > 0 && !staff.some((st) => st.name === staffName)) {
+    if (staff.length === 0) {
+      if (staffName) setStaffName("");
+      return;
+    }
+    if (!staff.some((st) => st.name === staffName)) {
       setStaffName(staff[0].name);
     }
   }, [staff, staffName]);
@@ -186,13 +194,28 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
       return;
     }
 
-    const slotHour24 = getHour24(timeSlot);
+    const srv = services.find((s) => s.name === serviceName);
+    const st = staff.find((s) => s.name === staffName);
+    const durationMins = srv?.durationMinutes || 45;
+    const toMins = (raw: string) => {
+      const m = String(raw || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);
+      if (!m) return getHour24(raw) * 60;
+      let hh = parseInt(m[1], 10);
+      const mm = parseInt(m[2], 10);
+      if (m[3] === "PM" && hh < 12) hh += 12;
+      if (m[3] === "AM" && hh === 12) hh = 0;
+      return hh * 60 + mm;
+    };
+    const newStart = toMins(timeSlot);
+    const newEnd = newStart + durationMins;
     const hasConflict = appointments.some((a) => {
       const aDate = a.date || todayIso;
       if (aDate !== selectedDateIso) return false;
       if (a.staffName !== staffName) return false;
       if (String(a.status || "").toLowerCase() === "cancelled") return false;
-      return getHour24(a.time || a.startTime) === slotHour24;
+      const aStart = toMins(a.startTime || a.time);
+      const aEnd = a.endTime ? toMins(a.endTime) : aStart + (a.durationMinutes || 45);
+      return newStart < aEnd && newEnd > aStart;
     });
 
     if (hasConflict) {
@@ -202,10 +225,8 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
       return;
     }
 
-    const srv = services.find((s) => s.name === serviceName);
-    const st = staff.find((s) => s.name === staffName);
-
     bookAppointment({
+      ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
       customerName: custName,
       customerPhone: custPhone,
       serviceName,
@@ -664,6 +685,7 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
 
                   <button
                     onClick={() => {
+                      setSelectedDate(colDate);
                       setShowBookModal(true);
                     }}
                     className="w-full py-1.5 rounded-lg border border-dashed border-[#D9C8B3] hover:border-[#36251D]/40 text-[#9A8678] hover:text-[#36251D] text-[10px] flex items-center justify-center gap-1 transition-colors"

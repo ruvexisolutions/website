@@ -44,7 +44,17 @@ import QRCode from "qrcode";
 import { playPaymentAlertSound } from "@/lib/audio-alerts";
 
 export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
-  const { salon, user, staff, services, inventory, customers, invoices, createInvoice, showToast } = useRuvexi();
+  const {
+    salon,
+    user,
+    staff: rawStaff,
+    services,
+    inventory,
+    customers: rawCustomers,
+    invoices,
+    createInvoice,
+    showToast,
+  } = useRuvexi();
 
   const [branches, setBranches] = useState<any[]>([]);
   React.useEffect(() => {
@@ -68,10 +78,20 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
     );
   }, [branches, user, activeBranch, salon.branch]);
 
+  const isUserLocked = Boolean((user as any)?.branchId);
+  const filterId = (user as any)?.branchId || resolvedBranch?.id;
+
+  const staff = React.useMemo(
+    () => filterByBranch(rawStaff, filterId, branches.length, isUserLocked),
+    [rawStaff, filterId, branches.length, isUserLocked]
+  );
+  const customers = React.useMemo(
+    () => filterByBranch(rawCustomers, filterId, branches.length, isUserLocked),
+    [rawCustomers, filterId, branches.length, isUserLocked]
+  );
   const branchScopedInvoices = React.useMemo(() => {
-    const filterId = (user as any)?.branchId || resolvedBranch?.id;
-    return filterByBranch(invoices, filterId, branches.length, Boolean((user as any)?.branchId));
-  }, [invoices, resolvedBranch?.id, branches.length, user]);
+    return filterByBranch(invoices, filterId, branches.length, isUserLocked);
+  }, [invoices, filterId, branches.length, isUserLocked]);
 
   // Selected tab: "terminal" or "history"
   const [activeSubTab, setActiveSubTab] = useState<"terminal" | "history">("terminal");
@@ -647,7 +667,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
           >
             <span>Bill Ledger</span>
             <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${activeSubTab === "history" ? "bg-[#F2E7D5] text-[#36251D]" : "bg-[#E4CFB7] text-[#756257]"}`}>
-              {invoices.length}
+              {branchScopedInvoices.length}
             </span>
           </button>
         </div>
@@ -1917,7 +1937,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
               <p className="text-xs text-[#9A8678]">Official GST compliant receipt records</p>
             </div>
             <span className="text-xs font-mono font-bold px-3 py-1 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D]">
-              {invoices.length} Bills Total
+              {branchScopedInvoices.length} Bills Total
             </span>
           </div>
 

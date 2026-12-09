@@ -42,7 +42,8 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
 
   useEffect(() => {
     let active = true;
-    RuvexiApi.getReportsSummary(dateFilter)
+    setServerSummary(null);
+    RuvexiApi.getReportsSummary(dateFilter, effectiveBranchId)
       .then((res) => {
         if (active && res?.metrics) {
           setServerSummary(res);
@@ -52,7 +53,7 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
     return () => {
       active = false;
     };
-  }, [dateFilter, invoices.length]);
+  }, [dateFilter, invoices.length, effectiveBranchId]);
 
   const paidInvoices = useMemo(
     () => invoices.filter((i) => String(i.status || "").toLowerCase() === "paid"),

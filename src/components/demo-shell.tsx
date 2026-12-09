@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiLogo } from "./brand/ruvexi-logo";
 import { FrontDeskView } from "./front-desk-view";
@@ -108,6 +109,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     syncStatus,
     showToast,
     isAuthHydrated,
+    setActiveBranchId,
   } = useRuvexi();
 
   const userRole = ((user?.role as UserRole) || "owner");
@@ -126,6 +128,20 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   const [currentTime, setCurrentTime] = useState<string>("");
 
   const canManageBranches = roleConfig.capabilities.canManageBranches;
+  const { branches: shellBranches, effectiveBranchId: shellBranchId } = useBranchScope(
+    user,
+    selectedBranch,
+    salon.branch
+  );
+
+  // Sync resolved branch ID into RuvexiContext whenever owner switches branches (or branches load)
+  useEffect(() => {
+    if (shellBranches.length > 1 && shellBranchId) {
+      setActiveBranchId(shellBranchId);
+    } else if ((user as any)?.branchId) {
+      setActiveBranchId(String((user as any).branchId));
+    }
+  }, [shellBranches.length, shellBranchId, user, setActiveBranchId]);
 
   // Lock receptionist to their assigned branch
   useEffect(() => {
@@ -873,12 +889,13 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   <CustomersView
                     onGoToPos={(_cid) => handleSelectTab("pos")}
                     onGoToBooking={(_name, _phone) => handleSelectTab("calendar")}
+                    activeBranch={selectedBranch}
                   />
                 )}
                 {activeTab === "services" && <ServicesView />}
                 {activeTab === "staff" && <StaffView activeBranch={selectedBranch} />}
                 {activeTab === "inventory" && <InventoryView />}
-                {activeTab === "followups" && <CrmFollowupsView />}
+                {activeTab === "followups" && <CrmFollowupsView activeBranch={selectedBranch} />}
                 {activeTab === "reports" && <ReportsView activeBranch={selectedBranch} />}
                 {activeTab === "booking" && <BookingPreviewView />}
                 {activeTab === "settings" && <SettingsView initialSubTab={(initialSubTab as any) || "general"} />}

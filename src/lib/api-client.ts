@@ -61,8 +61,13 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
 
 export const RuvexiApi = {
   // Bootstrap entire workspace state
-  getBootstrap: (options?: { signal?: AbortSignal }) =>
-    request<any>("/bootstrap", options?.signal ? { signal: options.signal } : {}),
+  getBootstrap: (options?: { signal?: AbortSignal; branchId?: string }) =>
+    request<any>(
+      options?.branchId
+        ? `/bootstrap?branch_id=${encodeURIComponent(options.branchId)}`
+        : "/bootstrap",
+      options?.signal ? { signal: options.signal } : {}
+    ),
   getPublicAuthConfig: () => request<any>("/auth/public-config"),
 
   // Auth
@@ -111,7 +116,8 @@ export const RuvexiApi = {
     }),
 
   // Customers
-  getCustomers: () => request<any[]>("/customers"),
+  getCustomers: (branchId?: string) =>
+    request<any[]>(branchId ? `/customers?branch_id=${encodeURIComponent(branchId)}` : "/customers"),
   createCustomer: (data: any) =>
     request<any>("/customers", {
       method: "POST",
@@ -126,14 +132,15 @@ export const RuvexiApi = {
     request<{ success: boolean; id: string }>(`/customers/${id}`, {
       method: "DELETE",
     }),
-  importCustomers: (customers: any[], duplicateStrategy: "merge" | "skip" = "merge") =>
+  importCustomers: (customers: any[], duplicateStrategy: "merge" | "skip" = "merge", branchId?: string) =>
     request<{ success: boolean; imported: number; updated: number; skippedDuplicates: number; totalProcessed: number }>("/customers/import", {
       method: "POST",
-      body: JSON.stringify({ customers, duplicateStrategy }),
+      body: JSON.stringify({ customers, duplicateStrategy, ...(branchId ? { branchId } : {}) }),
     }),
 
   // Services
-  getServices: () => request<any[]>("/services"),
+  getServices: (branchId?: string) =>
+    request<any[]>(branchId ? `/services?branch_id=${encodeURIComponent(branchId)}` : "/services"),
   createService: (data: any) =>
     request<any>("/services", {
       method: "POST",
@@ -150,7 +157,8 @@ export const RuvexiApi = {
     }),
 
   // Staff
-  getStaff: () => request<any[]>("/staff"),
+  getStaff: (branchId?: string) =>
+    request<any[]>(branchId ? `/staff?branch_id=${encodeURIComponent(branchId)}` : "/staff"),
   createStaff: (data: any) =>
     request<any>("/staff", {
       method: "POST",
@@ -242,7 +250,8 @@ export const RuvexiApi = {
     }),
 
   // Appointments
-  getAppointments: () => request<any[]>("/appointments"),
+  getAppointments: (branchId?: string) =>
+    request<any[]>(branchId ? `/appointments?branch_id=${encodeURIComponent(branchId)}` : "/appointments"),
   createAppointment: (data: any) =>
     request<any>("/appointments", {
       method: "POST",
@@ -264,7 +273,8 @@ export const RuvexiApi = {
     }),
 
   // Invoices & POS
-  getInvoices: () => request<any[]>("/invoices"),
+  getInvoices: (branchId?: string) =>
+    request<any[]>(branchId ? `/invoices?branch_id=${encodeURIComponent(branchId)}` : "/invoices"),
   createInvoice: (data: any) =>
     request<any>("/invoices", {
       method: "POST",
@@ -420,29 +430,48 @@ export const RuvexiApi = {
     request<any[]>(`/invoices/${invoiceId}/payments`),
 
   // Cash Register Shift Management (Front Desk)
-  getCurrentShift: (options?: { signal?: AbortSignal }) =>
-    request<any>("/register/current", options?.signal ? { signal: options.signal } : {}),
-  openRegisterShift: (data: { openingFloat?: number; notes?: string }) =>
+  getCurrentShift: (options?: { signal?: AbortSignal; branchId?: string }) =>
+    request<any>(
+      options?.branchId
+        ? `/register/current?branch_id=${encodeURIComponent(options.branchId)}`
+        : "/register/current",
+      options?.signal ? { signal: options.signal } : {}
+    ),
+  openRegisterShift: (data: { openingFloat?: number; notes?: string; branchId?: string }) =>
     request<any>("/register/open", {
       method: "POST",
       body: JSON.stringify(data),
     }),
-  closeRegisterShift: (data: { countedCash: number; notes?: string }) =>
+  closeRegisterShift: (data: { countedCash: number; notes?: string; branchId?: string }) =>
     request<any>("/register/close", {
       method: "POST",
       body: JSON.stringify(data),
     }),
 
   // Reports Summary
-  getReportsSummary: (range: string = "month") =>
-    request<any>(`/reports/summary?range=${encodeURIComponent(range)}`),
+  getReportsSummary: (range: string = "month", branchId?: string) =>
+    request<any>(
+      `/reports/summary?range=${encodeURIComponent(range)}${
+        branchId ? `&branch_id=${encodeURIComponent(branchId)}` : ""
+      }`
+    ),
 
   // Public Booking & Feedback (Unauthenticated)
   getPublicSalons: () => request<{ salons: any[] }>("/public/salons"),
-  getPublicSalon: (salonSlug: string, date?: string) =>
-    request<{ salon: any; services: any[]; staff: any[]; bookedSlots: any[] }>(
-      `/public/salons/${encodeURIComponent(salonSlug)}${date ? `?date=${encodeURIComponent(date)}` : ""}`
-    ),
+  getPublicSalon: (salonSlug: string, date?: string, branchId?: string) => {
+    const qs = new URLSearchParams();
+    if (date) qs.set("date", date);
+    if (branchId) qs.set("branch_id", branchId);
+    const queryStr = qs.toString();
+    return request<{
+      salon: any;
+      branches?: any[];
+      selectedBranchId?: string | null;
+      services: any[];
+      staff: any[];
+      bookedSlots: any[];
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}${queryStr ? `?${queryStr}` : ""}`);
+  },
   createPublicBooking: (salonSlug: string, data: any) =>
     request<{ success: boolean; bookingCode: string; appointment: any; salon: any }>(
       `/public/salons/${encodeURIComponent(salonSlug)}/book`,

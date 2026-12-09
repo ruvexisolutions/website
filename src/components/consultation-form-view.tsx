@@ -100,6 +100,9 @@ const TIME_SLOTS = [
 
 export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormViewProps) {
   const [salon, setSalon] = useState<any>(null);
+  const [branches, setBranches] = useState<any[]>([]);
+  const [selectedBranchId, setSelectedBranchId] = useState("");
+  const [bookedSlots, setBookedSlots] = useState<any[]>([]);
   const [staffList, setStaffList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -136,13 +139,20 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
     let active = true;
     setLoading(true);
     setLoadError(null);
-    RuvexiApi.getPublicSalon(salonSlug)
+    RuvexiApi.getPublicSalon(salonSlug, preferredDate || undefined, selectedBranchId || undefined)
       .then((res) => {
         if (!active) return;
         setSalon(res.salon || null);
+        if (Array.isArray(res.branches)) {
+          setBranches(res.branches);
+          if (!selectedBranchId && res.selectedBranchId) {
+            setSelectedBranchId(res.selectedBranchId);
+          }
+        }
+        setBookedSlots(Array.isArray(res.bookedSlots) ? res.bookedSlots : []);
         const st = Array.isArray(res.staff) ? res.staff : [];
         setStaffList(st);
-        if (st.length > 0) {
+        if (st.length > 0 && !st.some((x: any) => x.name === stylistName)) {
           setStylistName(st[0].name || "");
         }
         setLoading(false);
@@ -155,7 +165,7 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
     return () => {
       active = false;
     };
-  }, [salonSlug]);
+  }, [salonSlug, preferredDate, selectedBranchId]);
 
   const toggleItem = (list: string[], setList: React.Dispatch<React.SetStateAction<string[]>>, item: string) => {
     setList((prev) => (prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]));
@@ -193,10 +203,13 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
 
     setSubmitting(true);
     try {
+      const selectedSt = staffList.find((s) => s.name === stylistName);
       const res = await RuvexiApi.submitPublicConsultation(salonSlug, {
+        ...(selectedBranchId ? { branchId: selectedBranchId } : {}),
         clientName: clientName.trim(),
         contact: contact.trim(),
         email: email.trim(),
+        stylistId: selectedSt?.id || "",
         stylistName: stylistName.trim() || "Senior Specialist",
         preferredDate,
         preferredTime,
@@ -335,6 +348,24 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {branches.length > 1 && (
+              <div className="space-y-1.5 sm:col-span-2">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#756257]">
+                  Studio Branch
+                </label>
+                <select
+                  value={selectedBranchId}
+                  onChange={(e) => setSelectedBranchId(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5ECE0] border border-[#D9C8B3] text-sm text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                >
+                  {branches.map((br) => (
+                    <option key={br.id} value={br.id}>
+                      {br.name} {br.city ? `(${br.city})` : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="space-y-1.5">
               <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#756257]">
                 Client Name *
@@ -425,11 +456,34 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
                 onChange={(e) => setPreferredTime(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5ECE0] border border-[#D9C8B3] text-sm text-[#36251D] focus:outline-none focus:border-[#36251D]"
               >
-                {TIME_SLOTS.map((slot) => (
-                  <option key={slot} value={slot}>
-                    {slot}
-                  </option>
-                ))}
+                {TIME_SLOTS.map((slot) => {
+                  const toMin = (raw: string) => {
+                    const m = String(raw || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);
+                    if (!m) return 11 * 60;
+                    let hh = parseInt(m[1], 10);
+                    const mm = parseInt(m[2], 10);
+                    if (m[3] === "PM" && hh < 12) hh += 12;
+                    if (m[3] === "AM" && hh === 12) hh = 0;
+                    return hh * 60 + mm;
+                  };
+                  const sStart = toMin(slot);
+                  const sEnd = sStart + 30;
+                  const overlapping = bookedSlots.filter((b) => {
+                    const bStart = toMin(b.startTime || "11:00");
+                    const bEnd = toMin(b.endTime || "11:30");
+                    return sStart < bEnd && sEnd > bStart;
+                  });
+                  const chairFull = overlapping.length >= Math.max(1, Number(salon?.chairs) || 6);
+                  const stBusy =
+                    stylistName !== "Any Available Specialist" &&
+                    overlapping.some((b) => b.staffName === stylistName);
+                  const disabled = chairFull || stBusy;
+                  return (
+                    <option key={slot} value={slot} disabled={disabled}>
+                      {slot}{disabled ? " (Booked)" : ""}
+                    </option>
+                  );
+                })}
               </select>
             </div>
           </div>

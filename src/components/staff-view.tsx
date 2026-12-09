@@ -129,6 +129,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
     }
 
     addStaffMember({
+      ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
       name: name.trim(),
       role,
       specialty: specialties.split(",").map((s) => s.trim()).filter(Boolean),

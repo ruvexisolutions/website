@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useRuvexi, Customer, Invoice, Appointment } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import { FollowUpCampaign } from "@/lib/types";
 import { generateWhatsAppRetentionMessage } from "@/lib/gemini-ai";
@@ -194,17 +195,32 @@ function buildTemplateMessage(params: {
     .trim();
 }
 
-export function CrmFollowupsView() {
+export function CrmFollowupsView({ activeBranch }: { activeBranch?: string } = {}) {
   const {
-    customers,
+    user,
+    customers: rawCustomers,
     followUps,
-    invoices,
-    appointments,
+    invoices: rawInvoices,
+    appointments: rawAppointments,
     sendFollowUp,
     createFollowUp,
     salon,
     showToast,
   } = useRuvexi();
+
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
+  const customers = useMemo(
+    () => filterByBranch(rawCustomers, effectiveBranchId, branches.length, isUserLocked),
+    [rawCustomers, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const invoices = useMemo(
+    () => filterByBranch(rawInvoices, effectiveBranchId, branches.length, isUserLocked),
+    [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const appointments = useMemo(
+    () => filterByBranch(rawAppointments, effectiveBranchId, branches.length, isUserLocked),
+    [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   const [activeTab, setActiveTab] = useState<"direct" | "campaigns" | "clients">("direct");
 

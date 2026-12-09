@@ -56,7 +56,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
     appointments: rawAppointments,
     staff: rawStaff,
     services,
-    customers,
+    customers: rawCustomers,
     addCustomer,
     updateAppointment,
     updateAppointmentStatus,
@@ -69,12 +69,16 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
 
   const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranch, salon.branch);
   const appointments = useMemo(
-    () => filterByBranch(rawAppointments as any[], effectiveBranchId, branches.length, isUserLocked),
+    () => filterByBranch(rawAppointments, effectiveBranchId, branches.length, isUserLocked),
     [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
   );
   const staff = useMemo(
-    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, isUserLocked),
+    () => filterByBranch(rawStaff, effectiveBranchId, branches.length, isUserLocked),
     [rawStaff, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const customers = useMemo(
+    () => filterByBranch(rawCustomers, effectiveBranchId, branches.length, isUserLocked),
+    [rawCustomers, effectiveBranchId, branches.length, isUserLocked]
   );
 
   // Mid-service In-Chair Add-on Modal
@@ -404,6 +408,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
 
       // Create new customer right into CRM database
       const created = addCustomer({
+        ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
         name: cleanName,
         gender: walkInGender,
         phone: cleanPhone,
@@ -455,6 +460,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
     const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
 
     const newAptData = {
+      ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
       customerId: finalCustomerId,
       customerName: finalCustomerName,
       customerPhone: finalCustomerPhone,
@@ -581,6 +587,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
     const computedIncludedGst = 0;
 
     createInvoice({
+      ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
       customerId: billingCustomer?.id,
       customerName: billingApt.customerName,
       customerPhone: billingApt.customerPhone,

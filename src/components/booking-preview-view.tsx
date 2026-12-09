@@ -52,9 +52,11 @@ export function BookingPreviewView({
   const [pickedSlug, setPickedSlug] = useState<string>("");
   const [directorySalons, setDirectorySalons] = useState<any[]>([]);
   const [publicSalon, setPublicSalon] = useState<any>(null);
+  const [publicBranches, setPublicBranches] = useState<any[]>([]);
+  const [selectedBranchId, setSelectedBranchId] = useState<string>("");
   const [publicServices, setPublicServices] = useState<any[]>([]);
   const [publicStaff, setPublicStaff] = useState<any[]>([]);
-  const [bookedSlots, setBookedSlots] = useState<Array<{ staffId?: string; staffName?: string; startTime?: string; endTime?: string }>>([]);
+  const [bookedSlots, setBookedSlots] = useState<Array<{ staffId?: string; staffName?: string; branchId?: string; startTime?: string; endTime?: string }>>([]);
   const [isLoadingRemote, setIsLoadingRemote] = useState<boolean>(false);
   const [remoteError, setRemoteError] = useState<string | null>(null);
 
@@ -111,17 +113,23 @@ export function BookingPreviewView({
     };
   }, [isStandalone, salonSlug, pickedSlug, isAuthenticated, ctxSalon?.slug]);
 
-  // Load public salon details, bookable services, staff, and open slots for selectedDate
+  // Load public salon details, branches, bookable services, staff, and open slots for selectedDate + selectedBranchId
   useEffect(() => {
     if (!targetSlug) return;
     if (!isStandalone && isAuthenticated && !salonSlug) return;
     let active = true;
     setIsLoadingRemote(true);
     setRemoteError(null);
-    RuvexiApi.getPublicSalon(targetSlug, selectedDate || undefined)
+    RuvexiApi.getPublicSalon(targetSlug, selectedDate || undefined, selectedBranchId || undefined)
       .then((res) => {
         if (!active) return;
         if (res?.salon) setPublicSalon(res.salon);
+        if (Array.isArray(res?.branches)) {
+          setPublicBranches(res.branches);
+          if (!selectedBranchId && res?.selectedBranchId) {
+            setSelectedBranchId(res.selectedBranchId);
+          }
+        }
         if (Array.isArray(res?.services)) setPublicServices(res.services);
         if (Array.isArray(res?.staff)) setPublicStaff(res.staff);
         if (Array.isArray(res?.bookedSlots)) setBookedSlots(res.bookedSlots);
@@ -136,7 +144,7 @@ export function BookingPreviewView({
     return () => {
       active = false;
     };
-  }, [targetSlug, selectedDate, isStandalone, isAuthenticated, salonSlug]);
+  }, [targetSlug, selectedDate, selectedBranchId, isStandalone, isAuthenticated, salonSlug]);
 
   const salon = publicSalon || ctxSalon;
   const services = publicSalon ? publicServices : ctxServices;
@@ -278,12 +286,22 @@ export function BookingPreviewView({
     if (!bookedSlots.length) return false;
     const slotStart = parseTime12hTo24hMinutes(slotLabel);
     const slotEnd = slotStart + (totalDuration || 45);
-    return bookedSlots.some((b) => {
-      if (selectedStaff !== "any" && b.staffId && b.staffId !== selectedStaff) return false;
+    const overlapping = bookedSlots.filter((b) => {
       const bStart = parseTime12hTo24hMinutes(b.startTime || "11:00");
       const bEnd = parseTime12hTo24hMinutes(b.endTime || "11:45");
       return slotStart < bEnd && slotEnd > bStart;
     });
+    const chairLimit = Math.max(1, Number(salon?.chairs) || 6);
+    if (overlapping.length >= chairLimit) return true;
+    if (selectedStaff !== "any") {
+      return overlapping.some((b) => b.staffId && b.staffId === selectedStaff);
+    }
+    if (staff.length > 0) {
+      return staff.every((st) =>
+        overlapping.some((b) => (b.staffId && b.staffId === st.id) || (b.staffName && b.staffName === st.name))
+      );
+    }
+    return false;
   };
 
   const handleConfirmBooking = async (e: React.FormEvent) => {
@@ -307,6 +325,7 @@ export function BookingPreviewView({
           throw new Error("Please select a salon before confirming your appointment.");
         }
         const res = await RuvexiApi.createPublicBooking(slugForBooking, {
+          ...(selectedBranchId ? { branchId: selectedBranchId } : {}),
           customerName: clientName.trim(),
           customerPhone: clientPhone.trim(),
           serviceIds: selectedServices,
@@ -316,8 +335,11 @@ export function BookingPreviewView({
           startTime: selectedTime || "11:00 AM",
           time: selectedTime || "11:00 AM",
           notes: clientNotes.trim(),
-          staffId: selectedStaff !== "any" ? selectedStaff : staff[0]?.id || "any",
-          staffName: staff.find((s) => s.id === selectedStaff)?.name || "Senior Specialist",
+          staffId: selectedStaff !== "any" ? selectedStaff : "any",
+          staffName:
+            selectedStaff !== "any"
+              ? staff.find((s) => s.id === selectedStaff)?.name || "Senior Specialist"
+              : "Any Available Specialist",
           price: totalPrice,
           durationMinutes: totalDuration,
         });
@@ -327,6 +349,7 @@ export function BookingPreviewView({
         }
       } else {
         const created = await RuvexiApi.createAppointment({
+          ...(selectedBranchId ? { branchId: selectedBranchId } : {}),
           customerName: clientName.trim(),
           customerPhone: clientPhone.trim(),
           serviceId: selectedServices[0] || "",
@@ -335,8 +358,11 @@ export function BookingPreviewView({
           startTime: selectedTime || "11:00 AM",
           time: selectedTime || "11:00 AM",
           notes: clientNotes.trim(),
-          staffId: selectedStaff !== "any" ? selectedStaff : staff[0]?.id || "",
-          staffName: staff.find((s) => s.id === selectedStaff)?.name || "Senior Specialist",
+          staffId: selectedStaff !== "any" ? selectedStaff : "any",
+          staffName:
+            selectedStaff !== "any"
+              ? staff.find((s) => s.id === selectedStaff)?.name || "Senior Specialist"
+              : "Any Available Specialist",
           status: "Confirmed",
           price: totalPrice,
           durationMinutes: totalDuration,
@@ -720,6 +746,40 @@ export function BookingPreviewView({
           <div className="lg:col-span-8 bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
             {step === "services" && (
               <div className="space-y-5">
+                {publicBranches.length > 1 && (
+                  <div className="p-3.5 rounded-2xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-2">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#756257] block">
+                      Select Studio Branch
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {publicBranches.map((br) => {
+                        const activeBr = (selectedBranchId || publicBranches[0]?.id) === br.id;
+                        return (
+                          <button
+                            key={br.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedBranchId(br.id);
+                              setSelectedStaff("any");
+                              setSelectedTime("");
+                            }}
+                            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                              activeBr
+                                ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D]"
+                                : "bg-[#FBF8F2] text-[#36251D] border-[#D9C8B3] hover:border-[#36251D]"
+                            }`}
+                          >
+                            <div className="text-xs font-bold">{br.name}</div>
+                            <div className={`text-[10px] mt-0.5 ${activeBr ? "text-[#E8D8C4]" : "text-[#9A8678]"}`}>
+                              {br.city || salonCity} {br.chairs ? `• ${br.chairs} Chairs` : ""}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-serif font-bold text-[#36251D]">Select Services</h2>
@@ -882,7 +942,7 @@ export function BookingPreviewView({
                       <p className="text-[10px] text-[#9A8678]">Fastest slot</p>
                     </button>
 
-                    {staff.slice(0, 7).map((st) => (
+                    {staff.map((st) => (
                       <button
                         key={st.id}
                         type="button"
