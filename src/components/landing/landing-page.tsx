@@ -97,7 +97,7 @@ const STUDIO_PROFILES: Record<StudioType, StudioProfile> = {
     amount: 1800,
     retailItem: "Matte Clay Pomade & Beard Elixir",
     retailAmount: 1600,
-    image: "/images/checkout-pos.webp",
+    image: "/images/barber-club.webp",
     chairs: 10,
     curation: "Traditional straight-edge craft & club memberships",
   },
@@ -113,7 +113,7 @@ const STUDIO_PROFILES: Record<StudioType, StudioProfile> = {
     amount: 2800,
     retailItem: "Botanical Cuticle Recovery Serum",
     retailAmount: 1200,
-    image: "/images/stylist-consultation.webp",
+    image: "/images/nail-lounge.webp",
     chairs: 6,
     curation: "Custom hand-painted chrome & Russian manicure",
   },
@@ -260,35 +260,35 @@ export function LandingPage() {
               <a
                 href="#studio-selector"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 hover:text-[#36251D] transition-colors border-b border-white/[0.04]"
+                className="py-2 hover:text-[#36251D] transition-colors border-b border-[#D9C8B3]/70"
               >
                 Salons & Spas
               </a>
               <a
                 href="#sandbox"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 hover:text-[#36251D] transition-colors border-b border-white/[0.04]"
+                className="py-2 hover:text-[#36251D] transition-colors border-b border-[#D9C8B3]/70"
               >
                 Interactive POS Terminal
               </a>
               <a
                 href="#workflows"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 hover:text-[#36251D] transition-colors border-b border-white/[0.04]"
+                className="py-2 hover:text-[#36251D] transition-colors border-b border-[#D9C8B3]/70"
               >
                 Operational Features
               </a>
               <a
                 href="#comparison"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 hover:text-[#36251D] transition-colors border-b border-white/[0.04]"
+                className="py-2 hover:text-[#36251D] transition-colors border-b border-[#D9C8B3]/70"
               >
                 Why Ruvexi (Zero Commissions)
               </a>
               <a
                 href="#pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 hover:text-[#36251D] transition-colors border-b border-white/[0.04]"
+                className="py-2 hover:text-[#36251D] transition-colors border-b border-[#D9C8B3]/70"
               >
                 Subscription Pricing
               </a>
@@ -322,36 +322,37 @@ export function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-8 pb-16 md:pt-12 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Full Architectural Salon Background Image - Clearly Visible & Ultra-Fast WebP */}
+      <section className="relative pt-10 pb-16 md:pt-14 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F2E7D5]">
+        {/* Architectural Cream & Espresso Atrium Backdrop with Soft Linen Veil */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
             src="/images/hero-bg.webp"
-            alt="Luxury salon interior atmosphere"
-            className="w-full h-full object-cover object-center scale-105"
+            alt="Luxury Cream and Espresso salon interior atmosphere"
+            className="w-full h-full object-cover object-center scale-[1.02]"
             fetchPriority="high"
             decoding="async"
           />
-          {/* Balanced dark scrim: salon mirrors and warm lights are clearly visible while text pops */}
-          <div className="absolute inset-0 bg-black/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#241710] via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-[#F2E7D5]/25" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(242,231,213,0.84)_0%,rgba(242,231,213,0.38)_65%,rgba(242,231,213,0.78)_100%)]" />
+          <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#F2E7D5] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F2E7D5] to-transparent" />
         </div>
 
         {/* Hero Content with z-10 */}
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
           {/* Eyebrow Label with Simple Words */}
-          <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#E4CFB7] font-medium">
+          <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#7A5438] font-semibold">
             All-in-one software for salons and spas
           </div>
 
           {/* Simple, Powerful Headline */}
-          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-[#F2E7D5] tracking-tight leading-[1.08]">
+          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-[#36251D] tracking-tight leading-[1.08]">
             Your salon deserves <br />
-            <span className="italic font-light text-[#E4CFB7]">better business management</span>.
+            <span className="italic font-light text-[#7A5438]">better business management</span>.
           </h1>
 
           {/* Simple, Clear Subheading */}
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#E4CFB7] font-light leading-relaxed">
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#5C473C] font-normal leading-relaxed">
             Fast billing, chair booking, automated WhatsApp reminders, and staff commissions. Everything you need to manage daily salon rush — with zero booking fees.
           </p>
 
@@ -359,7 +360,7 @@ export function LandingPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/signup"
-              className="px-8 py-3.5 bg-[#F2E7D5] hover:bg-[#FFFDF9] text-[#36251D] font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 group shadow-xl shadow-[#241710]/30 hover:scale-[1.02] cursor-pointer"
+              className="px-8 py-3.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 group shadow-lg shadow-[#36251D]/20 hover:scale-[1.02] cursor-pointer"
             >
               <span>Start Free Trial</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -367,16 +368,16 @@ export function LandingPage() {
 
             <Link
               href="/dashboard"
-              className="px-7 py-3.5 bg-[#36251D]/85 hover:bg-[#36251D] text-[#F2E7D5] font-medium text-xs uppercase tracking-wider rounded-xl border border-[#E4CFB7]/40 transition-all flex items-center gap-2"
+              className="px-7 py-3.5 bg-[#FBF8F2]/90 hover:bg-[#FFFDF9] text-[#36251D] font-semibold text-xs uppercase tracking-wider rounded-xl border border-[#D9C8B3] shadow-sm transition-all flex items-center gap-2"
             >
               <span>Open Salon POS</span>
             </Link>
 
             <Link
               href="/book"
-              className="px-6 py-3.5 text-[#E4CFB7] hover:text-[#F2E7D5] font-medium text-xs uppercase tracking-wider transition-all flex items-center gap-2 rounded-xl hover:bg-[#36251D]/60 border border-transparent hover:border-[#E4CFB7]/30"
+              className="px-6 py-3.5 text-[#36251D] hover:bg-[#E8D8C4]/75 font-medium text-xs uppercase tracking-wider transition-all flex items-center gap-2 rounded-xl border border-transparent hover:border-[#D9C8B3]"
             >
-              <Globe className="w-3.5 h-3.5 text-[#E4CFB7]" />
+              <Globe className="w-3.5 h-3.5 text-[#9E7651]" />
               <span>Online Booking Link</span>
             </Link>
           </div>
@@ -401,7 +402,7 @@ export function LandingPage() {
                     onClick={() => setActiveStudio(key)}
                     className={`pb-2 text-xs tracking-wider transition-all cursor-pointer flex items-center gap-2 border-b-2 -mb-[18px] ${
                       isSelected
-                        ? "border-amber-400 text-[#E4CFB7] font-medium"
+                        ? "border-[#9E7651] text-[#36251D] font-semibold"
                         : "border-transparent text-[#756257] hover:text-[#36251D]"
                     }`}
                   >
@@ -429,7 +430,7 @@ export function LandingPage() {
               </div>
 
               {/* Main Showcase Image */}
-              <div className="relative aspect-[16/9] sm:aspect-[21/10] bg-slate-900 overflow-hidden">
+              <div className="relative aspect-[16/9] sm:aspect-[21/10] bg-[#E8D8C4] overflow-hidden">
                 <img
                   src={studio.image}
                   alt={studio.salonName}
@@ -437,10 +438,10 @@ export function LandingPage() {
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#241710]/70 via-[#241710]/15 to-transparent pointer-events-none" />
 
                 {/* Minimalist Understated Operational Strip */}
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-[#F2E7D5]/90 backdrop-blur-xl border border-[#D9C8B3] p-4 rounded-xl flex flex-wrap items-center justify-between gap-4">
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-[#F2E7D5]/95 backdrop-blur-xl border border-[#D9C8B3] p-4 rounded-xl flex flex-wrap items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <div className="text-[10px] font-mono uppercase tracking-widest text-[#756257]">Current Service</div>
                     <div className="text-sm font-medium text-[#36251D]">{studio.activeService}</div>
@@ -450,7 +451,7 @@ export function LandingPage() {
                   <div className="flex items-center gap-6">
                     <div>
                       <div className="text-[10px] font-mono uppercase tracking-widest text-[#756257]">Bill Amount</div>
-                      <div className="font-mono text-base font-semibold text-[#E4CFB7]">{formatCurrency(studio.amount)}</div>
+                      <div className="font-mono text-base font-semibold text-[#36251D]">{formatCurrency(studio.amount)}</div>
                     </div>
                     <div className="hidden md:block">
                       <div className="text-[10px] font-mono uppercase tracking-widest text-[#756257]">Retail Product</div>
@@ -488,7 +489,7 @@ export function LandingPage() {
       <section id="sandbox" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-amber-400/90 font-medium">
+            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
               01 / Operational Sandbox
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#36251D] tracking-tight">
@@ -586,7 +587,7 @@ export function LandingPage() {
                             <div className="text-[11px] text-[#756257]">Stylist: Priya Sharma · 90 min</div>
                           </div>
                         </div>
-                        <div className="font-mono text-xs text-[#E4CFB7]">₹6,500</div>
+                        <div className="font-mono text-xs text-[#36251D]">₹6,500</div>
                       </div>
 
                       <div className="flex items-center justify-between bg-[#FBF8F2] p-3.5 rounded-lg border border-[#D9C8B3]/70">
@@ -597,7 +598,7 @@ export function LandingPage() {
                             <div className="text-[11px] text-[#756257]">Retail Take-home · Qty: 1</div>
                           </div>
                         </div>
-                        <div className="font-mono text-xs text-[#E4CFB7]">₹3,400</div>
+                        <div className="font-mono text-xs text-[#36251D]">₹3,400</div>
                       </div>
                     </div>
 
@@ -605,7 +606,7 @@ export function LandingPage() {
                     <div className="bg-[#FBF8F2] p-3.5 rounded-lg border border-[#D9C8B3]/70 space-y-2">
                       <div className="flex items-center justify-between text-xs text-[#756257]">
                         <span>VIP Membership Privilege</span>
-                        <span className="font-mono text-[#E4CFB7]">{posDiscount}% applied</span>
+                        <span className="font-mono text-[#9E7651] font-semibold">{posDiscount}% applied</span>
                       </div>
                       <div className="flex items-center gap-2">
                         {[0, 10, 15, 20].map((d) => (
@@ -614,7 +615,7 @@ export function LandingPage() {
                             onClick={() => setPosDiscount(d)}
                             className={`flex-1 py-1.5 rounded font-mono text-xs transition-all cursor-pointer ${
                               posDiscount === d
-                                ? "bg-white text-slate-950 font-bold"
+                                ? "bg-[#36251D] text-[#F2E7D5] font-bold"
                                 : "bg-[#FFFDF9] text-[#756257] hover:bg-[#E8D8C4]"
                             }`}
                           >
@@ -634,7 +635,7 @@ export function LandingPage() {
                             onClick={() => setPosPaymentMethod(method)}
                             className={`py-2 px-3 rounded text-xs font-mono transition-all border cursor-pointer ${
                               posPaymentMethod === method
-                                ? "border-amber-400/80 bg-amber-400/10 text-[#E4CFB7]"
+                                ? "border-[#9E7651] bg-[#E8D8C4] text-[#36251D] font-semibold"
                                 : "border-[#D9C8B3] bg-[#FFFDF9] text-[#756257] hover:text-[#36251D]"
                             }`}
                           >
@@ -668,7 +669,7 @@ export function LandingPage() {
                               <span>Service & Retail Gross</span>
                               <span className="font-mono text-[#36251D]">{formatCurrency(sub)}</span>
                             </div>
-                            <div className="flex justify-between text-[#E4CFB7]">
+                            <div className="flex justify-between text-[#9E7651] font-medium">
                               <span>Privilege Reduction ({posDiscount}%)</span>
                               <span className="font-mono">-{formatCurrency(disc)}</span>
                             </div>
@@ -676,7 +677,7 @@ export function LandingPage() {
                               <span>GST @ 18%</span>
                               <span className="font-mono text-[#36251D]">+{formatCurrency(gst)}</span>
                             </div>
-                            <div className="h-px bg-white/[0.08] my-2"></div>
+                            <div className="h-px bg-[#D9C8B3] my-2"></div>
                             <div className="flex justify-between items-baseline pt-1">
                               <span className="text-sm font-medium text-[#36251D]">Net Settled</span>
                               <span className="font-serif text-2xl text-[#36251D]">
@@ -694,7 +695,7 @@ export function LandingPage() {
                           setPosReceiptShown(true);
                           showToast("Payment recorded. Paperless invoice dispatched via WhatsApp.");
                         }}
-                        className="w-full py-3 bg-slate-100 hover:bg-white text-slate-950 font-medium text-xs uppercase tracking-wider rounded transition-all cursor-pointer"
+                        className="w-full py-3 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-medium text-xs uppercase tracking-wider rounded transition-all cursor-pointer"
                       >
                         Complete Settlement ({posPaymentMethod})
                       </button>
@@ -738,13 +739,13 @@ export function LandingPage() {
                     {/* Chair 1 */}
                     <div className="bg-[#FFFDF9] p-4 rounded-lg border border-[#D9C8B3] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-[#E4CFB7]">STATION 01</span>
+                        <span className="font-mono text-xs text-[#9E7651] font-semibold">STATION 01</span>
                         <span className="text-[10px] font-mono text-[#756257]">OCCUPIED</span>
                       </div>
                       <div className="text-xs text-[#756257]">Priya Sharma · Creative Director</div>
 
                       <div className="p-3 bg-[#FFFDF9] border border-[#D9C8B3] rounded space-y-1">
-                        <div className="font-mono text-[10px] text-[#E4CFB7]">11:00 - 12:30</div>
+                        <div className="font-mono text-[10px] text-[#9E7651]">11:00 - 12:30</div>
                         <div className="text-xs font-medium text-[#36251D]">Balayage & Olaplex Gloss</div>
                         <div className="text-[11px] text-[#756257]">Ananya D. · ₹6,500</div>
                       </div>
@@ -759,7 +760,7 @@ export function LandingPage() {
                     {/* Chair 2 */}
                     <div className="bg-[#FFFDF9] p-4 rounded-lg border border-[#D9C8B3] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-[#E4CFB7]">STATION 02</span>
+                        <span className="font-mono text-xs text-[#9E7651] font-semibold">STATION 02</span>
                         <span className="text-[10px] font-mono text-[#756257]">COMPLETED</span>
                       </div>
                       <div className="text-xs text-[#756257]">Rahul M. · Master Colorist</div>
@@ -778,7 +779,7 @@ export function LandingPage() {
                     {/* Chair 3 */}
                     <div className="bg-[#FFFDF9] p-4 rounded-lg border border-[#D9C8B3] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-[#E4CFB7]">SUITE 03</span>
+                        <span className="font-mono text-xs text-[#9E7651] font-semibold">SUITE 03</span>
                         <span className="text-[10px] font-mono text-[#756257]">ACTIVE</span>
                       </div>
                       <div className="text-xs text-[#756257]">Sunita V. · Master Therapist</div>
@@ -797,13 +798,13 @@ export function LandingPage() {
                     {/* Chair 4 */}
                     <div className="bg-[#FFFDF9] p-4 rounded-lg border border-[#D9C8B3] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-[#E4CFB7]">STATION 04</span>
+                        <span className="font-mono text-xs text-[#9E7651] font-semibold">STATION 04</span>
                         <span className="text-[10px] font-mono text-[#756257]">OCCUPIED</span>
                       </div>
                       <div className="text-xs text-[#756257]">Rohit M. · Nail Artist</div>
 
                       <div className="p-3 bg-[#FFFDF9] border border-[#D9C8B3] rounded space-y-1">
-                        <div className="font-mono text-[10px] text-[#E4CFB7]">11:00 - 12:00</div>
+                        <div className="font-mono text-[10px] text-[#9E7651]">11:00 - 12:00</div>
                         <div className="text-xs font-medium text-[#36251D]">Sculpted Extensions</div>
                         <div className="text-[11px] text-[#756257]">Divya Sen · ₹2,400</div>
                       </div>
@@ -840,13 +841,13 @@ export function LandingPage() {
                       </div>
                       <div className="flex justify-between items-center text-[#756257]">
                         <span>Pass Code</span>
-                        <span className="text-[#E4CFB7]">GLOW15 (15% Privileged)</span>
+                        <span className="text-[#9E7651] font-semibold">GLOW15 (15% Privileged)</span>
                       </div>
                     </div>
 
                     <button
                       onClick={handleSendWhatsAppTest}
-                      className="w-full py-3 bg-slate-100 hover:bg-white text-slate-950 font-medium text-xs uppercase tracking-wider rounded transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-medium text-xs uppercase tracking-wider rounded transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>{waSent ? "Dispatched Successfully" : "Trigger Simulated Notification"}</span>
@@ -854,35 +855,35 @@ export function LandingPage() {
                   </div>
 
                   {/* Clean WhatsApp Mockup */}
-                  <div className="md:col-span-7 bg-[#241710] text-[#F2E7D5] p-5 rounded-xl border border-[#D9C8B3] flex flex-col justify-between">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+                  <div className="md:col-span-7 bg-[#241710] text-[#F2E7D5] p-5 rounded-xl border border-[#4A352A] flex flex-col justify-between">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#4A352A]">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-white font-serif text-sm">
+                        <div className="w-8 h-8 rounded-full bg-[#36251D] border border-[#9E7651]/40 flex items-center justify-center text-[#F2E7D5] font-serif text-sm">
                           {salon.name.charAt(0)}
                         </div>
                         <div>
-                          <div className="text-xs font-medium text-white">{salon.name}</div>
-                          <div className="text-[10px] font-mono text-slate-400">Official Business Verification</div>
+                          <div className="text-xs font-medium text-[#F2E7D5]">{salon.name}</div>
+                          <div className="text-[10px] font-mono text-[#C8B49E]">Official Business Verification</div>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400">Delivered</span>
+                      <span className="text-[10px] font-mono text-[#C8B49E]">Delivered</span>
                     </div>
 
                     {/* Chat Bubble */}
                     <div className="py-6">
-                      <div className="max-w-[85%] bg-slate-900 text-slate-200 p-4 rounded-xl border border-[#D9C8B3] text-xs space-y-2 leading-relaxed font-light">
+                      <div className="max-w-[85%] bg-[#36251D] text-[#F2E7D5] p-4 rounded-xl border border-[#4A352A] text-xs space-y-2 leading-relaxed font-light">
                         <p>
                           Good morning Ananya, it has been 4 weeks since your signature Balayage and Olaplex treatment with Priya at {salon.name}.
                         </p>
-                        <p className="text-slate-400">
+                        <p className="text-[#C8B49E]">
                           To maintain your blonde gloss without brassiness, your root retouch is recommended this week.
                         </p>
-                        <div className="p-2.5 bg-black/40 rounded border border-[#D9C8B3] font-mono text-[11px] text-[#E4CFB7] flex items-center justify-between">
+                        <div className="p-2.5 bg-[#241710] rounded border border-[#4A352A] font-mono text-[11px] text-[#E4CFB7] flex items-center justify-between">
                           <span>VIP Pass: GLOW15</span>
                           <span>15% SAVINGS</span>
                         </div>
-                        <div className="pt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-                          <Link href="/book" className="text-[#E4CFB7] underline hover:text-[#E4CFB7]">
+                        <div className="pt-1 flex items-center justify-between text-[10px] text-[#C8B49E] font-mono">
+                          <Link href="/book" className="text-[#E4CFB7] underline hover:text-[#F2E7D5]">
                             Reserve Preferred Station →
                           </Link>
                           <span>10:30</span>
@@ -890,7 +891,7 @@ export function LandingPage() {
                       </div>
                     </div>
 
-                    <div className="text-[10px] font-mono text-slate-400 text-center border-t border-[#D9C8B3] pt-2">
+                    <div className="text-[10px] font-mono text-[#C8B49E] text-center border-t border-[#4A352A] pt-2">
                       Official Meta Cloud Infrastructure · Zero Spam Architecture
                     </div>
                   </div>
@@ -923,8 +924,8 @@ export function LandingPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                       <div className="bg-[#FBF8F2] p-4 rounded border border-[#D9C8B3] space-y-2">
-                        <div className="text-xs font-mono uppercase tracking-wider text-[#E4CFB7]">Formulation Entry:</div>
-                        <div className="font-mono text-xs text-[#756257] bg-black/40 p-3 rounded border border-[#D9C8B3]/70 leading-relaxed">
+                        <div className="text-xs font-mono uppercase tracking-wider text-[#9E7651] font-semibold">Formulation Entry:</div>
+                        <div className="font-mono text-xs text-[#36251D] bg-[#FFFDF9] p-3 rounded border border-[#D9C8B3] leading-relaxed">
                           Schwarzkopf Igora 7-1 (30g) + 8-4 (15g)<br />
                           + 20 Vol Developer (45g)<br />
                           Gloss: Olaplex 4-in-1 (15 min)
@@ -933,7 +934,7 @@ export function LandingPage() {
                       </div>
 
                       <div className="bg-[#FBF8F2] p-4 rounded border border-[#D9C8B3] space-y-2">
-                        <div className="text-xs font-mono uppercase tracking-wider text-[#E4CFB7]">Technical Notes:</div>
+                        <div className="text-xs font-mono uppercase tracking-wider text-[#9E7651] font-semibold">Technical Notes:</div>
                         <p className="text-xs text-[#756257] leading-relaxed font-light">
                           Scalp sensitivity to high volume bleach. Prefers low-heat blowout with Moroccan Argan oil.
                           Cold brew coffee during extended foils.
@@ -965,7 +966,7 @@ export function LandingPage() {
       <section id="workflows" className="py-24 md:py-36 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
         <div className="max-w-6xl mx-auto space-y-28">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-amber-400/90 font-medium">
+            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
               02 / Workflows
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#36251D] tracking-tight">
@@ -979,7 +980,7 @@ export function LandingPage() {
           {/* Story 1 */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-[#D9C8B3] shadow-2xl bg-slate-900">
+              <div className="rounded-2xl overflow-hidden border border-[#D9C8B3] shadow-2xl bg-[#E8D8C4]">
                 <img
                   src="/images/checkout-pos.webp"
                   alt="Modern salon front-desk checkout and WhatsApp receipt dispatch"
@@ -1046,7 +1047,7 @@ export function LandingPage() {
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="rounded-2xl overflow-hidden border border-[#D9C8B3] shadow-2xl bg-slate-900">
+              <div className="rounded-2xl overflow-hidden border border-[#D9C8B3] shadow-2xl bg-[#E8D8C4]">
                 <img
                   src="/images/stylist-consultation.webp"
                   alt="Stylist consulting with client in salon chair"
@@ -1061,7 +1062,7 @@ export function LandingPage() {
           {/* Story 3 */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-[#D9C8B3] shadow-2xl bg-slate-900">
+              <div className="rounded-2xl overflow-hidden border border-[#D9C8B3] shadow-2xl bg-[#E8D8C4]">
                 <img
                   src="/images/spa-wellness.webp"
                   alt="Luxury day spa treatment suite"
@@ -1105,7 +1106,7 @@ export function LandingPage() {
       <section id="features" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
         <div className="max-w-6xl mx-auto space-y-16">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-amber-400/90 font-medium">
+            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
               03 / Capabilities
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#36251D] tracking-tight">
@@ -1172,7 +1173,7 @@ export function LandingPage() {
       <section id="comparison" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-amber-400/90 font-medium">
+            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
               04 / Sovereignty
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#36251D] tracking-tight">
@@ -1234,7 +1235,7 @@ export function LandingPage() {
       <section id="pricing" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-amber-400/90 font-medium">
+            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
               05 / Pricing
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#36251D] tracking-tight">
@@ -1260,7 +1261,7 @@ export function LandingPage() {
                 }`}
               >
                 <span>Annual</span>
-                <span className="text-[10px] text-[#E4CFB7]">-20%</span>
+                <span className="text-[10px] text-[#9E7651] font-bold">-20%</span>
               </button>
             </div>
           </div>
@@ -1454,7 +1455,7 @@ export function LandingPage() {
       <section id="faq" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
         <div className="max-w-3xl mx-auto space-y-10">
           <div className="text-center space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-amber-400/90 font-medium">
+            <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
               06 / Frequently Asked Questions
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#36251D] tracking-tight">
@@ -1530,52 +1531,52 @@ export function LandingPage() {
             {/* Brand Column */}
             <div className="col-span-2 space-y-4">
               <RuvexiLogo size="md" variant="light" showSubtitle={true} />
-              <p className="text-slate-400 text-xs max-w-sm font-light leading-relaxed">
+              <p className="text-[#C8B49E] text-xs max-w-sm font-light leading-relaxed">
                 The sovereign management operating system for high-volume hair salons, master barber clubs, and luxury aesthetic wellness clinics.
               </p>
             </div>
 
             {/* Front Desk & Operations */}
             <div className="space-y-3">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white">Operations</div>
-              <ul className="space-y-2 text-slate-400 font-light">
-                <li><Link href="/front-desk" className="hover:text-white transition-colors">Front Desk Counter</Link></li>
-                <li><Link href="/pos" className="hover:text-white transition-colors">POS & Digital Invoicing</Link></li>
-                <li><Link href="/calendar" className="hover:text-white transition-colors">Chair Scheduler Matrix</Link></li>
-                <li><Link href="/staff" className="hover:text-white transition-colors">Staff Clock-In & Tips</Link></li>
-                <li><Link href="/inventory" className="hover:text-white transition-colors">Backbar & Stock Ledger</Link></li>
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#F2E7D5]">Operations</div>
+              <ul className="space-y-2 text-[#C8B49E] font-light">
+                <li><Link href="/front-desk" className="hover:text-[#F2E7D5] transition-colors">Front Desk Counter</Link></li>
+                <li><Link href="/pos" className="hover:text-[#F2E7D5] transition-colors">POS & Digital Invoicing</Link></li>
+                <li><Link href="/calendar" className="hover:text-[#F2E7D5] transition-colors">Chair Scheduler Matrix</Link></li>
+                <li><Link href="/staff" className="hover:text-[#F2E7D5] transition-colors">Staff Clock-In & Tips</Link></li>
+                <li><Link href="/inventory" className="hover:text-[#F2E7D5] transition-colors">Backbar & Stock Ledger</Link></li>
               </ul>
             </div>
 
             {/* Growth & Retention */}
             <div className="space-y-3">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white">Client Growth</div>
-              <ul className="space-y-2 text-slate-400 font-light">
-                <li><Link href="/customers" className="hover:text-white transition-colors">Client CRM & Formulas</Link></li>
-                <li><Link href="/whatsapp" className="hover:text-white transition-colors">WhatsApp Dispatches</Link></li>
-                <li><Link href="/book" className="hover:text-white transition-colors">Online Booking Link</Link></li>
-                <li><Link href="/owner" className="hover:text-white transition-colors">Owner Analytics & BI</Link></li>
-                <li><Link href="/reports" className="hover:text-white transition-colors">GST Tax & Sales Reports</Link></li>
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#F2E7D5]">Client Growth</div>
+              <ul className="space-y-2 text-[#C8B49E] font-light">
+                <li><Link href="/customers" className="hover:text-[#F2E7D5] transition-colors">Client CRM & Formulas</Link></li>
+                <li><Link href="/whatsapp" className="hover:text-[#F2E7D5] transition-colors">WhatsApp Dispatches</Link></li>
+                <li><Link href="/book" className="hover:text-[#F2E7D5] transition-colors">Online Booking Link</Link></li>
+                <li><Link href="/owner" className="hover:text-[#F2E7D5] transition-colors">Owner Analytics & BI</Link></li>
+                <li><Link href="/reports" className="hover:text-[#F2E7D5] transition-colors">GST Tax & Sales Reports</Link></li>
               </ul>
             </div>
 
             {/* Compliance & Trust */}
             <div className="space-y-3">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-white">Enterprise Trust</div>
-              <ul className="space-y-2 text-slate-400 font-light">
-                <li className="flex items-center gap-1.5 text-slate-300">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#F2E7D5]">Enterprise Trust</div>
+              <ul className="space-y-2 text-[#C8B49E] font-light">
+                <li className="flex items-center gap-1.5 text-[#E4CFB7]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#526B55] font-medium shrink-0" />
                   <span>GST E-Invoicing Ready</span>
                 </li>
-                <li className="flex items-center gap-1.5 text-slate-300">
+                <li className="flex items-center gap-1.5 text-[#E4CFB7]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#526B55] font-medium shrink-0" />
                   <span>Meta Cloud API Partner</span>
                 </li>
-                <li className="flex items-center gap-1.5 text-slate-300">
+                <li className="flex items-center gap-1.5 text-[#E4CFB7]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#526B55] font-medium shrink-0" />
                   <span>Zero Marketplace Cuts</span>
                 </li>
-                <li className="flex items-center gap-1.5 text-slate-300">
+                <li className="flex items-center gap-1.5 text-[#E4CFB7]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#526B55] font-medium shrink-0" />
                   <span>256-Bit TLS Encryption</span>
                 </li>
@@ -1584,18 +1585,18 @@ export function LandingPage() {
           </div>
 
           {/* Bottom Copyright & Legal Links */}
-          <div className="pt-8 border-t border-[#D9C8B3] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-400">
+          <div className="pt-8 border-t border-[#36251D] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-[#9A8678]">
             <div>
               © {new Date().getFullYear()} RUVEXI Solutions. Built for independent salons across India.
             </div>
             <div className="flex items-center gap-6">
-              <Link href="/login" className="hover:text-white transition-colors">Staff Login</Link>
-              <Link href="/signup" className="hover:text-white transition-colors">Start Free Trial</Link>
-              <span className="text-slate-600">·</span>
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-              <Link href="/support" className="hover:text-white transition-colors">Support</Link>
-              <span className="text-slate-600">·</span>
+              <Link href="/login" className="hover:text-[#F2E7D5] transition-colors">Staff Login</Link>
+              <Link href="/signup" className="hover:text-[#F2E7D5] transition-colors">Start Free Trial</Link>
+              <span className="text-[#756257]">·</span>
+              <Link href="/privacy" className="hover:text-[#F2E7D5] transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-[#F2E7D5] transition-colors">Terms of Service</Link>
+              <Link href="/support" className="hover:text-[#F2E7D5] transition-colors">Support</Link>
+              <span className="text-[#756257]">·</span>
               <span>v2.8 Enterprise</span>
             </div>
           </div>

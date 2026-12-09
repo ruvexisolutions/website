@@ -20,19 +20,19 @@ export const DISCORD_BANNER_PRESETS: BannerPreset[] = [
     name: "Editorial Hair & Mirror Atelier",
     category: "Hair & Styling",
     imageUrl: "/images/banner-editorial-hair.jpg",
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.2), rgba(9,9,11,0.86)), url('/images/banner-editorial-hair.jpg') center/cover no-repeat",
-    accentColor: "#FACC15",
-    description: "Illuminated halo mirrors, black leather styling chairs, and champagne gold counters",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.18), rgba(36,23,16,0.82)), url('/images/banner-editorial-hair.jpg') center/cover no-repeat",
+    accentColor: "#9E7651",
+    description: "Warm sandstone counters, espresso oak fluted walls, and brushed bronze halo mirrors",
     isNitroStyle: true,
   },
   {
     id: "barber-grooming",
     name: "Heritage Grooming & Barber Lounge",
     category: "Grooming & Lounge",
-    imageUrl: "/images/banner-barber-grooming.jpg",
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.22), rgba(9,9,11,0.88)), url('/images/banner-barber-grooming.jpg') center/cover no-repeat",
-    accentColor: "#F97316",
-    description: "Dark walnut paneling, cognac leather chairs, and warm amber pendant lighting",
+    imageUrl: "/images/barber-club.jpg",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.2), rgba(36,23,16,0.84)), url('/images/barber-club.jpg') center/cover no-repeat",
+    accentColor: "#B58E65",
+    description: "Espresso walnut paneling, cognac leather chairs, and warm travertine counters",
     isNitroStyle: true,
   },
   {
@@ -40,8 +40,8 @@ export const DISCORD_BANNER_PRESETS: BannerPreset[] = [
     name: "Travertine Skin & Facial Suite",
     category: "Spa & Aesthetics",
     imageUrl: "/images/banner-aesthetics-facial.jpg",
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.2), rgba(9,9,11,0.85)), url('/images/banner-aesthetics-facial.jpg') center/cover no-repeat",
-    accentColor: "#38BDF8",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.16), rgba(36,23,16,0.78)), url('/images/banner-aesthetics-facial.jpg') center/cover no-repeat",
+    accentColor: "#9E7651",
     description: "Serene travertine stone walls, indirect cove lighting, and botanical eucalyptus",
     isNitroStyle: true,
   },
@@ -50,42 +50,40 @@ export const DISCORD_BANNER_PRESETS: BannerPreset[] = [
     name: "Master Stylist Consultation Lounge",
     category: "Hair & Styling",
     imageUrl: "/images/stylist-consultation.jpg",
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.22), rgba(9,9,11,0.86)), url('/images/stylist-consultation.jpg') center/cover no-repeat",
-    accentColor: "#F43F5E",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.18), rgba(36,23,16,0.82)), url('/images/stylist-consultation.jpg') center/cover no-repeat",
+    accentColor: "#9E7651",
     description: "Warm editorial salon consultation space with bespoke beauty rituals",
     isNitroStyle: true,
   },
   {
     id: "atelier-ambience",
-    name: "Noir Champagne Salon Ambience",
+    name: "Cream & Espresso Flagship Atrium",
     category: "Luxury Atmosphere",
     imageUrl: "/images/hero-bg.jpg",
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.25), rgba(9,9,11,0.88)), url('/images/hero-bg.jpg') center/cover no-repeat",
-    accentColor: "#A855F7",
-    description: "Moody luxury studio atmosphere with soft architectural highlights",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.2), rgba(36,23,16,0.82)), url('/images/hero-bg.jpg') center/cover no-repeat",
+    accentColor: "#36251D",
+    description: "Linen cream limewash arches paired with roasted espresso wood slats and bronze glow",
     isNitroStyle: true,
   },
   {
     id: "reception-concierge",
-    name: "Modern Reception & Concierge",
+    name: "Sculpted Nail & Reception Lounge",
     category: "Grooming & Lounge",
-    imageUrl: "/images/checkout-pos.jpg",
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.25), rgba(9,9,11,0.88)), url('/images/checkout-pos.jpg') center/cover no-repeat",
-    accentColor: "#06B6D4",
-    description: "Sleek modern front-desk hospitality lounge and digital studio counter",
+    imageUrl: "/images/nail-lounge.jpg",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.18), rgba(36,23,16,0.82)), url('/images/nail-lounge.jpg') center/cover no-repeat",
+    accentColor: "#9E7651",
+    description: "Honed travertine manicure studio with espresso velvet seating and bronze lighting",
     isNitroStyle: false,
   },
 ];
 
 export const BRAND_ACCENT_COLORS = [
-  { name: "Imperial Gold", hex: "#FACC15", text: "#080808" },
-  { name: "Discord Blurple", hex: "#5865F2", text: "#FFFFFF" },
-  { name: "Emerald Jade", hex: "#10B981", text: "#080808" },
-  { name: "Cyber Cyan", hex: "#06B6D4", text: "#080808" },
-  { name: "Rose Quartz", hex: "#F43F5E", text: "#FFFFFF" },
-  { name: "Celestial Violet", hex: "#A855F7", text: "#FFFFFF" },
-  { name: "Sunset Orange", hex: "#F97316", text: "#080808" },
-  { name: "Electric Sky", hex: "#38BDF8", text: "#080808" },
+  { name: "Brushed Bronze", hex: "#9E7651", text: "#FFFDF9" },
+  { name: "Espresso Roast", hex: "#36251D", text: "#F2E7D5" },
+  { name: "Warm Camel", hex: "#B58E65", text: "#FFFDF9" },
+  { name: "Linen Cream", hex: "#F2E7D5", text: "#36251D" },
+  { name: "Sage Botanical", hex: "#526B55", text: "#FFFDF9" },
+  { name: "Rose Clay", hex: "#B46B66", text: "#FFFDF9" },
 ];
 
 // ============================================================================
@@ -112,7 +110,7 @@ export function resolveSalonBannerStyle(
   // If custom image URL is uploaded or provided
   if (salon.bannerUrl && salon.bannerUrl.trim()) {
     return {
-      backgroundImage: `linear-gradient(to bottom, rgba(14,14,16,0.2) 0%, rgba(14,14,16,0.85) 100%), url('${salon.bannerUrl}')`,
+      backgroundImage: `linear-gradient(to bottom, rgba(36,23,16,0.18) 0%, rgba(36,23,16,0.82) 100%), url('${salon.bannerUrl}')`,
       backgroundSize: "cover",
       backgroundPosition: "center",
     };
@@ -133,9 +131,9 @@ export function resolveSalonBannerStyle(
     };
   }
 
-  // Fallback default (Editorial Hair & Mirror Atelier photo)
+  // Fallback default (Cream & Espresso Hair Atelier photo)
   return {
-    background: "linear-gradient(to bottom, rgba(9,9,11,0.2), rgba(9,9,11,0.85)), url('/images/hero-showcase.jpg') center/cover no-repeat",
+    background: "linear-gradient(to bottom, rgba(36,23,16,0.18), rgba(36,23,16,0.82)), url('/images/hero-showcase.jpg') center/cover no-repeat",
     backgroundSize: "cover",
     backgroundPosition: "center",
   };

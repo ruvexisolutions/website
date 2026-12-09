@@ -91,23 +91,23 @@ export function AuthSplitLayout({
           </div>
 
           {/* Legal / Policy Links Footer */}
-          <footer className="w-full max-w-[420px] mx-auto pt-8 border-t border-[#27272A]/60 flex items-center justify-between text-xs text-[#71717A]">
+          <footer className="w-full max-w-[420px] mx-auto pt-8 border-t border-[#D9C8B3] flex items-center justify-between text-xs text-[#756257]">
             <div className="flex items-center gap-4">
               <Link
                 href="/privacy"
-                className="hover:text-[#A1A1AA] transition-colors focus:outline-none focus:underline"
+                className="hover:text-[#36251D] transition-colors focus:outline-none focus:underline"
               >
                 Privacy Policy
               </Link>
               <span>·</span>
               <Link
                 href="/terms"
-                className="hover:text-[#A1A1AA] transition-colors focus:outline-none focus:underline"
+                className="hover:text-[#36251D] transition-colors focus:outline-none focus:underline"
               >
                 Terms of Service
               </Link>
             </div>
-            <span className="text-[11px] text-[#71717A]">Secure 256-bit SSL</span>
+            <span className="text-[11px] text-[#756257]">Secure 256-bit SSL</span>
           </footer>
         </main>
       </div>
