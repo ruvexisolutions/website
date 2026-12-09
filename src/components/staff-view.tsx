@@ -66,10 +66,10 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   );
   const [showBranchModal, setShowBranchModal] = useState(false);
   const [branchName, setBranchName] = useState("");
-  const [branchCity, setBranchCity] = useState("Bengaluru");
+  const [branchCity, setBranchCity] = useState("");
   const [branchAddress, setBranchAddress] = useState("");
   const [branchPhone, setBranchPhone] = useState("");
-  const [branchChairs, setBranchChairs] = useState(6);
+  const [branchChairs, setBranchChairs] = useState(1);
   const [isCreatingBranch, setIsCreatingBranch] = useState(false);
 
   // Staff Re-allotment State
@@ -88,12 +88,12 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
           setBranches(list);
           setSelectedBranchId(list[0].id);
         } else {
-          const fallback = [{ id: "brn_flagship", name: salon.branch || "Flagship Studio", city: salon.city || "Bengaluru" }];
+          const fallback = [{ id: "brn_flagship", name: salon.branch || "Main Studio", city: salon.city || "" }];
           setBranches(fallback);
           setSelectedBranchId("brn_flagship");
         }
       } catch {
-        const fallback = [{ id: "brn_flagship", name: salon.branch || "Flagship Studio", city: salon.city || "Bengaluru" }];
+        const fallback = [{ id: "brn_flagship", name: salon.branch || "Main Studio", city: salon.city || "" }];
         setBranches(fallback);
         setSelectedBranchId("brn_flagship");
       }
@@ -107,9 +107,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const [specialties, setSpecialties] = useState("");
   const [phone, setPhone] = useState("");
   const [commissionRate, setCommissionRate] = useState(15);
-  const [avatar, setAvatar] = useState(
-    "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80"
-  );
+  const [avatar, setAvatar] = useState("");
 
   // Aggregated totals
   const totalTodayRevenue = staff.reduce((acc, s) => acc + (s.todayRevenue || s.todayEarnings || 0), 0);
@@ -141,7 +139,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
     });
 
     setName("");
-    setPhone("+91 98");
+    setPhone("");
     setShowAddModal(false);
   };
 
@@ -727,7 +725,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                     <input
                       type="text"
                       required
-                      placeholder="+91 98450 00000 or staff@your-salon.com"
+                      placeholder="+91 90000 00000 or staff@your-salon.com"
                       value={inviteEmail}
                       onChange={(e) => setInviteEmail(e.target.value)}
                       className="w-full pl-10 pr-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono text-xs"
@@ -911,7 +909,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                 <label className="font-mono text-[11px] text-[#756257] block mb-1">Contact Phone</label>
                 <input
                   type="tel"
-                  placeholder="+91 98..."
+                  placeholder="+91 90000 00000"
                   value={branchPhone}
                   onChange={(e) => setBranchPhone(e.target.value)}
                   className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"

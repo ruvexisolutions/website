@@ -88,7 +88,7 @@ export function InventoryView() {
 
     addInventoryItem({
       name: newItemName,
-      brand: newItemBrand || "Luxe Salon",
+      brand: newItemBrand.trim(),
       sku: newItemSku || `SKU-${Date.now().toString().slice(-5)}`,
       category: newItemCategory,
       usageType: newItemUsage,
@@ -146,7 +146,9 @@ export function InventoryView() {
             </span>
           </div>
           <div className="text-2xl font-mono font-bold text-[#36251D] mt-2">{inventory.length} Products</div>
-          <p className="text-[11px] text-[#9A8678] mt-1 font-mono">Across 4 luxury categories</p>
+          <p className="text-[11px] text-[#9A8678] mt-1 font-mono">
+            Across {new Set(inventory.map((i) => i.category).filter(Boolean)).size} categories
+          </p>
         </div>
 
         <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">

@@ -50,8 +50,8 @@ export function WhatsAppCampaignRunnerModal({
   isOpen,
   onClose,
   customers,
-  salonName = "OLG Hair Saloon",
-  salonSlug = "olg-hair-saloon",
+  salonName = "",
+  salonSlug = "",
 }: WhatsAppCampaignRunnerModalProps) {
   // Step 1: Config | Step 2: Running Queue | Step 3: Finished
   const [step, setStep] = useState<"config" | "runner" | "done">("config");
@@ -84,9 +84,11 @@ export function WhatsAppCampaignRunnerModal({
   if (!isOpen) return null;
 
   const currentClient = targetClients[currentIndex];
-  const bookingUrl = typeof window !== "undefined"
-    ? `${window.location.origin}/book/${salonSlug}`
-    : `https://ruvexi.com/book/${salonSlug}`;
+  const appBase =
+    typeof window !== "undefined"
+      ? window.location.origin
+      : process.env.NEXT_PUBLIC_APP_URL || "https://ruvexisolutions.com";
+  const bookingUrl = salonSlug ? `${appBase}/book/${salonSlug}` : `${appBase}/book`;
 
   // Helper to format message with placeholders
   const formatMessageForClient = (client?: any) => {
@@ -265,7 +267,7 @@ export function WhatsAppCampaignRunnerModal({
             {/* First Client Live Preview */}
             <div className="p-3 rounded-xl bg-[#FFFDF9] border border-emerald-500/20 space-y-1">
               <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider block">
-                Sample Live Preview for First Client ({targetClients[0]?.name || "Priya"}):
+                Sample Live Preview for First Client ({targetClients[0]?.name || "Guest"}):
               </span>
               <p className="text-xs text-[#36251D] whitespace-pre-line leading-relaxed font-sans">
                 {formatMessageForClient(targetClients[0])}

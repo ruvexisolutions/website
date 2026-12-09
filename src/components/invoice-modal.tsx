@@ -63,17 +63,17 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
   const handleRebook = () => {
     const primaryItem = invoice.items?.[0];
     const serviceName = primaryItem?.name || "Styling & Touch-up";
-    const staffName = primaryItem?.staffName || invoice.staffName || "Priya Sharma";
+    const staffName = primaryItem?.staffName || invoice.staffName || "";
     try {
       bookAppointment({
-        customerName: invoice.customerName || "Valued Client",
-        customerPhone: invoice.customerPhone || "+91 90000 00000",
+        customerName: invoice.customerName || "Walk-in Guest",
+        customerPhone: invoice.customerPhone || "",
         serviceName,
         staffName,
         time: "11:00 AM",
         date: formattedRebookDate,
         durationMinutes: 60,
-        price: primaryItem?.price || 1500,
+        price: Number(primaryItem?.price ?? primaryItem?.unitPrice ?? 0),
         source: "Checkout 4-Week Rebooking Retention",
         notes: `Auto-rebooked at checkout following invoice #${invoice.invoiceNumber}`,
       });
@@ -283,7 +283,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
 
             {/* Watermark brand emblem */}
             <div className="absolute right-8 top-32 text-[100px] font-black text-slate-900/[0.03] select-none pointer-events-none tracking-tighter">
-              BC
+              {(salon.name || "R").charAt(0).toUpperCase()}
             </div>
 
             {/* Salon Brand Header */}
@@ -337,7 +337,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
               </div>
               <div className="text-left md:text-right">
                 <span className="text-[10px] font-bold text-[#9A8678] uppercase tracking-wider block">Branch</span>
-                <p className="text-xs font-extrabold text-[#36251D]">{salon.branch || "Main Counter"}</p>
+                <p className="text-xs font-extrabold text-[#36251D]">{salon.branch || salon.city || "Studio"}</p>
               </div>
             </div>
 
@@ -362,7 +362,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                           {item.type || "service"}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-700 font-semibold">{item.staffName || "House Artist"}</td>
+                      <td className="py-3.5 px-4 text-slate-700 font-semibold">{item.staffName || "Assigned Stylist"}</td>
                       <td className="py-3.5 px-3 text-center font-bold text-[#36251D]">{item.quantity}</td>
                       <td className="py-3.5 px-3 text-right text-slate-600 font-mono">
                         {formatCurrency(item.price || item.unitPrice || 0)}
@@ -397,7 +397,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                       <div>
                         <span className="text-slate-500 block">Payment Ref:</span>
                         <span className="font-mono font-bold text-slate-900 truncate block">
-                          {invoice.paymentReference || "BC-COUNTER-SETTLED"}
+                          {invoice.paymentReference || "COUNTER-SETTLED"}
                         </span>
                       </div>
 

@@ -86,7 +86,7 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
 
   // New appointment form state
   const [custName, setCustName] = useState("");
-  const [custPhone, setCustPhone] = useState("+91 98");
+  const [custPhone, setCustPhone] = useState("");
   const [selectedModalCategory, setSelectedModalCategory] = useState<string>("All");
   const [serviceName, setServiceName] = useState(services[0]?.name || "");
   const [staffName, setStaffName] = useState(staff[0]?.name || "");
@@ -231,19 +231,19 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
       customerPhone: custPhone,
       serviceName,
       staffName,
-      staffId: st?.id || staff[0]?.id || "staff_house",
+      staffId: st?.id || staff[0]?.id || "",
       date: selectedDateIso,
       time: timeSlot,
       startTime: timeSlot,
       durationMinutes: srv?.durationMinutes || 60,
-      price: srv?.price || 2000,
+      price: Number(srv?.price ?? 0),
       source: "Front Desk Booking",
       notes: bookingNotes,
     });
 
     setShowBookModal(false);
     setCustName("");
-    setCustPhone("+91 98");
+    setCustPhone("");
     setBookingNotes("");
   };
 
@@ -271,9 +271,9 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
         lastService: matchingApt?.serviceName || "Salon Treatment",
         preferredStaff: matchingApt?.staffName || staff[0]?.name || "",
         tags: ["First Visit"],
-        notes: `Client consultation at ${salon?.name || "studio"}.`,
+        notes: `Client consultation${salon?.name ? ` at ${salon.name}` : ""}.`,
         formulaNotes: "",
-        patchTestStatus: "Valid",
+        patchTestStatus: "Pending",
       });
     }
   };

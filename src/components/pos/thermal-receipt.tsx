@@ -65,8 +65,8 @@ export function ThermalReceipt({ invoice, salon, onClose }: ThermalReceiptProps)
     const lines = [
       `==============================`,
       `       ${salon.name.toUpperCase()}       `,
-      `   ${salon.branch || "Flagship Salon"}   `,
-      `Ph: ${salon.phone || "+91 98765 43210"}`,
+      salon.branch ? `   ${salon.branch}   ` : null,
+      salon.phone ? `Ph: ${salon.phone}` : null,
       `==============================`,
       `Bill No: ${invoice.invoiceNumber}`,
       `Date: ${invoice.date || new Date().toLocaleString("en-IN")}`,
@@ -178,9 +178,11 @@ export function ThermalReceipt({ invoice, salon, onClose }: ThermalReceiptProps)
               {salon.address}
             </div>
           )}
-          <div className="text-[10px] text-slate-600">
-            TEL: {salon.phone || "+91 98765 43210"}
-          </div>
+          {salon.phone && (
+            <div className="text-[10px] text-slate-600">
+              TEL: {salon.phone}
+            </div>
+          )}
         </div>
 
         {/* Invoice Info */}

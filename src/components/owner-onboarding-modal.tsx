@@ -140,7 +140,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
     setError(null);
     const cleanUpi = upiId.trim();
     if (!cleanUpi || !cleanUpi.includes("@")) {
-      setError("A valid UPI ID (e.g. salonname@upi or 9876543210@ybl) is required for billing.");
+      setError("A valid UPI ID (e.g. yoursalon@okaxis) is required for billing.");
       return false;
     }
     return true;
@@ -532,7 +532,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
 
               <input
                 type="text"
-                placeholder="e.g. yoursalon@okaxis or 8296294666@ybl"
+                placeholder="e.g. yoursalon@okaxis"
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
                 className="w-full px-3.5 py-3 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-sm font-mono font-bold text-emerald-300 placeholder-[#9A8678] focus:outline-none focus:border-emerald-500"
@@ -550,7 +550,7 @@ export function OwnerOnboardingModal({ onComplete }: OwnerOnboardingModalProps) 
               </label>
               <input
                 type="text"
-                placeholder="e.g. OLG Professional Unisex Salon"
+                placeholder="e.g. Velvet Crown Atelier"
                 value={upiPayeeName}
                 onChange={(e) => setUpiPayeeName(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-bold text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"

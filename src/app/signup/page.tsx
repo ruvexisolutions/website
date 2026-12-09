@@ -78,9 +78,9 @@ export default function SignupPage() {
         },
         {
           name: salonName.trim(),
-          city: "Bengaluru",
-          category: "Hair Studio & Luxury Spa",
-          chairs: 6,
+          city: "",
+          category: "Salon & Spa",
+          chairs: 1,
           currency: "₹",
         }
       );

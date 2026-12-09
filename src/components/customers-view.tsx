@@ -146,12 +146,12 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
       phone: newPhone.trim(),
       email: newEmail.trim(),
       gender: newGender,
-      lastService: "Consultation & Bespoke Styling",
-      tags: ["New Client", "First Visit"],
-      notes: newNotes.trim() || "Consultation in progress.",
-      vipTier: "Silver Regular",
-      patchTestStatus: "Valid",
-      patchTestDate: new Date().toISOString().split("T")[0],
+      lastService: "",
+      tags: ["New Client"],
+      notes: newNotes.trim(),
+      vipTier: "Standard",
+      patchTestStatus: "Pending",
+      patchTestDate: "",
       rebookingCadenceDays: 30,
     });
 
@@ -301,7 +301,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
           <span className="text-lg font-mono font-bold text-emerald-400 mt-1 block">
             {customers.length
               ? `${Math.round(
-                  (customers.filter((c) => (c.patchTestStatus || "Valid") !== "Expired").length /
+                  (customers.filter((c) => c.patchTestStatus === "Valid" || c.patchTestStatus === "Not Required").length /
                     customers.length) *
                     100
                 )}% Verified`
@@ -698,8 +698,8 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
         isOpen={showWhatsAppCampaignModal}
         onClose={() => setShowWhatsAppCampaignModal(false)}
         customers={customers}
-        salonName={salon?.name || "OLG Hair Saloon"}
-        salonSlug={salon?.slug || "olg-hair-saloon"}
+        salonName={salon?.name || ""}
+        salonSlug={salon?.slug || ""}
       />
     </div>
   );

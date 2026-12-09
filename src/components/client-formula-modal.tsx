@@ -99,7 +99,7 @@ export function ClientFormulaModal({
                     }`}
                   >
                     <Crown className="w-3 h-3 fill-current" />
-                    {customer.vipTier || "Gold VIP"}
+                    {customer.vipTier || "Standard"}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-[#756257]">
@@ -173,7 +173,7 @@ export function ClientFormulaModal({
                 <div className="flex items-center gap-2">
                   <h4 className="font-bold text-emerald-300">Skin Patch Test</h4>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] uppercase">
-                    {customer.patchTestStatus || "Valid"}
+                    {customer.patchTestStatus || "Pending"}
                   </span>
                 </div>
                 <p className="text-emerald-400/80 mt-1">

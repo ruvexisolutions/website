@@ -39,6 +39,9 @@ interface DiscordBannerCustomizerModalProps {
     bannerGradient?: string;
     accentColor?: string;
     address?: string;
+    city?: string;
+    rating?: number;
+    reviewCount?: number;
   };
   onSave: (updates: {
     name?: string;
@@ -266,9 +269,13 @@ export function DiscordBannerCustomizerModal({
                     {tagline}
                   </p>
                   <p className="text-[11px] text-[#B5BAC1] font-mono mt-1 flex items-center gap-2">
-                    <span>📍 {salon.address || "Bengaluru & Mumbai"}</span>
+                    <span>📍 {salon.address || salon.city || "Studio Location"}</span>
                     <span>·</span>
-                    <span className="text-[#36251D] font-bold">⭐ 4.95 (428 reviews)</span>
+                    <span className="text-[#36251D] font-bold">
+                      {(salon.reviewCount || 0) > 0 && salon.rating
+                        ? `⭐ ${salon.rating} (${salon.reviewCount} reviews)`
+                        : "Verified Studio"}
+                    </span>
                   </p>
                 </div>
               </div>

@@ -49,10 +49,7 @@ function FeedbackFormContent() {
   const [serviceRating, setServiceRating] = useState<number>(5);
   const [friendlinessRating, setFriendlinessRating] = useState<number>(5);
   const [ambienceRating, setAmbienceRating] = useState<number>(5);
-  const [selectedTags, setSelectedTags] = useState<string[]>([
-    "Loved the service",
-    "Very polite staff",
-  ]);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [comment, setComment] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -313,7 +310,7 @@ function FeedbackFormContent() {
                   onClick={() =>
                     window.open(
                       `https://www.google.com/search?q=${encodeURIComponent(
-                        `${activeSalon?.name || "Ruvexi"} ${activeSalon?.city || ""} reviews`.trim()
+                        `${activeSalon?.name || ""} ${activeSalon?.city || ""} reviews`.trim()
                       )}`,
                       "_blank"
                     )

@@ -41,7 +41,7 @@ export function ZenotiEnterpriseModal({
   activeCenter,
   onSelectCenter,
 }: ZenotiEnterpriseModalProps) {
-  const { salon, showToast, staff } = useRuvexi();
+  const { salon, showToast, customers } = useRuvexi();
 
   const [activeTab, setActiveTab] = useState<"centers" | "migration" | "clinical" | "packages">("centers");
 
@@ -57,10 +57,10 @@ export function ZenotiEnterpriseModal({
             list.map((b: any) => ({
               id: b.id,
               name: b.name,
-              city: b.city || "India",
+              city: b.city || "",
               address: b.address || "",
-              chairs: b.chairs || 6,
-              manager: "Branch Lead",
+              chairs: b.chairs || 0,
+              manager: "",
               phone: b.phone || "",
               monthlyRevenue: 0,
               activeStylists: 0,
@@ -76,58 +76,26 @@ export function ZenotiEnterpriseModal({
   // Form state for adding new center
   const [showAddCenterForm, setShowAddCenterForm] = useState(false);
   const [newCenterName, setNewCenterName] = useState("");
-  const [newCenterCity, setNewCenterCity] = useState("Mumbai");
+  const [newCenterCity, setNewCenterCity] = useState("");
   const [newCenterAddress, setNewCenterAddress] = useState("");
-  const [newCenterChairs, setNewCenterChairs] = useState(6);
-  const [newCenterManager, setNewCenterManager] = useState("Senior Lead");
-  const [newCenterGstin, setNewCenterGstin] = useState("27AABCB9999F1Z1");
+  const [newCenterChairs, setNewCenterChairs] = useState(1);
+  const [newCenterManager, setNewCenterManager] = useState("");
+  const [newCenterGstin, setNewCenterGstin] = useState("");
 
-  // Migration simulator state (Zenoti concierge migration)
+  // Concierge import / migration request state
   const [migrationPlatform, setMigrationPlatform] = useState<string>("Zenoti");
   const [migrationStep, setMigrationStep] = useState<number>(1);
   const [isMigrating, setIsMigrating] = useState(false);
   const [migrationComplete, setMigrationComplete] = useState(false);
 
-  // Digital Clinical Consent Form state (Zenoti Med-Spa feature)
-  const [consentCustomer, setConsentCustomer] = useState("Ananya Deshmukh");
-  const [consentTreatment, setConsentTreatment] = useState("Balayage & Bond Glaze + Scalp Detox");
+  // Digital Clinical Consent Form state
+  const [consentCustomer, setConsentCustomer] = useState("");
+  const [consentTreatment, setConsentTreatment] = useState("");
   const [hasAllergies, setHasAllergies] = useState(false);
   const [hasSigned, setHasSigned] = useState(false);
   const [clientSignature, setClientSignature] = useState("");
 
-  // Prepaid Packages state (Zenoti series & memberships)
-  const [packages, setPackages] = useState([
-    {
-      id: "pkg_1",
-      name: "Bridal Atelier Couture Series",
-      sessions: 6,
-      price: 24500,
-      discount: "20% Bundle Savings",
-      includes: "Hair Spa (x2), HydraFacial (x2), Keratin Touch-up, Makeup Rehearsal",
-      validity: "90 Days",
-      activeMembers: 14,
-    },
-    {
-      id: "pkg_2",
-      name: "VIP Unlimited Blowout Pass",
-      sessions: 12,
-      price: 14999,
-      discount: "35% Off Retail",
-      includes: "Unlimited master blowdries, scalp detox massage & Olaplex wash",
-      validity: "30 Days Recurring",
-      activeMembers: 28,
-    },
-    {
-      id: "pkg_3",
-      name: "Aesthetic Medical Glow Subscription",
-      sessions: 4,
-      price: 16000,
-      discount: "Complimentary SPF Kit",
-      includes: "Medical Grade HydraFacial with Lymphatic Drainage & LED Light Therapy",
-      validity: "60 Days",
-      activeMembers: 19,
-    },
-  ]);
+  const [packages] = useState<any[]>([]);
 
   if (!isOpen) return null;
 
@@ -175,8 +143,8 @@ export function ZenotiEnterpriseModal({
     setTimeout(() => {
       setIsMigrating(false);
       setMigrationComplete(true);
-      showToast(`Migrated 428 clients and 64 technical formulas from ${migrationPlatform}!`);
-    }, 2200);
+      showToast(`Migration request queued for ${migrationPlatform}. Use Excel / CSV Import under Customers for immediate data upload.`);
+    }, 600);
   };
 
   const totalConsolidatedRevenue = centers.reduce((acc, c) => acc + c.monthlyRevenue, 0);
@@ -545,19 +513,19 @@ export function ZenotiEnterpriseModal({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-[#756257]">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Client Database & VIP Tiering (428 client profiles identified)</span>
+                    <span>Client Profiles, Visits &amp; Contact Directory</span>
                   </div>
                   <div className="flex items-center gap-2 text-[#756257]">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Technical Chemical Formulas (64 Balayage, Tint & Bleach recipes)</span>
+                    <span>Technical Chemical Formulas &amp; Notes</span>
                   </div>
                   <div className="flex items-center gap-2 text-[#756257]">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Back-Bar Chemical Stock & Retail Barcodes (48 SKUs mapped)</span>
+                    <span>Retail &amp; Back-Bar Inventory Catalogs</span>
                   </div>
                   <div className="flex items-center gap-2 text-[#756257]">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Staff Commission Tiers & Working Schedules</span>
+                    <span>Staff Commission Tiers &amp; Schedules</span>
                   </div>
                 </div>
               </div>
@@ -602,20 +570,34 @@ export function ZenotiEnterpriseModal({
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="font-semibold text-[#756257] block mb-1">Client Profile</label>
-                    <select
-                      value={consentCustomer}
-                      onChange={(e) => setConsentCustomer(e.target.value)}
-                      className="w-full bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl p-2 font-semibold text-[#36251D] focus:border-[#36251D] focus:outline-none"
-                    >
-                      <option value="Ananya Deshmukh">Ananya Deshmukh (VIP Silver)</option>
-                      <option value="Meera Krishnan">Meera Krishnan (HydraFacial Member)</option>
-                      <option value="Vikram Malhotra">Vikram Malhotra (Executive)</option>
-                    </select>
+                    {customers.length > 0 ? (
+                      <select
+                        value={consentCustomer}
+                        onChange={(e) => setConsentCustomer(e.target.value)}
+                        className="w-full bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl p-2 font-semibold text-[#36251D] focus:border-[#36251D] focus:outline-none"
+                      >
+                        <option value="">Select client...</option>
+                        {customers.map((c) => (
+                          <option key={c.id} value={c.name}>
+                            {c.name}{c.vipTier ? ` (${c.vipTier})` : ""}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        type="text"
+                        placeholder="Enter client full name"
+                        value={consentCustomer}
+                        onChange={(e) => setConsentCustomer(e.target.value)}
+                        className="w-full bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl p-2 font-semibold text-[#36251D] focus:border-[#36251D] focus:outline-none"
+                      />
+                    )}
                   </div>
                   <div>
                     <label className="font-semibold text-[#756257] block mb-1">Service / Treatment</label>
                     <input
                       type="text"
+                      placeholder="e.g. Keratin Treatment"
                       value={consentTreatment}
                       onChange={(e) => setConsentTreatment(e.target.value)}
                       className="w-full bg-[#F2E7D5] border border-[#D9C8B3] rounded-xl p-2 font-medium text-[#36251D] focus:border-[#36251D] focus:outline-none"
@@ -653,9 +635,14 @@ export function ZenotiEnterpriseModal({
                   </label>
                   <div
                     onClick={() => {
+                      if (!consentCustomer.trim()) {
+                        showToast("Enter or select a client name before signing", "warning");
+                        return;
+                      }
+                      const stamped = `${consentCustomer.trim()} - ${new Date().toLocaleString("en-IN")}`;
                       setHasSigned(true);
-                      setClientSignature("Ananya Deshmukh - 23/10/2026 23:05 IST");
-                      showToast("Digital consent signature recorded & encrypted");
+                      setClientSignature(stamped);
+                      showToast("Digital consent signature recorded");
                     }}
                     className={`h-24 rounded-xl border-2 border-dashed flex items-center justify-center transition-all cursor-pointer ${hasSigned
                         ? "bg-[#E8D8C4] border-emerald-500/50 text-[#36251D]"
@@ -665,10 +652,10 @@ export function ZenotiEnterpriseModal({
                     {hasSigned ? (
                       <div className="text-center">
                         <span className="font-serif italic text-base font-bold text-[#36251D]">
-                          Ananya Deshmukh
+                          {consentCustomer}
                         </span>
                         <div className="text-[10px] text-[#9A8678] font-mono">
-                          SHA-256 Digital Fingerprint: 8f92a10b44... (Verified)
+                          {clientSignature}
                         </div>
                       </div>
                     ) : (
@@ -697,6 +684,11 @@ export function ZenotiEnterpriseModal({
                 </div>
               </div>
 
+              {packages.length === 0 ? (
+                <div className="bg-[#E8D8C4]/50 border border-[#D9C8B3] rounded-2xl p-8 text-center text-xs text-[#756257]">
+                  No prepaid packages configured yet. Create membership series directly from the Services &amp; Packages section.
+                </div>
+              ) : (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {packages.map((pkg) => (
                   <div
@@ -735,6 +727,7 @@ export function ZenotiEnterpriseModal({
                   </div>
                 ))}
               </div>
+              )}
             </div>
           )}
         </div>

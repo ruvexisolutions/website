@@ -150,15 +150,15 @@ export function BookingPreviewView({
   const services = publicSalon ? publicServices : ctxServices;
   const staff = publicSalon ? publicStaff : ctxStaff;
 
-  const salonName = salon?.name || "RUVEXI Studio";
-  const salonBranch = salon?.branch || "Flagship Studio";
+  const salonName = salon?.name || "Salon Studio";
+  const salonBranch = salon?.branch || "";
   const salonCity = salon?.city || "";
-  const salonAddress = salon?.address || "Salon Address";
+  const salonAddress = salon?.address || "";
   const salonPhone = salon?.phone || "";
-  const salonRating = salon?.rating || 4.9;
   const salonReviews = salon?.reviewCount || 0;
-  const salonTiming = salon?.timing || "10:00 AM – 09:00 PM";
-  const salonTagline = salon?.tagline || "Bespoke Hair, Skin & Wellness Sanctuary";
+  const salonRating = salonReviews > 0 ? Number(salon?.rating || 0) : 0;
+  const salonTiming = salon?.timing || "";
+  const salonTagline = salon?.tagline || "";
   const heroStyle = resolveSalonBannerStyle(salon || {});
   const customLogo =
     salon?.logoUrl &&

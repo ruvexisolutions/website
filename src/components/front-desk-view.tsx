@@ -109,7 +109,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
   const [walkInSearch, setWalkInSearch] = useState<string>("");
   const [customWalkInServiceName, setCustomWalkInServiceName] = useState("");
   const [customWalkInServicePrice, setCustomWalkInServicePrice] = useState<number>(500);
-  const [walkInStaff, setWalkInStaff] = useState(staff[0]?.name || "Priya Sharma");
+  const [walkInStaff, setWalkInStaff] = useState(staff[0]?.name || "");
   const [walkInChair, setWalkInChair] = useState<number>(1);
 
   // Step 2 & 3: Fill Services Taken for In-Chair Client Modal
@@ -467,8 +467,8 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
       serviceId: firstServiceId,
       serviceName: combinedServiceName,
       servicesList: servicesListPayload,
-      staffId: matchedStaff?.id || "stf_1",
-      staffName: walkInStaff,
+      staffId: matchedStaff?.id || "",
+      staffName: walkInStaff || matchedStaff?.name || "",
       date: new Date().toISOString().split("T")[0],
       startTime: nowTime,
       time: nowTime,
@@ -517,7 +517,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
     if (!serviceModalApt) return;
     const totalCalc = selectedServiceList.reduce((acc, sName) => {
       const match = services.find((s) => s.name === sName);
-      return acc + (match?.price || 1500);
+      return acc + Number(match?.price ?? 0);
     }, 0);
 
     const combinedName = selectedServiceList.join(" + ");
@@ -1831,7 +1831,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                 {formatCurrency(
                   selectedServiceList.reduce((acc, sName) => {
                     const match = services.find((s) => s.name === sName);
-                    return acc + (match?.price || 1500);
+                    return acc + Number(match?.price ?? 0);
                   }, 0)
                 )}
               </span>

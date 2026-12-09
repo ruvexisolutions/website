@@ -131,6 +131,46 @@ export function SalonOwnerView() {
         .map(([name, val]) => ({ name, ...val }))
         .sort((a, b) => b.revenue - a.revenue);
 
+  const totalFeedbackCount = reportData?.feedbackSummary?.count ?? feedbacks.length;
+  const computedAvgRating =
+    reportData?.feedbackSummary?.averageRating ||
+    (feedbacks.length
+      ? Math.round((feedbacks.reduce((sum, f) => sum + Number(f.rating || f.serviceRating || 0), 0) / feedbacks.length) * 10) / 10
+      : 0);
+
+  const friendlyReviewsCount = feedbacks.filter(
+    (f) =>
+      Number(f.friendlinessRating || 0) >= 4 ||
+      (Array.isArray(f.tags) && f.tags.some((t: string) => /friendly|polite/i.test(t)))
+  ).length;
+  const friendlinessPct = totalFeedbackCount > 0 ? Math.round((friendlyReviewsCount / feedbacks.length) * 100) : null;
+  const avgServiceQuality = feedbacks.length
+    ? Math.round((feedbacks.reduce((sum, f) => sum + Number(f.serviceRating || f.rating || 0), 0) / feedbacks.length) * 10) / 10
+    : computedAvgRating;
+  const avgAmbience = feedbacks.length
+    ? Math.round((feedbacks.reduce((sum, f) => sum + Number(f.ambienceRating || f.rating || 0), 0) / feedbacks.length) * 10) / 10
+    : computedAvgRating;
+
+  const feedbackTagStats = (() => {
+    if (!feedbacks.length) return [] as { tag: string; count: number; pct: number }[];
+    const counts: Record<string, number> = {};
+    feedbacks.forEach((f) => {
+      const list = Array.isArray(f.tags) ? f.tags : [];
+      list.forEach((tag: string) => {
+        const clean = String(tag || "").trim();
+        if (clean) counts[clean] = (counts[clean] || 0) + 1;
+      });
+    });
+    return Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([tag, count]) => ({
+        tag,
+        count,
+        pct: Math.round((count / feedbacks.length) * 100),
+      }));
+  })();
+
   const bestServices = (realServiceRank.length
     ? realServiceRank.slice(0, 4)
     : services.slice(0, 4).map((s) => ({ name: s.name, category: s.category, bookings: 0, revenue: 0 }))
@@ -140,7 +180,7 @@ export function SalonOwnerView() {
     category: s.category || "Salon Service",
     bookings: s.bookings || 0,
     revenue: s.revenue || 0,
-    rating: salon.rating || 4.9,
+    rating: computedAvgRating,
     trend: s.bookings > 0 ? `${s.bookings} billed` : "Available in menu",
     tag: i === 0 ? "Top Earner" : "Active",
   }));
@@ -157,17 +197,10 @@ export function SalonOwnerView() {
     category: s.category || "Salon Service",
     bookings: s.bookings || 0,
     revenue: s.revenue || 0,
-    rating: 4.5,
+    rating: computedAvgRating,
     issue: `${s.bookings || 0} bookings in selected period`,
     ownerTip: "Feature in WhatsApp offers or bundle with top treatments.",
   }));
-
-  const totalFeedbackCount = reportData?.feedbackSummary?.count ?? feedbacks.length;
-  const computedAvgRating =
-    reportData?.feedbackSummary?.averageRating ||
-    (feedbacks.length
-      ? Math.round((feedbacks.reduce((sum, f) => sum + Number(f.rating || f.serviceRating || 5), 0) / feedbacks.length) * 10) / 10
-      : 0);
 
   const lowStockItems = inventory.filter((i) => i.currentStock <= i.minThreshold);
 
@@ -203,13 +236,16 @@ export function SalonOwnerView() {
         showToast("AI Revenue Optimization Strategy generated!");
       } else {
         setCopilotInsights(
-          "• Offer a Midweek Haircare Pass on Tuesdays & Wednesdays to increase chair yield by 35%.\n• Cross-sell backbar Olaplex/Keratin boosters on every haircut ticket to expand ticket size by ₹850.\n• Send automated WhatsApp reminder to clients 28 days post-color for gloss refresh."
+          `• Current gross revenue stands at ${formatCurrency(totalMonthRevenue)} across ${totalAppointmentsCount} appointments.\n` +
+          `• ${topSrvNames.length ? `Top active services: ${topSrvNames.join(", ")}.` : "Add and bill services to unlock service rankings."}\n` +
+          `• ${lowStockItems.length ? `${lowStockItems.length} inventory item(s) need restocking soon.` : "Inventory stock levels are currently above alert thresholds."}`
         );
-        showToast("Generated optimization recommendations (heuristic mode).");
+        showToast("Generated live summary from current workspace metrics.");
       }
     } catch (e) {
       setCopilotInsights(
-        "• Boost Tuesday chair occupancy with targeted WhatsApp Pamper Pass.\n• Cross-sell Keratin & Hair Spa boosters to lift average ticket size.\n• Replenish low stock items before the weekend rush."
+        `• Revenue recorded: ${formatCurrency(totalMonthRevenue)} (${totalAppointmentsCount} appointments).\n` +
+        `• Low-stock alerts: ${lowStockItems.length} item(s).`
       );
     } finally {
       setIsGeneratingInsights(false);
@@ -293,10 +329,12 @@ export function SalonOwnerView() {
     let quickAction: ChatMessage["quickAction"] | undefined = undefined;
 
     if (q.includes("stylist") || q.includes("worker") || q.includes("staff") || q.includes("who")) {
-      const topStylist = workerAnalytics[0];
-      aiResponse = `👑 **Top Earner:** **${topStylist.name}** is your #1 stylist this month, generating **${formatCurrency(
-        topStylist.revenueGenerated
-      )}** across **${topStylist.customersHandled} clients** with a **${topStylist.rating}★ rating**. Her top service is ${topStylist.topService}.`;
+      const topStylist = [...workerAnalytics].sort((a, b) => b.revenueGenerated - a.revenueGenerated)[0];
+      aiResponse = topStylist
+        ? `👑 **Top Earner:** **${topStylist.name}** generated **${formatCurrency(
+            topStylist.revenueGenerated
+          )}** across **${topStylist.customersHandled} services** (primary specialty: ${topStylist.topService}).`
+        : "No staff performance records are logged for this period yet.";
       quickAction = { label: "View Staff Ledger", actionType: "staff" };
     } else if (
       q.includes("most revenue") ||
@@ -304,9 +342,12 @@ export function SalonOwnerView() {
       q.includes("top service") ||
       q.includes("highest")
     ) {
-      aiResponse = `⭐ **Highest Revenue Service:** **Keratin Protein Smoothing Therapy** brought in **${formatCurrency(
-        bestServices[0].revenue
-      )}** across **${bestServices[0].bookings} bookings** (priced at ₹4,500). It currently delivers your salon's highest profit margin!`;
+      const topSrv = bestServices[0];
+      aiResponse = topSrv
+        ? `⭐ **Highest Revenue Service:** **${topSrv.name}** recorded **${formatCurrency(
+            topSrv.revenue
+          )}** across **${topSrv.bookings} bookings**.`
+        : "No billed services have been recorded for this period yet.";
       quickAction = { label: "Create Promo Bundle", actionType: "promo" };
     } else if (
       q.includes("worst") ||
@@ -314,7 +355,13 @@ export function SalonOwnerView() {
       q.includes("least") ||
       q.includes("low demand")
     ) {
-      aiResponse = `⚠️ **Lowest Demand Service:** **Classic Beard Trim** (only ${slowServices[0].bookings} bookings) and **Express Nail Buff** (${slowServices[1].bookings} bookings). \n\n💡 **Action:** Bundle the beard trim with your popular Haircut at a ₹200 discount to boost chair occupancy.`;
+      const s0 = slowServices[0];
+      const s1 = slowServices[1];
+      aiResponse = s0
+        ? `⚠️ **Lowest Demand Service:** **${s0.name}** (${s0.bookings} bookings)${
+            s1 ? ` and **${s1.name}** (${s1.bookings} bookings)` : ""
+          }.\n\n💡 **Action:** Consider bundling slow-moving treatments into your next WhatsApp promo campaign.`
+        : "Not enough service billing history yet to identify low-demand treatments.";
       quickAction = { label: "Draft WhatsApp Bundle", actionType: "promo" };
     } else if (
       q.includes("stock") ||
@@ -328,7 +375,7 @@ export function SalonOwnerView() {
         aiResponse = `📦 **Stock Alert:** You have **${lowStockItems.length} items** running low: **${names}**. Reordering is recommended before weekend rush.`;
         quickAction = { label: "Order Stock via WhatsApp", actionType: "reorder" };
       } else {
-        aiResponse = `📦 **All Stock Healthy:** All professional color tubes and retail products are above minimum threshold levels today.`;
+        aiResponse = `📦 **All Stock Healthy:** All inventory products are above minimum threshold levels today.`;
       }
     } else if (
       q.includes("retention") ||
@@ -336,7 +383,7 @@ export function SalonOwnerView() {
       q.includes("come back") ||
       q.includes("loyal")
     ) {
-      aiResponse = `🔁 **Customer Retention:** **${repeatClientPercentage}%** of your clients return within 40 days (industry benchmark is 50%). Your automated WhatsApp reminders have reduced appointment no-shows from **22% down to 3.5%**!`;
+      aiResponse = `🔁 **Customer Retention:** **${repeatClientPercentage}%** of recorded clients have multiple visits (${repeatCustomersCount} repeat client(s) out of ${customers.length}).`;
     } else if (
       q.includes("feedback") ||
       q.includes("rating") ||
@@ -698,7 +745,7 @@ export function SalonOwnerView() {
           <div className="relative flex-1">
             <input
               type="text"
-              placeholder="Ask a concise question (e.g. 'How much did Priya earn this week?' or 'What is our profit margin?')"
+              placeholder="Ask a concise question (e.g. 'Which service brings the most revenue?' or 'What is our retention rate?')"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               className="w-full pl-4 pr-10 py-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-medium text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
@@ -1067,11 +1114,11 @@ export function SalonOwnerView() {
               Staff Friendliness Score
             </span>
             <div className="text-2xl sm:text-3xl font-mono font-bold text-emerald-400">
-              98%
+              {friendlinessPct !== null ? `${friendlinessPct}%` : "—"}
             </div>
             <p className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
               <Smile className="w-3.5 h-3.5" />
-              <span>Rated "Super Polite"</span>
+              <span>{friendlinessPct !== null ? "Positive staff ratings" : "No reviews yet"}</span>
             </p>
           </div>
 
@@ -1080,9 +1127,11 @@ export function SalonOwnerView() {
               Stylist Service Quality
             </span>
             <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D]">
-              4.9 ★
+              {avgServiceQuality > 0 ? `${avgServiceQuality.toFixed(1)} ★` : "—"}
             </div>
-            <p className="text-[11px] text-[#9A8678] font-mono">Precise haircuts & color work</p>
+            <p className="text-[11px] text-[#9A8678] font-mono">
+              {feedbacks.length ? "From client service ratings" : "Awaiting ratings"}
+            </p>
           </div>
 
           <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] space-y-1">
@@ -1090,9 +1139,11 @@ export function SalonOwnerView() {
               Salon Hygiene & Ambience
             </span>
             <div className="text-2xl sm:text-3xl font-mono font-bold text-[#36251D]">
-              4.8 ★
+              {avgAmbience > 0 ? `${avgAmbience.toFixed(1)} ★` : "—"}
             </div>
-            <p className="text-[11px] text-[#9A8678] font-mono">Loved music, coffee & vibe</p>
+            <p className="text-[11px] text-[#9A8678] font-mono">
+              {feedbacks.length ? "From client ambience ratings" : "Awaiting ratings"}
+            </p>
           </div>
         </div>
 
@@ -1110,35 +1161,63 @@ export function SalonOwnerView() {
                   <th className="py-3 px-4">Service Rating</th>
                   <th className="py-3 px-4">Staff Friendliness</th>
                   <th className="py-3 px-4">Total Reviews</th>
-                  <th className="py-3 px-4">Top Client Praise</th>
+                  <th className="py-3 px-4">Latest Client Feedback</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#27272A] font-medium">
-                {workerAnalytics.map((w) => (
-                  <tr key={w.id} className="hover:bg-[#E8D8C4] transition-colors">
-                    <td className="py-3 px-4 font-bold text-[#36251D] flex items-center gap-2.5">
-                      <img src={w.avatar} alt={w.name} className="w-7 h-7 rounded-lg object-cover border border-[#D9C8B3]" />
-                      <span>{w.name}</span>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="inline-flex items-center gap-1 font-mono font-bold text-[#36251D] bg-[#E8D8C4] border border-[#D9C8B3] px-2 py-0.5 rounded-md">
-                        <Star className="w-3 h-3 fill-[#FACC15]" />
-                        <span>{w.rating} / 5.0</span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-emerald-400 font-mono font-bold">
-                      99% Friendly
-                    </td>
-                    <td className="py-3 px-4 text-[#756257] font-mono">
-                      {feedbacks.filter((f) => f.staffName === w.name).length} reviews
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#756257] text-[10px] font-mono">
-                        "Great listener, gentle hands ✨"
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                {workerAnalytics.map((w) => {
+                  const workerFeedback = feedbacks.filter(
+                    (f) => String(f.staffName || "").toLowerCase() === String(w.name || "").toLowerCase()
+                  );
+                  const workerAvg = workerFeedback.length
+                    ? (
+                        workerFeedback.reduce((sum, f) => sum + Number(f.rating || f.serviceRating || 0), 0) /
+                        workerFeedback.length
+                      ).toFixed(1)
+                    : w.rating
+                    ? String(w.rating)
+                    : "—";
+                  const workerFriendlyPct = workerFeedback.length
+                    ? `${Math.round(
+                        (workerFeedback.filter((f) => Number(f.friendlinessRating || f.rating || 0) >= 4).length /
+                          workerFeedback.length) *
+                          100
+                      )}% Friendly`
+                    : "—";
+                  const latestTagOrComment =
+                    workerFeedback[0]?.tags?.[0] || workerFeedback[0]?.comment || "No reviews yet";
+                  return (
+                    <tr key={w.id} className="hover:bg-[#E8D8C4] transition-colors">
+                      <td className="py-3 px-4 font-bold text-[#36251D] flex items-center gap-2.5">
+                        {w.avatar ? (
+                          <img src={w.avatar} alt={w.name} className="w-7 h-7 rounded-lg object-cover border border-[#D9C8B3]" />
+                        ) : (
+                          <div className="w-7 h-7 rounded-lg bg-[#36251D] text-[#F2E7D5] flex items-center justify-center text-[11px] font-bold">
+                            {(w.name || "S").charAt(0).toUpperCase()}
+                          </div>
+                        )}
+                        <span>{w.name}</span>
+                      </td>
+                      <td className="py-3 px-4">
+                        <div className="inline-flex items-center gap-1 font-mono font-bold text-[#36251D] bg-[#E8D8C4] border border-[#D9C8B3] px-2 py-0.5 rounded-md">
+                          <Star className="w-3 h-3 fill-[#FACC15]" />
+                          <span>{workerAvg === "—" ? "—" : `${workerAvg} / 5.0`}</span>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-emerald-400 font-mono font-bold">
+                        {workerFriendlyPct}
+                      </td>
+                      <td className="py-3 px-4 text-[#756257] font-mono">
+                        {workerFeedback.length} reviews
+                      </td>
+                      <td className="py-3 px-4">
+                        <span className="px-2 py-0.5 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#756257] text-[10px] font-mono">
+                          {latestTagOrComment}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -1153,45 +1232,23 @@ export function SalonOwnerView() {
             </h4>
 
             <div className="space-y-2 text-xs">
-              <div>
-                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
-                  <span>Everything was perfect & loved styling ✨</span>
-                  <span className="font-mono text-emerald-400">86%</span>
-                </div>
-                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "86%" }}></div>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
-                  <span>Very polite & courteous staff 💖</span>
-                  <span className="font-mono text-emerald-400">94%</span>
-                </div>
-                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "94%" }}></div>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
-                  <span>Slight wait time during peak hours (5-10m) ⏱️</span>
-                  <span className="font-mono text-[#36251D]">12%</span>
-                </div>
-                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
-                  <div className="h-full bg-[#36251D] rounded-full" style={{ width: "12%" }}></div>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
-                  <span>Music a bit loud on Saturday evenings 🎵</span>
-                  <span className="font-mono text-[#9A8678]">5%</span>
-                </div>
-                <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
-                  <div className="h-full bg-[#E4CFB7] rounded-full" style={{ width: "5%" }}></div>
-                </div>
-              </div>
+              {feedbackTagStats.length === 0 ? (
+                <p className="text-xs text-[#9A8678] font-mono py-4 text-center">
+                  No client feedback tags collected yet.
+                </p>
+              ) : (
+                feedbackTagStats.map((item) => (
+                  <div key={item.tag}>
+                    <div className="flex justify-between font-bold text-[#756257] mb-1 text-[11px]">
+                      <span>{item.tag}</span>
+                      <span className="font-mono text-emerald-400">{item.pct}%</span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] overflow-hidden">
+                      <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${item.pct}%` }}></div>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 

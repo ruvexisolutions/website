@@ -83,9 +83,9 @@ export interface CustomerProfile {
   preferredStaff: string;
   tags: string[];
   notes: string;
-  vipTier?: "Platinum VIP" | "Gold VIP" | "Silver Regular";
+  vipTier?: "Platinum VIP" | "Gold VIP" | "Silver Regular" | "Standard";
   formulaNotes?: string;
-  patchTestStatus?: "Valid" | "Expired" | "Not Required";
+  patchTestStatus?: "Valid" | "Expired" | "Not Required" | "Pending";
   patchTestDate?: string;
   allergies?: string;
   rebookingCadenceDays?: number;

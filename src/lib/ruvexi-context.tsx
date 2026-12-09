@@ -1377,11 +1377,11 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       category: data.category || "General",
       sku: data.sku || `SKU-${Date.now().toString().slice(-6)}`,
       currentStock: data.currentStock || 0,
-      minThreshold: data.minThreshold || 5,
+      minThreshold: data.minThreshold ?? 0,
       costPrice: data.costPrice || 0,
-      sellingPrice: data.sellingPrice || data.retailPrice || Math.round((data.costPrice || 1000) * 1.5),
+      sellingPrice: data.sellingPrice ?? data.retailPrice ?? 0,
       unit: data.unit || "unit",
-      supplier: data.supplier || "Official Distributor",
+      supplier: data.supplier || "",
       lastRestocked: new Date().toISOString().split("T")[0],
       ...data,
     };
@@ -1465,19 +1465,19 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       id: tempId,
       salonId: salon.id,
       ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
-      customerId: data.customerId || "cst_walkin",
+      customerId: data.customerId || "",
       customerName: data.customerName || "Walk-in Guest",
       customerPhone: data.customerPhone || "",
-      staffId: data.staffId || staff[0]?.id || "stf_1",
-      staffName: data.staffName || staff[0]?.name || "Priya Sharma",
-      serviceId: data.serviceId || services[0]?.id || "srv_1",
-      serviceName: data.serviceName || services[0]?.name || "Haircut",
+      staffId: data.staffId || staff[0]?.id || "",
+      staffName: data.staffName || staff[0]?.name || "",
+      serviceId: data.serviceId || services[0]?.id || "",
+      serviceName: data.serviceName || services[0]?.name || "",
       date: data.date || new Date().toISOString().split("T")[0],
       startTime: data.startTime || data.time || "11:00",
       endTime: data.endTime || "11:45",
       time: data.time || data.startTime || "11:00 AM",
       durationMinutes: data.durationMinutes || 45,
-      price: data.price || 1500,
+      price: Number(data.price ?? 0),
       status: data.status || "confirmed",
       createdAt: new Date().toISOString(),
       ...data,
@@ -1786,13 +1786,21 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const sendWhatsAppBill = async (inv: Invoice) => {
     const rawPhone = (inv.customerPhone || "").replace(/[^0-9]/g, "");
     const cleanPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+    const feedbackBase =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : process.env.NEXT_PUBLIC_APP_URL || "";
+    const feedbackLink =
+      feedbackBase && salon.slug
+        ? `\nShare your feedback: ${feedbackBase}/feedback?salon=${encodeURIComponent(salon.slug)}`
+        : "";
     const text = encodeURIComponent(
       `*Ruvexi Receipt - ${salon.name}*\n` +
       `Invoice: ${inv.invoiceNumber}\n` +
       `Customer: ${inv.customerName}\n` +
       `Total: ₹${(inv.grandTotal || inv.total || 0).toLocaleString()}\n` +
       `Payment: ${inv.paymentMethod}\n\n` +
-      `Thank you for visiting ${salon.name}! Rate your experience: https://g.page/r/Ruvexi/review`
+      `Thank you for visiting ${salon.name}!${feedbackLink}`
     );
     const waUrl = `https://wa.me/${cleanPhone}?text=${text}`;
     if (typeof window !== "undefined") {
@@ -1958,7 +1966,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     const newFlw: FollowUp = {
       id: tempId,
       salonId: salon.id,
-      customerId: data.customerId || "cst_1",
+      customerId: data.customerId || "",
       customerName: data.customerName || "Valued Client",
       customerPhone: data.customerPhone || "",
       serviceName: data.serviceName || data.serviceTrigger || "Treatment",
@@ -2005,10 +2013,10 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       customerName: data.customerName || "Valued Guest",
       staffName: data.staffName || "Stylist",
       serviceName: data.serviceName || "Service",
-      rating: data.rating || 5,
-      comment: data.comment || "Great experience",
+      rating: Number(data.rating ?? 0),
+      comment: data.comment || "",
       date: "Just now",
-      tags: data.tags || ["Loved the service ✨"],
+      tags: Array.isArray(data.tags) ? data.tags : [],
       ...data,
     };
     setFeedbacks((prev) => {
@@ -2092,23 +2100,23 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         updateSalonProfile: updateSalon,
         feedbacks,
         addFeedback,
-        bookAppointment: (data: any) =>
+          bookAppointment: (data: any) =>
           addAppointment({
             ...data,
-            customerId: data.customerId || "cst_online_" + Date.now(),
+            customerId: data.customerId || "",
             customerName: data.customerName,
             customerPhone: data.customerPhone,
-            serviceId: data.serviceId || services.find((s) => s.name === data.serviceName)?.id || services[0]?.id || "srv_1",
+            serviceId: data.serviceId || services.find((s) => s.name === data.serviceName)?.id || services[0]?.id || "",
             serviceName: data.serviceName,
-            staffId: data.staffId || staff[0]?.id || "stf_1",
-            staffName: data.staffName || staff[0]?.name || "Priya Sharma",
+            staffId: data.staffId || staff[0]?.id || "",
+            staffName: data.staffName || staff[0]?.name || "",
             date: data.date || new Date().toISOString().split("T")[0],
             startTime: data.startTime || data.time || "11:00",
             endTime: data.endTime || "11:45",
             durationMinutes: data.durationMinutes || 45,
-            price: data.price || 1500,
+            price: Number(data.price ?? 0),
             status: data.status || "confirmed",
-            notes: data.notes || "Online booking reservation",
+            notes: data.notes || "",
           }),
         sendFollowUp: markFollowUpSent,
         createFollowUp: addFollowUp,
