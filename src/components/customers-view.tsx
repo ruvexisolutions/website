@@ -144,11 +144,11 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
     addCustomer({
       name: newName.trim(),
       phone: newPhone.trim(),
-      email: newEmail.trim() || `${newName.trim().toLowerCase().replace(/\s+/g, ".")}@example.com`,
+      email: newEmail.trim(),
       gender: newGender,
       lastService: "Consultation & Bespoke Styling",
       tags: ["New Client", "First Visit"],
-      notes: newNotes || "Consultation in progress.",
+      notes: newNotes.trim() || "Consultation in progress.",
       vipTier: "Silver Regular",
       patchTestStatus: "Valid",
       patchTestDate: new Date().toISOString().split("T")[0],
@@ -159,6 +159,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
     setNewName("");
     setNewPhone("+91 ");
     setNewEmail("");
+    setNewGender("Female");
     setNewNotes("");
   };
 
@@ -633,6 +634,31 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
                     placeholder="client@mail.com"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-medium"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Gender</label>
+                  <select
+                    value={newGender}
+                    onChange={(e) => setNewGender(e.target.value as "Female" | "Male" | "Other")}
+                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-medium"
+                  >
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Notes / Formula</label>
+                  <input
+                    type="text"
+                    placeholder="Optional client notes"
+                    value={newNotes}
+                    onChange={(e) => setNewNotes(e.target.value)}
                     className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-medium"
                   />
                 </div>

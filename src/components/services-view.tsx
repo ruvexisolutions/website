@@ -242,7 +242,7 @@ export function ServicesView() {
               </span>
             </div>
             <p className="text-xs text-[#9A8678] mt-0.5">
-              Service times • Prices with GST • Ready for front desk & online bookings
+              Service times • Direct pricing (0% Tax) • Ready for front desk & online bookings
             </p>
           </div>
         </div>
@@ -283,10 +283,10 @@ export function ServicesView() {
         </div>
         <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-4 rounded-xl">
           <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-wider block">
-            GST Included
+            Tax Model
           </span>
-          <span className="text-lg font-mono font-bold text-emerald-400 mt-1 block">
-            5% Standard
+          <span className="text-lg font-mono font-bold text-emerald-600 mt-1 block">
+            0% GST
           </span>
         </div>
       </div>
@@ -455,7 +455,7 @@ export function ServicesView() {
                   <span className="font-mono font-bold text-[#36251D] text-lg">
                     {formatCurrency(service.price)}
                   </span>
-                  <span className="text-[10px] text-[#9A8678] font-mono">+5% GST</span>
+                  <span className="text-[10px] text-[#9A8678] font-mono">0% GST</span>
                 </div>
               )}
 

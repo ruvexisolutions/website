@@ -76,19 +76,19 @@ function ResetPasswordForm() {
     setIsLoading(true);
 
     try {
-      if (isSupabaseConfigured()) {
+      if (token) {
+        await RuvexiApi.resetPassword({
+          token,
+          new_password: newPassword,
+        });
+        setIsSuccess(true);
+      } else if (isSupabaseConfigured()) {
         const supaRes = await updateSupabasePassword(newPassword);
         if (supaRes.success) {
           setIsSuccess(true);
         } else {
           setErrors({ general: supaRes.error || "Failed to update password." });
         }
-      } else {
-        await RuvexiApi.resetPassword({
-          token,
-          new_password: newPassword,
-        });
-        setIsSuccess(true);
       }
     } catch (err: any) {
       setErrors({

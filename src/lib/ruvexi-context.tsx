@@ -1603,6 +1603,11 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       date: data.date || new Date().toISOString().split("T")[0],
     };
 
+    const prevCustomers = [...customers];
+    const prevInventory = [...inventory];
+    const prevStaff = [...staff];
+    const prevShift = currentShift ? { ...currentShift } : null;
+
     // 1. Add to invoices
     setInvoices((prev) => {
       const updated = [newInvoice, ...prev];
@@ -1629,6 +1634,18 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
             persist("Ruvexi_invoices", updated);
             return updated;
           });
+          setCustomers(prevCustomers);
+          persist("Ruvexi_customers", prevCustomers);
+          setInventory(prevInventory);
+          persist("Ruvexi_inventory", prevInventory);
+          setStaff(prevStaff);
+          persist("Ruvexi_staff", prevStaff);
+          setCurrentShift(prevShift);
+          if (prevShift) {
+            persist("Ruvexi_current_shift", prevShift);
+          } else {
+            safeStorageRemove("Ruvexi_current_shift");
+          }
         }
         notifySyncError("Invoice save", err);
       });
@@ -1676,7 +1693,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         } else if (item.type !== "product") {
           const srv = services.find((s) => s.id === item.id || s.name === item.name);
           if (srv?.materialItemId) {
-            const qty = Math.max(1, srv.materialQuantity || 1);
+            const qty = Math.max(1, srv.materialQuantity || 1) * Math.max(1, item.quantity || 1);
             setInventory((prev) => {
               const updated = prev.map((inv) =>
                 inv.id === srv.materialItemId
