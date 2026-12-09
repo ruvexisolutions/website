@@ -24,7 +24,7 @@ import {
 
 export default function LoginPage() {
   const router = useRouter();
-  const { salon, login, setSession, showToast } = useRuvexi();
+  const { login, setSession, showToast } = useRuvexi();
 
   const [authMode, setAuthMode] = useState<"manager" | "receptionist">("manager");
   const [managerLoginType, setManagerLoginType] = useState<"password" | "otp">("password");
@@ -158,7 +158,10 @@ export default function LoginPage() {
     try {
       const verifyRes = await RuvexiApi.verifyEmailOtp(normalized, otp.trim());
       if (verifyRes?.user && verifyRes?.salon && verifyRes?.token) {
-        setSession(verifyRes.user, { ...salon, ...verifyRes.salon } as any, verifyRes.token);
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("Ruvexi_needs_onboarding");
+        }
+        setSession(verifyRes.user, verifyRes.salon as any, verifyRes.token);
         showToast(`Welcome back, ${verifyRes.user.name}! (Salon Manager)`, "success");
         router.push("/overview");
         return;
@@ -219,10 +222,14 @@ export default function LoginPage() {
     try {
       const res = await signInWithGoogle();
       if (res.success && res.user && res.salon) {
-        if (res.isNewUser && typeof window !== "undefined") {
-          localStorage.setItem("Ruvexi_needs_onboarding", "true");
+        if (typeof window !== "undefined") {
+          if (res.isNewUser) {
+            localStorage.setItem("Ruvexi_needs_onboarding", "true");
+          } else {
+            localStorage.removeItem("Ruvexi_needs_onboarding");
+          }
         }
-        setSession(res.user, { ...salon, ...res.salon } as any, res.token);
+        setSession(res.user, res.salon as any, res.token);
         showToast(res.isNewUser ? `Welcome to RUVEXI, ${res.user.name}!` : `Welcome back, ${res.user.name}!`, "success");
         router.push("/overview");
         return;

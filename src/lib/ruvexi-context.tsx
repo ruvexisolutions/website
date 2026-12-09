@@ -589,7 +589,10 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const syncAbortRef = useRef<AbortController | null>(null);
 
   const resetInMemoryTenantData = (nextSalon: Salon = DEFAULT_SALON) => {
-    setSalon(nextSalon);
+    const cleanSalon = nextSalon && nextSalon.id ? { ...DEFAULT_SALON, ...nextSalon } : DEFAULT_SALON;
+    activeBranchIdRef.current = "";
+    setActiveBranchIdState("");
+    setSalon(cleanSalon);
     setCustomers([]);
     setServices([]);
     setStaff([]);
@@ -631,8 +634,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const cachedSalon = safeParseJSON<Salon>(safeStorageGet(getTenantCacheKey(sid, "salon")), fallbackSalon || DEFAULT_SALON);
-    setSalon(cachedSalon && cachedSalon.id ? cachedSalon : fallbackSalon || DEFAULT_SALON);
+    const cleanFallback = fallbackSalon && fallbackSalon.id ? { ...DEFAULT_SALON, ...fallbackSalon } : DEFAULT_SALON;
+    const cachedSalon = safeParseJSON<Salon>(safeStorageGet(getTenantCacheKey(sid, "salon")), cleanFallback);
+    const mergedSalon =
+      cachedSalon && cachedSalon.id === sid
+        ? { ...DEFAULT_SALON, ...cachedSalon, ...(fallbackSalon && fallbackSalon.id === sid ? fallbackSalon : {}) }
+        : cleanFallback;
+    setSalon(mergedSalon);
     setCustomers(safeParseJSON<Customer[]>(safeStorageGet(getTenantCacheKey(sid, "customers")), []));
     setServices(safeParseJSON<Service[]>(safeStorageGet(getTenantCacheKey(sid, "services")), []));
     setStaff(safeParseJSON<Staff[]>(safeStorageGet(getTenantCacheKey(sid, "staff")), []));
@@ -2110,6 +2118,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         updateStaffCommission: (id: string, rate: number) => updateStaff(id, { commissionRate: rate }),
         addStaffMember: addStaff,
         wipeAllData: () => {
+          const sid = activeSalonIdRef.current;
           setCustomers([]);
           setServices([]);
           setStaff([]);
@@ -2118,17 +2127,19 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
           setInvoices([]);
           setFollowUps([]);
           setFeedbacks([]);
-          localStorage.removeItem("Ruvexi_customers");
-          localStorage.removeItem("Ruvexi_services");
-          localStorage.removeItem("Ruvexi_staff");
-          localStorage.removeItem("Ruvexi_inventory");
-          localStorage.removeItem("Ruvexi_appointments");
-          localStorage.removeItem("Ruvexi_invoices");
-          localStorage.removeItem("Ruvexi_followups");
-          localStorage.removeItem("Ruvexi_feedbacks");
+          setCurrentShift(null);
+          purgeLegacyUnscopedTenantCache();
+          if (sid) {
+            for (const col of TENANT_COLLECTIONS) {
+              if (col !== "salon") {
+                safeStorageRemove(getTenantCacheKey(sid, col));
+              }
+            }
+          }
           showToast("Workspace wiped completely clean. Ready for your fresh data!");
         },
         resetDemoData: () => {
+          const sid = activeSalonIdRef.current;
           setCustomers([]);
           setServices([]);
           setStaff([]);
@@ -2137,14 +2148,15 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
           setInvoices([]);
           setFollowUps([]);
           setFeedbacks([]);
-          localStorage.removeItem("Ruvexi_customers");
-          localStorage.removeItem("Ruvexi_services");
-          localStorage.removeItem("Ruvexi_staff");
-          localStorage.removeItem("Ruvexi_inventory");
-          localStorage.removeItem("Ruvexi_appointments");
-          localStorage.removeItem("Ruvexi_invoices");
-          localStorage.removeItem("Ruvexi_followups");
-          localStorage.removeItem("Ruvexi_feedbacks");
+          setCurrentShift(null);
+          purgeLegacyUnscopedTenantCache();
+          if (sid) {
+            for (const col of TENANT_COLLECTIONS) {
+              if (col !== "salon") {
+                safeStorageRemove(getTenantCacheKey(sid, col));
+              }
+            }
+          }
           showToast("Workspace wiped completely clean. Ready for your fresh data!");
         },
         currentPersona: {

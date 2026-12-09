@@ -12,7 +12,7 @@ import { Building2, User, Mail, Lock, AlertCircle } from "lucide-react";
 
 export default function SignupPage() {
   const router = useRouter();
-  const { signup, salon, setSession, showToast } = useRuvexi();
+  const { signup, setSession, showToast } = useRuvexi();
 
   const [salonName, setSalonName] = useState("");
   const [fullName, setFullName] = useState("");
@@ -112,10 +112,14 @@ export default function SignupPage() {
     try {
       const res = await signInWithGoogle();
       if (res.success && res.user && res.salon) {
-        if (res.isNewUser && typeof window !== "undefined") {
-          localStorage.setItem("Ruvexi_needs_onboarding", "true");
+        if (typeof window !== "undefined") {
+          if (res.isNewUser) {
+            localStorage.setItem("Ruvexi_needs_onboarding", "true");
+          } else {
+            localStorage.removeItem("Ruvexi_needs_onboarding");
+          }
         }
-        setSession(res.user, { ...salon, ...res.salon } as any, res.token);
+        setSession(res.user, res.salon as any, res.token);
         showToast(`Welcome to RUVEXI, ${res.user.name}!`, "success");
         router.push("/overview");
         return;
