@@ -193,7 +193,7 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] font-sans pb-16">
-      <header className="border-b border-[#D9C8B3] bg-[#FBF8F2]/95 sticky top-0 z-40 backdrop-blur-md">
+      <header className="border-b border-[#D9C8B3]/75 bg-[#FFFDF9]/65 sticky top-0 z-40 backdrop-blur-xl backdrop-saturate-150 shadow-[0_4px_20px_rgba(54,37,29,0.06)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#36251D]/15 border border-[#36251D]/30 flex items-center justify-center">

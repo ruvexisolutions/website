@@ -195,67 +195,69 @@ export function LandingPage() {
 
   return (
     <div className="bg-[#F2E7D5] text-[#36251D] font-sans selection:bg-[#36251D] selection:text-[#F2E7D5] min-h-screen overflow-x-hidden">
-      {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-[#F2E7D5]/90 backdrop-blur-2xl border-b border-[#D9C8B3] transition-all">
-        <div className="w-full px-6 sm:px-8 lg:px-12">
-          <div className="flex items-center justify-between h-20">
-            {/* Brand Logo */}
-            <Link href="/" className="flex items-center gap-3">
-              <RuvexiLogo size="md" variant="dark" showSubtitle={true} />
-            </Link>
-
-            {/* Desktop Navigation Links with Simple Words */}
-            <nav className="hidden lg:flex items-center gap-8 text-xs tracking-wider uppercase font-medium text-[#756257]">
-              <a href="#studio-selector" className="hover:text-[#36251D] transition-colors">
-                Salons
-              </a>
-              <a href="#sandbox" className="hover:text-[#36251D] transition-colors">
-                Live POS
-              </a>
-              <a href="#workflows" className="hover:text-[#36251D] transition-colors">
-                Features
-              </a>
-              <a href="#comparison" className="hover:text-[#36251D] transition-colors">
-                Why Us
-              </a>
-              <a href="#pricing" className="hover:text-[#36251D] transition-colors">
-                Pricing
-              </a>
-              <a href="#faq" className="hover:text-[#36251D] transition-colors">
-                FAQ
-              </a>
-            </nav>
-
-            {/* Action Buttons & Mobile Hamburger */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <Link
-                href="/login"
-                className="px-3.5 py-2 text-xs tracking-wider uppercase font-medium text-[#756257] hover:text-[#36251D] rounded hover:bg-[#E8D8C4]/70 transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/signup"
-                className="px-3.5 py-2 sm:px-4 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs tracking-wider uppercase rounded transition-all shadow-sm"
-              >
-                Start Trial
+      {/* Main Floating Glassmorphism Header */}
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pointer-events-none">
+        <div className="pointer-events-auto max-w-7xl mx-auto rounded-2xl bg-[#FFFDF9]/55 backdrop-blur-xl backdrop-saturate-150 border border-[#FFFDF9]/75 ring-1 ring-[#D9C8B3]/55 shadow-[0_8px_32px_rgba(54,37,29,0.10),inset_0_1px_0_rgba(255,255,255,0.7)] transition-all duration-300">
+          <div className="px-4 sm:px-6">
+            <div className="flex items-center justify-between h-16">
+              {/* Brand Logo */}
+              <Link href="/" className="flex items-center gap-3 shrink-0">
+                <RuvexiLogo size="md" variant="dark" showSubtitle={true} />
               </Link>
 
-              {/* Mobile Hamburger Toggle Button */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-lg text-[#756257] hover:text-[#36251D] hover:bg-[#E8D8C4] transition-colors cursor-pointer"
-                aria-label="Toggle navigation menu"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5 text-[#36251D]" /> : <Menu className="w-5 h-5" />}
-              </button>
+              {/* Desktop Navigation Links with Simple Words */}
+              <nav className="hidden lg:flex items-center gap-7 text-xs tracking-wider uppercase font-medium text-[#5C473C]">
+                <a href="#studio-selector" className="hover:text-[#36251D] transition-colors">
+                  Salons
+                </a>
+                <a href="#sandbox" className="hover:text-[#36251D] transition-colors">
+                  Live POS
+                </a>
+                <a href="#workflows" className="hover:text-[#36251D] transition-colors">
+                  Features
+                </a>
+                <a href="#comparison" className="hover:text-[#36251D] transition-colors">
+                  Why Us
+                </a>
+                <a href="#pricing" className="hover:text-[#36251D] transition-colors">
+                  Pricing
+                </a>
+                <a href="#faq" className="hover:text-[#36251D] transition-colors">
+                  FAQ
+                </a>
+              </nav>
+
+              {/* Action Buttons & Mobile Hamburger */}
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                <Link
+                  href="/login"
+                  className="px-3.5 py-2 text-xs tracking-wider uppercase font-medium text-[#5C473C] hover:text-[#36251D] rounded-lg hover:bg-[#FFFDF9]/70 transition-colors"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/signup"
+                  className="px-3.5 py-2 sm:px-4 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs tracking-wider uppercase rounded-lg transition-all shadow-sm"
+                >
+                  Start Trial
+                </Link>
+
+                {/* Mobile Hamburger Toggle Button */}
+                <button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="lg:hidden p-2 rounded-lg text-[#5C473C] hover:text-[#36251D] hover:bg-[#FFFDF9]/70 transition-colors cursor-pointer"
+                  aria-label="Toggle navigation menu"
+                >
+                  {mobileMenuOpen ? <X className="w-5 h-5 text-[#36251D]" /> : <Menu className="w-5 h-5" />}
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#F2E7D5] border-b border-[#D9C8B3] px-6 py-5 space-y-4 animate-in slide-in-from-top-2 duration-200">
+          <div className="pointer-events-auto lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-[#FBF8F2]/85 backdrop-blur-2xl backdrop-saturate-150 border border-[#FFFDF9]/80 ring-1 ring-[#D9C8B3]/60 shadow-2xl px-6 py-5 space-y-4 animate-in slide-in-from-top-2 duration-200">
             <nav className="flex flex-col space-y-3 text-xs uppercase tracking-wider font-medium text-[#756257]">
               <a
                 href="#studio-selector"
@@ -322,7 +324,7 @@ export function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-10 pb-16 md:pt-14 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F2E7D5]">
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F2E7D5]">
         {/* Architectural Cream & Espresso Atrium Backdrop with Soft Linen Veil */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
@@ -332,9 +334,8 @@ export function LandingPage() {
             fetchPriority="high"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-[#F2E7D5]/25" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(242,231,213,0.84)_0%,rgba(242,231,213,0.38)_65%,rgba(242,231,213,0.78)_100%)]" />
-          <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#F2E7D5] to-transparent" />
+          <div className="absolute inset-0 bg-[#F2E7D5]/22" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(242,231,213,0.82)_0%,rgba(242,231,213,0.34)_62%,rgba(242,231,213,0.68)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F2E7D5] to-transparent" />
         </div>
 
@@ -388,7 +389,7 @@ export function LandingPage() {
       <section className="relative px-4 sm:px-6 lg:px-8 pt-4 pb-20 bg-[#F2E7D5]">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           {/* Interactive Studio Archetype Switcher */}
-          <div id="studio-selector" className="max-w-4xl mx-auto">
+          <div id="studio-selector" className="max-w-4xl mx-auto scroll-mt-24">
             <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#756257] mb-4">
               Choose your salon type:
             </div>
@@ -486,7 +487,7 @@ export function LandingPage() {
       </section>
 
       {/* Interactive Operational Sandbox */}
-      <section id="sandbox" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
+      <section id="sandbox" className="scroll-mt-20 py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
@@ -963,7 +964,7 @@ export function LandingPage() {
       </section>
 
       {/* Visual Workflow Stories */}
-      <section id="workflows" className="py-24 md:py-36 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
+      <section id="workflows" className="scroll-mt-20 py-24 md:py-36 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
         <div className="max-w-6xl mx-auto space-y-28">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
@@ -1170,7 +1171,7 @@ export function LandingPage() {
       </section>
 
       {/* Comparison Matrix */}
-      <section id="comparison" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
+      <section id="comparison" className="scroll-mt-20 py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
@@ -1232,7 +1233,7 @@ export function LandingPage() {
       </section>
 
       {/* Plans & Pricing */}
-      <section id="pricing" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
+      <section id="pricing" className="scroll-mt-20 py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#FBF8F2]">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">
@@ -1452,7 +1453,7 @@ export function LandingPage() {
       </section>
 
       {/* FAQ Accordion */}
-      <section id="faq" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
+      <section id="faq" className="scroll-mt-20 py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#D9C8B3] bg-[#F2E7D5]">
         <div className="max-w-3xl mx-auto space-y-10">
           <div className="text-center space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#9E7651] font-medium">

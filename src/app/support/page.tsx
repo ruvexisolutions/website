@@ -11,7 +11,7 @@ export default function SupportPage() {
   return (
     <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] selection:bg-[#22C55E]/30 selection:text-[#22C55E]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F2E7D5]/90 border-b border-[#D9C8B3]">
+      <header className="sticky top-0 z-50 backdrop-blur-xl backdrop-saturate-150 bg-[#FFFDF9]/65 border-b border-[#D9C8B3]/75 shadow-[0_4px_20px_rgba(54,37,29,0.06)]">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group text-sm text-[#9A8678] hover:text-[#36251D] transition-colors">
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

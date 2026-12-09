@@ -797,7 +797,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
         {/* ============================================================ */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#F2E7D5]">
           {/* Unified Cream & Espresso Application Header */}
-          <header className="sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 bg-[#F2E7D5]/95 backdrop-blur border-b border-[#D9C8B3] flex items-center justify-between gap-3">
+          <header className="sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 bg-[#FFFDF9]/65 backdrop-blur-xl backdrop-saturate-150 border-b border-[#D9C8B3]/75 shadow-[0_4px_20px_rgba(54,37,29,0.06)] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
