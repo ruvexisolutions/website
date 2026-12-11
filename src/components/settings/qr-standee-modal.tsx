@@ -82,7 +82,7 @@ export function QRStandeeGeneratorModal({ salon, onClose }: QRStandeeGeneratorMo
 
             {/* Brand Logo */}
             <div className="flex justify-center mb-3">
-              <RuvexiLogo size="sm" variant="light" showSubtitle={true} />
+              <RuvexiLogo size="sm" variant="dark" showSubtitle={true} />
             </div>
 
             <h3 className="font-serif font-bold text-lg text-[#36251D] tracking-tight">

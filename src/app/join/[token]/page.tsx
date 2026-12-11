@@ -246,9 +246,9 @@ export default function AcceptInvitationPage() {
         {/* Brand Logo */}
         <div className="text-center space-y-2">
           <div className="inline-block">
-            <RuvexiLogo size="md" variant="light" showSubtitle={true} />
+            <RuvexiLogo size="md" variant="dark" showSubtitle={true} />
           </div>
-          <p className="text-xs text-[#9A8678] tracking-wide font-mono uppercase">
+          <p className="text-xs text-[#756257] tracking-wide font-mono uppercase">
             Receptionist Enrollment Portal
           </p>
         </div>
