@@ -7,13 +7,19 @@ const LIVE_BACKEND_URL = "https://api.ruvexisolutions.com/api/v1";
 const PROD_BACKEND_HOST = "api.ruvexisolutions.com";
 const APP_ENV = (process.env.NEXT_PUBLIC_APP_ENV || "").trim().toLowerCase();
 
-const API_BASE_URL =
+/**
+ * Normalizes a configured client API base URL so requests always target `/api/v1`.
+ */
+export function normalizeApiBaseUrl(rawUrl: string): string {
+  const clean = rawUrl.trim().replace(/\/+$/, "");
+  if (!clean) return "";
+  return /\/api\/v1$/i.test(clean) ? clean : `${clean}/api/v1`;
+}
+
+export const API_BASE_URL =
   APP_ENV === "uat"
-    ? (process.env.NEXT_PUBLIC_API_URL || "").trim()
-    : process.env.NEXT_PUBLIC_API_URL ||
-      (typeof window !== "undefined" && window.location.origin.includes("3000")
-        ? process.env.NEXT_PUBLIC_API_URL || LIVE_BACKEND_URL
-        : LIVE_BACKEND_URL);
+    ? normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_URL || "")
+    : normalizeApiBaseUrl((process.env.NEXT_PUBLIC_API_URL || "").trim() || LIVE_BACKEND_URL);
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   if (APP_ENV === "uat" && (!API_BASE_URL || API_BASE_URL.includes(PROD_BACKEND_HOST))) {

@@ -1,4 +1,5 @@
 import { createClient, isSupabaseConfigured } from "./client";
+import { API_BASE_URL } from "../api-client";
 import type { User as SupabaseAuthUser, Session } from "@supabase/supabase-js";
 
 export interface RuvexiAuthResult {
@@ -359,9 +360,8 @@ let cachedGoogleClientId = ENV_GOOGLE_CLIENT_ID;
 async function resolveGoogleClientId(): Promise<string> {
   if (cachedGoogleClientId) return cachedGoogleClientId;
   try {
-    const apiBase =
-      process.env.NEXT_PUBLIC_API_URL || "https://api.ruvexisolutions.com/api/v1";
-    const res = await fetch(`${apiBase}/auth/public-config`, { cache: "no-store" });
+    if (!API_BASE_URL) return "";
+    const res = await fetch(`${API_BASE_URL}/auth/public-config`, { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
       if (data?.googleClientId) {
