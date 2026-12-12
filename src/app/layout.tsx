@@ -1,19 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { RuvexiProvider } from "@/lib/ruvexi-context";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-garamond-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cormorant-garamond-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-serif",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const jakarta = localFont({
+  src: [
+    {
+      path: "./fonts/plus-jakarta-sans-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
