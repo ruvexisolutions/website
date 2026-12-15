@@ -13,6 +13,7 @@
     "test:uat:browser": "python tests/uat/uat_browser.py"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.4.0",
     "@radix-ui/react-dialog": "^1.0.5",
     "@radix-ui/react-dropdown-menu": "^2.0.6",
     "@radix-ui/react-popover": "^1.0.7",

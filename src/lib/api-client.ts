@@ -525,6 +525,65 @@ export const RuvexiApi = {
         body: JSON.stringify(data),
       }
     ),
+  getStyleStudioCatalog: (salonSlug: string) =>
+    request<{
+      enabled: boolean;
+      tryOnAvailable: boolean;
+      provider: string | null;
+      maxTryonsPerSession: number;
+      maxImageBytes: number;
+      providerRetentionDisclosure: string;
+      categories: string[];
+      styles: any[];
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/style-studio/catalog`),
+  createStyleStudioSession: (salonSlug: string, data: { consent_accepted: boolean }) =>
+    request<{
+      session_token: string;
+      expires_in_seconds: number;
+      max_tryons_per_session: number;
+      retention_notice: string;
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/style-studio/session`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  getStyleStudioRecommendations: (salonSlug: string, data: any) =>
+    request<{
+      estimated_face_shape: string;
+      face_shape_is_estimate: boolean;
+      recommendations: any[];
+      total_matches: number;
+      disclaimer: string;
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/style-studio/recommendations`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  submitStyleStudioTryOn: (salonSlug: string, data: any, sessionToken: string) =>
+    request<{
+      job_id: string;
+      status: string;
+      haircut_id: string;
+      haircut_name: string;
+      hair_color?: string | null;
+      disclaimer: string;
+      retention_notice: string;
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/style-studio/try-on`, {
+      method: "POST",
+      headers: sessionToken ? { "X-Style-Studio-Session": sessionToken } : undefined,
+      body: JSON.stringify(data),
+    }),
+  getStyleStudioTryOnStatus: (salonSlug: string, jobId: string, sessionToken: string, signal?: AbortSignal) =>
+    request<{
+      job_id: string;
+      status: string;
+      haircut_id?: string;
+      haircut_name?: string;
+      result_image_url?: string | null;
+      error_message?: string | null;
+      disclaimer: string;
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/style-studio/try-on/${encodeURIComponent(jobId)}`, {
+      headers: sessionToken ? { "X-Style-Studio-Session": sessionToken } : undefined,
+      signal,
+    }),
 
   // Master Admin (MASTER_ADMIN Role Only)
   adminGetSalons: () => request<{ salons: any[] }>("/admin/salons"),

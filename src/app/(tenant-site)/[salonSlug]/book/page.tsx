@@ -13,7 +13,7 @@ export default function TenantSalonBookPage({
   const salonSlug = params?.salonSlug;
 
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-slate-100 py-6 sm:py-8 px-3 sm:px-6 lg:px-8 selection:bg-[#36251D] selection:text-[#F2E7D5]">
+    <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] py-6 sm:py-8 px-3 sm:px-6 lg:px-8 selection:bg-[#36251D] selection:text-[#F2E7D5]">
       <div className="max-w-6xl mx-auto mb-6 flex items-center justify-between gap-3">
         <Link
           href="/book"

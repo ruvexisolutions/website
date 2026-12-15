@@ -6,6 +6,11 @@ import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/utils";
 import { resolveSalonBannerStyle } from "@/lib/banner-presets";
+import { StyleStudioEntry } from "@/components/style-studio/StyleStudioEntry";
+import { StyleStudioModal } from "@/components/style-studio/StyleStudioModal";
+import type { SelectedStyleBookingChoice } from "@/components/style-studio/StyleStudioBookingSummary";
+import { mergeStyleStudioPreferenceNote } from "@/lib/style-studio-notes";
+import { BookedSlotEntry, evaluateBookingSlotAvailability, toLocalIsoDate } from "@/lib/booking-slots";
 import {
   Sparkles,
   Scissors,
@@ -56,7 +61,7 @@ export function BookingPreviewView({
   const [selectedBranchId, setSelectedBranchId] = useState<string>("");
   const [publicServices, setPublicServices] = useState<any[]>([]);
   const [publicStaff, setPublicStaff] = useState<any[]>([]);
-  const [bookedSlots, setBookedSlots] = useState<Array<{ staffId?: string; staffName?: string; branchId?: string; startTime?: string; endTime?: string }>>([]);
+  const [bookedSlots, setBookedSlots] = useState<BookedSlotEntry[]>([]);
   const [isLoadingRemote, setIsLoadingRemote] = useState<boolean>(false);
   const [remoteError, setRemoteError] = useState<string | null>(null);
 
@@ -74,13 +79,46 @@ export function BookingPreviewView({
   const [bookingPassCode, setBookingPassCode] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [styleStudioMeta, setStyleStudioMeta] = useState<{
+    enabled: boolean;
+    tryOnAvailable: boolean;
+    categories: string[];
+    providerRetentionDisclosure: string;
+  } | null>(null);
+  const [isStyleStudioOpen, setIsStyleStudioOpen] = useState<boolean>(false);
+  const [selectedStylePreference, setSelectedStylePreference] = useState<SelectedStyleBookingChoice | null>(null);
 
   useEffect(() => {
-    const today = new Date();
-    setSelectedDate(today.toISOString().split("T")[0]);
+    setSelectedDate(toLocalIsoDate(new Date()));
   }, []);
 
   const targetSlug = salonSlug || pickedSlug || (!isStandalone ? ctxSalon?.slug || "" : "");
+
+  // Probe AI Style Studio availability (fails closed when STYLE_STUDIO_ENABLED=false)
+  useEffect(() => {
+    if (!targetSlug) return;
+    let active = true;
+    RuvexiApi.getStyleStudioCatalog(targetSlug)
+      .then((res) => {
+        if (!active) return;
+        if (res?.enabled) {
+          setStyleStudioMeta({
+            enabled: true,
+            tryOnAvailable: Boolean(res.tryOnAvailable),
+            categories: Array.isArray(res.categories) ? res.categories : [],
+            providerRetentionDisclosure: res.providerRetentionDisclosure || "",
+          });
+        } else {
+          setStyleStudioMeta(null);
+        }
+      })
+      .catch(() => {
+        if (active) setStyleStudioMeta(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [targetSlug]);
 
   // Load salon directory when public user opens /book without ?salon=
   useEffect(() => {
@@ -247,7 +285,7 @@ export function BookingPreviewView({
       const d = new Date(today);
       d.setDate(today.getDate() + i);
       list.push({
-        iso: d.toISOString().split("T")[0],
+        iso: toLocalIsoDate(d),
         weekday: i === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" }),
         dayNum: d.getDate(),
         month: d.toLocaleDateString("en-US", { month: "short" }),
@@ -271,37 +309,22 @@ export function BookingPreviewView({
     },
   ];
 
-  const parseTime12hTo24hMinutes = (raw: string) => {
-    const m = raw.trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);
-    if (!m) return 11 * 60;
-    let h = parseInt(m[1], 10);
-    const min = parseInt(m[2], 10);
-    const mer = m[3];
-    if (mer === "PM" && h < 12) h += 12;
-    if (mer === "AM" && h === 12) h = 0;
-    return h * 60 + min;
-  };
-
-  const isSlotBooked = (slotLabel: string) => {
-    if (!bookedSlots.length) return false;
-    const slotStart = parseTime12hTo24hMinutes(slotLabel);
-    const slotEnd = slotStart + (totalDuration || 45);
-    const overlapping = bookedSlots.filter((b) => {
-      const bStart = parseTime12hTo24hMinutes(b.startTime || "11:00");
-      const bEnd = parseTime12hTo24hMinutes(b.endTime || "11:45");
-      return slotStart < bEnd && slotEnd > bStart;
+  const getSlotAvailability = (slotLabel: string) => {
+    const now = new Date();
+    const todayIso = toLocalIsoDate(now);
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    return evaluateBookingSlotAvailability({
+      slotLabel,
+      selectedDateIso: selectedDate,
+      todayIso,
+      nowMinutes,
+      durationMinutes: totalDuration || 45,
+      bookedSlots,
+      chairLimit: Math.max(1, Number(salon?.chairs) || 6),
+      selectedStaffId: selectedStaff,
+      staff,
+      salonTiming,
     });
-    const chairLimit = Math.max(1, Number(salon?.chairs) || 6);
-    if (overlapping.length >= chairLimit) return true;
-    if (selectedStaff !== "any") {
-      return overlapping.some((b) => b.staffId && b.staffId === selectedStaff);
-    }
-    if (staff.length > 0) {
-      return staff.every((st) =>
-        overlapping.some((b) => (b.staffId && b.staffId === st.id) || (b.staffName && b.staffName === st.name))
-      );
-    }
-    return false;
   };
 
   const handleConfirmBooking = async (e: React.FormEvent) => {
@@ -385,6 +408,7 @@ export function BookingPreviewView({
     setClientName("");
     setClientPhone("");
     setClientNotes("");
+    setSelectedStylePreference(null);
     setFormError(null);
     setStep("services");
     setBookingPassCode("");
@@ -407,7 +431,7 @@ export function BookingPreviewView({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-semibold text-[#36251D] text-sm">Public Client Booking Page</h3>
-                <span className="text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                <span className="text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 border border-emerald-700/30">
                   Live Online
                 </span>
               </div>
@@ -449,7 +473,7 @@ export function BookingPreviewView({
           {isLoadingRemote ? (
             <div className="py-12 text-center text-xs text-[#756257]">Loading available salons...</div>
           ) : remoteError ? (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">{remoteError}</div>
+            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-800">{remoteError}</div>
           ) : directorySalons.length === 0 ? (
             <div className="py-12 text-center text-xs text-[#9A8678]">No salons have published online booking yet.</div>
           ) : (
@@ -488,7 +512,7 @@ export function BookingPreviewView({
           className="h-44 sm:h-52 w-full relative flex items-end p-6 sm:p-8"
           style={heroStyle}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101010] via-[#101010]/45 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1D130E]/90 via-[#1D130E]/50 to-black/20" />
 
           <div className="relative z-10 w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -505,22 +529,22 @@ export function BookingPreviewView({
 
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-bold bg-[#36251D]/15 text-[#36251D] border border-[#36251D]/30">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-bold bg-[#F5ECE0] text-[#36251D] border border-[#D9C8B3]">
                     <BadgeCheck className="w-3 h-3" /> Verified Studio
                   </span>
                   {salonRating > 0 && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/50 text-[#36251D] border border-[#D9C8B3]">
-                      <Star className="w-3 h-3 fill-[#FACC15] text-[#36251D]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#36251D]/85 text-[#F5ECE0] border border-[#D9C8B3]/40">
+                      <Star className="w-3 h-3 fill-[#FACC15] text-[#FACC15]" />
                       <span>{salonRating}</span>
-                      {salonReviews > 0 && <span className="text-[#756257]">({salonReviews})</span>}
+                      {salonReviews > 0 && <span className="text-[#E8D8C4]">({salonReviews})</span>}
                     </span>
                   )}
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#36251D] tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#F5ECE0] tracking-tight">
                   {salonName}
                 </h1>
-                <p className="text-xs sm:text-sm text-[#756257] line-clamp-1">{salonTagline}</p>
+                <p className="text-xs sm:text-sm text-[#E8D8C4] line-clamp-1">{salonTagline}</p>
               </div>
             </div>
 
@@ -582,7 +606,7 @@ export function BookingPreviewView({
             <Clock className="w-4 h-4 text-[#36251D] shrink-0" />
             <div>
               <span className="text-[#36251D] font-medium block">{salonTiming}</span>
-              <span className="text-[11px] text-emerald-400">Accepting online bookings</span>
+              <span className="text-[11px] text-emerald-700 font-medium">Accepting online bookings</span>
             </div>
           </div>
 
@@ -597,6 +621,36 @@ export function BookingPreviewView({
           </div>
         </div>
       </div>
+
+      {/* AI Style Studio Entry (only shown when enabled and salon is entitled) */}
+      {step === "services" && styleStudioMeta?.enabled && activeBookingSlug && (
+        <StyleStudioEntry
+          onOpen={() => setIsStyleStudioOpen(true)}
+          selectedStyleName={selectedStylePreference?.hairstyleName || null}
+          tryOnAvailable={styleStudioMeta.tryOnAvailable}
+        />
+      )}
+
+      {styleStudioMeta?.enabled && activeBookingSlug && (
+        <StyleStudioModal
+          isOpen={isStyleStudioOpen}
+          salonSlug={activeBookingSlug}
+          tryOnAvailable={styleStudioMeta.tryOnAvailable}
+          categories={styleStudioMeta.categories}
+          retentionDisclosure={styleStudioMeta.providerRetentionDisclosure}
+          onClose={() => setIsStyleStudioOpen(false)}
+          onConfirmStyle={(choice) => {
+            setSelectedStylePreference(choice);
+            setClientNotes((prev) => mergeStyleStudioPreferenceNote(prev, choice));
+            showToast?.(
+              choice.shareWithStylist
+                ? `Style preference saved: ${choice.hairstyleName}`
+                : `Style selected (${choice.hairstyleName}); stylist sharing disabled`,
+              "success"
+            );
+          }}
+        />
+      )}
 
       {/* 2. STEP PROGRESS INDICATOR */}
       {step !== "confirmation" && (
@@ -646,7 +700,7 @@ export function BookingPreviewView({
       {/* 3. MAIN WORKSPACE: STEP CONTENT + STICKY APPOINTMENT SUMMARY */}
       {step === "confirmation" ? (
         <div className="max-w-xl mx-auto bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-600/35 text-emerald-700 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
@@ -836,8 +890,8 @@ export function BookingPreviewView({
                           onClick={() => toggleService(svc.id)}
                           className={`group cursor-pointer rounded-2xl p-4 border transition-all flex flex-col justify-between gap-3 ${
                             isSelected
-                              ? "bg-[#36251D]/10 border-[#36251D] shadow-md shadow-[#FACC15]/5"
-                              : "bg-[#E8D8C4] hover:bg-[#E8D8C4] border-[#D9C8B3] hover:border-[#3F3F46]"
+                              ? "bg-[#36251D]/10 border-[#36251D] shadow-md"
+                              : "bg-[#E8D8C4] hover:bg-[#E4CFB7] border-[#D9C8B3] hover:border-[#36251D]/50"
                           }`}
                         >
                           <div className="space-y-2">
@@ -946,11 +1000,14 @@ export function BookingPreviewView({
                       <button
                         key={st.id}
                         type="button"
-                        onClick={() => setSelectedStaff(st.id)}
+                        onClick={() => {
+                          setSelectedStaff(st.id);
+                          setSelectedTime("");
+                        }}
                         className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                           selectedStaff === st.id
                             ? "bg-[#36251D]/10 border-[#36251D]"
-                            : "bg-[#E8D8C4] border-[#D9C8B3] hover:border-[#3F3F46]"
+                            : "bg-[#E8D8C4] border-[#D9C8B3] hover:border-[#36251D]/50"
                         }`}
                       >
                         <div className="w-8 h-8 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-[#36251D] flex items-center justify-center font-bold text-xs mb-2">
@@ -975,11 +1032,14 @@ export function BookingPreviewView({
                         <button
                           key={item.iso}
                           type="button"
-                          onClick={() => setSelectedDate(item.iso)}
+                          onClick={() => {
+                            setSelectedDate(item.iso);
+                            setSelectedTime("");
+                          }}
                           className={`p-2.5 rounded-xl border text-center transition-all flex flex-col items-center cursor-pointer ${
                             isSelected
                               ? "bg-[#36251D] text-[#F2E7D5] font-bold border-[#36251D]"
-                              : "bg-[#E8D8C4] border-[#D9C8B3] hover:border-[#3F3F46] text-[#756257]"
+                              : "bg-[#E8D8C4] border-[#D9C8B3] hover:border-[#36251D]/50 text-[#756257]"
                           }`}
                         >
                           <span className="text-[10px] uppercase">{item.weekday}</span>
@@ -1003,16 +1063,26 @@ export function BookingPreviewView({
                         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                           {group.slots.map((slot) => {
                             const isSelected = selectedTime === slot;
-                            const taken = isSlotBooked(slot);
+                            const slotState = getSlotAvailability(slot);
+                            const taken = slotState.disabled;
+                            const reasonTitle =
+                              slotState.reason === "past"
+                                ? "This time slot has already passed today"
+                                : slotState.reason === "outside_hours"
+                                  ? "Outside configured salon hours"
+                                  : slotState.reason === "booked"
+                                    ? "All matching chairs/stylists are booked"
+                                    : undefined;
                             return (
                               <button
                                 key={slot}
                                 type="button"
                                 disabled={taken}
+                                title={reasonTitle}
                                 onClick={() => setSelectedTime(slot)}
                                 className={`py-2.5 px-2 rounded-xl text-xs font-mono font-semibold border transition-all ${
                                   taken
-                                    ? "bg-[#FBF8F2] border-[#1F1F23] text-[#52525B] line-through cursor-not-allowed"
+                                    ? "bg-[#E8D8C4]/50 border-[#D9C8B3] text-[#9A8678] line-through cursor-not-allowed"
                                     : isSelected
                                       ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] font-bold cursor-pointer"
                                       : "bg-[#E8D8C4] border-[#D9C8B3] text-[#36251D] hover:border-[#36251D]/50 cursor-pointer"
@@ -1047,8 +1117,8 @@ export function BookingPreviewView({
                 </div>
 
                 {formError && (
-                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-800 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-700" />
                     <span>{formError}</span>
                   </div>
                 )}
@@ -1137,6 +1207,19 @@ export function BookingPreviewView({
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {selectedStylePreference?.shareWithStylist && (
+              <div className="p-3 bg-[#E8D8C4] border border-[#36251D]/30 rounded-xl text-xs space-y-1">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-bold text-[#36251D]">
+                  <Sparkles className="w-3 h-3" /> Style Studio Look Attached
+                </span>
+                <p className="font-semibold text-[#36251D]">{selectedStylePreference.hairstyleName}</p>
+                {selectedStylePreference.hairColor &&
+                  selectedStylePreference.hairColor !== "Keep my natural colour" && (
+                    <p className="text-[11px] text-[#756257]">Colour: {selectedStylePreference.hairColor}</p>
+                  )}
               </div>
             )}
 

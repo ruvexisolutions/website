@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { RuvexiApi } from "@/lib/api-client";
 import { resolveSalonBannerStyle } from "@/lib/banner-presets";
+import { evaluateBookingSlotAvailability, toLocalIsoDate } from "@/lib/booking-slots";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -132,7 +133,7 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
   const [consultationCode, setConsultationCode] = useState<string | null>(null);
 
   useEffect(() => {
-    setPreferredDate(new Date().toISOString().split("T")[0]);
+    setPreferredDate(toLocalIsoDate(new Date()));
   }, []);
 
   useEffect(() => {
@@ -441,6 +442,7 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
               </label>
               <input
                 type="date"
+                min={toLocalIsoDate(new Date())}
                 value={preferredDate}
                 onChange={(e) => setPreferredDate(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5ECE0] border border-[#D9C8B3] text-sm text-[#36251D] focus:outline-none focus:border-[#36251D]"
@@ -457,30 +459,31 @@ export function ConsultationFormView({ salonSlug, backHref }: ConsultationFormVi
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5ECE0] border border-[#D9C8B3] text-sm text-[#36251D] focus:outline-none focus:border-[#36251D]"
               >
                 {TIME_SLOTS.map((slot) => {
-                  const toMin = (raw: string) => {
-                    const m = String(raw || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);
-                    if (!m) return 11 * 60;
-                    let hh = parseInt(m[1], 10);
-                    const mm = parseInt(m[2], 10);
-                    if (m[3] === "PM" && hh < 12) hh += 12;
-                    if (m[3] === "AM" && hh === 12) hh = 0;
-                    return hh * 60 + mm;
-                  };
-                  const sStart = toMin(slot);
-                  const sEnd = sStart + 30;
-                  const overlapping = bookedSlots.filter((b) => {
-                    const bStart = toMin(b.startTime || "11:00");
-                    const bEnd = toMin(b.endTime || "11:30");
-                    return sStart < bEnd && sEnd > bStart;
+                  const selectedStObj = staffList.find((s) => s.name === stylistName);
+                  const now = new Date();
+                  const state = evaluateBookingSlotAvailability({
+                    slotLabel: slot,
+                    selectedDateIso: preferredDate,
+                    todayIso: toLocalIsoDate(now),
+                    nowMinutes: now.getHours() * 60 + now.getMinutes(),
+                    durationMinutes: 30,
+                    bookedSlots,
+                    chairLimit: Math.max(1, Number(salon?.chairs) || 6),
+                    selectedStaffId: selectedStObj?.id || "any",
+                    staff: staffList,
+                    salonTiming: salon?.timing,
                   });
-                  const chairFull = overlapping.length >= Math.max(1, Number(salon?.chairs) || 6);
-                  const stBusy =
-                    stylistName !== "Any Available Specialist" &&
-                    overlapping.some((b) => b.staffName === stylistName);
-                  const disabled = chairFull || stBusy;
+                  const reasonSuffix =
+                    state.reason === "past"
+                      ? " (Passed)"
+                      : state.reason === "outside_hours"
+                        ? " (Closed)"
+                        : state.reason === "booked"
+                          ? " (Booked)"
+                          : "";
                   return (
-                    <option key={slot} value={slot} disabled={disabled}>
-                      {slot}{disabled ? " (Booked)" : ""}
+                    <option key={slot} value={slot} disabled={state.disabled}>
+                      {slot}{reasonSuffix}
                     </option>
                   );
                 })}
