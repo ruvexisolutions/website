@@ -33,6 +33,7 @@ export default function AcceptInvitationPage() {
     phone?: string | null;
     inviteType?: "email" | "phone";
     requiresEmail?: boolean;
+    role?: string;
     salonName: string;
     salonId: string;
     branchId?: string;
@@ -221,8 +222,17 @@ export default function AcceptInvitationPage() {
         if (data.user && data.salon) {
           setSession(data.user, data.salon, data.token);
         }
-        showToast(data.message || "Account activated! Welcome to the Front Desk.", "success");
-        router.push("/front-desk");
+        const enrolledRole = String(data.user?.role || inviteData?.role || "").toUpperCase();
+        const effMode = String(data.user?.effectiveBillingMode || data.salon?.effectiveBillingMode || data.salon?.billingMode || "").toLowerCase();
+        showToast(
+          data.message || (enrolledRole === "SALON_STAFF" ? "Account activated! Welcome to Ruvexi." : "Account activated! Welcome to the Front Desk."),
+          "success"
+        );
+        if (enrolledRole === "SALON_STAFF") {
+          router.push(effMode === "staff_self_billing" ? "/pos" : "/customers");
+        } else {
+          router.push("/front-desk");
+        }
       } else {
         const msg = data?.detail || "Failed to verify invitation";
         setFormError(msg);
@@ -249,7 +259,7 @@ export default function AcceptInvitationPage() {
             <RuvexiLogo size="md" variant="dark" showSubtitle={true} />
           </div>
           <p className="text-xs text-[#756257] tracking-wide font-mono uppercase">
-            Receptionist Enrollment Portal
+            {inviteData?.role === "SALON_STAFF" ? "Stylist / Staff Enrollment Portal" : "Receptionist Enrollment Portal"}
           </p>
         </div>
 
@@ -284,7 +294,7 @@ export default function AcceptInvitationPage() {
               <div className="text-center space-y-1 pb-2 border-b border-[#D9C8B3]">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/10 border border-emerald-600/25 text-emerald-800 text-[11px] font-semibold mb-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Authorized Receptionist Portal</span>
+                  <span>{inviteData?.role === "SALON_STAFF" ? "Authorized Stylist / Staff Portal" : "Authorized Receptionist Portal"}</span>
                 </div>
                 <h2 className="text-lg font-serif font-bold text-[#36251D]">
                   Join {inviteData?.salonName}
@@ -296,7 +306,9 @@ export default function AcceptInvitationPage() {
                   </div>
                 )}
                 <p className="text-[11px] text-[#9A8678] mt-1">
-                  Create your personal front desk receptionist profile below.
+                  {inviteData?.role === "SALON_STAFF"
+                    ? "Create your personal stylist profile to manage your branch clients and self-billing."
+                    : "Create your personal front desk receptionist profile below."}
                 </p>
               </div>
 

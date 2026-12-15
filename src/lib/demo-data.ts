@@ -195,7 +195,7 @@ export interface UserPersona {
   id: string;
   name: string;
   email: string;
-  role: "SALON_MANAGER" | "SALON_RECEPTIONIST" | "owner" | "manager" | "receptionist" | "admin";
+  role: "SALON_MANAGER" | "SALON_RECEPTIONIST" | "SALON_STAFF" | "owner" | "manager" | "receptionist" | "staff" | "admin";
   avatar: string;
   roleTitle: string;
   salonBranch: string;

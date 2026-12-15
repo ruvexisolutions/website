@@ -1,11 +1,17 @@
 export type UserRole =
   | "SALON_RECEPTIONIST"
   | "SALON_MANAGER"
+  | "SALON_STAFF"
   | "MASTER_ADMIN"
   | "receptionist"
   | "manager"
+  | "staff"
+  | "stylist"
   | "owner"
   | "admin";
+
+export type CanonicalRole = "SALON_RECEPTIONIST" | "SALON_MANAGER" | "SALON_STAFF";
+export type BillingMode = "receptionist" | "staff_self_billing";
 
 export type DashboardTab =
   | "frontdesk"
@@ -23,7 +29,7 @@ export type DashboardTab =
   | "subscription";
 
 export interface RoleConfig {
-  role: "SALON_RECEPTIONIST" | "SALON_MANAGER";
+  role: CanonicalRole;
   label: string;
   shortTitle: string;
   badge: string;
@@ -51,7 +57,45 @@ export interface RoleConfig {
   };
 }
 
-export const ROLE_CONFIGS: Record<"SALON_RECEPTIONIST" | "SALON_MANAGER", RoleConfig> = {
+export function normalizeBillingMode(raw?: string | null): BillingMode {
+  const val = String(raw || "").trim().toLowerCase();
+  if (val === "staff_self_billing" || val === "staff" || val === "self_billing") {
+    return "staff_self_billing";
+  }
+  return "receptionist";
+}
+
+export const ROLE_CONFIGS: Record<CanonicalRole, RoleConfig> = {
+  SALON_STAFF: {
+    role: "SALON_STAFF",
+    label: "Salon Stylist",
+    shortTitle: "Stylist",
+    badge: "Stylist Self-Billing",
+    badgeClasses: "bg-amber-500/15 text-amber-800 border-amber-500/30",
+    iconName: "Scissors",
+    description:
+      "Branch-isolated stylist account with personal client CRM, personal appointments, and direct self-checkout when Staff Self-Billing mode is enabled.",
+    defaultTab: "pos",
+    allowedTabs: ["pos", "frontdesk", "calendar", "customers", "services"],
+    capabilities: {
+      canViewBusinessAnalytics: false,
+      canViewFinancialMargins: false,
+      canViewTaxReports: false,
+      canEditSalonSettings: false,
+      canEditSalonProfile: false,
+      canEditStaffCommissions: false,
+      canManageStaffAttendance: false,
+      canManageInventoryStock: false,
+      canViewInventoryCost: false,
+      canEditServices: false,
+      canSendWhatsAppMarketing: false,
+      canExportCrm: false,
+      canCreateBilling: true,
+      canManageBranches: false,
+      canManageSubscription: false,
+    },
+  },
+
   SALON_RECEPTIONIST: {
     role: "SALON_RECEPTIONIST",
     label: "Salon Receptionist",
@@ -135,22 +179,47 @@ export const ROLE_CONFIGS: Record<"SALON_RECEPTIONIST" | "SALON_MANAGER", RoleCo
   },
 };
 
-export function normalizeRole(role?: string): "SALON_RECEPTIONIST" | "SALON_MANAGER" {
+export function normalizeRole(role?: string): CanonicalRole {
   const r = (role || "").trim().toUpperCase();
   if (r === "SALON_MANAGER" || r === "OWNER" || r === "MANAGER" || r === "ADMIN" || r === "MASTER_ADMIN") {
     return "SALON_MANAGER";
   }
-  // Fail closed to least privilege (Receptionist) when role is missing or unrecognized
+  if (r === "SALON_STAFF" || r === "STAFF" || r === "STYLIST") {
+    return "SALON_STAFF";
+  }
+  // Fail closed to least privilege when role is missing or unrecognized
   return "SALON_RECEPTIONIST";
 }
 
-export function getRoleConfig(role?: string): RoleConfig {
+export function getRoleConfig(role?: string, billingMode?: string | null): RoleConfig {
   const normalized = normalizeRole(role);
-  return ROLE_CONFIGS[normalized];
+  const base = ROLE_CONFIGS[normalized];
+  if (normalized === "SALON_STAFF") {
+    const mode = normalizeBillingMode(billingMode);
+    if (mode !== "staff_self_billing") {
+      return {
+        ...base,
+        badge: "Front Desk Managed",
+        description:
+          "Checkout at this branch is handled by Front Desk Reception. You can manage your own clients, formulas, and appointments.",
+        defaultTab: "customers",
+        allowedTabs: ["customers", "calendar", "services"],
+        capabilities: {
+          ...base.capabilities,
+          canCreateBilling: false,
+        },
+      };
+    }
+  }
+  return base;
 }
 
-export function canAccessTab(role: string | undefined, tab: DashboardTab): boolean {
-  const config = getRoleConfig(role);
+export function canAccessTab(
+  role: string | undefined,
+  tab: DashboardTab,
+  billingMode?: string | null
+): boolean {
+  const config = getRoleConfig(role, billingMode);
   return config.allowedTabs.includes(tab);
 }
 

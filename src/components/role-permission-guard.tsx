@@ -12,8 +12,8 @@ interface RolePermissionGuardProps {
 }
 
 export function RolePermissionGuard({ tab, tabLabel, onNavigateToAllowedTab }: RolePermissionGuardProps) {
-  const { user } = useRuvexi();
-  const currentConfig = getRoleConfig(user?.role);
+  const { user, salon } = useRuvexi();
+  const currentConfig = getRoleConfig(user?.role, (user as any)?.effectiveBillingMode || salon?.billingMode);
   const requiredRole = getRequiredRoleForTab(tab);
 
   return (

@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib/branch-scope";
+import { normalizeBillingMode, normalizeRole } from "@/lib/role-permissions";
 import { InvoiceItem, Invoice } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { InvoiceModal } from "./invoice-modal";
@@ -80,6 +81,24 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
     () => filterByBranch(rawStaff, filterId, branches.length, isUserLocked),
     [rawStaff, filterId, branches.length, isUserLocked]
   );
+  const isStaffSelfOnly = normalizeRole(user?.role) === "SALON_STAFF";
+  const effectiveBillingMode = normalizeBillingMode(
+    resolvedBranch?.effectiveBillingMode ||
+      resolvedBranch?.billingMode ||
+      (user as any)?.effectiveBillingMode ||
+      (salon as any)?.effectiveBillingMode ||
+      (salon as any)?.billingMode
+  );
+  const selfBillingBlocked = isStaffSelfOnly && effectiveBillingMode !== "staff_self_billing";
+  const linkedSelfStaff = React.useMemo(() => {
+    if (!isStaffSelfOnly) return null;
+    return (
+      staff.find((s) => s.id === (user as any)?.staffId) ||
+      staff.find((s) => s.email && user?.email && s.email.toLowerCase() === user.email.toLowerCase()) ||
+      staff[0] ||
+      null
+    );
+  }, [isStaffSelfOnly, staff, user]);
   const customers = React.useMemo(
     () => filterByBranch(rawCustomers, filterId, branches.length, isUserLocked),
     [rawCustomers, filterId, branches.length, isUserLocked]
@@ -290,9 +309,11 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
     item: { id: string; name: string; price: number; type: "service" | "product" },
     preferredStaffId?: string
   ) => {
-    const defaultStaff = staff.find((s) => s.status === "clocked_in") || staff[0];
-    const staffId = preferredStaffId || defaultStaff?.id || "staff_house";
-    const staffName = staff.find((s) => s.id === staffId)?.name || "House";
+    const defaultStaff = linkedSelfStaff || staff.find((s) => s.status === "clocked_in") || staff[0];
+    const staffId = isStaffSelfOnly && linkedSelfStaff ? linkedSelfStaff.id : (preferredStaffId || defaultStaff?.id || "staff_house");
+    const staffName = isStaffSelfOnly && linkedSelfStaff
+      ? linkedSelfStaff.name
+      : (staff.find((s) => s.id === staffId)?.name || "House");
 
     setCart((prev) => {
       const existing = prev.find((i) => i.id === item.id && i.staffId === staffId);
@@ -321,9 +342,9 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       alert("Please enter a custom charge name or service description.");
       return;
     }
-    const defaultStaff = staff.find((s) => s.id === customItemStaffId) || staff.find((s) => s.status === "clocked_in") || staff[0];
-    const sId = defaultStaff?.id || "staff_house";
-    const sName = defaultStaff?.name || "House";
+    const defaultStaff = linkedSelfStaff || staff.find((s) => s.id === customItemStaffId) || staff.find((s) => s.status === "clocked_in") || staff[0];
+    const sId = isStaffSelfOnly && linkedSelfStaff ? linkedSelfStaff.id : (defaultStaff?.id || "staff_house");
+    const sName = isStaffSelfOnly && linkedSelfStaff ? linkedSelfStaff.name : (defaultStaff?.name || "House");
 
     const customId = `custom_${Date.now()}`;
     setCart((prev) => [
@@ -357,6 +378,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
   };
 
   const updateItemStaff = (index: number, newStaffId: string) => {
+    if (isStaffSelfOnly) return;
     const sName = staff.find((s) => s.id === newStaffId)?.name || "House";
     setCart((prev) =>
       prev.map((item, idx) => {
@@ -460,6 +482,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
   const handleCheckout = (asPending: boolean = false) => {
     setCheckoutError(null);
+    if (selfBillingBlocked) {
+      setCheckoutError("Staff self-billing is disabled at this branch. Front Desk Receptionist handles checkout.");
+      return;
+    }
     if (cart.length === 0) {
       setCheckoutError("Cart is empty! Please select at least one service or retail product.");
       return;
@@ -646,7 +672,14 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">Point of Sale & Register</h1>
+              <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
+                {isStaffSelfOnly ? "Self-Billing POS" : "Point of Sale & Register"}
+              </h1>
+              {isStaffSelfOnly && (
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${selfBillingBlocked ? "bg-amber-500/15 text-amber-800 border-amber-500/30" : "bg-emerald-500/15 text-emerald-800 border-emerald-500/30"}`}>
+                  {selfBillingBlocked ? "Front Desk Managed" : "Stylist Self-Billing Active"}
+                </span>
+              )}
             </div>
             <p className="text-xs text-[#9A8678] mt-0.5">
               Rapid multi-item counter billing • Stylist commission attribution • GST split compliance
@@ -1127,9 +1160,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-[10px] text-[#9A8678] font-semibold">Artists:</span>
                               <select
-                                value={item.staffId}
+                                value={linkedSelfStaff ? linkedSelfStaff.id : item.staffId}
+                                disabled={isStaffSelfOnly}
                                 onChange={(e) => updateItemStaff(idx, e.target.value)}
-                                className="text-[11px] font-bold bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg px-2 py-0.5 text-[#36251D] focus:outline-none"
+                                className="text-[11px] font-bold bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg px-2 py-0.5 text-[#36251D] focus:outline-none disabled:opacity-75"
                               >
                                 {staff.length === 0 ? (
                                   <option value="staff_house" className="bg-[#E8D8C4] text-[#36251D]">
@@ -1144,7 +1178,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                                 )}
                               </select>
 
-                              {staff.length > 1 && (
+                              {!isStaffSelfOnly && staff.length > 1 && (
                                 <select
                                   value=""
                                   onChange={(e) => addExtraStylistToItem(idx, e.target.value)}

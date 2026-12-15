@@ -29,7 +29,13 @@ import { ZenotiEnterpriseModal } from "./zenoti-enterprise-modal";
 import { OwnerOnboardingModal } from "./owner-onboarding-modal";
 import { RoleSwitcher } from "./role-switcher";
 import { RolePermissionGuard } from "./role-permission-guard";
-import { canAccessTab, getRoleConfig, DashboardTab, UserRole } from "@/lib/role-permissions";
+import {
+  canAccessTab,
+  getRoleConfig,
+  normalizeBillingMode,
+  DashboardTab,
+  UserRole,
+} from "@/lib/role-permissions";
 import {
   LayoutDashboard,
   Receipt,
@@ -118,28 +124,36 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     refreshWorkspace,
   } = useRuvexi();
 
-  const userRole = ((user?.role as UserRole) || "owner");
-  const roleConfig = getRoleConfig(userRole);
-
-  const [activeTab, setActiveTab] = useState<TabType>(() => {
-    if (canAccessTab(user?.role, initialTab)) return initialTab;
-    return roleConfig.defaultTab;
-  });
-
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState(salon.branch || salon.city || "Main Branch");
   const hasPickedBranchRef = useRef(false);
-  const [isZenotiModalOpen, setIsZenotiModalOpen] = useState(false);
-  const [showOwnerOnboarding, setShowOwnerOnboarding] = useState(false);
-  const [currentTime, setCurrentTime] = useState<string>("");
-
-  const canManageBranches = roleConfig.capabilities.canManageBranches;
   const { branches: shellBranches, effectiveBranchId: shellBranchId } = useBranchScope(
     user,
     selectedBranch,
     salon.branch
   );
+  const activeBranchObj = shellBranches.find((b: any) => b.id === shellBranchId) as any;
+  const effectiveBillingMode = normalizeBillingMode(
+    activeBranchObj?.effectiveBillingMode ||
+      activeBranchObj?.billingMode ||
+      (user as any)?.effectiveBillingMode ||
+      (salon as any)?.effectiveBillingMode ||
+      (salon as any)?.billingMode
+  );
+
+  const userRole = ((user?.role as UserRole) || "owner");
+  const roleConfig = getRoleConfig(userRole, effectiveBillingMode);
+  const canManageBranches = roleConfig.capabilities.canManageBranches;
+
+  const [activeTab, setActiveTab] = useState<TabType>(() => {
+    if (canAccessTab(user?.role, initialTab, effectiveBillingMode)) return initialTab;
+    return roleConfig.defaultTab;
+  });
+
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isZenotiModalOpen, setIsZenotiModalOpen] = useState(false);
+  const [showOwnerOnboarding, setShowOwnerOnboarding] = useState(false);
+  const [currentTime, setCurrentTime] = useState<string>("");
 
   // Default multi-branch managers to consolidated view until a branch is chosen, and keep activeBranchId in sync
   useEffect(() => {
@@ -207,12 +221,12 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
 
-  // Sync tab if user switches role to one that cannot access current tab
+  // Sync tab if user switches role or billing mode changes
   useEffect(() => {
-    if (!canAccessTab(user?.role, activeTab)) {
+    if (!canAccessTab(user?.role, activeTab, effectiveBillingMode)) {
       setActiveTab(roleConfig.defaultTab);
     }
-  }, [user?.role]);
+  }, [user?.role, effectiveBillingMode, activeTab, roleConfig.defaultTab]);
 
   // Live IST Clock
   useEffect(() => {
@@ -268,7 +282,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   }, [isAuthHydrated, user, router]);
 
   const handleSelectTab = (tabId: TabType) => {
-    const resolvedTab = canAccessTab(user?.role, tabId) ? tabId : roleConfig.defaultTab;
+    const resolvedTab = canAccessTab(user?.role, tabId, effectiveBillingMode) ? tabId : roleConfig.defaultTab;
     setActiveTab(resolvedTab);
     setMobileMenuOpen(false);
     if (resolvedTab === "overview" || resolvedTab === "pos" || resolvedTab === "reports") {
@@ -292,7 +306,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     const onPopState = () => {
       const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
       const matched = normalizedPath === "/dashboard" ? roleConfig.defaultTab : pathToTab[normalizedPath];
-      if (matched && canAccessTab(user?.role, matched)) {
+      if (matched && canAccessTab(user?.role, matched, effectiveBillingMode)) {
         setActiveTab(matched);
       } else {
         setActiveTab(roleConfig.defaultTab);
@@ -329,6 +343,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   };
 
   const isManager = roleConfig.role === "SALON_MANAGER";
+  const isStaffMember = roleConfig.role === "SALON_STAFF";
 
   const navSections = isManager
     ? [
@@ -429,7 +444,53 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
           ],
         },
       ]
-    : [
+    : isStaffMember
+      ? [
+          {
+            title: effectiveBillingMode === "staff_self_billing" ? "MY CHAIR & SELF-BILLING" : "MY SALON WORKSPACE",
+            items: [
+              ...(effectiveBillingMode === "staff_self_billing"
+                ? [
+                    {
+                      id: "pos" as TabType,
+                      label: "Self-Billing POS",
+                      icon: Receipt,
+                      badge: "Self",
+                      badgeColor: "bg-[#36251D]/15 text-[#36251D] border-[#36251D]/30",
+                    },
+                    {
+                      id: "frontdesk" as TabType,
+                      label: "My Chair Queue",
+                      icon: CheckCircle2,
+                      badge: "Live",
+                      badgeColor: "bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30",
+                    },
+                  ]
+                : []),
+              {
+                id: "customers" as TabType,
+                label: "My Clients & CRM",
+                icon: Users,
+                badge: customers.length > 0 ? `${customers.length}` : null,
+                badgeColor: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+              },
+              {
+                id: "calendar" as TabType,
+                label: "My Appointments",
+                icon: Calendar,
+                badge: appointments.length > 0 ? `${appointments.length}` : null,
+                badgeColor: "bg-[#60A5FA]/15 text-[#60A5FA] border-[#60A5FA]/30",
+              },
+              {
+                id: "services" as TabType,
+                label: "Services Catalog",
+                icon: Scissors,
+                badge: "View",
+              },
+            ],
+          },
+        ]
+      : [
         {
           title: "FRONT DESK OPERATIONS",
           items: [
@@ -973,7 +1034,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
           {/* Main Module Content View guarded by Role-Based Feature Isolation */}
           <main className="flex-1 w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 min-h-screen">
-            {!canAccessTab(user?.role, activeTab) ? (
+            {!canAccessTab(user?.role, activeTab, effectiveBillingMode) ? (
               <RolePermissionGuard
                 tab={activeTab}
                 tabLabel={getActiveTabTitle()}

@@ -26,8 +26,12 @@ export interface User {
   name: string;
   email: string;
   phone: string;
-  role: "SALON_MANAGER" | "SALON_RECEPTIONIST" | "owner" | "manager" | "receptionist" | "admin" | string;
+  role: "SALON_MANAGER" | "SALON_RECEPTIONIST" | "SALON_STAFF" | "owner" | "manager" | "receptionist" | "staff" | "stylist" | "admin" | string;
   salonId: string;
+  branchId?: string;
+  staffId?: string;
+  staffName?: string;
+  effectiveBillingMode?: string;
   avatar?: string;
 }
 
@@ -766,6 +770,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         setSyncStatus("synced");
         setLastSyncedAt(new Date().toISOString());
 
+        if (data.user) {
+          setUser((prev) => {
+            const mergedUser = { ...(prev || {}), ...data.user };
+            safeStorageSet("Ruvexi_user", JSON.stringify(mergedUser));
+            return mergedUser;
+          });
+        }
         if (data.salon) {
           setSalon((prev) => {
             const customLogo =

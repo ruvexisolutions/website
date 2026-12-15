@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
+import { normalizeBillingMode, normalizeRole } from "@/lib/role-permissions";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
 import {
   Calendar,
@@ -626,6 +627,19 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
 
   // Open Billing Modal
   const handleOpenBillingModal = (apt: any) => {
+    const isStaffOnly = normalizeRole(user?.role) === "SALON_STAFF";
+    const activeBr = branches.find((b: any) => b.id === effectiveBranchId) as any;
+    const effMode = normalizeBillingMode(
+      activeBr?.effectiveBillingMode ||
+        activeBr?.billingMode ||
+        (user as any)?.effectiveBillingMode ||
+        (salon as any)?.effectiveBillingMode ||
+        (salon as any)?.billingMode
+    );
+    if (isStaffOnly && effMode !== "staff_self_billing") {
+      showToast("Checkout at this branch is handled by the Front Desk Receptionist.", "error");
+      return;
+    }
     setBillingApt(apt);
     setFinalBillAmount(apt.price);
     setUpiAmount(apt.price);

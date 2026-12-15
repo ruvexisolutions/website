@@ -184,17 +184,22 @@ export const RuvexiApi = {
       method: "DELETE",
     }),
 
-  // Staff Invitations & Receptionist Enrollment
-  createInvitation: (contact: string, branchId?: string) => {
+  // Staff & Receptionist Invitations
+  createInvitation: (
+    contact: string,
+    branchId?: string,
+    role: "SALON_RECEPTIONIST" | "SALON_STAFF" = "SALON_RECEPTIONIST"
+  ) => {
     const trimmed = contact.trim();
     const payload = trimmed.includes("@")
-      ? { email: trimmed.toLowerCase(), branchId }
-      : { phone: trimmed, branchId };
+      ? { email: trimmed.toLowerCase(), branchId, role }
+      : { phone: trimmed, branchId, role };
     return request<{
       success: boolean;
       invitation: any;
       inviteUrl: string;
       inviteType?: "email" | "phone";
+      role?: string;
       phone?: string | null;
       emailSent?: boolean;
       message: string;
@@ -218,12 +223,12 @@ export const RuvexiApi = {
 
   // Branches (Multi-Location Studios)
   getBranches: () => request<any[]>("/branches"),
-  createBranch: (data: { name: string; city: string; address?: string; phone?: string; email?: string; chairs?: number; code?: string; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean }) =>
+  createBranch: (data: { name: string; city: string; address?: string; phone?: string; email?: string; chairs?: number; code?: string; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean; billingMode?: string | null }) =>
     request<any>("/branches", {
       method: "POST",
       body: JSON.stringify(data),
     }),
-  updateBranch: (id: string, data: { name?: string; city?: string; address?: string; phone?: string; email?: string; chairs?: number; isActive?: boolean; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean }) =>
+  updateBranch: (id: string, data: { name?: string; city?: string; address?: string; phone?: string; email?: string; chairs?: number; isActive?: boolean; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean; billingMode?: string | null }) =>
     request<any>(`/branches/${id}`, {
       method: "PUT",
       body: JSON.stringify(data),

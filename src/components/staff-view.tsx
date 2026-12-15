@@ -47,6 +47,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteRole, setInviteRole] = useState<"SALON_RECEPTIONIST" | "SALON_STAFF">("SALON_RECEPTIONIST");
   const [isInviting, setIsInviting] = useState(false);
   const [generatedLink, setGeneratedLink] = useState<string | null>(null);
   const [hasCopied, setHasCopied] = useState(false);
@@ -267,13 +268,13 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
     }
     setIsInviting(true);
     try {
-      const res = await RuvexiApi.createInvitation(contact, selectedBranchId || undefined);
+      const res = await RuvexiApi.createInvitation(contact, selectedBranchId || undefined, inviteRole);
       if (res.success && res.inviteUrl) {
         const fullUrl = typeof window !== "undefined"
           ? `${window.location.origin}${res.inviteUrl}`
           : res.inviteUrl;
         setGeneratedLink(fullUrl);
-        showToast(res.message || "Receptionist invite link generated successfully!", "success");
+        showToast(res.message || "Team invite link generated successfully!", "success");
       } else {
         showToast(res.message || "Could not generate invitation", "error");
       }
@@ -355,13 +356,14 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
           <button
             onClick={() => {
               setInviteEmail("");
+              setInviteRole((salon as any)?.billingMode === "staff_self_billing" ? "SALON_STAFF" : "SALON_RECEPTIONIST");
               setGeneratedLink(null);
               setSelectedBranchId(branches[0]?.id || "");
               setShowInviteModal(true);
             }}
             className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#1E1E1E] text-[#36251D] border border-[#36251D]/30 hover:border-[#36251D] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
           >
-            <Headphones className="w-4 h-4 text-[#36251D]" /> Invite Receptionist
+            <Headphones className="w-4 h-4 text-[#36251D]" /> Invite Staff / Front Desk
           </button>
           <button
             onClick={() => setShowAddModal(true)}
@@ -766,8 +768,8 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                   <Headphones className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-serif font-bold text-[#36251D] text-base">Invite Front Desk Receptionist</h3>
-                  <p className="text-[11px] text-[#756257] font-mono">Binds staff strictly to {salon?.name || "your salon"}</p>
+                  <h3 className="font-serif font-bold text-[#36251D] text-base">Invite Team Member</h3>
+                  <p className="text-[11px] text-[#756257] font-mono">Binds staff strictly to {salon?.name || "your salon"} branch</p>
                 </div>
               </div>
               <button
@@ -820,6 +822,40 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                   <div className="flex-grow border-t border-[#D9C8B3]"></div>
                   <span className="flex-shrink mx-2 text-[#9A8678] text-[10px] uppercase tracking-wider font-mono">OR Invite via Phone or Email</span>
                   <div className="flex-grow border-t border-[#D9C8B3]"></div>
+                </div>
+
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Access Role</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setInviteRole("SALON_RECEPTIONIST")}
+                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                        inviteRole === "SALON_RECEPTIONIST"
+                          ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D]"
+                          : "bg-[#E8D8C4] text-[#36251D] border-[#D9C8B3]"
+                      }`}
+                    >
+                      <div className="font-bold text-[11px]">Front Desk Receptionist</div>
+                      <div className={`text-[10px] mt-0.5 ${inviteRole === "SALON_RECEPTIONIST" ? "text-[#E4CFB7]" : "text-[#756257]"}`}>
+                        Bills branch clients &amp; manages desk
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInviteRole("SALON_STAFF")}
+                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                        inviteRole === "SALON_STAFF"
+                          ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D]"
+                          : "bg-[#E8D8C4] text-[#36251D] border-[#D9C8B3]"
+                      }`}
+                    >
+                      <div className="font-bold text-[11px]">Stylist / Staff</div>
+                      <div className={`text-[10px] mt-0.5 ${inviteRole === "SALON_STAFF" ? "text-[#E4CFB7]" : "text-[#756257]"}`}>
+                        Own branch, own CRM &amp; self-billing
+                      </div>
+                    </button>
+                  </div>
                 </div>
 
                 <div>

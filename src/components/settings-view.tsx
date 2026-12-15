@@ -57,17 +57,21 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
   const [upiEnabled, setUpiEnabled] = useState<boolean>(salon.paymentSettings?.upiEnabled ?? (salon as any).upiEnabled ?? false);
   const [upiPayeeName, setUpiPayeeName] = useState(salon.paymentSettings?.upiPayeeName || salon.name);
   const [paymentInstructions, setPaymentInstructions] = useState(salon.paymentSettings?.paymentInstructions || "");
+  const [billingMode, setBillingMode] = useState<"receptionist" | "staff_self_billing">(
+    (salon as any).billingMode === "staff_self_billing" ? "staff_self_billing" : "receptionist"
+  );
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [previewQrUrl, setPreviewQrUrl] = useState<string>("");
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [showStandeeModal, setShowStandeeModal] = useState(false);
 
-  // Per-branch UPI override state
+  // Per-branch UPI & Billing Mode override state
   const [branches, setBranches] = useState<any[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<string>("");
   const [branchUpiId, setBranchUpiId] = useState<string>("");
   const [branchUpiPayeeName, setBranchUpiPayeeName] = useState<string>("");
+  const [branchBillingMode, setBranchBillingMode] = useState<string>("");
   const [savingBranchUpi, setSavingBranchUpi] = useState<boolean>(false);
   const [branchUpiMessage, setBranchUpiMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
@@ -88,6 +92,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
     if (b) {
       setBranchUpiId(b.upiId || "");
       setBranchUpiPayeeName(b.upiPayeeName || "");
+      setBranchBillingMode(b.billingMode || "");
       setBranchUpiMessage(null);
     }
   }, [selectedBranchId, branches]);
@@ -105,13 +110,14 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
       const updated = await RuvexiApi.updateBranch(selectedBranchId, {
         upiId: trimmedUpi,
         upiPayeeName: branchUpiPayeeName.trim(),
+        billingMode: branchBillingMode || null,
       });
       setBranches((prev) => prev.map((b) => (b.id === selectedBranchId ? { ...b, ...updated } : b)));
       setBranchUpiMessage({
         type: "ok",
         text: trimmedUpi
-          ? `Saved branch UPI (${trimmedUpi}). Bills at this branch will use this UPI ID.`
-          : "Cleared branch UPI override. This branch will now fall back to the Salon UPI ID.",
+          ? `Saved branch overrides (${trimmedUpi}, billing mode: ${branchBillingMode || "salon default"}).`
+          : `Saved branch overrides (billing mode: ${branchBillingMode || "salon default"}, fallback to Salon UPI).`,
       });
     } catch (err: any) {
       setBranchUpiMessage({ type: "err", text: err?.message || "Failed to update branch UPI." });
@@ -133,6 +139,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
     setUpiEnabled(salon.paymentSettings?.upiEnabled ?? (salon as any).upiEnabled ?? false);
     setUpiPayeeName(salon.paymentSettings?.upiPayeeName || salon.name || "");
     setPaymentInstructions(salon.paymentSettings?.paymentInstructions || "");
+    setBillingMode((salon as any).billingMode === "staff_self_billing" ? "staff_self_billing" : "receptionist");
     setLogoPreview((salon as any).logoUrl || null);
     setBannerPreset(salon.bannerPreset || "marble-showcase");
     setBannerUrl(salon.bannerUrl || "");
@@ -260,6 +267,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
         phone: phone.trim(),
         email: email.trim(),
         ...(canEditBusiness && {
+          billingMode,
           upiId: upiId.trim(),
           cashEnabled,
           upiEnabled,
@@ -625,6 +633,46 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                     </div>
                   )}
 
+                  {/* Billing Workflow Mode: Receptionist vs Staff Self-Billing */}
+                  <div className="p-4 bg-[#E8D8C4]/45 border border-[#D9C8B3] rounded-xl space-y-3">
+                    <div>
+                      <p className="text-xs font-bold text-[#36251D]">Billing Workflow Mode</p>
+                      <p className="text-[11px] text-[#756257] mt-0.5">
+                        Choose whether a dedicated Front Desk Receptionist bills customers, or stylists bill their own clients directly.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setBillingMode("receptionist")}
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                          billingMode === "receptionist"
+                            ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] shadow-sm"
+                            : "bg-[#FBF8F2] text-[#36251D] border-[#D9C8B3] hover:border-[#36251D]/50"
+                        }`}
+                      >
+                        <p className="text-xs font-bold">Receptionist Front Desk</p>
+                        <p className={`text-[10px] mt-0.5 ${billingMode === "receptionist" ? "text-[#E4CFB7]" : "text-[#756257]"}`}>
+                          Front desk bills all clients across stylists. Staff self-billing is locked.
+                        </p>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBillingMode("staff_self_billing")}
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                          billingMode === "staff_self_billing"
+                            ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D] shadow-sm"
+                            : "bg-[#FBF8F2] text-[#36251D] border-[#D9C8B3] hover:border-[#36251D]/50"
+                        }`}
+                      >
+                        <p className="text-xs font-bold">Staff Self-Billing</p>
+                        <p className={`text-[10px] mt-0.5 ${billingMode === "staff_self_billing" ? "text-[#E4CFB7]" : "text-[#756257]"}`}>
+                          Salons without front desk — stylists bill strictly their own clients &amp; CRM.
+                        </p>
+                      </button>
+                    </div>
+                  </div>
+
                   {/* Method Toggles */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Cash Method Toggle */}
@@ -780,7 +828,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                         </select>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                         <div className="space-y-1">
                           <label className="font-mono text-[11px] text-[#756257] block">
                             Branch UPI ID / VPA
@@ -805,6 +853,21 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                             placeholder={upiPayeeName || salon.name}
                             className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-bold text-[#36251D]"
                           />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="font-mono text-[11px] text-[#756257] block">
+                            Branch Billing Mode Override
+                          </label>
+                          <select
+                            value={branchBillingMode}
+                            onChange={(e) => setBranchBillingMode(e.target.value)}
+                            className="w-full px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl focus:outline-none focus:border-[#36251D] font-bold text-[#36251D]"
+                          >
+                            <option value="">Use Salon Default ({billingMode === "staff_self_billing" ? "Staff Self-Billing" : "Receptionist"})</option>
+                            <option value="receptionist">Receptionist Front Desk</option>
+                            <option value="staff_self_billing">Staff Self-Billing</option>
+                          </select>
                         </div>
                       </div>
 

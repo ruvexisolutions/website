@@ -88,9 +88,12 @@ export default function LoginPage() {
       const res = await login(normalized, managerPassword);
       if (res.success) {
         const userRole = String(res.user?.role || "").toUpperCase();
+        const effMode = String((res.user as any)?.effectiveBillingMode || "").toLowerCase();
         showToast("Signed in to Ruvexi!", "success");
         if (userRole === "MASTER_ADMIN") {
           router.push("/admin");
+        } else if (userRole === "SALON_STAFF" || userRole === "STAFF" || userRole === "STYLIST") {
+          router.push(effMode === "staff_self_billing" ? "/pos" : "/customers");
         } else if (userRole === "SALON_RECEPTIONIST" || userRole === "RECEPTIONIST") {
           router.push("/front-desk");
         } else {
@@ -198,9 +201,12 @@ export default function LoginPage() {
           localStorage.removeItem("Ruvexi_remember_email");
         }
         const userRole = String(res.user?.role || "").toUpperCase();
+        const effMode = String((res.user as any)?.effectiveBillingMode || "").toLowerCase();
         showToast("Signed in to Ruvexi!", "success");
         if (userRole === "SALON_MANAGER" || userRole === "OWNER" || userRole === "MANAGER") {
           router.push("/overview");
+        } else if (userRole === "SALON_STAFF" || userRole === "STAFF" || userRole === "STYLIST") {
+          router.push(effMode === "staff_self_billing" ? "/pos" : "/customers");
         } else {
           router.push("/front-desk");
         }
@@ -295,7 +301,7 @@ export default function LoginPage() {
               }`}
           >
             <Headphones className="w-3.5 h-3.5" />
-            <span>Receptionist Login</span>
+            <span>Staff / Receptionist</span>
           </button>
         </div>
 
