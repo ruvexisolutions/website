@@ -256,7 +256,7 @@ export function SalonOwnerView() {
         setCopilotInsights(
           `• Current gross revenue stands at ${formatCurrency(totalMonthRevenue)} across ${totalAppointmentsCount} appointments.\n` +
           `• ${topSrvNames.length ? `Top active services: ${topSrvNames.join(", ")}.` : "Add and bill services to unlock service rankings."}\n` +
-          `• ${lowStockItems.length ? `${lowStockItems.length} inventory item(s) need restocking soon.` : "Inventory stock levels are currently above alert thresholds."}`
+          `• ${lowStockItems.length ? `${lowStockItems.length} salon product(s) need restocking soon.` : "Salon product stock levels are currently above alert thresholds."}`
         );
         showToast("Generated live summary from current workspace metrics.");
       }
@@ -274,7 +274,7 @@ export function SalonOwnerView() {
     "Who is our top-earning stylist?",
     "Which service brings the most revenue?",
     "Which service is performing worst?",
-    "What products are low on stock?",
+    "What salon products are low on stock?",
     "How can I boost sales on slow Tuesdays?",
     "What is our customer retention rate?",
   ];
@@ -309,7 +309,7 @@ export function SalonOwnerView() {
       const lowStockStr =
         lowStockItems.length > 0
           ? lowStockItems.map((i) => `${i.name} (${i.currentStock} left)`).join(", ")
-          : "All products in stock";
+          : "All salon products in stock";
 
       const aiResult = await askSalonCopilot(query, {
         salonName: salon.name,
@@ -993,10 +993,10 @@ export function SalonOwnerView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
           <div>
             <h3 className="font-serif font-bold text-sm sm:text-base text-[#36251D]">
-              Salon Stock & Supply Alerts
+              Salon Products &amp; Stock Alerts
             </h3>
             <p className="text-xs text-[#9A8678]">
-              Check shampoo bottles, hair color tubes, and retail creams so your stylists never run out.
+              Check shampoo bottles, hair color tubes, and homecare creams so your stylists never run out.
             </p>
           </div>
 

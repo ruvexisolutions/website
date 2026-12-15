@@ -96,7 +96,7 @@ export function AiIntelligencePanel() {
         </div>
         <div className="p-3.5 rounded-xl bg-[#FFFDF9] border border-[#D9C8B3]">
           <div className="text-[10px] font-mono uppercase text-[#9A8678] flex items-center justify-between">
-            Inventory <Package className="w-3.5 h-3.5 text-[#36251D]" />
+            Salon Products <Package className="w-3.5 h-3.5 text-[#36251D]" />
           </div>
           <div className="font-bold text-[#36251D] mt-1">
             {insights?.inventory?.summary || "Connected to /ai/inventory/overview"}

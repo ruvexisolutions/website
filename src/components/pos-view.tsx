@@ -684,7 +684,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
       {activeSubTab === "terminal" ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Side: Catalog of Services & Retail Products */}
+          {/* Left Side: Catalog of Services & Homecare Products */}
           <div className="lg:col-span-7 space-y-4">
             {/* Catalog Filter Controls */}
             <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-4 rounded-2xl space-y-3">
@@ -693,8 +693,8 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
                   <input
                     type="text"
-                    aria-label="Search services or retail products"
-                    placeholder="Search services or retail products (e.g. Balayage, Olaplex, HydraFacial)..."
+                    aria-label="Search treatments or homecare products"
+                    placeholder="Search treatments or homecare products (e.g. Balayage, Olaplex, HydraFacial)..."
                     value={catalogSearch}
                     onChange={(e) => setCatalogSearch(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] transition-all font-medium"
@@ -719,7 +719,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           : "text-[#756257] hover:text-[#36251D]"
                         }`}
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" /> Retail ({inventory.filter((i) => i.usageType === "Retail Sale").length})
+                      <ShoppingBag className="w-3.5 h-3.5" /> Homecare Products ({inventory.filter((i) => i.usageType === "Retail Sale").length})
                     </button>
                   </div>
 
@@ -727,7 +727,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     type="button"
                     onClick={() => setShowCustomItemModal(true)}
                     className="px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#36251D] border border-[#36251D]/30 shadow-xs cursor-pointer shrink-0"
-                    title="Add manual custom service or sudden product add-on"
+                    title="Add manual custom service or homecare product add-on"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Custom</span>
@@ -887,9 +887,9 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <div className="w-14 h-14 rounded-full bg-[#E8D8C4] border border-[#D9C8B3] text-emerald-400 flex items-center justify-center mx-auto">
                     <ShoppingBag className="w-7 h-7" />
                   </div>
-                  <h4 className="font-serif font-bold text-[#36251D] text-sm">No retail products found</h4>
+                  <h4 className="font-serif font-bold text-[#36251D] text-sm">No homecare products found</h4>
                   <p className="text-xs text-[#9A8678]">
-                    No retail take-home items matched "{catalogSearch}".
+                    No homecare products matched "{catalogSearch}".
                   </p>
                   <button
                     onClick={() => setCatalogSearch("")}
@@ -905,7 +905,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       key={prod.id}
                       onClick={() => {
                         if ((prod.currentStock || 0) <= 0) {
-                          showToast(`"${prod.name}" is out of stock. Restock in Inventory first.`, "error");
+                          showToast(`"${prod.name}" is out of stock. Restock in Salon Products first.`, "error");
                           return;
                         }
                         addToCart({
@@ -946,7 +946,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           {formatCurrency(prod.retailPrice || prod.costPrice * 1.5)}
                         </span>
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 group-hover:translate-x-1 transition-transform">
-                          <Plus className="w-3.5 h-3.5" /> Add Retail
+                          <Plus className="w-3.5 h-3.5" /> Add Homecare
                         </span>
                       </div>
                     </div>
@@ -1957,7 +1957,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <th className="py-3.5 px-4">Invoice #</th>
                   <th className="py-3.5 px-4">Timestamp</th>
                   <th className="py-3.5 px-4">Client Name</th>
-                  <th className="py-3.5 px-4">Service & Product Breakdown</th>
+                  <th className="py-3.5 px-4">Service &amp; Homecare Breakdown</th>
                   <th className="py-3.5 px-4">Payment Method</th>
                   <th className="py-3.5 px-4 text-right">Grand Total</th>
                   <th className="py-3.5 px-4 text-center">Receipt Action</th>
@@ -2033,7 +2033,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                 </span>
                 <div>
                   <h3 className="font-serif font-bold text-sm text-[#36251D]">Quick Custom Charge</h3>
-                  <p className="text-[11px] text-[#9A8678]">Add-on service or impromptu retail item</p>
+                  <p className="text-[11px] text-[#9A8678]">Add-on service or homecare product</p>
                 </div>
               </div>
               <button
@@ -2077,7 +2077,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     className="w-full px-3 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold focus:outline-none focus:border-[#36251D]"
                   >
                     <option value="service">Treatment (Service)</option>
-                    <option value="product">Retail Shelf (Product)</option>
+                    <option value="product">Homecare Product</option>
                   </select>
                 </div>
               </div>

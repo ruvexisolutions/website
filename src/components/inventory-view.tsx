@@ -116,14 +116,14 @@ export function InventoryView() {
           <div>
             <div className="flex items-center gap-2.5">
               <h1 className="text-xl font-serif font-bold text-[#36251D] tracking-tight">
-                Floor Stock & Retail Inventory
+                Salon Products &amp; Homecare Stock
               </h1>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                 Multi-Bin Ledger
               </span>
             </div>
             <p className="text-xs text-[#9A8678] mt-0.5">
-              Professional salon backbar usage • Retail shelves ledger • Dynamic reorder threshold alerts
+              Salon products consumption • Homecare products ledger • Dynamic reorder threshold alerts
             </p>
           </div>
         </div>
@@ -132,7 +132,7 @@ export function InventoryView() {
           onClick={() => setShowAddModal(true)}
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all self-start sm:self-auto cursor-pointer"
         >
-          <Plus className="w-4 h-4" /> Add Product SKU
+          <Plus className="w-4 h-4" /> Add Salon Product
         </button>
       </div>
 
@@ -140,12 +140,12 @@ export function InventoryView() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-widest">Total Active SKUs</span>
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-widest">Total Salon SKUs</span>
             <span className="p-2 bg-[#E8D8C4] text-[#36251D] rounded-lg border border-[#D9C8B3]">
               <Package className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl font-mono font-bold text-[#36251D] mt-2">{inventory.length} Products</div>
+          <div className="text-2xl font-mono font-bold text-[#36251D] mt-2">{inventory.length} Salon Products</div>
           <p className="text-[11px] text-[#9A8678] mt-1 font-mono">
             Across {new Set(inventory.map((i) => i.category).filter(Boolean)).size} categories
           </p>
@@ -180,13 +180,13 @@ export function InventoryView() {
 
         <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-widest">Retail Shelf Potential</span>
+            <span className="text-[10px] font-mono font-bold text-[#9A8678] uppercase tracking-widest">Homecare Stock Value</span>
             <span className="p-2 bg-[#E8D8C4] text-emerald-400 rounded-lg border border-[#D9C8B3]">
               <TrendingUp className="w-4 h-4" />
             </span>
           </div>
           <div className="text-2xl font-mono font-bold text-emerald-400 mt-2">{formatCurrency(retailPotentialValue)}</div>
-          <p className="text-[11px] text-[#9A8678] mt-1 font-mono">Projected customer revenue</p>
+          <p className="text-[11px] text-[#9A8678] mt-1 font-mono">Projected homecare product revenue</p>
         </div>
       </div>
 
@@ -210,9 +210,9 @@ export function InventoryView() {
               onChange={(e: any) => setUsageFilter(e.target.value)}
               className="px-3.5 py-2 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-bold text-[#36251D] focus:outline-none focus:border-[#36251D]"
             >
-              <option value="All" className="bg-[#E8D8C4] text-[#36251D]">All Usages (Backbar & Retail)</option>
-              <option value="Salon Professional" className="bg-[#E8D8C4] text-[#36251D]">Salon Backbar (Professional)</option>
-              <option value="Retail Sale" className="bg-[#E8D8C4] text-[#36251D]">Retail Shelves</option>
+              <option value="All" className="bg-[#E8D8C4] text-[#36251D]">All Usages (Salon &amp; Homecare)</option>
+              <option value="Salon Professional" className="bg-[#E8D8C4] text-[#36251D]">Salon Products (In-Salon Use)</option>
+              <option value="Retail Sale" className="bg-[#E8D8C4] text-[#36251D]">Homecare Products (Take-Home)</option>
             </select>
 
             <select
@@ -252,9 +252,9 @@ export function InventoryView() {
                 <th className="py-3.5 px-4">Stock Level</th>
                 <th className="py-3.5 px-4">Reorder Min</th>
                 <th className="py-3.5 px-4">Cost Basis</th>
-                <th className="py-3.5 px-4">Retail MSRP</th>
+                <th className="py-3.5 px-4">Homecare Price</th>
                 <th className="py-3.5 px-4">Last Stocking</th>
-                <th className="py-3.5 px-4 text-center">Fast Inventory Actions</th>
+                <th className="py-3.5 px-4 text-center">Salon Stock Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#27272A]">
@@ -303,7 +303,7 @@ export function InventoryView() {
                               : "bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]"
                             }`}
                         >
-                          {item.usageType}
+                          {item.usageType === "Retail Sale" ? "Homecare Product" : "Salon Product"}
                         </span>
                       </td>
 
@@ -424,7 +424,7 @@ export function InventoryView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
           <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
-              <h3 className="font-serif font-bold text-[#36251D] text-base">Register New Beauty SKU</h3>
+              <h3 className="font-serif font-bold text-[#36251D] text-base">Add Salon / Homecare Product</h3>
               <button onClick={() => setShowAddModal(false)} className="text-[#9A8678] hover:text-[#36251D] cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
@@ -477,8 +477,8 @@ export function InventoryView() {
                     onChange={(e: any) => setNewItemUsage(e.target.value)}
                     className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                   >
-                    <option value="Salon Professional" className="bg-[#E8D8C4] text-[#36251D]">Salon Backbar (Pro)</option>
-                    <option value="Retail Sale" className="bg-[#E8D8C4] text-[#36251D]">Retail Sale Shelf</option>
+                    <option value="Salon Professional" className="bg-[#E8D8C4] text-[#36251D]">Salon Product (In-Salon)</option>
+                    <option value="Retail Sale" className="bg-[#E8D8C4] text-[#36251D]">Homecare Product (For Sale)</option>
                   </select>
                 </div>
                 <div>
@@ -526,7 +526,7 @@ export function InventoryView() {
                 </div>
                 {newItemUsage === "Retail Sale" && (
                   <div>
-                    <label className="font-mono text-[11px] text-[#756257] block mb-1">Retail Shelf Price (₹)</label>
+                    <label className="font-mono text-[11px] text-[#756257] block mb-1">Homecare Selling Price (₹)</label>
                     <input
                       type="number"
                       value={newItemRetailPrice}

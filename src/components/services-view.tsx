@@ -696,7 +696,7 @@ export function ServicesView() {
                 <div className="flex items-center justify-between">
                   <label className="font-mono text-[11px] text-[#36251D] font-bold flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5" />
-                    <span>Avg Product Usage (Optional)</span>
+                    <span>Avg Salon Product Usage (Optional)</span>
                   </label>
                   <span className="text-[10px] text-[#526B55] font-mono font-bold">Auto-calculates Stock Left</span>
                 </div>
@@ -735,7 +735,7 @@ export function ServicesView() {
                   <div className="col-span-2">
                     <input
                       type="text"
-                      placeholder="Product note (e.g. Keratin Serum)"
+                      placeholder="Salon product note (e.g. Keratin Serum)"
                       value={newMaterialUsed}
                       onChange={(e) => setNewMaterialUsed(e.target.value)}
                       className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
@@ -787,7 +787,7 @@ export function ServicesView() {
                 })()}
 
                 <p className="text-[10px] text-[#9A8678] leading-relaxed">
-                  Ruvexi monitors this quantity to forecast backbar product depletion whenever this service is completed.
+                  Ruvexi monitors this quantity to forecast salon product depletion whenever this service is completed.
                 </p>
               </div>
 

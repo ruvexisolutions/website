@@ -1263,10 +1263,10 @@ export function LandingPage() {
             </EditorialStaggerItem>
 
             <EditorialStaggerItem hoverLift className="p-7 rounded-xl border border-[#D9C8B3] hover:border-[#9E7651] bg-[#FFFDF9] space-y-4 transition-colors shadow-sm hover:shadow-lg">
-              <div className="font-mono text-xs text-[#9E7651]">05 / INVENTORY</div>
-              <h3 className="font-serif text-xl font-normal text-[#36251D]">Backbar & Retail Ledger</h3>
+              <div className="font-mono text-xs text-[#9E7651]">05 / SALON PRODUCTS</div>
+              <h3 className="font-serif text-xl font-normal text-[#36251D]">Salon &amp; Homecare Ledger</h3>
               <p className="text-xs text-[#756257] font-light leading-relaxed">
-                Differentiate salon backbar consumption from retail shelf stock. Depletes automatically at checkout with threshold reorder alerts.
+                Differentiate in-salon product consumption from take-home homecare stock. Depletes automatically at checkout with threshold reorder alerts.
               </p>
             </EditorialStaggerItem>
 
@@ -1438,7 +1438,7 @@ export function LandingPage() {
                   <div>· Up to 10 Styling Stations</div>
                   <div>· Meta WhatsApp Marketing API</div>
                   <div>· Staff Clock-in & Split Commissions</div>
-                  <div>· Backbar & Retail Stock Ledger</div>
+                  <div>· Salon &amp; Homecare Stock Ledger</div>
                   <div>· Branded Online Booking Portal</div>
                 </div>
               </div>
@@ -1556,8 +1556,8 @@ export function LandingPage() {
                       <td className="py-3 px-5 text-[#526B55] font-medium">Multi-branch Payroll Sync</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-5 text-[#36251D] font-medium">Retail Stock & Backbar Usage Ledger</td>
-                      <td className="py-3 px-5 text-[#9A8678]">Simple Inventory</td>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">Salon &amp; Homecare Stock Ledger</td>
+                      <td className="py-3 px-5 text-[#9A8678]">Basic Stock List</td>
                       <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Automated Alerts</td>
                       <td className="py-3 px-5 text-[#526B55] font-medium">Inter-Branch Stock Transfer</td>
                     </tr>

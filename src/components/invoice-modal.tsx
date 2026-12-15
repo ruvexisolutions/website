@@ -346,7 +346,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-100/80 text-slate-700 font-extrabold border-b border-slate-200">
                   <tr>
-                    <th className="py-3 px-4">Treatment / Retail Item</th>
+                    <th className="py-3 px-4">Treatment / Homecare Product</th>
                     <th className="py-3 px-4">Master Artist</th>
                     <th className="py-3 px-3 text-center">Qty</th>
                     <th className="py-3 px-3 text-right">Unit Price</th>
@@ -359,7 +359,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                       <td className="py-3.5 px-4">
                         <div className="font-bold text-slate-900">{item.name}</div>
                         <span className="text-[9px] uppercase font-black tracking-widest px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                          {item.type || "service"}
+                          {item.type === "product" ? "Homecare Product" : (item.type || "service")}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-slate-700 font-semibold">{item.staffName || "Assigned Stylist"}</td>

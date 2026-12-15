@@ -253,7 +253,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
           { id: "pos", label: "Live POS", icon: Receipt, accent: "text-[#36251D]" },
           { id: "customers", label: "Customer CRM", icon: Users, accent: "text-purple-400" },
           { id: "services", label: "Services Menu", icon: Scissors, accent: "text-[#F59E0B]" },
-          { id: "inventory", label: "Stock & Products", icon: Boxes, accent: "text-[#F87171]" },
+          { id: "inventory", label: "Salon Products", icon: Boxes, accent: "text-[#F87171]" },
         ].map((mod) => {
           const Icon = mod.icon;
           return (
@@ -398,14 +398,14 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
           </div>
         </div>
 
-        {/* 6. Inventory Alerts */}
+        {/* 6. Salon Product Alerts */}
         <div
           onClick={() => onNavigateTab("inventory")}
           className="bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#F87171]/50 p-4 sm:p-5 rounded-2xl cursor-pointer group transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678]">
-              Inventory Alerts
+              Salon Product Alerts
             </span>
             <span
               className={`p-1.5 rounded-lg border border-[#D9C8B3] ${

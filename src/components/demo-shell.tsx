@@ -391,7 +391,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
             },
             {
               id: "inventory" as TabType,
-              label: "Stock & Products",
+              label: "Salon Products",
               icon: Boxes,
               badge: lowStockItems.length > 0 ? `${lowStockItems.length} Low` : null,
               badgeColor: "bg-amber-500/15 text-amber-400 border-amber-500/30",
@@ -487,7 +487,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
       staff: "Staff Availability",
       overview: "Daily Overview",
       owner: "Salon Owner View",
-      inventory: "Stock & Products",
+      inventory: "Salon Products",
       followups: "WhatsApp Retention",
       reports: "Sales & Tax Reports",
       booking: "Online Booking Site",
@@ -968,7 +968,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                       { id: "pos", label: "POS Billing", icon: Receipt },
                       { id: "calendar", label: "Appointment Calendar", icon: Calendar },
                       { id: "customers", label: "Customer CRM", icon: Users },
-                      { id: "inventory", label: "Stock & Inventory", icon: Boxes },
+                      { id: "inventory", label: "Salon Products", icon: Boxes },
                       { id: "reports", label: "Financial Reports", icon: BarChart3 },
                       { id: "followups", label: "WhatsApp Retention", icon: MessageSquare },
                     ].map((item) => {
@@ -1046,7 +1046,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   {filteredInventorySearch.length > 0 && (
                     <div>
                       <div className="text-[10px] font-mono uppercase text-[#9A8678] tracking-wider px-2 mb-1">
-                        Products & Stock
+                        Salon Products
                       </div>
                       {filteredInventorySearch.map((i) => (
                         <div

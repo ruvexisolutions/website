@@ -368,7 +368,7 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
           </div>
         </div>
 
-        {/* Revenue Mix: Salon Services vs Retail Products */}
+        {/* Revenue Mix: Salon Services vs Homecare Products */}
         <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-6 rounded-2xl space-y-4 shadow-xl">
           <h3 className="text-xs font-mono font-bold text-[#756257] uppercase tracking-wider flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#36251D]" />
@@ -390,7 +390,7 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
 
             <div>
               <div className="flex justify-between text-xs font-bold mb-1.5">
-                <span className="text-[#756257]">Retail Product Sales</span>
+                <span className="text-[#756257]">Homecare Product Sales</span>
                 <span className="text-[#36251D] font-mono">
                   {formatCurrency(totalRetailRevenue)} ({retailPct}%)
                 </span>
@@ -401,9 +401,9 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
             </div>
 
             <div className="p-4 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] text-xs">
-              <h4 className="font-bold text-[#36251D]">Retail Upsell Insight</h4>
+              <h4 className="font-bold text-[#36251D]">Homecare Upsell Insight</h4>
               <p className="text-[#9A8678] mt-1 leading-relaxed">
-                Top performing salons maintain a 15–20% retail ratio. Encourage stylists to suggest take-home hair masks following chemical services.
+                Top performing salons maintain a 15–20% homecare product ratio. Encourage stylists to suggest take-home hair care following chemical services.
               </p>
             </div>
           </div>
