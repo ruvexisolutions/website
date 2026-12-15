@@ -588,6 +588,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const syncSeqRef = useRef<number>(0);
   const syncAbortRef = useRef<AbortController | null>(null);
   const staffIdAliasRef = useRef<Record<string, string>>({});
+  const lastSyncAtMsRef = useRef<number>(0);
 
   const resetInMemoryTenantData = (nextSalon: Salon = DEFAULT_SALON) => {
     const cleanSalon = nextSalon && nextSalon.id ? { ...DEFAULT_SALON, ...nextSalon } : DEFAULT_SALON;
@@ -703,7 +704,9 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     syncAbortRef.current?.abort();
     const controller = new AbortController();
     syncAbortRef.current = controller;
-    const seq = ++syncSeqRef.current;
+    syncSeqRef.current += 1;
+    const seq = syncSeqRef.current;
+    lastSyncAtMsRef.current = Date.now();
     const requestSalonId = String(overrideSalonId ?? activeSalonIdRef.current ?? "").trim();
     const targetBranchId = String(
       overrideBranchId !== undefined ? overrideBranchId : activeBranchIdRef.current || ""
@@ -903,6 +906,31 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
 
     // Connect and synchronize from live backend database only when authenticated
     hydrateFromBackend();
+
+    if (typeof window !== "undefined") {
+      const syncIfStale = () => {
+        if (!safeStorageGet("Ruvexi_token")) return;
+        if (Date.now() - lastSyncAtMsRef.current < 4000) return;
+        hydrateFromBackend(undefined, activeBranchIdRef.current || undefined);
+      };
+      const onVisibilityChange = () => {
+        if (document.visibilityState === "visible") {
+          syncIfStale();
+        }
+      };
+      window.addEventListener("focus", syncIfStale);
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      const pollId = window.setInterval(() => {
+        if (document.visibilityState === "visible") {
+          syncIfStale();
+        }
+      }, 30000);
+      return () => {
+        window.removeEventListener("focus", syncIfStale);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        window.clearInterval(pollId);
+      };
+    }
   }, []);
 
   // Toast Notification handler
@@ -1619,12 +1647,17 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     const resolvedStatus = (data.status || data.paymentStatus || "paid") as Invoice["status"];
     const pointsRedeemed = Number(data.loyaltyPointsRedeemed || data.pointsRedeemed || 0);
 
+    const canManageBranches = getRoleConfig(user?.role).capabilities.canManageBranches;
+    const resolvedBranchId = !canManageBranches && (user as any)?.branchId
+      ? String((user as any).branchId)
+      : data.branchId || activeBranchIdRef.current || undefined;
+
     const newInvoice: Invoice = {
       ...data,
       id: tempId,
       invoiceNumber: invNumber,
       salonId: salon.id,
-      ...(activeBranchIdRef.current && !data.branchId ? { branchId: activeBranchIdRef.current } : {}),
+      ...(resolvedBranchId ? { branchId: resolvedBranchId } : {}),
       customerId: data.customerId || "cst_walkin",
       discountPercent: data.discountPercent ?? 0,
       discountAmount: data.discountAmount ?? data.discount ?? 0,

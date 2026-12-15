@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
+import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import {
   askSalonCopilot,
@@ -57,17 +58,34 @@ interface ChatMessage {
 }
 
 export function SalonOwnerView() {
-  const { staff, services, inventory, invoices, appointments, customers, salon, showToast, feedbacks } =
+  const { user, activeBranchId, staff: rawStaff, services, inventory, invoices: rawInvoices, appointments: rawAppointments, customers, salon, showToast, feedbacks } =
     useRuvexi();
+  const { branches, effectiveBranchId, isUserLocked } = useBranchScope(user, activeBranchId, salon.branch);
+  const staff = useMemo(
+    () => filterByBranch(rawStaff, effectiveBranchId, branches.length, isUserLocked),
+    [rawStaff, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const invoices = useMemo(
+    () => filterByBranch(rawInvoices, effectiveBranchId, branches.length, isUserLocked),
+    [rawInvoices, effectiveBranchId, branches.length, isUserLocked]
+  );
+  const appointments = useMemo(
+    () => filterByBranch(rawAppointments, effectiveBranchId, branches.length, isUserLocked),
+    [rawAppointments, effectiveBranchId, branches.length, isUserLocked]
+  );
 
   // Time toggle: This Week vs This Month
   const [timeRange, setTimeRange] = useState<"week" | "month">("month");
   const isMonth = timeRange === "month";
   const [reportData, setReportData] = useState<any>(null);
+  const invoiceSyncKey = useMemo(
+    () => invoices.map((inv) => `${inv.id}:${inv.status}`).join("|"),
+    [invoices]
+  );
 
   useEffect(() => {
     let active = true;
-    RuvexiApi.getReportsSummary(timeRange)
+    RuvexiApi.getReportsSummary(timeRange, effectiveBranchId)
       .then((res) => {
         if (active && res?.metrics) setReportData(res);
       })
@@ -75,7 +93,7 @@ export function SalonOwnerView() {
     return () => {
       active = false;
     };
-  }, [timeRange, invoices.length]);
+  }, [timeRange, invoiceSyncKey, effectiveBranchId]);
 
   const paidInvoices = invoices.filter((inv) => String(inv.status || "").toLowerCase() === "paid");
   const localRevenue = paidInvoices.reduce((acc, inv) => acc + (inv.grandTotal || inv.total || 0), 0);

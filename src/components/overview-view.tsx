@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, isSameLocalCalendarDay } from "@/lib/utils";
+import { InvoiceModal } from "./invoice-modal";
 import {
   Users,
   Receipt,
@@ -62,6 +63,11 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
 
   const [productivityRange, setProductivityRange] = useState<"today" | "week" | "month">("today");
   const [rangeReport, setRangeReport] = useState<any>(null);
+  const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
+  const invoiceSyncKey = useMemo(
+    () => invoices.map((inv) => `${inv.id}:${inv.status}`).join("|"),
+    [invoices]
+  );
 
   useEffect(() => {
     let active = true;
@@ -74,17 +80,18 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
     return () => {
       active = false;
     };
-  }, [productivityRange, invoices.length, effectiveBranchId]);
+  }, [productivityRange, invoiceSyncKey, effectiveBranchId]);
 
   const todayIso = new Date().toISOString().split("T")[0];
 
-  // Calculations from authoritative state (paid today only)
+  // Calculations from authoritative state (paid today in local calendar day)
   const paidTodayInvoices = invoices.filter((inv) => {
     const isPaid = String(inv.status || "").toLowerCase() === "paid";
-    const invDate = String(inv.paidAt || inv.createdAt || inv.date || "");
-    const isToday = !invDate || invDate.startsWith(todayIso) || invDate.toLowerCase().includes("today");
-    return isPaid && isToday;
+    if (!isPaid) return false;
+    const invDate = inv.paidAt || inv.createdAt || inv.date;
+    return !invDate || isSameLocalCalendarDay(invDate);
   });
+  const recentBills = useMemo(() => invoices.slice(0, 8), [invoices]);
   const totalTodayRevenue = paidTodayInvoices.reduce((acc, inv) => acc + (inv.total || inv.grandTotal || 0), 0);
   const clockedInStaff = staff.filter((s) => s.status === "clocked_in" || s.isClockedIn);
   const lowStockItems = inventory.filter((i) => i.currentStock <= i.minThreshold);
@@ -645,6 +652,107 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
           )}
         </div>
       </div>
+
+      {/* ============================================================ */}
+      {/* RECENT POS & FRONT DESK BILLS LEDGER                         */}
+      {/* ============================================================ */}
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-6 space-y-4 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#D9C8B3]">
+          <div className="flex items-center gap-2.5">
+            <Receipt className="w-4 h-4 text-[#36251D]" />
+            <div>
+              <h3 className="font-serif text-lg font-normal text-[#36251D] tracking-tight">
+                Recent POS &amp; Receptionist Bills
+              </h3>
+              <p className="text-[11px] text-[#9A8678]">
+                Live front-desk &amp; counter checkout ledger • Click any bill to inspect receipt
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              try {
+                sessionStorage.setItem("Ruvexi_pos_subtab", "history");
+              } catch {}
+              onNavigateTab("pos");
+            }}
+            className="text-xs font-mono text-[#36251D] hover:underline flex items-center gap-1 cursor-pointer"
+          >
+            Full Bill Ledger ({invoices.length}) <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {recentBills.length === 0 ? (
+          <div className="text-center py-8 bg-[#E8D8C4] rounded-xl border border-dashed border-[#D9C8B3] p-6 space-y-2">
+            <Receipt className="w-7 h-7 text-[#9A8678] mx-auto" />
+            <p className="text-xs text-[#756257]">No bills recorded for this studio view yet.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {recentBills.map((inv) => {
+              const isPaid = String(inv.status || "").toLowerCase() === "paid";
+              const itemSummary = Array.isArray(inv.items) && inv.items.length > 0
+                ? inv.items.map((it: any) => `${it.name || "Service"}${(it.quantity || 1) > 1 ? ` x${it.quantity}` : ""}`).join(", ")
+                : "Salon Billing";
+              const branchName = branches.find((b) => b.id === inv.branchId)?.name;
+
+              return (
+                <button
+                  key={inv.id}
+                  type="button"
+                  onClick={() => setSelectedInvoice(inv)}
+                  className="text-left p-3.5 rounded-xl border border-[#D9C8B3] bg-[#E8D8C4] hover:border-[#36251D]/50 transition-all flex items-center justify-between gap-3 cursor-pointer"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs font-bold text-[#36251D] truncate">
+                        {inv.customerName || "Walk-in Guest"}
+                      </span>
+                      <span className="text-[10px] font-mono text-[#756257]">
+                        {inv.invoiceNumber}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#756257] truncate">{itemSummary}</p>
+                    <div className="flex items-center gap-2 flex-wrap text-[10px] font-mono text-[#9A8678]">
+                      <span>{inv.paymentMethod || "CASH"}</span>
+                      {(inv as any).verifiedByName && (
+                        <span>• Billed by {(inv as any).verifiedByName}</span>
+                      )}
+                      {branchName && branches.length > 1 && <span>• {branchName}</span>}
+                    </div>
+                  </div>
+
+                  <div className="text-right shrink-0 space-y-1">
+                    <div className="font-mono text-sm font-bold text-[#36251D] tabular-nums">
+                      {formatCurrency(inv.grandTotal ?? inv.total ?? 0)}
+                    </div>
+                    <span
+                      className={`inline-block text-[9px] font-mono font-bold px-2 py-0.5 rounded-full uppercase border ${
+                        isPaid
+                          ? "bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30"
+                          : "bg-[#A97843]/15 text-[#A97843] border-[#A97843]/30"
+                      }`}
+                    >
+                      {inv.status || "paid"}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {selectedInvoice && (
+        <InvoiceModal
+          invoice={selectedInvoice}
+          salon={salon}
+          onClose={() => setSelectedInvoice(null)}
+          onPaymentConfirmed={(updated) => setSelectedInvoice(updated)}
+        />
+      )}
     </div>
   );
 }

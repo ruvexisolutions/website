@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
-import { filterByBranch } from "@/lib/branch-scope";
+import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib/branch-scope";
 import { InvoiceItem, Invoice } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { InvoiceModal } from "./invoice-modal";
@@ -54,6 +54,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
     invoices,
     createInvoice,
     showToast,
+    refreshWorkspace,
   } = useRuvexi();
 
   const [branches, setBranches] = useState<any[]>([]);
@@ -65,21 +66,15 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       .catch(() => {});
   }, []);
 
+  const isUserLocked = isUserBranchLocked(user);
+  const filterId = React.useMemo(
+    () => resolveActiveBranchId(branches, user, activeBranch, salon.branch),
+    [branches, user, activeBranch, salon.branch]
+  );
   const resolvedBranch = React.useMemo(() => {
-    const target = (user as any)?.branchId || activeBranch || salon.branch;
-    if (!target || branches.length === 0) return null;
-    return (
-      branches.find(
-        (b) =>
-          b.id === target ||
-          b.name === target ||
-          b.code === target
-      ) || null
-    );
-  }, [branches, user, activeBranch, salon.branch]);
-
-  const isUserLocked = Boolean((user as any)?.branchId);
-  const filterId = (user as any)?.branchId || resolvedBranch?.id;
+    if (!filterId || branches.length === 0) return null;
+    return branches.find((b) => b.id === filterId) || null;
+  }, [branches, filterId]);
 
   const staff = React.useMemo(
     () => filterByBranch(rawStaff, filterId, branches.length, isUserLocked),
@@ -95,6 +90,17 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
 
   // Selected tab: "terminal" or "history"
   const [activeSubTab, setActiveSubTab] = useState<"terminal" | "history">("terminal");
+
+  React.useEffect(() => {
+    try {
+      const requestedSubTab = sessionStorage.getItem("Ruvexi_pos_subtab");
+      if (requestedSubTab === "history") {
+        sessionStorage.removeItem("Ruvexi_pos_subtab");
+        setActiveSubTab("history");
+        refreshWorkspace();
+      }
+    } catch {}
+  }, [refreshWorkspace]);
 
   // Cart state
   const [cart, setCart] = useState<InvoiceItem[]>([]);
@@ -552,7 +558,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       const txnRef = extraDetails.transactionReference || (method === "CASH" ? `BC-CASH-${Date.now().toString().slice(-6)}` : `BC-UPI-${Date.now().toString().slice(-6)}`);
 
       const newInvoice = createInvoice({
-        branchId: resolvedBranch?.id || (user as any)?.branchId || undefined,
+        branchId: filterId || undefined,
         customerId: isWalkIn ? "cst_walkin" : selectedCustomer?.id,
         customerName,
         customerPhone,
@@ -659,7 +665,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
             Counter Terminal
           </button>
           <button
-            onClick={() => setActiveSubTab("history")}
+            onClick={() => {
+              setActiveSubTab("history");
+              refreshWorkspace();
+            }}
             className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeSubTab === "history"
                 ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
                 : "text-[#756257] hover:text-[#36251D]"

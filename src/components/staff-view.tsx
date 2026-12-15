@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiApi } from "@/lib/api-client";
-import { filterByBranch, resolveActiveBranchId } from "@/lib/branch-scope";
+import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib/branch-scope";
 import { StaffDetailView } from "./staff/staff-detail-view";
 import {
   Users,
@@ -61,7 +61,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   );
 
   const staff = React.useMemo(
-    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, Boolean((user as any)?.branchId)),
+    () => filterByBranch(rawStaff as any[], effectiveBranchId, branches.length, isUserBranchLocked(user)),
     [rawStaff, effectiveBranchId, branches.length, user]
   );
   const [showBranchModal, setShowBranchModal] = useState(false);

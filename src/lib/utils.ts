@@ -32,3 +32,36 @@ export function getCustomerAvatarSrc(gender?: string): string {
   }
   return "/images/avatars/customer-female.jpg";
 }
+
+/**
+ * Parses backend ISO timestamps, treating timezone-naive strings as UTC.
+ */
+export function parseBackendDate(raw?: string | Date | null): Date | null {
+  if (!raw) return null;
+  if (raw instanceof Date) return Number.isNaN(raw.getTime()) ? null : raw;
+  const trimmed = String(raw).trim();
+  if (!trimmed) return null;
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(trimmed) && !/[zZ]$|[+-]\d{2}:?\d{2}$/.test(trimmed)
+      ? `${trimmed}Z`
+      : trimmed;
+  const parsed = new Date(normalized);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+/**
+ * Checks whether an invoice timestamp/display date falls on the current local calendar day.
+ */
+export function isSameLocalCalendarDay(raw?: string | Date | null, refDate: Date = new Date()): boolean {
+  if (!raw) return false;
+  if (typeof raw === "string" && raw.trim().toLowerCase().includes("today")) {
+    return true;
+  }
+  const parsed = parseBackendDate(raw);
+  if (!parsed) return false;
+  return (
+    parsed.getFullYear() === refDate.getFullYear() &&
+    parsed.getMonth() === refDate.getMonth() &&
+    parsed.getDate() === refDate.getDate()
+  );
+}

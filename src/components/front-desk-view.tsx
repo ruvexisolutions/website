@@ -582,7 +582,10 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
   const handleCompleteBillAndSendWhatsApp = () => {
     if (!billingApt) return;
 
-    const matchedService = services.find((s) => s.name === billingApt.serviceName);
+    const normalizedSvcName = (billingApt.serviceName || "").trim().toLowerCase();
+    const matchedService = services.find(
+      (s) => s.name.trim().toLowerCase() === normalizedSvcName
+    );
     const gstIncludedRate = 0;
     const computedIncludedGst = 0;
 
@@ -595,7 +598,7 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
       staffName: billingApt.staffName,
       items: [
         {
-          id: matchedService?.id || billingApt.serviceId || "item_1",
+          id: matchedService?.id || billingApt.serviceId || "",
           name: billingApt.serviceName,
           type: "service",
           price: finalBillAmount,

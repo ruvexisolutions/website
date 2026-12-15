@@ -39,6 +39,10 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
 
   const [dateFilter, setDateFilter] = useState<"today" | "week" | "month">("month");
   const [serverSummary, setServerSummary] = useState<any>(null);
+  const invoiceSyncKey = useMemo(
+    () => invoices.map((inv) => `${inv.id}:${inv.status}`).join("|"),
+    [invoices]
+  );
 
   useEffect(() => {
     let active = true;
@@ -53,7 +57,7 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
     return () => {
       active = false;
     };
-  }, [dateFilter, invoices.length, effectiveBranchId]);
+  }, [dateFilter, invoiceSyncKey, effectiveBranchId]);
 
   const paidInvoices = useMemo(
     () => invoices.filter((i) => String(i.status || "").toLowerCase() === "paid"),

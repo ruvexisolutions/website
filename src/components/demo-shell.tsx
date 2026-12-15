@@ -110,6 +110,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     showToast,
     isAuthHydrated,
     setActiveBranchId,
+    refreshWorkspace,
   } = useRuvexi();
 
   const userRole = ((user?.role as UserRole) || "owner");
@@ -123,6 +124,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState(salon.branch || salon.city || "Main Branch");
+  const hasPickedBranchRef = useRef(false);
   const [isZenotiModalOpen, setIsZenotiModalOpen] = useState(false);
   const [showOwnerOnboarding, setShowOwnerOnboarding] = useState(false);
   const [currentTime, setCurrentTime] = useState<string>("");
@@ -134,14 +136,26 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     salon.branch
   );
 
-  // Sync resolved branch ID into RuvexiContext whenever owner switches branches (or branches load)
+  // Default multi-branch managers to consolidated view until a branch is chosen, and keep activeBranchId in sync
   useEffect(() => {
-    if (shellBranches.length > 1 && shellBranchId) {
-      setActiveBranchId(shellBranchId);
-    } else if ((user as any)?.branchId) {
-      setActiveBranchId(String((user as any).branchId));
+    if (
+      canManageBranches &&
+      shellBranches.length > 1 &&
+      !hasPickedBranchRef.current &&
+      selectedBranch !== "All Centers (Consolidated Enterprise Group)"
+    ) {
+      setSelectedBranch("All Centers (Consolidated Enterprise Group)");
+      setActiveBranchId("");
+      return;
     }
-  }, [shellBranches.length, shellBranchId, user, setActiveBranchId]);
+    if (!canManageBranches && (user as any)?.branchId) {
+      setActiveBranchId(String((user as any).branchId));
+    } else if (shellBranches.length > 1 && shellBranchId) {
+      setActiveBranchId(shellBranchId);
+    } else {
+      setActiveBranchId("");
+    }
+  }, [canManageBranches, shellBranches.length, shellBranchId, selectedBranch, user, setActiveBranchId]);
 
   // Lock receptionist to their assigned branch
   useEffect(() => {
@@ -252,6 +266,9 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
     const resolvedTab = canAccessTab(user?.role, tabId) ? tabId : roleConfig.defaultTab;
     setActiveTab(resolvedTab);
     setMobileMenuOpen(false);
+    if (resolvedTab === "overview" || resolvedTab === "pos" || resolvedTab === "reports") {
+      refreshWorkspace();
+    }
     if (typeof window !== "undefined" && tabToPathMap[resolvedTab]) {
       const targetPath = tabToPathMap[resolvedTab];
       const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -812,9 +829,21 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                   {getActiveTabTitle()}
                 </h1>
               </div>
-              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FBF8F2] border border-[#D9C8B3] text-[#756257] truncate max-w-[180px]">
-                {selectedBranch}
-              </span>
+              {canManageBranches ? (
+                <button
+                  type="button"
+                  onClick={() => setIsZenotiModalOpen(true)}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FBF8F2] border border-[#D9C8B3] text-[#756257] hover:text-[#36251D] hover:border-[#36251D]/50 transition-colors cursor-pointer truncate max-w-[200px]"
+                  title="Switch branch or view all branches"
+                >
+                  <Building2 className="w-3 h-3 shrink-0" />
+                  <span className="truncate">{selectedBranch}</span>
+                </button>
+              ) : (
+                <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FBF8F2] border border-[#D9C8B3] text-[#756257] truncate max-w-[180px]">
+                  {selectedBranch}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
@@ -1080,7 +1109,10 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
           isOpen={isZenotiModalOpen}
           onClose={() => setIsZenotiModalOpen(false)}
           activeCenter={selectedBranch}
-          onSelectCenter={(center) => setSelectedBranch(center)}
+          onSelectCenter={(center) => {
+            hasPickedBranchRef.current = true;
+            setSelectedBranch(center);
+          }}
         />
       )}
     </div>
