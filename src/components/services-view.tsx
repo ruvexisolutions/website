@@ -170,10 +170,13 @@ export function ServicesView() {
   }, [services]);
 
   const filteredServices = services.filter((s) => {
+    const q = searchQuery.trim().toLowerCase();
     const matchesCategory = activeCategory === "All" || s.category === activeCategory;
+    if (!q) return matchesCategory;
     const matchesSearch =
-      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.description.toLowerCase().includes(searchQuery.toLowerCase());
+      (s.name || "").toLowerCase().includes(q) ||
+      (s.description || "").toLowerCase().includes(q) ||
+      (s.category || "").toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 
@@ -297,11 +300,21 @@ export function ServicesView() {
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8678]" />
           <input
             type="text"
-            placeholder="Search services by name or description..."
+            placeholder="Search services by name, category, or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
+            className="w-full pl-10 pr-9 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D] font-medium"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear service search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#9A8678] hover:text-[#36251D] cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto text-xs pb-1">
@@ -330,10 +343,24 @@ export function ServicesView() {
           <div>
             <h3 className="font-serif font-bold text-base text-[#36251D]">No Services Found</h3>
             <p className="text-xs text-[#9A8678] mt-1">
-              Your service catalog is completely clean. Click below to add your first service from scratch.
+              {searchQuery.trim()
+                ? `No services match "${searchQuery.trim()}". Try clearing your search or switching categories.`
+                : "Your service catalog is completely clean. Click below to add your first service from scratch."}
             </p>
           </div>
-          <div className="pt-1">
+          <div className="pt-1 flex items-center justify-center gap-2">
+            {searchQuery.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveCategory("All");
+                }}
+                className="px-4 py-2.5 bg-[#FBF8F2] border border-[#D9C8B3] hover:border-[#36251D] text-[#36251D] font-bold text-xs rounded-xl transition-all inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                Clear Search
+              </button>
+            )}
             <button
               onClick={() => setShowAddModal(true)}
               className="px-5 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
