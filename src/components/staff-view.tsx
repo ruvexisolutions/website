@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRuvexi } from "@/lib/ruvexi-context";
+import { useRuvexi, type Staff } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib/branch-scope";
@@ -121,9 +121,14 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const [editBranchId, setEditBranchId] = useState("");
   const [isSavingEdit, setIsSavingEdit] = useState(false);
 
+  const getEffectiveCommission = (s: Staff) =>
+    s.todayCommission && s.todayCommission > 0
+      ? s.todayCommission
+      : Math.round(((s.todayRevenue || s.todayEarnings || 0) * (s.commissionRate || 0)) / 100);
+
   // Aggregated totals
   const totalTodayRevenue = staff.reduce((acc, s) => acc + (s.todayRevenue || s.todayEarnings || 0), 0);
-  const totalCommissionPayout = staff.reduce((acc, s) => acc + (s.todayCommission || 0), 0);
+  const totalCommissionPayout = staff.reduce((acc, s) => acc + getEffectiveCommission(s), 0);
   const clockedInCount = staff.filter((s) => s.status === "clocked_in" || s.isClockedIn).length;
   const onBreakCount = staff.filter((s) => s.status === "on_break").length;
 
@@ -569,7 +574,7 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                     Commission
                   </span>
                   <span className="text-xs font-mono font-bold text-[#526B55] mt-0.5 block">
-                    {formatCurrency(member.todayCommission || 0)}
+                    {formatCurrency(getEffectiveCommission(member))}
                   </span>
                 </div>
               </div>

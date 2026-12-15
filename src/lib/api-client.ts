@@ -268,6 +268,24 @@ export const RuvexiApi = {
       method: "PUT",
       body: JSON.stringify(data),
     }),
+  appendAppointmentService: (
+    id: string,
+    data: {
+      serviceId?: string;
+      id?: string;
+      name: string;
+      price: number;
+      durationMinutes?: number;
+      staffId?: string;
+      staffName?: string;
+      markPreviousDone?: boolean;
+      status?: string;
+    }
+  ) =>
+    request<any>(`/appointments/${id}/services`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
   updateAppointmentStatus: (id: string, status: string, chairNumber?: number) =>
     request<any>(`/appointments/${id}/status`, {
       method: "PUT",

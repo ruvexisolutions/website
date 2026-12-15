@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useMemo } from "react";
 import { RuvexiApi } from "./api-client";
 import { filterOutStaffCustomers } from "./customer-filters";
+import { computePerStaffInvoiceCredits } from "./staff-attribution";
 import { getRoleConfig } from "./role-permissions";
 import { createClient, isSupabaseConfigured, setDynamicSupabaseConfig } from "./supabase/client";
 import {
@@ -146,6 +147,17 @@ export interface InventoryItem {
   [key: string]: any;
 }
 
+export interface VisitServiceItem {
+  serviceId?: string;
+  id?: string;
+  name: string;
+  price: number;
+  durationMinutes?: number;
+  staffId?: string;
+  staffName?: string;
+  status?: "confirmed" | "in_service" | "done" | string;
+}
+
 export interface Appointment {
   id: string;
   salonId: string;
@@ -168,7 +180,7 @@ export interface Appointment {
   source?: string;
   notes?: string;
   createdAt: string;
-  servicesList?: { name: string; price: number; durationMinutes?: number; staffName?: string }[];
+  servicesList?: VisitServiceItem[];
   buzzedAt?: string;
 }
 
@@ -365,7 +377,20 @@ interface RuvexiContextType {
   currentShift: CashRegisterShift | null;
   openRegisterShift: (openingFloat: number, notes?: string) => Promise<{ success: boolean; shift?: CashRegisterShift; message?: string }>;
   closeRegisterShift: (countedCash: number, notes?: string) => Promise<{ success: boolean; shift?: CashRegisterShift; message?: string }>;
-  appendServiceToAppointment: (appointmentId: string, serviceItem: { name: string; price: number; durationMinutes?: number; staffName?: string }) => void;
+  appendServiceToAppointment: (
+    appointmentId: string,
+    serviceItem: {
+      serviceId?: string;
+      id?: string;
+      name: string;
+      price: number;
+      durationMinutes?: number;
+      staffId?: string;
+      staffName?: string;
+      markPreviousDone?: boolean;
+      status?: string;
+    }
+  ) => void;
   sendChairReadyWhatsApp: (appointment: Appointment) => Promise<{ success: boolean; message?: string }>;
 
   addFollowUp: (data: any) => FollowUp;
@@ -1780,23 +1805,29 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         }
       });
 
-      // 5. Credit staff revenue & commission
-      const staffIdToCredit = data.staffId || data.items.find((i) => i.staffId)?.staffId;
-      if (staffIdToCredit) {
+      // 5. Credit per-stylist revenue, services count & commission when settled
+      if (resolvedStatus === "paid") {
         setStaff((prev) => {
+          const credits = computePerStaffInvoiceCredits(prev, data.items, {
+            subtotal: data.subtotal,
+            grandTotal: grandTotalVal,
+            fallbackStaffId: data.staffId,
+            fallbackStaffName: data.staffName,
+          });
+          if (credits.size === 0) return prev;
           const updated = prev.map((st) => {
-            if (st.id === staffIdToCredit) {
-              const comm = Math.round(((data.subtotal * (st.commissionRate || 15)) / 100) * 100) / 100;
-              return {
-                ...st,
-                todayRevenue: (st.todayRevenue || 0) + grandTotalVal,
-                todayCommission: (st.todayCommission || 0) + comm,
-                todayEarnings: (st.todayEarnings || 0) + comm,
-                todayServicesCount: (st.todayServicesCount || 0) + 1,
-                totalServicesCompleted: (st.totalServicesCompleted || 0) + 1,
-              };
-            }
-            return st;
+            const credit = credits.get(st.id);
+            if (!credit) return st;
+            const comm =
+              Math.round(((credit.revenue * (st.commissionRate || 15)) / 100) * 100) / 100;
+            return {
+              ...st,
+              todayRevenue: Math.round(((st.todayRevenue || 0) + credit.revenue) * 100) / 100,
+              todayCommission: Math.round(((st.todayCommission || 0) + comm) * 100) / 100,
+              todayEarnings: Math.round(((st.todayEarnings || 0) + comm) * 100) / 100,
+              todayServicesCount: (st.todayServicesCount || 0) + credit.servicesCount,
+              totalServicesCompleted: (st.totalServicesCompleted || 0) + credit.servicesCount,
+            };
           });
           persist("Ruvexi_staff", updated);
           return updated;
@@ -1958,42 +1989,97 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
 
   const appendServiceToAppointment = (
     appointmentId: string,
-    item: { name: string; price: number; durationMinutes?: number; staffName?: string }
+    item: {
+      serviceId?: string;
+      id?: string;
+      name: string;
+      price: number;
+      durationMinutes?: number;
+      staffId?: string;
+      staffName?: string;
+      markPreviousDone?: boolean;
+      status?: string;
+    }
   ) => {
-    let payloadToSync: { serviceName: string; price: number; durationMinutes: number } | null = null;
+    const resolvedServiceId = item.serviceId || item.id || "";
+    const resolvedDuration = item.durationMinutes ?? 30;
+    const markPrevDone = item.markPreviousDone ?? true;
+    const nextItemStatus = item.status || "in_service";
+
     setAppointments((prev) => {
       const updated = prev.map((apt) => {
-        if (apt.id === appointmentId) {
-          const currentServices = apt.servicesList || [
-            { name: apt.serviceName, price: apt.price, durationMinutes: apt.durationMinutes, staffName: apt.staffName },
-          ];
-          const newServices = [...currentServices, item];
-          const combinedNames = newServices.map((s) => s.name).join(" + ");
-          const combinedPrice = newServices.reduce((acc, s) => acc + (s.price || 0), 0);
-          const combinedDuration = newServices.reduce((acc, s) => acc + (s.durationMinutes || 30), 0);
-          payloadToSync = {
-            serviceName: combinedNames,
-            price: combinedPrice,
-            durationMinutes: combinedDuration,
-          };
-          return {
-            ...apt,
-            serviceName: combinedNames,
-            price: combinedPrice,
-            durationMinutes: combinedDuration,
-            servicesList: newServices,
-          };
-        }
-        return apt;
+        if (apt.id !== appointmentId) return apt;
+        const baseServices: VisitServiceItem[] =
+          apt.servicesList && apt.servicesList.length > 0
+            ? apt.servicesList.map((s) => ({ ...s }))
+            : [
+                {
+                  serviceId: apt.serviceId,
+                  name: apt.serviceName,
+                  price: apt.price,
+                  durationMinutes: apt.durationMinutes,
+                  staffId: apt.staffId,
+                  staffName: apt.staffName,
+                  status: "in_service",
+                },
+              ];
+
+        const updatedPrev = markPrevDone
+          ? baseServices.map((s) => {
+              const norm = String(s.status || "in_service").toLowerCase().replace(/[\s-]+/g, "_");
+              if (["confirmed", "in_service", "scheduled", "waiting"].includes(norm)) {
+                return { ...s, status: "done" };
+              }
+              return s;
+            })
+          : baseServices;
+
+        const appendedEntry: VisitServiceItem = {
+          ...(resolvedServiceId ? { serviceId: resolvedServiceId } : {}),
+          name: item.name,
+          price: item.price,
+          durationMinutes: resolvedDuration,
+          staffId: item.staffId || apt.staffId,
+          staffName: item.staffName || apt.staffName,
+          status: nextItemStatus,
+        };
+        const newServices = [...updatedPrev, appendedEntry];
+        const combinedNames = newServices.map((s) => s.name).join(" + ");
+        const combinedPrice = Math.round(newServices.reduce((acc, s) => acc + (s.price || 0), 0) * 100) / 100;
+        const combinedDuration = newServices.reduce((acc, s) => acc + (s.durationMinutes || 30), 0);
+        return {
+          ...apt,
+          serviceName: combinedNames,
+          price: combinedPrice,
+          durationMinutes: combinedDuration,
+          status: apt.status === "Completed" ? apt.status : "In-Service",
+          servicesList: newServices,
+        };
       });
       persist("Ruvexi_appointments", updated);
       return updated;
     });
-    if (payloadToSync) {
-      RuvexiApi.updateAppointment(appointmentId, payloadToSync).catch((err) =>
-        notifySyncError("In-chair service add-on", err)
-      );
-    }
+
+    RuvexiApi.appendAppointmentService(appointmentId, {
+      ...(resolvedServiceId ? { serviceId: resolvedServiceId } : {}),
+      name: item.name,
+      price: item.price,
+      durationMinutes: resolvedDuration,
+      ...(item.staffId ? { staffId: item.staffId } : {}),
+      ...(item.staffName ? { staffName: item.staffName } : {}),
+      markPreviousDone: markPrevDone,
+      status: nextItemStatus,
+    })
+      .then((savedApt) => {
+        if (!savedApt?.id) return;
+        setAppointments((prev) => {
+          const synced = prev.map((a) => (a.id === savedApt.id ? { ...a, ...savedApt } : a));
+          persist("Ruvexi_appointments", synced);
+          return synced;
+        });
+      })
+      .catch((err) => notifySyncError("In-chair service add-on", err));
+
     showToast(`Added "${item.name}" to in-chair visit!`, "success");
   };
 

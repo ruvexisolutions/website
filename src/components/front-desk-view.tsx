@@ -114,7 +114,17 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
 
   // Step 2 & 3: Fill Services Taken for In-Chair Client Modal
   const [serviceModalApt, setServiceModalApt] = useState<any>(null);
-  const [selectedServiceList, setSelectedServiceList] = useState<string[]>([]);
+  const [selectedServiceItems, setSelectedServiceItems] = useState<
+    {
+      serviceId?: string;
+      name: string;
+      price: number;
+      durationMinutes?: number;
+      staffId?: string;
+      staffName?: string;
+      status?: string;
+    }[]
+  >([]);
   const [serviceModalCatFilter, setServiceModalCatFilter] = useState<string>("All");
   const [serviceModalSearch, setServiceModalSearch] = useState<string>("");
 
@@ -499,37 +509,113 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
   // Open "Fill Services Taken" Modal
   const handleOpenServicesModal = (apt: any) => {
     setServiceModalApt(apt);
-    setSelectedServiceList([apt.serviceName]);
+    const existingList =
+      Array.isArray(apt.servicesList) && apt.servicesList.length > 0
+        ? apt.servicesList.map((item: any) => {
+            const matchedSrv = services.find(
+              (s) =>
+                (item.serviceId && s.id === item.serviceId) ||
+                s.name.trim().toLowerCase() === String(item.name || "").trim().toLowerCase()
+            );
+            const matchedStaff = staff.find(
+              (st) =>
+                (item.staffId && st.id === item.staffId) ||
+                st.name.trim().toLowerCase() === String(item.staffName || apt.staffName || "").trim().toLowerCase()
+            );
+            return {
+              serviceId: item.serviceId || item.id || matchedSrv?.id,
+              name: item.name,
+              price: Number(item.price ?? matchedSrv?.price ?? 0),
+              durationMinutes: Number(item.durationMinutes ?? matchedSrv?.durationMinutes ?? 30),
+              staffId: item.staffId || matchedStaff?.id || apt.staffId || "",
+              staffName: item.staffName || matchedStaff?.name || apt.staffName || "",
+              status: item.status || "in_service",
+            };
+          })
+        : [
+            {
+              serviceId: apt.serviceId,
+              name: apt.serviceName,
+              price: Number(apt.price ?? 0),
+              durationMinutes: Number(apt.durationMinutes ?? 30),
+              staffId: apt.staffId || "",
+              staffName: apt.staffName || "",
+              status: "in_service",
+            },
+          ];
+    setSelectedServiceItems(existingList);
   };
 
-  const handleToggleService = (srvName: string) => {
-    if (selectedServiceList.includes(srvName)) {
-      if (selectedServiceList.length > 1) {
-        setSelectedServiceList(selectedServiceList.filter((s) => s !== srvName));
+  const handleToggleService = (srv: any) => {
+    const srvName = srv.name;
+    const exists = selectedServiceItems.some(
+      (item) => item.name.trim().toLowerCase() === srvName.trim().toLowerCase()
+    );
+    if (exists) {
+      if (selectedServiceItems.length > 1) {
+        setSelectedServiceItems(
+          selectedServiceItems.filter(
+            (item) => item.name.trim().toLowerCase() !== srvName.trim().toLowerCase()
+          )
+        );
       }
-    } else {
-      setSelectedServiceList([...selectedServiceList, srvName]);
+      return;
     }
+    const defaultStaff =
+      staff.find(
+        (st) =>
+          st.id === serviceModalApt?.staffId ||
+          st.name.trim().toLowerCase() === String(serviceModalApt?.staffName || "").trim().toLowerCase()
+      ) || staff[0];
+    setSelectedServiceItems([
+      ...selectedServiceItems,
+      {
+        serviceId: srv.id,
+        name: srv.name,
+        price: Number(srv.price ?? 0),
+        durationMinutes: Number(srv.durationMinutes ?? 30),
+        staffId: serviceModalApt?.staffId || defaultStaff?.id || "",
+        staffName: serviceModalApt?.staffName || defaultStaff?.name || "",
+        status: "in_service",
+      },
+    ]);
+  };
+
+  const handleUpdateServiceItemStylist = (index: number, staffIdVal: string) => {
+    const matched = staff.find((st) => st.id === staffIdVal);
+    if (!matched) return;
+    setSelectedServiceItems((prev) =>
+      prev.map((item, idx) =>
+        idx === index ? { ...item, staffId: matched.id, staffName: matched.name } : item
+      )
+    );
   };
 
   // Save selected services and go directly to billing
   const handleSaveServicesAndProceedToBill = () => {
     if (!serviceModalApt) return;
-    const totalCalc = selectedServiceList.reduce((acc, sName) => {
-      const match = services.find((s) => s.name === sName);
-      return acc + Number(match?.price ?? 0);
-    }, 0);
+    const totalCalc = Math.round(
+      selectedServiceItems.reduce((acc, item) => acc + Number(item.price ?? 0), 0) * 100
+    ) / 100;
+    const totalDuration = selectedServiceItems.reduce(
+      (acc, item) => acc + Number(item.durationMinutes ?? 30),
+      0
+    );
+    const combinedName = selectedServiceItems.map((item) => item.name).join(" + ");
 
-    const combinedName = selectedServiceList.join(" + ");
     updateAppointment(serviceModalApt.id, {
       serviceName: combinedName,
       price: totalCalc,
+      durationMinutes: totalDuration,
+      servicesList: selectedServiceItems,
     });
 
     const updatedApt = {
       ...serviceModalApt,
       serviceName: combinedName,
       price: totalCalc,
+      durationMinutes: totalDuration,
+      servicesList: selectedServiceItems,
     };
 
     setServiceModalApt(null);
@@ -582,33 +668,91 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
   const handleCompleteBillAndSendWhatsApp = () => {
     if (!billingApt) return;
 
-    const normalizedSvcName = (billingApt.serviceName || "").trim().toLowerCase();
-    const matchedService = services.find(
-      (s) => s.name.trim().toLowerCase() === normalizedSvcName
+    const visitItems =
+      Array.isArray(billingApt.servicesList) && billingApt.servicesList.length > 0
+        ? billingApt.servicesList
+        : [
+            {
+              serviceId: billingApt.serviceId || "",
+              name: billingApt.serviceName,
+              price: Number(billingApt.price ?? finalBillAmount ?? 0),
+              staffId: billingApt.staffId,
+              staffName: billingApt.staffName,
+            },
+          ];
+
+    const rawItemsSubtotal =
+      Math.round(
+        visitItems.reduce((sum: number, it: any) => sum + Number(it.price ?? 0), 0) * 100
+      ) / 100;
+    const isSingleCustomScale =
+      visitItems.length === 1 && finalBillAmount > rawItemsSubtotal;
+    const scaleFactor =
+      !isSingleCustomScale &&
+      visitItems.length > 1 &&
+      finalBillAmount > rawItemsSubtotal &&
+      rawItemsSubtotal > 0
+        ? finalBillAmount / rawItemsSubtotal
+        : 1;
+
+    const invoiceItems = visitItems.map((it: any) => {
+      const normalizedName = String(it.name || "").trim().toLowerCase();
+      const matchedSrv = services.find(
+        (s) =>
+          (it.serviceId && s.id === it.serviceId) ||
+          s.name.trim().toLowerCase() === normalizedName
+      );
+      const matchedStaff = staff.find(
+        (st) =>
+          (it.staffId && st.id === it.staffId) ||
+          st.name.trim().toLowerCase() ===
+            String(it.staffName || billingApt.staffName || "").trim().toLowerCase()
+      );
+      const basePrice = isSingleCustomScale
+        ? finalBillAmount
+        : Math.round(Number(it.price ?? matchedSrv?.price ?? 0) * scaleFactor * 100) / 100;
+      return {
+        id: matchedSrv?.id || it.serviceId || billingApt.serviceId || "",
+        name: it.name,
+        type: "service",
+        price: basePrice,
+        quantity: 1,
+        staffId: matchedStaff?.id || it.staffId || billingApt.staffId || "",
+        staffName: matchedStaff?.name || it.staffName || billingApt.staffName || "",
+      };
+    });
+
+    const itemsSubtotal =
+      Math.round(
+        invoiceItems.reduce((sum: number, it: any) => sum + Number(it.price ?? 0) * (it.quantity || 1), 0) *
+          100
+      ) / 100;
+    const discountVal =
+      itemsSubtotal > finalBillAmount
+        ? Math.round((itemsSubtotal - finalBillAmount) * 100) / 100
+        : 0;
+    const uniqueStylists = Array.from(
+      new Set(
+        invoiceItems
+          .map((it: any) => String(it.staffName || "").trim())
+          .filter(Boolean)
+      )
     );
-    const gstIncludedRate = 0;
-    const computedIncludedGst = 0;
+    const combinedStylistNames =
+      uniqueStylists.length > 0 ? uniqueStylists.join(", ") : billingApt.staffName;
 
     createInvoice({
       ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
+      appointmentId: billingApt.id,
       customerId: billingCustomer?.id,
       customerName: billingApt.customerName,
       customerPhone: billingApt.customerPhone,
-      staffId: billingApt.staffId,
-      staffName: billingApt.staffName,
-      items: [
-        {
-          id: matchedService?.id || billingApt.serviceId || "",
-          name: billingApt.serviceName,
-          type: "service",
-          price: finalBillAmount,
-          quantity: 1,
-          staffId: billingApt.staffId,
-          staffName: billingApt.staffName,
-        },
-      ],
-      subtotal: finalBillAmount,
-      discount: 0,
+      staffId: invoiceItems[0]?.staffId || billingApt.staffId,
+      staffName: combinedStylistNames,
+      items: invoiceItems,
+      subtotal: itemsSubtotal,
+      discount: discountVal,
+      discountAmount: discountVal,
       taxPercent: 0,
       gstAmount: 0,
       cgst: 0,
@@ -636,16 +780,16 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
       salon.slug || ""
     )}&name=${encodeURIComponent(billingApt.customerName)}&phone=${encodeURIComponent(
       cleanPhone
-    )}&staff=${encodeURIComponent(billingApt.staffName)}&service=${encodeURIComponent(
+    )}&staff=${encodeURIComponent(combinedStylistNames)}&service=${encodeURIComponent(
       billingApt.serviceName
     )}`;
 
     const messageText = `Hi ${billingApt.customerName}! ✨ Thank you for visiting ${salon.name} today.
 
 🧾 Bill: ${formatCurrency(finalBillAmount)} received via ${payMethod} for ${billingApt.serviceName}.
-💇 Stylist: ${billingApt.staffName}
+💇 Stylist${uniqueStylists.length > 1 ? "s" : ""}: ${combinedStylistNames}
 
-⭐ How was your service by ${billingApt.staffName}?
+⭐ How was your service by ${combinedStylistNames}?
 Tap here to rate in 10 seconds:
 👉 ${feedbackUrl}
 
@@ -1034,11 +1178,36 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                           </div>
 
                           <div className="text-xs text-[#756257] flex flex-wrap items-center gap-1.5">
-                            <span className="text-[#36251D]">{apt.serviceName}</span>
-                            <span>•</span>
-                            <span>Stylist: <span className="text-[#36251D] font-medium">{apt.staffName}</span></span>
-                            <span>•</span>
-                            <span className="font-mono text-[#36251D]">{formatCurrency(apt.price)}</span>
+                            {Array.isArray(apt.servicesList) && apt.servicesList.length > 1 ? (
+                              <>
+                                <div className="flex flex-wrap items-center gap-1">
+                                  {apt.servicesList.map((sItem: any, sIdx: number) => (
+                                    <span
+                                      key={`${apt.id}_srv_${sIdx}`}
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FBF8F2] border border-[#D9C8B3] text-[11px] text-[#36251D]"
+                                    >
+                                      <span className="font-medium">{sItem.name}</span>
+                                      <span className="text-[#9A8678]">({sItem.staffName || apt.staffName})</span>
+                                      {sItem.status === "done" && (
+                                        <span className="text-[9px] text-[#10B981] font-mono">✓</span>
+                                      )}
+                                    </span>
+                                  ))}
+                                </div>
+                                <span>•</span>
+                                <span className="font-mono text-[#36251D] font-semibold">
+                                  {formatCurrency(apt.price)}
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <span className="text-[#36251D]">{apt.serviceName}</span>
+                                <span>•</span>
+                                <span>Stylist: <span className="text-[#36251D] font-medium">{apt.staffName}</span></span>
+                                <span>•</span>
+                                <span className="font-mono text-[#36251D]">{formatCurrency(apt.price)}</span>
+                              </>
+                            )}
                           </div>
 
                           <div className="text-[11px] text-[#9A8678] flex items-center gap-2 font-mono">
@@ -1763,7 +1932,7 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-medium text-[#756257]">Select Category & Services:</label>
-                <span className="text-[11px] font-mono text-[#36251D]">{selectedServiceList.length} selected</span>
+                <span className="text-[11px] font-mono text-[#36251D]">{selectedServiceItems.length} selected</span>
               </div>
 
               {/* Category Filter & Search */}
@@ -1803,12 +1972,14 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                   .filter((s) => serviceModalCatFilter === "All" || s.category === serviceModalCatFilter)
                   .filter((s) => !serviceModalSearch.trim() || s.name.toLowerCase().includes(serviceModalSearch.toLowerCase()) || (s.category && s.category.toLowerCase().includes(serviceModalSearch.toLowerCase())))
                   .map((srv) => {
-                  const isSelected = selectedServiceList.includes(srv.name);
+                  const isSelected = selectedServiceItems.some(
+                    (it) => it.name.trim().toLowerCase() === srv.name.trim().toLowerCase()
+                  );
                   return (
                     <button
                       key={srv.id}
                       type="button"
-                      onClick={() => handleToggleService(srv.name)}
+                      onClick={() => handleToggleService(srv)}
                       className={`p-2.5 rounded-xl text-xs text-left border transition-all flex items-center justify-between cursor-pointer ${
                         isSelected
                           ? "bg-[#E8D8C4] text-[#36251D] border-[#36251D] font-semibold"
@@ -1828,14 +1999,41 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </div>
             </div>
 
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A8678] block">
+                Stylist per Service
+              </span>
+              <div className="space-y-1.5 max-h-40 overflow-y-auto">
+                {selectedServiceItems.map((it, idx) => (
+                  <div
+                    key={`${it.name}_${idx}`}
+                    className="p-2 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] flex items-center justify-between gap-2 text-xs"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium text-[#36251D] truncate">{it.name}</div>
+                      <div className="text-[10px] font-mono text-[#756257]">{formatCurrency(it.price)}</div>
+                    </div>
+                    <select
+                      value={it.staffId || ""}
+                      onChange={(e) => handleUpdateServiceItemStylist(idx, e.target.value)}
+                      className="px-2 py-1 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg text-[11px] text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                    >
+                      {staff.map((st) => (
+                        <option key={st.id} value={st.id}>
+                          {st.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="p-3 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] flex items-center justify-between font-mono">
               <span className="text-xs text-[#756257]">Updated Session Total:</span>
               <span className="text-base text-[#36251D] font-semibold">
                 {formatCurrency(
-                  selectedServiceList.reduce((acc, sName) => {
-                    const match = services.find((s) => s.name === sName);
-                    return acc + Number(match?.price ?? 0);
-                  }, 0)
+                  selectedServiceItems.reduce((acc, item) => acc + Number(item.price ?? 0), 0)
                 )}
               </span>
             </div>
@@ -1880,16 +2078,32 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] flex items-center justify-between">
-              <div>
-                <span className="text-[10px] text-[#9A8678] block uppercase font-mono tracking-wider">
-                  Payable Amount
-                </span>
-                <span className="text-2xl font-semibold text-[#36251D]">
-                  {formatCurrency(finalBillAmount)}
-                </span>
+            <div className="p-3.5 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3] space-y-2">
+              {Array.isArray(billingApt.servicesList) && billingApt.servicesList.length > 0 && (
+                <div className="space-y-1 pb-2 border-b border-[#D9C8B3]/70">
+                  {billingApt.servicesList.map((it: any, idx: number) => (
+                    <div key={`bill_item_${idx}`} className="flex items-center justify-between text-xs">
+                      <div className="text-[#36251D]">
+                        <span className="font-medium">{it.name}</span>
+                        <span className="text-[11px] text-[#756257] ml-1.5">
+                          by {it.staffName || billingApt.staffName}
+                        </span>
+                      </div>
+                      <span className="font-mono text-[#36251D]">{formatCurrency(it.price)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] text-[#9A8678] block uppercase font-mono tracking-wider">
+                    Payable Amount
+                  </span>
+                  <span className="text-2xl font-semibold text-[#36251D]">
+                    {formatCurrency(finalBillAmount)}
+                  </span>
+                </div>
               </div>
-
             </div>
 
             {/* Shop QR Display with Dynamic QR support */}
@@ -2186,12 +2400,32 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
               </button>
             </div>
 
-            <div className="p-3 bg-[#FBF8F2] rounded-xl border border-[#D9C8B3] space-y-1 text-xs">
-              <span className="text-[#9A8678] uppercase font-mono text-[10px]">Current Session:</span>
-              <div className="flex justify-between items-center text-[#36251D] font-medium">
-                <span>{inChairAddonApt.serviceName}</span>
-                <span className="font-mono text-[#36251D]">{formatCurrency(inChairAddonApt.price)}</span>
+            <div className="p-3 bg-[#FBF8F2] rounded-xl border border-[#D9C8B3] space-y-1.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-[#9A8678] uppercase font-mono text-[10px]">Current Session:</span>
+                <span className="font-mono font-semibold text-[#36251D]">{formatCurrency(inChairAddonApt.price)}</span>
               </div>
+              {Array.isArray(inChairAddonApt.servicesList) && inChairAddonApt.servicesList.length > 0 ? (
+                <div className="space-y-1 pt-0.5">
+                  {inChairAddonApt.servicesList.map((it: any, idx: number) => (
+                    <div key={`addon_curr_${idx}`} className="flex items-center justify-between text-[#36251D]">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="truncate font-medium">{it.name}</span>
+                        <span className="text-[10px] text-[#756257]">({it.staffName || inChairAddonApt.staffName})</span>
+                        {it.status === "done" && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 font-mono">Done</span>
+                        )}
+                      </div>
+                      <span className="font-mono text-[#36251D] shrink-0">{formatCurrency(it.price)}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex justify-between items-center text-[#36251D] font-medium">
+                  <span>{inChairAddonApt.serviceName} ({inChairAddonApt.staffName})</span>
+                  <span className="font-mono text-[#36251D]">{formatCurrency(inChairAddonApt.price)}</span>
+                </div>
+              )}
             </div>
 
             <div className="space-y-3 text-xs">
@@ -2242,11 +2476,17 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                 onClick={() => {
                   const srv = services.find((s) => s.name === addonServiceName) || services[0];
                   if (srv) {
+                    const matchedStaff = staff.find(
+                      (st) => st.name.trim().toLowerCase() === (addonStaffName || inChairAddonApt.staffName || "").trim().toLowerCase()
+                    );
                     appendServiceToAppointment(inChairAddonApt.id, {
+                      serviceId: srv.id,
                       name: srv.name,
                       price: srv.price,
                       durationMinutes: srv.durationMinutes || 30,
-                      staffName: addonStaffName || inChairAddonApt.staffName,
+                      staffId: matchedStaff?.id,
+                      staffName: matchedStaff?.name || addonStaffName || inChairAddonApt.staffName,
+                      markPreviousDone: true,
                     });
                     setInChairAddonApt(null);
                   }

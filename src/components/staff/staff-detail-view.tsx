@@ -73,6 +73,7 @@ function getAttributedInvoiceAmount(inv: Invoice, member: Staff): {
   attributed: boolean;
   revenue: number;
   tip: number;
+  serviceCount: number;
   itemNames: string[];
 } {
   const items = Array.isArray(inv.items) ? inv.items : [];
@@ -96,37 +97,75 @@ function getAttributedInvoiceAmount(inv: Invoice, member: Staff): {
     (inv.staffId && inv.staffId === member.id) ||
     (inv.staffName && inv.staffName.toLowerCase() === member.name.toLowerCase());
 
+  const anyItemHasExplicitStaff = items.some((it) => {
+    const list: Array<{ staffId?: string; staffName?: string }> = Array.isArray((it as any).staffList)
+      ? (it as any).staffList
+      : [];
+    return (
+      list.some((st) => Boolean(st.staffId || st.staffName)) ||
+      Boolean(it.staffId || it.staffName)
+    );
+  });
+
   if (matchedItems.length > 0) {
+    const totalInv = Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0);
+    const itemsSub = items.reduce(
+      (sum, it) =>
+        sum + Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? it.qty ?? 1))),
+      0
+    );
+    const baseSub = Number(inv.subtotal ?? itemsSub) || itemsSub;
+    const netScale = baseSub > 0 && totalInv >= 0 ? totalInv / baseSub : 1;
+
     const rev = matchedItems.reduce((sum, it) => {
-      const fullAmt = Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? 1)));
+      const fullAmt =
+        Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? it.qty ?? 1))) *
+        netScale;
       const listLen = Array.isArray((it as any).staffList) && (it as any).staffList.length > 1
         ? (it as any).staffList.length
         : 1;
-      return sum + Math.round(fullAmt / listLen);
+      return sum + Math.round((fullAmt / listLen) * 100) / 100;
     }, 0);
-    const totalInv = Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0);
+    const serviceCount = matchedItems.reduce(
+      (sum, it) =>
+        sum +
+        (String(it.type || "service").toLowerCase() === "service"
+          ? Number(it.quantity ?? it.qty ?? 1) || 1
+          : 0),
+      0
+    );
     const tipTotal = Number((inv as any).tipAmount ?? (inv as any).tip ?? 0);
     const tipShare = totalInv > 0 ? Math.round((tipTotal * rev) / totalInv) : 0;
     return {
       attributed: true,
-      revenue: rev,
-      tip: invoiceLevelMatch ? tipTotal : tipShare,
+      revenue: Math.round(rev * 100) / 100,
+      tip: invoiceLevelMatch && !anyItemHasExplicitStaff ? tipTotal : tipShare,
+      serviceCount: serviceCount || matchedItems.length,
       itemNames: matchedItems.map((it) => it.name),
     };
   }
 
-  if (invoiceLevelMatch) {
+  if (invoiceLevelMatch && (!anyItemHasExplicitStaff || items.length === 0)) {
     const rev = Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0);
     const tip = Number((inv as any).tipAmount ?? (inv as any).tip ?? 0);
+    const serviceCount = items.reduce(
+      (sum, it) =>
+        sum +
+        (String(it.type || "service").toLowerCase() === "service"
+          ? Number(it.quantity ?? it.qty ?? 1) || 1
+          : 0),
+      0
+    );
     return {
       attributed: true,
       revenue: rev,
       tip,
+      serviceCount: serviceCount || 1,
       itemNames: items.map((it) => it.name),
     };
   }
 
-  return { attributed: false, revenue: 0, tip: 0, itemNames: [] };
+  return { attributed: false, revenue: 0, tip: 0, serviceCount: 0, itemNames: [] };
 }
 
 export function StaffDetailView({
@@ -165,7 +204,11 @@ export function StaffDetailView({
           (apt.staffId && apt.staffId === member.id) ||
           (apt.staffName && apt.staffName.toLowerCase() === member.name.toLowerCase()) ||
           (Array.isArray(apt.servicesList) &&
-            apt.servicesList.some((s) => s.staffName?.toLowerCase() === member.name.toLowerCase()))
+            apt.servicesList.some(
+              (s) =>
+                ((s as any).staffId && (s as any).staffId === member.id) ||
+                s.staffName?.toLowerCase() === member.name.toLowerCase()
+            ))
       )
       .map((apt) => ({
         appointment: apt,
@@ -243,7 +286,8 @@ export function StaffDetailView({
     const completedApts = periodAppointments.filter(
       (a) => a.appointment.status === "completed" || a.appointment.status === "paid"
     ).length;
-    const totalServices = Math.max(periodInvoices.length, completedApts);
+    const invoicedServices = periodInvoices.reduce((s, e) => s + (e.serviceCount || 0), 0);
+    const totalServices = Math.max(invoicedServices, completedApts);
     const uniqueClients = new Set<string>();
     periodInvoices.forEach((e) => {
       if (e.invoice.customerId || e.invoice.customerName) {
