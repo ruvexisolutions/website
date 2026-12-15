@@ -5,6 +5,10 @@ import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency, isSameLocalCalendarDay } from "@/lib/utils";
+import {
+  formatRunningOutOfStockMessage,
+  isInventoryRunningOutOfStock,
+} from "@/lib/inventory-alerts";
 import { InvoiceModal } from "./invoice-modal";
 import {
   Users,
@@ -94,7 +98,7 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
   const recentBills = useMemo(() => invoices.slice(0, 8), [invoices]);
   const totalTodayRevenue = paidTodayInvoices.reduce((acc, inv) => acc + (inv.total || inv.grandTotal || 0), 0);
   const clockedInStaff = staff.filter((s) => s.status === "clocked_in" || s.isClockedIn);
-  const lowStockItems = inventory.filter((i) => i.currentStock <= i.minThreshold);
+  const lowStockItems = inventory.filter((i) => isInventoryRunningOutOfStock(i));
   const pendingFollowUps = followUps.filter((f) => String(f.status || "").toLowerCase() === "pending");
 
   const todayAppointments = appointments.filter((a) => !a.date || a.date === todayIso);
@@ -637,8 +641,8 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                     className="flex items-center justify-between text-xs bg-[#E8D8C4] p-3 rounded-xl border border-[#D9C8B3]"
                   >
                     <div>
-                      <span className="font-medium text-[#36251D] block truncate max-w-[190px]">
-                        {item.name}
+                      <span className="font-medium text-[#36251D] block truncate max-w-[200px]">
+                        {formatRunningOutOfStockMessage(item)}
                       </span>
                       <span className="text-[10px] text-[#9A8678] font-mono">SKU: {item.sku}</span>
                     </div>

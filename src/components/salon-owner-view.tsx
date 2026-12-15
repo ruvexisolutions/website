@@ -6,6 +6,11 @@ import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import {
+  formatRunningOutOfStockMessage,
+  getStockPercentage,
+  isInventoryRunningOutOfStock,
+} from "@/lib/inventory-alerts";
+import {
   askSalonCopilot,
   generateSalonCopilotInsights,
   generateReviewReply,
@@ -220,7 +225,7 @@ export function SalonOwnerView() {
     ownerTip: "Feature in WhatsApp offers or bundle with top treatments.",
   }));
 
-  const lowStockItems = inventory.filter((i) => i.currentStock <= i.minThreshold);
+  const lowStockItems = inventory.filter((i) => isInventoryRunningOutOfStock(i));
 
   // Chatbot State
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
@@ -308,7 +313,7 @@ export function SalonOwnerView() {
         .join(", ");
       const lowStockStr =
         lowStockItems.length > 0
-          ? lowStockItems.map((i) => `${i.name} (${i.currentStock} left)`).join(", ")
+          ? lowStockItems.map((i) => formatRunningOutOfStockMessage(i)).join(", ")
           : "All salon products in stock";
 
       const aiResult = await askSalonCopilot(query, {
@@ -389,8 +394,8 @@ export function SalonOwnerView() {
       q.includes("cream")
     ) {
       if (lowStockItems.length > 0) {
-        const names = lowStockItems.map((i) => `${i.name} (${i.currentStock} ${i.unit} left, min ${i.minThreshold})`).join(", ");
-        aiResponse = `📦 **Stock Alert:** You have **${lowStockItems.length} items** running low: **${names}**. Reordering is recommended before weekend rush.`;
+        const names = lowStockItems.map((i) => formatRunningOutOfStockMessage(i)).join("; ");
+        aiResponse = `📦 **Running Out of Stock Alert:** ${names}. Reordering is recommended before weekend rush.`;
         quickAction = { label: "Order Stock via WhatsApp", actionType: "reorder" };
       } else {
         aiResponse = `📦 **All Stock Healthy:** All inventory products are above minimum threshold levels today.`;
@@ -1020,7 +1025,8 @@ export function SalonOwnerView() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {inventory.slice(0, 6).map((item) => {
-            const isLow = item.currentStock <= item.minThreshold;
+            const isLow = isInventoryRunningOutOfStock(item);
+            const pctLeft = getStockPercentage(item);
             return (
               <div
                 key={item.id}
@@ -1032,11 +1038,11 @@ export function SalonOwnerView() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3]">
-                    {item.usageType}
+                    {item.usageType === "Retail Sale" ? "Homecare Product" : "Salon Product"}
                   </span>
                   {isLow ? (
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1 animate-pulse">
-                      <AlertTriangle className="w-3 h-3" /> Low Stock
+                      <AlertTriangle className="w-3 h-3" /> Running Out ({pctLeft}%)
                     </span>
                   ) : (
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">

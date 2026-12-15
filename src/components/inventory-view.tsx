@@ -3,6 +3,10 @@
 import React, { useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
+import {
+  getStockPercentage,
+  isInventoryRunningOutOfStock,
+} from "@/lib/inventory-alerts";
 import { InventoryItem } from "@/lib/types";
 import {
   Package,
@@ -55,13 +59,13 @@ export function InventoryView() {
       item.sku.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = categoryFilter === "All" || item.category === categoryFilter;
     const matchesUsage = usageFilter === "All" || item.usageType === usageFilter;
-    const matchesLowStock = onlyLowStock ? item.currentStock <= item.minThreshold : true;
+    const matchesLowStock = onlyLowStock ? isInventoryRunningOutOfStock(item) : true;
 
     return matchesSearch && matchesCategory && matchesUsage && matchesLowStock;
   });
 
   // Analytics
-  const lowStockCount = inventory.filter((i) => i.currentStock <= i.minThreshold).length;
+  const lowStockCount = inventory.filter((i) => isInventoryRunningOutOfStock(i)).length;
   const totalValuation = inventory.reduce((acc, i) => acc + i.currentStock * i.costPrice, 0);
   const retailPotentialValue = inventory
     .filter((i) => i.usageType === "Retail Sale" && i.retailPrice)
@@ -285,7 +289,8 @@ export function InventoryView() {
                 </tr>
               ) : (
                 filteredInventory.map((item) => {
-                  const isLow = item.currentStock <= item.minThreshold;
+                  const isLow = isInventoryRunningOutOfStock(item);
+                  const pctLeft = getStockPercentage(item);
                   return (
                     <tr key={item.id} className="hover:bg-[#E8D8C4] transition-colors">
                       <td className="py-4 px-4">
@@ -317,7 +322,7 @@ export function InventoryView() {
                           </span>
                           {isLow && (
                             <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1 animate-pulse">
-                              <AlertTriangle className="w-3 h-3" /> REORDER
+                              <AlertTriangle className="w-3 h-3" /> {pctLeft}% • RUNNING OUT
                             </span>
                           )}
                         </div>

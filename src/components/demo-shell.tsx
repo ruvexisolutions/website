@@ -7,6 +7,11 @@ import { useRuvexi } from "@/lib/ruvexi-context";
 import { useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiLogo } from "./brand/ruvexi-logo";
+import {
+  formatRunningOutOfStockMessage,
+  getStockPercentage,
+  isInventoryRunningOutOfStock,
+} from "@/lib/inventory-alerts";
 import { FrontDeskView } from "./front-desk-view";
 import { OverviewView } from "./overview-view";
 import { PosView } from "./pos-view";
@@ -301,7 +306,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
   const totalTodayRevenue = invoices.reduce((acc, inv) => acc + (inv.total || inv.grandTotal || 0), 0);
   const clockedInStaffCount = staff.filter((s) => s.isClockedIn || s.status === "clocked_in").length;
   const pendingFollowUps = followUps.filter((f) => f.status === "pending" || f.status === "Pending").length;
-  const lowStockItems = inventory.filter((i) => i.currentStock <= i.minThreshold);
+  const lowStockItems = inventory.filter((i) => isInventoryRunningOutOfStock(i));
   const totalNotifications = lowStockItems.length + (pendingFollowUps > 0 ? 1 : 0);
 
   const handleGoToPosFromCalendar = (
@@ -847,6 +852,84 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
+              <div className="relative" ref={notifRef}>
+                <button
+                  type="button"
+                  onClick={() => setIsNotificationsOpen((prev) => !prev)}
+                  className="relative inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#FBF8F2] border border-[#D9C8B3] text-[#36251D] hover:border-[#36251D]/60 transition-colors cursor-pointer"
+                  aria-label="Notifications"
+                  title="Notifications & Stock Alerts"
+                >
+                  <Bell className="w-4 h-4" />
+                  {totalNotifications > 0 && (
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center shadow-sm">
+                      {totalNotifications}
+                    </span>
+                  )}
+                </button>
+
+                {isNotificationsOpen && (
+                  <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#FFFDF9] border border-[#D9C8B3] shadow-2xl z-50 overflow-hidden">
+                    <div className="px-4 py-3 bg-[#E8D8C4] border-b border-[#D9C8B3] flex items-center justify-between">
+                      <span className="font-serif font-bold text-xs text-[#36251D]">
+                        Notifications ({totalNotifications})
+                      </span>
+                      {lowStockItems.length > 0 && (
+                        <span className="text-[10px] font-mono font-bold text-rose-700 bg-rose-500/15 px-2 py-0.5 rounded-full">
+                          {lowStockItems.length} Running Out
+                        </span>
+                      )}
+                    </div>
+                    <div className="max-h-80 overflow-y-auto divide-y divide-[#D9C8B3]/70">
+                      {totalNotifications === 0 ? (
+                        <div className="p-5 text-center text-xs text-[#9A8678]">
+                          All salon &amp; homecare product levels look healthy right now.
+                        </div>
+                      ) : (
+                        <>
+                          {lowStockItems.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                handleSelectTab("inventory");
+                                setIsNotificationsOpen(false);
+                              }}
+                              className="w-full px-4 py-3 text-left hover:bg-[#F2E7D5]/60 transition-colors flex items-start gap-2.5 cursor-pointer"
+                            >
+                              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs font-semibold text-[#36251D]">
+                                  {formatRunningOutOfStockMessage(item)}
+                                </div>
+                                <div className="text-[10px] font-mono text-[#756257] mt-0.5">
+                                  {getStockPercentage(item)}% left • Click to restock in Salon Products
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                          {pendingFollowUps > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                handleSelectTab("followups");
+                                setIsNotificationsOpen(false);
+                              }}
+                              className="w-full px-4 py-3 text-left hover:bg-[#F2E7D5]/60 transition-colors flex items-start gap-2.5 cursor-pointer"
+                            >
+                              <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                              <div className="text-xs text-[#36251D]">
+                                <strong>{pendingFollowUps}</strong> WhatsApp client follow-up{pendingFollowUps === 1 ? "" : "s"} pending.
+                              </div>
+                            </button>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}

@@ -4,6 +4,10 @@ import React, { createContext, useContext, useState, useEffect, useRef, useMemo 
 import { RuvexiApi } from "./api-client";
 import { filterOutStaffCustomers } from "./customer-filters";
 import { computePerStaffInvoiceCredits } from "./staff-attribution";
+import {
+  formatRunningOutOfStockMessage,
+  isInventoryRunningOutOfStock,
+} from "./inventory-alerts";
 import { getRoleConfig } from "./role-permissions";
 import { createClient, isSupabaseConfigured, setDynamicSupabaseConfig } from "./supabase/client";
 import {
@@ -135,6 +139,7 @@ export interface InventoryItem {
   category: any;
   sku: string;
   currentStock: number;
+  baselineStock?: number;
   minThreshold: number;
   costPrice: number;
   sellingPrice?: number;
@@ -1455,14 +1460,17 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   // --------------------------------------------------------------------------
   const addInventoryItem = (data: any): InventoryItem => {
     const tempId = "inv_" + Date.now();
+    const initCurr = Number(data.currentStock || 0);
+    const initBaseline = Math.max(Number(data.baselineStock ?? data.initialStock ?? 0), initCurr);
     const newItem: InventoryItem = {
       id: tempId,
       salonId: salon.id,
       name: data.name,
       category: data.category || "General",
       sku: data.sku || `SKU-${Date.now().toString().slice(-6)}`,
-      currentStock: data.currentStock || 0,
-      minThreshold: data.minThreshold ?? 0,
+      currentStock: initCurr,
+      baselineStock: initBaseline,
+      minThreshold: data.minThreshold ?? Math.max(1, Math.floor(initBaseline * 0.25)),
       costPrice: data.costPrice || 0,
       sellingPrice: data.sellingPrice ?? data.retailPrice ?? 0,
       unit: data.unit || "unit",
@@ -1502,32 +1510,56 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
 
   const updateInventoryItem = (id: string, data: Partial<InventoryItem>) => {
     setInventory((prev) => {
-      const updated = prev.map((item) => (item.id === id ? { ...item, ...data } : item));
+      const updated = prev.map((item) => {
+        if (item.id !== id) return item;
+        const nextCurr = data.currentStock !== undefined ? Number(data.currentStock) : item.currentStock;
+        const nextBase =
+          data.baselineStock !== undefined
+            ? Number(data.baselineStock)
+            : Math.max(Number(item.baselineStock ?? item.currentStock ?? 0), nextCurr);
+        return { ...item, ...data, currentStock: nextCurr, baselineStock: nextBase };
+      });
       persist("Ruvexi_inventory", updated);
       return updated;
     });
     RuvexiApi.updateInventory(id, data).catch((err) => notifySyncError("Inventory update", err));
-    showToast("Inventory item updated.");
+    showToast("Salon product updated.");
   };
 
   const adjustStock = (id: string, change: number, reason = "Stock Adjustment") => {
     const todayIso = new Date().toISOString().split("T")[0];
+    let crossingAlertMsg: string | null = null;
     setInventory((prev) => {
       const updated = prev.map((item) => {
         if (item.id === id) {
+          const prevBase = Number(item.baselineStock ?? 0);
+          const effectiveBase =
+            prevBase > 0
+              ? change > 0
+                ? Math.max(prevBase, Math.max(0, item.currentStock + change))
+                : prevBase
+              : item.currentStock;
           const newQty = Math.max(0, item.currentStock + change);
-          showToast(`Adjusted ${item.name} stock (${change > 0 ? "+" + change : change}) - ${reason}`);
-          return {
+          const nextItem: InventoryItem = {
             ...item,
             currentStock: newQty,
+            baselineStock: Math.max(effectiveBase, change > 0 ? newQty : 0),
             ...(change > 0 ? { lastRestocked: todayIso } : {}),
           };
+          showToast(`Adjusted ${item.name} stock (${change > 0 ? "+" + change : change}) - ${reason}`);
+          if (change < 0 && isInventoryRunningOutOfStock(nextItem)) {
+            crossingAlertMsg = formatRunningOutOfStockMessage(nextItem);
+          }
+          return nextItem;
         }
         return item;
       });
       persist("Ruvexi_inventory", updated);
       return updated;
     });
+    if (crossingAlertMsg) {
+      showToast(crossingAlertMsg, "warning");
+    }
     RuvexiApi.adjustStock(id, change, reason).catch((err) => notifySyncError("Stock adjustment", err));
   };
 
@@ -1775,16 +1807,25 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    // 4. Auto-deduct inventory for retail products & service consumable materials when paid
+    // 4. Auto-deduct inventory for homecare products & salon consumable materials when paid
     if (resolvedStatus === "paid") {
+      const lowStockWarnings: string[] = [];
       data.items.forEach((item) => {
         if (item.type === "product" && item.id) {
           setInventory((prev) => {
-            const updated = prev.map((inv) =>
-              inv.id === item.id
-                ? { ...inv, currentStock: Math.max(0, inv.currentStock - item.quantity) }
-                : inv
-            );
+            const updated = prev.map((inv) => {
+              if (inv.id !== item.id) return inv;
+              const wasLow = isInventoryRunningOutOfStock(inv);
+              const nextInv: InventoryItem = {
+                ...inv,
+                baselineStock: Number(inv.baselineStock ?? 0) > 0 ? inv.baselineStock : inv.currentStock,
+                currentStock: Math.max(0, inv.currentStock - item.quantity),
+              };
+              if (!wasLow && isInventoryRunningOutOfStock(nextInv)) {
+                lowStockWarnings.push(formatRunningOutOfStockMessage(nextInv));
+              }
+              return nextInv;
+            });
             persist("Ruvexi_inventory", updated);
             return updated;
           });
@@ -1793,17 +1834,26 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
           if (srv?.materialItemId) {
             const qty = Math.max(1, srv.materialQuantity || 1) * Math.max(1, item.quantity || 1);
             setInventory((prev) => {
-              const updated = prev.map((inv) =>
-                inv.id === srv.materialItemId
-                  ? { ...inv, currentStock: Math.max(0, inv.currentStock - qty) }
-                  : inv
-              );
+              const updated = prev.map((inv) => {
+                if (inv.id !== srv.materialItemId) return inv;
+                const wasLow = isInventoryRunningOutOfStock(inv);
+                const nextInv: InventoryItem = {
+                  ...inv,
+                  baselineStock: Number(inv.baselineStock ?? 0) > 0 ? inv.baselineStock : inv.currentStock,
+                  currentStock: Math.max(0, inv.currentStock - qty),
+                };
+                if (!wasLow && isInventoryRunningOutOfStock(nextInv)) {
+                  lowStockWarnings.push(formatRunningOutOfStockMessage(nextInv));
+                }
+                return nextInv;
+              });
               persist("Ruvexi_inventory", updated);
               return updated;
             });
           }
         }
       });
+      lowStockWarnings.forEach((msg) => showToast(msg, "warning"));
 
       // 5. Credit per-stylist revenue, services count & commission when settled
       if (resolvedStatus === "paid") {
