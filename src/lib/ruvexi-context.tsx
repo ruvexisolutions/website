@@ -1,7 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo } from "react";
 import { RuvexiApi } from "./api-client";
+import { filterOutStaffCustomers } from "./customer-filters";
 import { getRoleConfig } from "./role-permissions";
 import { createClient, isSupabaseConfigured, setDynamicSupabaseConfig } from "./supabase/client";
 import {
@@ -2092,6 +2093,11 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     showToast("Feedback recorded. Thank you!");
   };
 
+  const visibleCustomers = useMemo(
+    () => filterOutStaffCustomers(customers, staff, user),
+    [customers, staff, user]
+  );
+
   return (
     <RuvexiContext.Provider
       value={{
@@ -2107,7 +2113,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         updateSalon,
         updateUser,
 
-        customers,
+        customers: visibleCustomers,
         services,
         staff,
         inventory,
