@@ -21,11 +21,15 @@ import {
   UserCheck,
   ArrowRight,
   Calendar,
+  Edit3,
+  RotateCcw,
 } from "lucide-react";
 import QRCode from "qrcode";
 import { ThermalReceipt } from "./pos/thermal-receipt";
+import { EditInvoiceModal } from "./pos/edit-invoice-modal";
 import { RuvexiApi } from "@/lib/api-client";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { normalizeRole } from "@/lib/role-permissions";
 
 interface InvoiceModalProps {
   invoice: any;
@@ -35,7 +39,7 @@ interface InvoiceModalProps {
 }
 
 export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymentConfirmed }: InvoiceModalProps) {
-  const { bookAppointment, showToast, sendWhatsAppBill, updateInvoiceLocally } = useRuvexi();
+  const { user, bookAppointment, showToast, sendWhatsAppBill, updateInvoiceLocally, refundInvoice } = useRuvexi();
   const [invoice, setInvoice] = useState<any>(initialInvoice);
   const [copied, setCopied] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
@@ -43,6 +47,35 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
   const [whatsAppResult, setWhatsAppResult] = useState<string | null>(null);
   const [receiptMode, setReceiptMode] = useState<"a4" | "thermal">("a4");
   const [upiQrDataUrl, setUpiQrDataUrl] = useState<string>("");
+  const [isEditingBill, setIsEditingBill] = useState(false);
+  const [showRefundConfirm, setShowRefundConfirm] = useState(false);
+  const [refundReason, setRefundReason] = useState("Customer requested adjustment");
+  const [isRefunding, setIsRefunding] = useState(false);
+
+  const normalizedRole = normalizeRole(user?.role);
+  const isManager = normalizedRole === "SALON_MANAGER";
+  const statusLower = String(invoice.status || "").toLowerCase();
+  const isCancelledOrRefunded = statusLower === "refunded" || statusLower === "cancelled";
+  const canEditBill = !isCancelledOrRefunded && (statusLower !== "paid" || isManager);
+  const canRefundBill = statusLower === "paid" && isManager;
+
+  const handleConfirmRefund = async () => {
+    if (!invoice?.id) return;
+    setIsRefunding(true);
+    try {
+      const updated = await refundInvoice(invoice.id, {
+        reason: refundReason.trim() || "Manager refund",
+      });
+      setInvoice(updated);
+      setShowRefundConfirm(false);
+      onPaymentConfirmed?.(updated);
+      showToast("Invoice refunded and stock/loyalty reversed.", "success");
+    } catch (err: any) {
+      showToast(err?.message || "Failed to refund invoice.", "error");
+    } finally {
+      setIsRefunding(false);
+    }
+  };
   const [upiIntentUri, setUpiIntentUri] = useState<string>("");
   const [isConfirmingUpi, setIsConfirmingUpi] = useState<boolean>(false);
   const [confirmationError, setConfirmationError] = useState<string | null>(null);
@@ -216,6 +249,28 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {canEditBill && (
+              <button
+                onClick={() => setIsEditingBill(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-[#E8D8C4] hover:bg-[#DFCCB3] text-[#36251D] rounded-xl transition-all border border-[#D9C8B3] cursor-pointer"
+                title="Edit items, stylist, discount or payment method"
+              >
+                <Edit3 className="w-3.5 h-3.5 text-[#36251D]" />
+                <span>Edit Bill</span>
+              </button>
+            )}
+
+            {canRefundBill && (
+              <button
+                onClick={() => setShowRefundConfirm((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl transition-all border border-rose-200 cursor-pointer"
+                title="Refund paid bill (Manager/Owner only)"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Refund</span>
+              </button>
+            )}
+
             {/* Meta WhatsApp Cloud API Direct Dispatch */}
             <button
               onClick={handleSendMetaWhatsApp}
@@ -250,6 +305,38 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
             </button>
           </div>
         </div>
+
+        {showRefundConfirm && canRefundBill && (
+          <div className="px-6 py-3 bg-rose-50 border-b border-rose-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex-1 min-w-[220px]">
+              <p className="text-xs font-bold text-rose-900 mb-1">Confirm Manager Refund (reverses stock, loyalty points & cash ledger)</p>
+              <input
+                type="text"
+                value={refundReason}
+                onChange={(e) => setRefundReason(e.target.value)}
+                placeholder="Reason for refund..."
+                className="w-full px-3 py-1.5 text-xs bg-white border border-rose-200 rounded-lg text-[#36251D]"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowRefundConfirm(false)}
+                className="px-3 py-1.5 text-xs font-bold text-[#756257] bg-white border border-[#D9C8B3] rounded-lg cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isRefunding}
+                onClick={handleConfirmRefund}
+                className="px-3.5 py-1.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg disabled:opacity-50 cursor-pointer"
+              >
+                {isRefunding ? "Refunding..." : "Process Refund"}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Content Container based on receiptMode */}
         {receiptMode === "thermal" ? (
@@ -531,10 +618,27 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                   <span>Subtotal (Before Tax):</span>
                   <span className="font-bold text-[#36251D] font-mono">{formatCurrency(invoice.subtotal)}</span>
                 </div>
-                {invoice.discount > 0 && (
+                {Number(invoice.membershipDiscountAmount || 0) > 0 && (
+                  <div className="flex justify-between text-[#526B55] font-bold">
+                    <span>Membership ({invoice.membershipTierSnapshot || "VIP"}):</span>
+                    <span className="font-mono">- {formatCurrency(invoice.membershipDiscountAmount)}</span>
+                  </div>
+                )}
+                {Number(invoice.discountAmount ?? invoice.discount ?? 0) > 0 && (
                   <div className="flex justify-between text-emerald-600 font-bold">
                     <span>Privilege Voucher:</span>
-                    <span className="font-mono">- {formatCurrency(invoice.discount)}</span>
+                    <span className="font-mono">- {formatCurrency(invoice.discountAmount ?? invoice.discount)}</span>
+                  </div>
+                )}
+                {Number(invoice.loyaltyPointsRedeemed || 0) > 0 && (
+                  <div className="flex justify-between text-[#A97843] font-bold">
+                    <span>Loyalty Points ({invoice.loyaltyPointsRedeemed} pts):</span>
+                    <span className="font-mono">Redeemed</span>
+                  </div>
+                )}
+                {Array.isArray(invoice.editHistory) && invoice.editHistory.length > 0 && (
+                  <div className="text-[10px] text-[#756257] bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg px-2 py-1">
+                    Edited {invoice.editHistory.length}×{invoice.editedByName ? ` • Last by ${invoice.editedByName}` : ""}
                   </div>
                 )}
 
@@ -568,6 +672,19 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
           </div>
         )}
       </div>
+
+      {isEditingBill && (
+        <EditInvoiceModal
+          invoice={invoice}
+          onClose={() => setIsEditingBill(false)}
+          onSaved={(updated) => {
+            setInvoice(updated);
+            updateInvoiceLocally?.(updated.id, updated);
+            onPaymentConfirmed?.(updated);
+            setIsEditingBill(false);
+          }}
+        />
+      )}
     </div>
   );
 }

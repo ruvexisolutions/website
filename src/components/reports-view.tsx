@@ -192,6 +192,22 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
     a.click();
   };
 
+  const handleExportStaffCSV = () => {
+    const headers = "StaffName,Role,ServicesCount,CommissionRatePercent,RevenueINR,CommissionEarnedINR\n";
+    const rows = staffRows
+      .map(
+        (st) =>
+          `"${String(st.name || "").replace(/"/g, '""')}","${String(st.role || "").replace(/"/g, '""')}",${st.servicesCount},${st.commissionRate},${st.revenue},${st.commissionEarned}`
+      )
+      .join("\n");
+    const blob = new Blob([headers + rows], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Ruvexi_staff_sales_${dateFilter}_${new Date().toISOString().split("T")[0]}.csv`;
+    a.click();
+  };
+
   return (
     <div className="space-y-6">
       {/* Top Banner */}
@@ -233,7 +249,14 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
             onClick={handleExportCSV}
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] hover:bg-[#E4CFB7] text-[#36251D] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" /> Export CSV
+            <Download className="w-3.5 h-3.5" /> Export Sales CSV
+          </button>
+          <button
+            onClick={handleExportStaffCSV}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] border border-[#D9C8B3] hover:bg-[#E4CFB7] text-[#36251D] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            title="Download Staff Sales & Commission breakdown CSV"
+          >
+            <Download className="w-3.5 h-3.5" /> Staff Sales CSV
           </button>
           <button
             onClick={handlePrint}

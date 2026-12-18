@@ -4,6 +4,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { normalizeBillingMode, normalizeRole } from "@/lib/role-permissions";
+import { findCustomerByPhone, normalizePhoneDigits } from "@/lib/phone-utils";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
 import {
   Calendar,
@@ -325,16 +326,21 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
   // Filtered Database Customers for Existing Customer lookup
   const filteredDbCustomers = useMemo(() => {
     const q = lookupInput.trim().toLowerCase();
-    const cleanNum = q.replace(/[^0-9]/g, "");
+    const cleanNum = normalizePhoneDigits(q);
     if (!q) return customers;
     return customers.filter((c) => {
-      const cPhone = (c.phone || "").replace(/[^0-9]/g, "");
+      const cPhone = normalizePhoneDigits(c.phone);
       return (
         c.name.toLowerCase().includes(q) ||
         (cleanNum.length > 0 && cPhone.includes(cleanNum))
       );
     });
   }, [customers, lookupInput]);
+
+  const walkInDuplicateMatch = useMemo(
+    () => (customerMode === "new" ? findCustomerByPhone(customers, walkInPhone) : undefined),
+    [customers, customerMode, walkInPhone]
+  );
 
   // Open Walk-In Modal cleanly
   const openWalkInModal = (preselectedChair?: number) => {
@@ -1701,6 +1707,24 @@ We look forward to seeing you again soon! 💇‍♀️✨`;
                     />
                   </div>
                 </div>
+
+                {walkInDuplicateMatch && (
+                  <div className="p-2.5 rounded-xl bg-[#E8D8C4] border border-[#36251D]/30 text-[11px] text-[#36251D] flex items-center justify-between gap-2">
+                    <span>
+                      Existing client <b>{walkInDuplicateMatch.name}</b> already uses this number — will link without duplicate.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCustomerMode("existing");
+                        handleSelectExistingCustomer(walkInDuplicateMatch);
+                      }}
+                      className="font-bold underline shrink-0 cursor-pointer"
+                    >
+                      Use Existing
+                    </button>
+                  </div>
+                )}
 
                 <div className="space-y-1.5">
                   <label className="text-[11px] font-medium text-[#756257] block">Gender *</label>

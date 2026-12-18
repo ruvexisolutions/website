@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency } from "@/lib/utils";
+import { findCustomerByPhone, normalizePhoneDigits, phoneMatchKey } from "@/lib/phone-utils";
 import { Appointment, CustomerProfile } from "@/lib/types";
 import { ClientFormulaModal } from "./client-formula-modal";
 import {
@@ -85,6 +86,11 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
   const [bookingConflictError, setBookingConflictError] = useState<string | null>(null);
 
   // New appointment form state
+  const [customerMode, setCustomerMode] = useState<"existing" | "new">(
+    customers.length > 0 ? "existing" : "new"
+  );
+  const [customerSearch, setCustomerSearch] = useState("");
+  const [selectedExistingCustomerId, setSelectedExistingCustomerId] = useState("");
   const [custName, setCustName] = useState("");
   const [custPhone, setCustPhone] = useState("");
   const [selectedModalCategory, setSelectedModalCategory] = useState<string>("All");
@@ -92,6 +98,40 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
   const [staffName, setStaffName] = useState(staff[0]?.name || "");
   const [timeSlot, setTimeSlot] = useState("02:00 PM");
   const [bookingNotes, setBookingNotes] = useState("");
+
+  const selectedExistingCustomer = React.useMemo(
+    () => customers.find((c) => c.id === selectedExistingCustomerId) || null,
+    [customers, selectedExistingCustomerId]
+  );
+
+  const filteredModalCustomers = React.useMemo(() => {
+    const q = customerSearch.trim().toLowerCase();
+    const qDigits = normalizePhoneDigits(q);
+    if (!q) return customers;
+    return customers.filter((c) => {
+      const cDigits = normalizePhoneDigits(c.phone);
+      return (
+        c.name.toLowerCase().includes(q) ||
+        (qDigits.length > 0 && cDigits.includes(qDigits))
+      );
+    });
+  }, [customers, customerSearch]);
+
+  const phoneDuplicateMatch = React.useMemo(
+    () => (customerMode === "new" ? findCustomerByPhone(customers, custPhone) : undefined),
+    [customers, customerMode, custPhone]
+  );
+
+  const openBookModal = () => {
+    setBookingConflictError(null);
+    setCustomerMode(customers.length > 0 ? "existing" : "new");
+    setCustomerSearch("");
+    setSelectedExistingCustomerId("");
+    setCustName("");
+    setCustPhone("");
+    setBookingNotes("");
+    setShowBookModal(true);
+  };
 
   React.useEffect(() => {
     if (services.length > 0 && !services.some((s) => s.name === serviceName)) {
@@ -185,13 +225,30 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
     e.preventDefault();
     setBookingConflictError(null);
 
-    if (!custName.trim()) {
-      setBookingConflictError("Please provide a valid client name.");
-      return;
-    }
-    if (!custPhone.trim() || custPhone.replace(/\D/g, "").length < 7) {
-      setBookingConflictError("Please enter a valid WhatsApp contact phone number.");
-      return;
+    let resolvedCustomerId = "";
+    let resolvedCustName = custName.trim();
+    let resolvedCustPhone = custPhone.trim();
+
+    if (customerMode === "existing") {
+      if (!selectedExistingCustomer) {
+        setBookingConflictError("Please select an existing customer or switch to New Customer.");
+        return;
+      }
+      resolvedCustomerId = selectedExistingCustomer.id;
+      resolvedCustName = selectedExistingCustomer.name;
+      resolvedCustPhone = selectedExistingCustomer.phone || "";
+    } else {
+      if (!resolvedCustName) {
+        setBookingConflictError("Please provide a valid client name.");
+        return;
+      }
+      if (!resolvedCustPhone || normalizePhoneDigits(resolvedCustPhone).length < 10) {
+        setBookingConflictError("Please enter a valid 10-digit WhatsApp / mobile phone number.");
+        return;
+      }
+      if (phoneDuplicateMatch) {
+        resolvedCustomerId = phoneDuplicateMatch.id;
+      }
     }
 
     const srv = services.find((s) => s.name === serviceName);
@@ -227,8 +284,9 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
 
     bookAppointment({
       ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
-      customerName: custName,
-      customerPhone: custPhone,
+      ...(resolvedCustomerId ? { customerId: resolvedCustomerId } : {}),
+      customerName: resolvedCustName,
+      customerPhone: resolvedCustPhone,
       serviceName,
       staffName,
       staffId: st?.id || staff[0]?.id || "",
@@ -242,6 +300,8 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
     });
 
     setShowBookModal(false);
+    setSelectedExistingCustomerId("");
+    setCustomerSearch("");
     setCustName("");
     setCustPhone("");
     setBookingNotes("");
@@ -379,10 +439,7 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
           {/* Primary Action Button */}
           <button
             id="calendar-new-appointment-btn"
-            onClick={() => {
-              setBookingConflictError(null);
-              setShowBookModal(true);
-            }}
+            onClick={openBookModal}
             className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
@@ -965,32 +1022,184 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
             )}
 
             <form onSubmit={handleBookSubmit} noValidate className="space-y-4 text-xs">
-              <div>
-                <label className="text-[11px] font-mono uppercase text-[#9A8678] block mb-1">
-                  Client Full Name *
+              <div className="space-y-2">
+                <label className="text-[11px] font-mono uppercase text-[#9A8678] block">
+                  1. Customer Selection
                 </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Alia Bhatt"
-                  value={custName}
-                  onChange={(e) => setCustName(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
-                />
+                <div className="grid grid-cols-2 gap-2 p-1 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => setCustomerMode("existing")}
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      customerMode === "existing"
+                        ? "bg-[#36251D] text-[#F2E7D5] shadow-sm font-bold"
+                        : "text-[#756257] hover:text-[#36251D]"
+                    }`}
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                    <span>Existing Customer ({customers.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomerMode("new");
+                      setSelectedExistingCustomerId("");
+                    }}
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      customerMode === "new"
+                        ? "bg-[#36251D] text-[#F2E7D5] shadow-sm font-bold"
+                        : "text-[#756257] hover:text-[#36251D]"
+                    }`}
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>New Customer</span>
+                  </button>
+                </div>
               </div>
 
-              <div>
-                <label className="text-[11px] font-mono uppercase text-[#9A8678] block mb-1">
-                  WhatsApp Contact Number *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={custPhone}
-                  onChange={(e) => setCustPhone(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
-                />
-              </div>
+              {customerMode === "existing" ? (
+                <div className="space-y-2.5">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9A8678]" />
+                    <input
+                      type="text"
+                      placeholder="Search existing customer by name or phone..."
+                      value={customerSearch}
+                      onChange={(e) => setCustomerSearch(e.target.value)}
+                      className="w-full pl-9 pr-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                    />
+                  </div>
+
+                  {selectedExistingCustomer ? (
+                    <div className="p-3 rounded-xl bg-[#FBF8F2] border border-[#36251D]/40 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[#36251D] flex items-center gap-1.5 truncate">
+                          <UserCheck className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                          <span>{selectedExistingCustomer.name}</span>
+                        </div>
+                        <div className="text-[11px] font-mono text-[#756257] truncate">
+                          {selectedExistingCustomer.phone || "No phone"}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExistingCustomerId("")}
+                        className="text-[11px] font-bold text-[#36251D] hover:underline shrink-0 cursor-pointer"
+                      >
+                        Change
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl max-h-40 overflow-y-auto divide-y divide-[#D9C8B3]/60">
+                      {filteredModalCustomers.length > 0 ? (
+                        filteredModalCustomers.slice(0, 25).map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedExistingCustomerId(c.id);
+                              setCustName(c.name);
+                              setCustPhone(c.phone || "");
+                              if (c.preferredStaff && staff.some((s) => s.name === c.preferredStaff)) {
+                                setStaffName(c.preferredStaff);
+                              }
+                            }}
+                            className="w-full px-3 py-2 flex items-center justify-between hover:bg-[#E8D8C4]/70 text-left transition-colors cursor-pointer"
+                          >
+                            <div className="min-w-0">
+                              <div className="font-semibold text-[#36251D] truncate">{c.name}</div>
+                              <div className="text-[11px] font-mono text-[#756257] truncate">
+                                {c.phone || "No phone"}
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-mono font-bold text-[#36251D] shrink-0 ml-2">
+                              Select
+                            </span>
+                          </button>
+                        ))
+                      ) : (
+                        <div className="p-3 text-center space-y-2">
+                          <p className="text-[11px] text-[#756257]">
+                            {customers.length === 0
+                              ? "No customers saved yet."
+                              : `No customer found matching "${customerSearch}".`}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const raw = customerSearch.trim();
+                              setCustomerMode("new");
+                              setSelectedExistingCustomerId("");
+                              if (/^[0-9+\s-]+$/.test(raw) && phoneMatchKey(raw)) {
+                                setCustPhone(raw);
+                                setCustName("");
+                              } else if (raw) {
+                                setCustName(raw);
+                              }
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-[#36251D] text-[#F2E7D5] text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
+                          >
+                            <Plus className="w-3 h-3" />
+                            <span>Enter as New Customer</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-3 p-3 rounded-xl bg-[#FBF8F2] border border-[#D9C8B3]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-[#36251D]">New Customer Details</span>
+                    <span className="text-[10px] font-mono text-[#756257]">Auto-saved to CRM</span>
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-mono uppercase text-[#9A8678] block mb-1">
+                      Client Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Vaishnav Rao"
+                      value={custName}
+                      onChange={(e) => setCustName(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#E8D8C4]/40 border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-mono uppercase text-[#9A8678] block mb-1">
+                      WhatsApp Contact Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="+91 98765 43210"
+                      value={custPhone}
+                      onChange={(e) => setCustPhone(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#E8D8C4]/40 border border-[#D9C8B3] rounded-xl text-xs text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono"
+                    />
+                  </div>
+                  {phoneDuplicateMatch && (
+                    <div className="p-2 rounded-lg bg-[#E8D8C4] border border-[#36251D]/30 text-[11px] text-[#36251D] flex items-center justify-between gap-2">
+                      <span>
+                        Matches existing customer <b>{phoneDuplicateMatch.name}</b> — will link without creating a duplicate.
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCustomerMode("existing");
+                          setSelectedExistingCustomerId(phoneDuplicateMatch.id);
+                          setCustName(phoneDuplicateMatch.name);
+                          setCustPhone(phoneDuplicateMatch.phone || "");
+                        }}
+                        className="font-bold underline shrink-0 cursor-pointer"
+                      >
+                        Select
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div>
                 <label className="text-[11px] font-mono uppercase text-[#36251D] block mb-1">

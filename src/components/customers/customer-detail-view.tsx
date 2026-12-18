@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import { Customer, Invoice, Appointment } from "@/lib/ruvexi-context";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
+import { LoyaltyCardWidget } from "./loyalty-card-widget";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -228,6 +229,9 @@ export function CustomerDetailView({
           </div>
         </div>
       </div>
+
+      {/* Digital Loyalty Card & Membership Tier */}
+      <LoyaltyCardWidget customer={customer} />
 
       {/* Main 2-Column Layout: Personal Details (Left) + Previous Services & Appointments (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

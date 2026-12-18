@@ -4,9 +4,11 @@ import React, { useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
+import { findCustomerByPhone } from "@/lib/phone-utils";
 import { CustomerProfile } from "@/lib/types";
 import { ClientFormulaModal } from "./client-formula-modal";
 import { CustomerDetailView } from "./customers/customer-detail-view";
+import { MembershipLoyaltyManager } from "./customers/membership-loyalty-manager";
 import { ImportClientsModal } from "./import-clients-modal";
 import { WhatsAppCampaignRunnerModal } from "./whatsapp-campaign-runner-modal";
 import {
@@ -32,6 +34,7 @@ import {
   History,
   Gift,
   ChevronDown,
+  Award,
 } from "lucide-react";
 
 interface CustomersViewProps {
@@ -76,6 +79,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
   const [showAddModal, setShowAddModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [showWhatsAppCampaignModal, setShowWhatsAppCampaignModal] = useState(false);
+  const [showMembershipLoyalty, setShowMembershipLoyalty] = useState(false);
   const [expandedHistoryCustomerId, setExpandedHistoryCustomerId] = useState<string | null>(null);
 
   // New customer form state
@@ -139,6 +143,16 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
     }
     if (!newPhone.trim() || newPhone.replace(/\D/g, "").length < 7) {
       showToast("Please enter a valid phone number.", "error");
+      return;
+    }
+    const existingMatch = findCustomerByPhone(customers, newPhone);
+    if (existingMatch) {
+      updateCustomer(existingMatch.id, {
+        ...(newEmail.trim() && !existingMatch.email ? { email: newEmail.trim() } : {}),
+        ...(newNotes.trim() && !existingMatch.notes ? { notes: newNotes.trim() } : {}),
+      });
+      showToast(`Customer "${existingMatch.name}" already exists with this number — updated existing profile.`, "info");
+      setShowAddModal(false);
       return;
     }
     addCustomer({
@@ -234,7 +248,15 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <button
+            onClick={() => setShowMembershipLoyalty(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#DFCCB3] text-[#36251D] border border-[#36251D]/30 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
+            title="Manage Membership Plans, Loyalty Card Rules & Card Lookup"
+          >
+            <Award className="w-4 h-4 text-[#A97843]" />
+            <span>Memberships &amp; Loyalty</span>
+          </button>
           <button
             onClick={() => setShowWhatsAppCampaignModal(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#122c1a] hover:bg-[#163821] text-[#22c55e] border border-[#22c55e]/40 hover:border-[#22c55e]/70 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
@@ -436,6 +458,11 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
                   <div className="bg-[#FBF8F2] border border-[#D9C8B3] p-2 rounded-lg">
                     <span className="text-[10px] text-[#9A8678] font-mono uppercase block">POINTS</span>
                     <span className="font-bold text-[#36251D] font-mono text-xs">{cust.loyaltyPoints}</span>
+                    {(cust as any).loyaltyCardNumber && (
+                      <span className="block text-[9px] font-mono text-[#A97843] truncate mt-0.5">
+                        {(cust as any).loyaltyCardNumber}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -700,6 +727,15 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
         customers={customers}
         salonName={salon?.name || ""}
         salonSlug={salon?.slug || ""}
+      />
+
+      <MembershipLoyaltyManager
+        isOpen={showMembershipLoyalty}
+        onClose={() => setShowMembershipLoyalty(false)}
+        onOpenCustomer={(cid) => {
+          setShowMembershipLoyalty(false);
+          setDetailCustomerId(cid);
+        }}
       />
     </div>
   );

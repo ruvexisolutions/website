@@ -309,6 +309,124 @@ export const RuvexiApi = {
       method: "POST",
       body: JSON.stringify(data),
     }),
+  updateInvoice: (invoiceId: string, data: any) =>
+    request<any>(`/invoices/${encodeURIComponent(invoiceId)}`, {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
+  refundInvoice: (invoiceId: string, data: { amount?: number; reason?: string; restockInventory?: boolean }) =>
+    request<any>(`/invoices/${encodeURIComponent(invoiceId)}/refund`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  // Memberships
+  getMembershipPlans: (branchId?: string, includeInactive = false) => {
+    const p = new URLSearchParams();
+    if (branchId) p.set("branch_id", branchId);
+    if (includeInactive) p.set("include_inactive", "true");
+    const qs = p.toString();
+    return request<any[]>(`/memberships/plans${qs ? `?${qs}` : ""}`);
+  },
+  createMembershipPlan: (data: any) =>
+    request<any>("/memberships/plans", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  updateMembershipPlan: (planId: string, data: any) =>
+    request<any>(`/memberships/plans/${encodeURIComponent(planId)}`, {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
+  deleteMembershipPlan: (planId: string) =>
+    request<any>(`/memberships/plans/${encodeURIComponent(planId)}`, {
+      method: "DELETE",
+    }),
+  getMemberships: (params?: { customerId?: string; status?: string; branchId?: string }) => {
+    const p = new URLSearchParams();
+    if (params?.customerId) p.set("customer_id", params.customerId);
+    if (params?.status) p.set("status", params.status);
+    if (params?.branchId) p.set("branch_id", params.branchId);
+    const qs = p.toString();
+    return request<any[]>(`/memberships${qs ? `?${qs}` : ""}`);
+  },
+  getCustomerMembership: (customerId: string) =>
+    request<any>(`/memberships/customers/${encodeURIComponent(customerId)}`),
+  enrollMembership: (data: any) =>
+    request<any>("/memberships/enroll", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  cancelMembership: (membershipId: string) =>
+    request<any>(`/memberships/${encodeURIComponent(membershipId)}/cancel`, {
+      method: "POST",
+    }),
+
+  // Digital Loyalty Card
+  getLoyaltyConfig: () => request<any>("/loyalty/config"),
+  updateLoyaltyConfig: (data: any) =>
+    request<any>("/loyalty/config", {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
+  getCustomerLoyaltyCard: (customerId: string) =>
+    request<any>(`/loyalty/customers/${encodeURIComponent(customerId)}/card`),
+  lookupLoyaltyCard: (code: string) =>
+    request<any>(`/loyalty/lookup?code=${encodeURIComponent(code)}`),
+  adjustCustomerLoyalty: (customerId: string, data: { pointsDelta?: number; stampsDelta?: number; reason?: string }) =>
+    request<any>(`/loyalty/customers/${encodeURIComponent(customerId)}/adjust`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  redeemLoyaltyStamp: (customerId: string, notes?: string) =>
+    request<any>(`/loyalty/customers/${encodeURIComponent(customerId)}/redeem-stamp`, {
+      method: "POST",
+      body: JSON.stringify({ notes: notes || "" }),
+    }),
+  getPublicLoyaltyCard: (salonSlug: string, cardOrPhone: string) =>
+    request<any>(`/public/salons/${encodeURIComponent(salonSlug)}/loyalty-card/${encodeURIComponent(cardOrPhone)}`),
+
+  // Staff Payroll & Attendance Muster Roll
+  getPayrollSummary: (month?: string, branchId?: string) => {
+    const p = new URLSearchParams();
+    if (month) p.set("month", month);
+    if (branchId) p.set("branch_id", branchId);
+    const qs = p.toString();
+    return request<any>(`/payroll/summary${qs ? `?${qs}` : ""}`);
+  },
+  getMyPayrollSummary: (month?: string) =>
+    request<any>(month ? `/payroll/my-summary?month=${encodeURIComponent(month)}` : "/payroll/my-summary"),
+  getPayrollAttendance: (month?: string, staffId?: string, branchId?: string) => {
+    const p = new URLSearchParams();
+    if (month) p.set("month", month);
+    if (staffId) p.set("staff_id", staffId);
+    if (branchId) p.set("branch_id", branchId);
+    const qs = p.toString();
+    return request<any>(`/payroll/attendance${qs ? `?${qs}` : ""}`);
+  },
+  upsertPayrollAttendance: (data: any) =>
+    request<any>("/payroll/attendance", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  getPayrollPayouts: (month?: string, staffId?: string, branchId?: string) => {
+    const p = new URLSearchParams();
+    if (month) p.set("month", month);
+    if (staffId) p.set("staff_id", staffId);
+    if (branchId) p.set("branch_id", branchId);
+    const qs = p.toString();
+    return request<any[]>(`/payroll/payouts${qs ? `?${qs}` : ""}`);
+  },
+  createPayrollPayout: (data: any) =>
+    request<any>("/payroll/payouts", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  updatePayrollPayout: (payoutId: string, data: any) =>
+    request<any>(`/payroll/payouts/${encodeURIComponent(payoutId)}`, {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
 
   // Follow-ups & Retention
   getFollowUps: () => request<any[]>("/followups"),

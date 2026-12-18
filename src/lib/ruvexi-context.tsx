@@ -5,6 +5,12 @@ import { RuvexiApi } from "./api-client";
 import { filterOutStaffCustomers } from "./customer-filters";
 import { computePerStaffInvoiceCredits } from "./staff-attribution";
 import {
+  findCustomerByPhone,
+  isPlaceholderCustomerName,
+  phoneMatchKey,
+  upsertCustomerList,
+} from "./phone-utils";
+import {
   formatRunningOutOfStockMessage,
   isInventoryRunningOutOfStock,
 } from "./inventory-alerts";
@@ -76,6 +82,11 @@ export interface Customer {
   totalSpend: number;
   totalSpent: number;
   loyaltyPoints: number;
+  loyaltyCardNumber?: string;
+  loyaltyStamps?: number;
+  loyaltyLifetimePoints?: number;
+  membershipPlanId?: string;
+  membershipExpiresAt?: string | null;
   walletBalance?: number;
   lastVisitDate: string;
   tags: string[];
@@ -120,6 +131,11 @@ export interface Staff {
   email: string;
   role: string;
   commissionRate: number; // e.g., 15 for 15%
+  baseSalary?: number;
+  salaryType?: "commission_only" | "base_plus_commission" | "fixed_salary" | string;
+  payCycle?: "monthly" | "weekly" | string;
+  payoutUpi?: string;
+  systemRole?: string;
   isClockedIn: boolean;
   clockedInAt?: string;
   todayEarnings: number;
@@ -327,6 +343,9 @@ interface RuvexiContextType {
   appointments: Appointment[];
   invoices: Invoice[];
   followUps: FollowUp[];
+  membershipPlans: any[];
+  activeMemberships: any[];
+  loyaltyConfig: any;
 
   // CRUD Operations
   addCustomer: (data: any) => Customer;
@@ -352,6 +371,9 @@ interface RuvexiContextType {
   updateAppointmentStatus: (id: string, status: Appointment["status"], chairNumber?: number) => void;
   deleteAppointment: (id: string) => void;
   updateInvoiceLocally: (id: string, data: Partial<Invoice>) => void;
+  editInvoice: (id: string, data: any) => Promise<{ success: boolean; invoice?: Invoice; message?: string; error?: string }>;
+  refundInvoice: (id: string, data: { amount?: number; reason?: string; restockInventory?: boolean }) => Promise<{ success: boolean; invoice?: Invoice; error?: string }>;
+  refreshMembershipAndLoyalty: () => Promise<void>;
 
   createInvoice: (data: {
     customerId?: string;
@@ -609,6 +631,19 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   const [invoices, setInvoices] = useState<Invoice[]>(INITIAL_INVOICES);
   const [followUps, setFollowUps] = useState<FollowUp[]>(INITIAL_FOLLOWUPS);
   const [feedbacks, setFeedbacks] = useState<any[]>(INITIAL_FEEDBACKS);
+  const [membershipPlans, setMembershipPlans] = useState<any[]>([]);
+  const [activeMemberships, setActiveMemberships] = useState<any[]>([]);
+  const [loyaltyConfig, setLoyaltyConfig] = useState<any>({
+    isEnabled: true,
+    cardTitle: "Privilege Loyalty Card",
+    earnRatePercent: 5,
+    pointValueInr: 1,
+    minRedeemPoints: 100,
+    maxRedeemPercent: 50,
+    stampTarget: 10,
+    stampRewardTitle: "Complimentary Signature Service",
+    welcomeBonusPoints: 50,
+  });
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const [isBackendConnected, setIsBackendConnected] = useState<boolean>(false);
   const [syncStatus, setSyncStatus] = useState<"idle" | "syncing" | "synced" | "error">("idle");
@@ -639,6 +674,8 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     setInvoices([]);
     setFollowUps([]);
     setFeedbacks([]);
+    setMembershipPlans([]);
+    setActiveMemberships([]);
     setCurrentShift(null);
   };
 
@@ -826,6 +863,15 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         if (Array.isArray(data.feedbacks)) {
           setFeedbacks(data.feedbacks);
           persistForSalon(incomingSalonId, "feedbacks", data.feedbacks);
+        }
+        if (Array.isArray(data.membershipPlans)) {
+          setMembershipPlans(data.membershipPlans);
+        }
+        if (Array.isArray(data.activeMemberships)) {
+          setActiveMemberships(data.activeMemberships);
+        }
+        if (data.loyaltyConfig) {
+          setLoyaltyConfig(data.loyaltyConfig);
         }
       })
       .catch((err) => {
@@ -1193,9 +1239,98 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   };
 
   // --------------------------------------------------------------------------
-  // Customer CRUD
+  // Customer CRUD & Deduplicated Capture
   // --------------------------------------------------------------------------
+  const captureCustomerLocally = (data: {
+    id?: string;
+    branchId?: string;
+    name?: string;
+    phone?: string;
+    email?: string;
+    gender?: string;
+    notes?: string;
+    preferredStaff?: string;
+    tags?: string[];
+    lastService?: string;
+    lastVisitDate?: string;
+  }): Customer | null => {
+    const cleanName = String(data.name || "").trim();
+    const cleanPhone = String(data.phone || "").trim();
+    if (isPlaceholderCustomerName(cleanName) || !phoneMatchKey(cleanPhone)) {
+      return null;
+    }
+    const candidate: Customer = {
+      id: data.id || `cst_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+      salonId: salon.id,
+      ...(data.branchId || activeBranchIdRef.current
+        ? { branchId: data.branchId || activeBranchIdRef.current }
+        : {}),
+      name: cleanName,
+      phone: cleanPhone,
+      email: data.email || "",
+      gender: data.gender || "female",
+      tags: data.tags || ["Client"],
+      totalVisits: 0,
+      visitsCount: 0,
+      totalSpend: 0,
+      totalSpent: 0,
+      loyaltyPoints: 50,
+      lastVisitDate: data.lastVisitDate || new Date().toISOString().split("T")[0],
+      notes: data.notes || "",
+      lastService: data.lastService || "",
+      preferredStaff: data.preferredStaff || "",
+      createdAt: new Date().toISOString(),
+    };
+    let resolved: Customer = candidate;
+    setCustomers((prev) => {
+      const res = upsertCustomerList(prev, candidate);
+      resolved = res.matched;
+      persist("Ruvexi_customers", res.list);
+      return res.list;
+    });
+    return resolved;
+  };
+
+  const reconcileServerCustomer = (savedCustomer: any, replaceTempId?: string) => {
+    if (!savedCustomer?.id) return;
+    setCustomers((prev) => {
+      const { list } = upsertCustomerList(prev, savedCustomer as Customer, {
+        replaceId: replaceTempId,
+        preferCandidateValues: true,
+      });
+      persist("Ruvexi_customers", list);
+      return list;
+    });
+  };
+
   const addCustomer = (data: any): Customer => {
+    const existingByPhone = findCustomerByPhone(customers, data.phone);
+    if (existingByPhone) {
+      const mergedCandidate: Customer = {
+        ...existingByPhone,
+        name:
+          !isPlaceholderCustomerName(data.name) && isPlaceholderCustomerName(existingByPhone.name)
+            ? String(data.name).trim()
+            : existingByPhone.name,
+        email: existingByPhone.email || data.email || "",
+        notes: existingByPhone.notes || data.notes || "",
+        formulaNotes: existingByPhone.formulaNotes || data.formulaNotes || "",
+        preferredStaff: existingByPhone.preferredStaff || data.preferredStaff || "",
+      };
+      setCustomers((prev) => {
+        const { list } = upsertCustomerList(prev, mergedCandidate, {
+          preferCandidateValues: false,
+        });
+        persist("Ruvexi_customers", list);
+        return list;
+      });
+      RuvexiApi.createCustomer({ ...mergedCandidate, ...data, merge: true })
+        .then((saved) => reconcileServerCustomer(saved, existingByPhone.id))
+        .catch((err) => notifySyncError("Customer sync", err));
+      showToast(`Linked existing customer ${existingByPhone.name} (no duplicate added)`);
+      return mergedCandidate;
+    }
+
     const tempId = "cst_" + Date.now();
     const newCustomer: Customer = {
       id: tempId,
@@ -1218,20 +1353,14 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     };
 
     setCustomers((prev) => {
-      const updated = [newCustomer, ...prev];
-      persist("Ruvexi_customers", updated);
-      return updated;
+      const { list } = upsertCustomerList(prev, newCustomer);
+      persist("Ruvexi_customers", list);
+      return list;
     });
 
-    RuvexiApi.createCustomer(newCustomer)
+    RuvexiApi.createCustomer({ ...newCustomer, merge: true })
       .then((saved) => {
-        if (saved?.id) {
-          setCustomers((prev) => {
-            const updated = prev.map((c) => (c.id === tempId ? { ...c, ...saved } : c));
-            persist("Ruvexi_customers", updated);
-            return updated;
-          });
-        }
+        reconcileServerCustomer(saved, tempId);
       })
       .catch((err) => {
         const msg = err?.message || "";
@@ -1589,13 +1718,40 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   // --------------------------------------------------------------------------
   const addAppointment = (data: any): Appointment => {
     const tempId = "apt_" + Date.now();
+    const isBlock =
+      String(data.status || "").toLowerCase() === "blocked" ||
+      String(data.type || "").toLowerCase() === "block";
+    const matchedPhoneCust = !isBlock ? findCustomerByPhone(customers, data.customerPhone) : undefined;
+    const capturedCust =
+      !isBlock && !matchedPhoneCust
+        ? captureCustomerLocally({
+            branchId: data.branchId,
+            name: data.customerName,
+            phone: data.customerPhone,
+            email: data.customerEmail,
+            gender: data.gender,
+            notes: data.notes,
+            preferredStaff: data.staffName,
+            lastService: data.serviceName,
+            lastVisitDate: data.date,
+            tags: ["Appointment"],
+          })
+        : matchedPhoneCust || null;
+    const tempCustId = capturedCust && !matchedPhoneCust ? capturedCust.id : undefined;
+
+    const resolvedCustomerId =
+      (data.customerId && !String(data.customerId).startsWith("tmp_") && data.customerId !== "cst_walkin"
+        ? data.customerId
+        : matchedPhoneCust?.id || tempCustId) || "";
+
     const newApt: Appointment = {
+      ...data,
       id: tempId,
       salonId: salon.id,
       ...(activeBranchIdRef.current ? { branchId: activeBranchIdRef.current } : {}),
-      customerId: data.customerId || "",
-      customerName: data.customerName || "Walk-in Guest",
-      customerPhone: data.customerPhone || "",
+      customerId: resolvedCustomerId,
+      customerName: data.customerName || matchedPhoneCust?.name || "Walk-in Guest",
+      customerPhone: data.customerPhone || matchedPhoneCust?.phone || "",
       staffId: data.staffId || staff[0]?.id || "",
       staffName: data.staffName || staff[0]?.name || "",
       serviceId: data.serviceId || services[0]?.id || "",
@@ -1608,7 +1764,6 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       price: Number(data.price ?? 0),
       status: data.status || "confirmed",
       createdAt: new Date().toISOString(),
-      ...data,
     };
     setAppointments((prev) => {
       const updated = [newApt, ...prev];
@@ -1617,9 +1772,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     });
     RuvexiApi.createAppointment(newApt)
       .then((saved) => {
+        if (saved?.customer?.id) {
+          reconcileServerCustomer(saved.customer, tempCustId);
+        }
         if (saved?.id) {
+          const { customer: _ignoredCust, ...savedApt } = saved;
           setAppointments((prev) => {
-            const updated = prev.map((a) => (a.id === tempId ? { ...a, ...saved } : a));
+            const updated = prev.map((a) => (a.id === tempId ? { ...a, ...savedApt } : a));
             persist("Ruvexi_appointments", updated);
             return updated;
           });
@@ -1633,6 +1792,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
             persist("Ruvexi_appointments", updated);
             return updated;
           });
+          if (tempCustId) {
+            setCustomers((prev) => {
+              const updated = prev.filter((c) => c.id !== tempCustId);
+              persist("Ruvexi_customers", updated);
+              return updated;
+            });
+          }
         }
         notifySyncError("Appointment save", err);
       });
@@ -1669,6 +1835,59 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       persist("Ruvexi_invoices", updated);
       return updated;
     });
+  };
+
+  const editInvoice = async (
+    id: string,
+    data: any
+  ): Promise<{ success: boolean; invoice?: Invoice; message?: string; error?: string }> => {
+    try {
+      const res = await RuvexiApi.updateInvoice(id, data);
+      if (res?.invoice) {
+        setInvoices((prev) => {
+          const updated = prev.map((inv) => (inv.id === id ? { ...inv, ...res.invoice } : inv));
+          persist("Ruvexi_invoices", updated);
+          return updated;
+        });
+      }
+      if (res?.customer?.id) {
+        reconcileServerCustomer(res.customer);
+      }
+      hydrateFromBackend(undefined, activeBranchIdRef.current || undefined);
+      showToast(res?.message || "Invoice updated successfully.");
+      return { success: true, invoice: res?.invoice, message: res?.message };
+    } catch (err: any) {
+      const msg = err?.message || "Failed to update invoice.";
+      showToast(msg, "error");
+      return { success: false, error: msg };
+    }
+  };
+
+  const refundInvoice = async (
+    id: string,
+    data: { amount?: number; reason?: string; restockInventory?: boolean }
+  ): Promise<{ success: boolean; invoice?: Invoice; error?: string }> => {
+    try {
+      const res = await RuvexiApi.refundInvoice(id, data);
+      if (res?.invoice) {
+        setInvoices((prev) => {
+          const updated = prev.map((inv) => (inv.id === id ? { ...inv, ...res.invoice } : inv));
+          persist("Ruvexi_invoices", updated);
+          return updated;
+        });
+      }
+      hydrateFromBackend(undefined, activeBranchIdRef.current || undefined);
+      showToast(res?.message || "Refund processed cleanly.");
+      return { success: true, invoice: res?.invoice };
+    } catch (err: any) {
+      const msg = err?.message || "Failed to refund invoice.";
+      showToast(msg, "error");
+      return { success: false, error: msg };
+    }
+  };
+
+  const refreshMembershipAndLoyalty = async () => {
+    hydrateFromBackend(undefined, activeBranchIdRef.current || undefined);
   };
 
   const deleteAppointment = (id: string) => {
@@ -1721,13 +1940,30 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       ? String((user as any).branchId)
       : data.branchId || activeBranchIdRef.current || undefined;
 
+    const matchedByPhone = findCustomerByPhone(customers, data.customerPhone);
+    const provisionalCust =
+      !matchedByPhone && (!data.customerId || data.customerId === "cst_walkin" || String(data.customerId).startsWith("tmp_"))
+        ? captureCustomerLocally({
+            branchId: resolvedBranchId,
+            name: data.customerName,
+            phone: data.customerPhone,
+            preferredStaff: data.staffName,
+            tags: ["Client"],
+          })
+        : null;
+    const targetCustomerId =
+      (data.customerId && data.customerId !== "cst_walkin" && !String(data.customerId).startsWith("tmp_")
+        ? data.customerId
+        : matchedByPhone?.id || provisionalCust?.id) || "cst_walkin";
+    const tempCustId = provisionalCust?.id;
+
     const newInvoice: Invoice = {
       ...data,
       id: tempId,
       invoiceNumber: invNumber,
       salonId: salon.id,
       ...(resolvedBranchId ? { branchId: resolvedBranchId } : {}),
-      customerId: data.customerId || "cst_walkin",
+      customerId: targetCustomerId,
       discountPercent: data.discountPercent ?? 0,
       discountAmount: data.discountAmount ?? data.discount ?? 0,
       discount: data.discount ?? data.discountAmount ?? 0,
@@ -1759,9 +1995,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     // 2. Transmit to backend database & sync generated UUID + server-calculated totals
     RuvexiApi.createInvoice(newInvoice)
       .then((savedInv) => {
+        if (savedInv?.customer?.id) {
+          reconcileServerCustomer(savedInv.customer, tempCustId);
+        }
         if (savedInv?.id) {
+          const { customer: _ignoredInvCust, ...cleanSavedInv } = savedInv;
           setInvoices((prev) => {
-            const updated = prev.map((inv) => (inv.id === tempId ? { ...inv, ...savedInv } : inv));
+            const updated = prev.map((inv) => (inv.id === tempId ? { ...inv, ...cleanSavedInv } : inv));
             persist("Ruvexi_invoices", updated);
             return updated;
           });
@@ -1792,11 +2032,12 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
       });
 
     // 3. Optimistically update local customer metrics, loyalty points & prepaid wallet (only when paid)
-    if (data.customerId && resolvedStatus === "paid") {
+    if (targetCustomerId && targetCustomerId !== "cst_walkin" && resolvedStatus === "paid") {
       setCustomers((prev) => {
         const isWallet = String(data.paymentMethod).toUpperCase() === "WALLET";
+        const phoneKey = phoneMatchKey(data.customerPhone);
         const updated = prev.map((c) => {
-          if (c.id === data.customerId) {
+          if (c.id === targetCustomerId || (phoneKey && phoneMatchKey(c.phone) === phoneKey)) {
             const addedPoints = Math.round(grandTotalVal * 0.05);
             const currentWallet = c.walletBalance || 0;
             const currentPoints = c.loyaltyPoints || 0;
@@ -2175,10 +2416,16 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   // --------------------------------------------------------------------------
   const addFollowUp = (data: any): FollowUp => {
     const tempId = "flw_" + Date.now();
+    const matchedCust = captureCustomerLocally({
+      name: data.customerName,
+      phone: data.customerPhone,
+      lastService: data.serviceName || data.serviceTrigger,
+      tags: ["Follow-Up"],
+    });
     const newFlw: FollowUp = {
       id: tempId,
       salonId: salon.id,
-      customerId: data.customerId || "",
+      customerId: data.customerId || matchedCust?.id || "",
       customerName: data.customerName || "Valued Client",
       customerPhone: data.customerPhone || "",
       serviceName: data.serviceName || data.serviceTrigger || "Treatment",
@@ -2219,6 +2466,13 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addFeedback = (data: any) => {
+    captureCustomerLocally({
+      name: data.customerName,
+      phone: data.customerPhone,
+      preferredStaff: data.staffName,
+      lastService: data.serviceName,
+      tags: ["Feedback Client"],
+    });
     const newFb = {
       id: "fb_" + Date.now(),
       salonId: salon.id,
@@ -2267,6 +2521,9 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         appointments,
         invoices,
         followUps,
+        membershipPlans,
+        activeMemberships,
+        loyaltyConfig,
 
         addCustomer,
         updateCustomer,
@@ -2291,6 +2548,9 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         updateAppointmentStatus,
         deleteAppointment,
         updateInvoiceLocally,
+        editInvoice,
+        refundInvoice,
+        refreshMembershipAndLoyalty,
         refreshWorkspace: () => hydrateFromBackend(undefined, activeBranchIdRef.current || undefined),
         activeBranchId,
         setActiveBranchId,

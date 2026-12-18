@@ -7,7 +7,9 @@ import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib
 import { normalizeBillingMode, normalizeRole } from "@/lib/role-permissions";
 import { InvoiceItem, Invoice } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
+import { findCustomerByPhone } from "@/lib/phone-utils";
 import { InvoiceModal } from "./invoice-modal";
+import { EditInvoiceModal } from "./pos/edit-invoice-modal";
 import { ClientFormulaModal } from "./client-formula-modal";
 import {
   CreditCard,
@@ -40,6 +42,8 @@ import {
   AlertCircle,
   Wallet,
   Maximize2,
+  Edit3,
+  Award,
 } from "lucide-react";
 import QRCode from "qrcode";
 import { playPaymentAlertSound } from "@/lib/audio-alerts";
@@ -53,7 +57,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
     inventory,
     customers: rawCustomers,
     invoices,
+    activeMemberships,
+    loyaltyConfig,
     createInvoice,
+    updateInvoiceLocally,
     showToast,
     refreshWorkspace,
   } = useRuvexi();
@@ -192,18 +199,72 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
   const [tipInput, setTipInput] = useState<string>("");
   const [tipAmount, setTipAmount] = useState<number>(0);
   const [redeemLoyalty, setRedeemLoyalty] = useState<boolean>(false);
+  const [customerLookupQuery, setCustomerLookupQuery] = useState<string>("");
   const [showFormulaModal, setShowFormulaModal] = useState<boolean>(false);
 
-  // Active view modal for completed invoice
+  // Active view / edit modal for completed or pending invoice
   const [activeInvoice, setActiveInvoice] = useState<any>(null);
+  const [editingLedgerInvoice, setEditingLedgerInvoice] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
+  const normalizedPosRole = normalizeRole(user?.role);
+  const isPosManager = normalizedPosRole === "SALON_MANAGER";
+
+  const filteredPosCustomers = useMemo(() => {
+    const q = customerLookupQuery.trim().toLowerCase();
+    if (!q) return customers;
+    return customers.filter((c) => {
+      const cardNo = String((c as any).loyaltyCardNumber || "").toLowerCase();
+      return (
+        c.name.toLowerCase().includes(q) ||
+        String(c.phone || "").toLowerCase().includes(q) ||
+        cardNo.includes(q)
+      );
+    });
+  }, [customers, customerLookupQuery]);
+
   const selectedCustomer = customers.find((c) => c.id === selectedCustomerId);
+  const selectedCustomerMembership = useMemo(() => {
+    if (!selectedCustomer || isWalkIn) return null;
+    return (
+      (activeMemberships || []).find(
+        (m: any) =>
+          m.customerId === selectedCustomer.id &&
+          String(m.status || "active").toLowerCase() === "active"
+      ) || null
+    );
+  }, [activeMemberships, selectedCustomer, isWalkIn]);
 
   // Calculations
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const loyaltyDiscount = redeemLoyalty && selectedCustomer ? Math.min(Math.floor(selectedCustomer.loyaltyPoints / 2), 500) : 0;
-  const totalDiscount = appliedDiscount + loyaltyDiscount;
+  const membershipDiscountPercent =
+    !isWalkIn && appliedDiscount === 0 && selectedCustomerMembership
+      ? Number(selectedCustomerMembership.discountPercent || 0)
+      : 0;
+  const membershipDiscountAmount =
+    membershipDiscountPercent > 0
+      ? Math.round(((subtotal * membershipDiscountPercent) / 100) * 100) / 100
+      : 0;
+  const taxableAfterBaseDiscount = Math.max(0, subtotal - appliedDiscount - membershipDiscountAmount);
+
+  const loyaltyEnabled = loyaltyConfig?.isEnabled ?? true;
+  const pointValueInr = Number(loyaltyConfig?.pointValueInr ?? 1) > 0 ? Number(loyaltyConfig?.pointValueInr ?? 1) : 1;
+  const minRedeemPoints = Math.max(1, Number(loyaltyConfig?.minRedeemPoints ?? 100));
+  const maxRedeemPercent = Math.min(100, Math.max(0, Number(loyaltyConfig?.maxRedeemPercent ?? 50)));
+  const maxRedeemInr = Math.min(
+    taxableAfterBaseDiscount,
+    Math.round(((taxableAfterBaseDiscount * maxRedeemPercent) / 100) * 100) / 100
+  );
+  const maxRedeemablePoints =
+    loyaltyEnabled &&
+    !isWalkIn &&
+    selectedCustomer &&
+    Number(selectedCustomer.loyaltyPoints || 0) >= minRedeemPoints
+      ? Math.min(Number(selectedCustomer.loyaltyPoints || 0), Math.floor(maxRedeemInr / pointValueInr))
+      : 0;
+  const redeemedPointsCount = redeemLoyalty ? maxRedeemablePoints : 0;
+  const loyaltyDiscount = Math.round(redeemedPointsCount * pointValueInr * 100) / 100;
+  const totalDiscount = appliedDiscount + membershipDiscountAmount + loyaltyDiscount;
   const gstAmount = 0; // Tax removed - clean billing without GST
   const grandTotal = Math.max(0, subtotal - totalDiscount + tipAmount);
 
@@ -567,8 +628,12 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       const customerName = isWalkIn ? customCustomerName || "Walk-in Guest" : selectedCustomer?.name || "Guest";
       const customerPhone = isWalkIn ? customCustomerPhone || "" : selectedCustomer?.phone || "";
 
-      const pointsEarned = Math.round(grandTotal * 0.05);
-      const redeemedPts = redeemLoyalty ? loyaltyDiscount : 0;
+      const earnRatePct = Number(loyaltyConfig?.earnRatePercent ?? 5);
+      const ptsMultiplier = Number(selectedCustomerMembership?.pointsMultiplier ?? 1);
+      const pointsEarned = loyaltyEnabled
+        ? Math.floor(grandTotal * (earnRatePct / 100) * ptsMultiplier)
+        : 0;
+      const redeemedPts = redeemedPointsCount;
       const balancePoints = Math.max(
         0,
         (selectedCustomer?.loyaltyPoints || 0) + pointsEarned - redeemedPts
@@ -583,9 +648,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
       const changeGiven = extraDetails.changeGiven ?? (method === "CASH" ? Math.max(0, cashTendered - grandTotal) : 0);
       const txnRef = extraDetails.transactionReference || (method === "CASH" ? `BC-CASH-${Date.now().toString().slice(-6)}` : `BC-UPI-${Date.now().toString().slice(-6)}`);
 
+      const matchedWalkInCust = isWalkIn ? findCustomerByPhone(customers, customCustomerPhone) : undefined;
       const newInvoice = createInvoice({
         branchId: filterId || undefined,
-        customerId: isWalkIn ? "cst_walkin" : selectedCustomer?.id,
+        customerId: isWalkIn ? (matchedWalkInCust?.id || "cst_walkin") : selectedCustomer?.id,
         customerName,
         customerPhone,
         staffId: resolvedStaffId,
@@ -594,6 +660,13 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         subtotal,
         discount: appliedDiscount,
         discountAmount: appliedDiscount,
+        applyMembershipDiscount: appliedDiscount === 0,
+        membershipDiscountPercent,
+        membershipDiscountAmount,
+        membershipTierSnapshot:
+          membershipDiscountAmount > 0
+            ? selectedCustomerMembership?.planName || selectedCustomerMembership?.tierCode
+            : undefined,
         loyaltyPointsRedeemed: redeemedPts,
         tipAmount,
         taxPercent: 0,
@@ -1054,14 +1127,35 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   </div>
                 ) : (
                   <div className="space-y-2">
+                    <div className="relative">
+                      <Search className="w-3.5 h-3.5 text-[#9A8678] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={customerLookupQuery}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setCustomerLookupQuery(val);
+                          const ql = val.trim().toLowerCase();
+                          if (ql) {
+                            const exactCard = customers.find(
+                              (c) => String((c as any).loyaltyCardNumber || "").toLowerCase() === ql
+                            );
+                            if (exactCard) setSelectedCustomerId(exactCard.id);
+                          }
+                        }}
+                        placeholder="Search phone, name or RVX loyalty card..."
+                        className="w-full pl-8 pr-3 py-2 text-xs bg-[#FBF8F2] border border-[#D9C8B3] rounded-xl text-[#36251D] placeholder-[#9A8678] focus:outline-none focus:border-[#36251D]"
+                      />
+                    </div>
                     <select
                       value={selectedCustomerId}
                       onChange={(e) => setSelectedCustomerId(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-xs bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
                     >
-                      {customers.map((c) => (
+                      {filteredPosCustomers.map((c) => (
                         <option key={c.id} value={c.id} className="bg-[#E8D8C4] text-[#36251D]">
                           {c.name} ({c.phone}) - {c.loyaltyPoints} Pts
+                          {(c as any).loyaltyCardNumber ? ` • ${(c as any).loyaltyCardNumber}` : ""}
                         </option>
                       ))}
                     </select>
@@ -1070,13 +1164,30 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between text-xs bg-[#E8D8C4] p-3 rounded-xl border border-[#D9C8B3]">
                           <div>
-                            <div className="flex items-center gap-1.5 font-bold text-[#36251D]">
+                            <div className="flex items-center gap-1.5 font-bold text-[#36251D] flex-wrap">
                               <Crown className="w-3.5 h-3.5 text-[#36251D] fill-[#FACC15]" />
                               <span>{selectedCustomer.vipTier || "VIP Tier Member"}</span>
+                              {(selectedCustomer as any).loyaltyCardNumber && (
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#36251D]/10 text-[#36251D]">
+                                  {(selectedCustomer as any).loyaltyCardNumber}
+                                </span>
+                              )}
                             </div>
                             <span className="text-[11px] text-[#9A8678] font-mono">
                               Total Spent: <b className="text-[#36251D]">{formatCurrency(selectedCustomer.totalSpent)}</b> • Visits: <b className="text-[#36251D]">{selectedCustomer.visitsCount}</b>
                             </span>
+                            {selectedCustomerMembership && (
+                              <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#526B55]/15 text-[#526B55] border border-[#526B55]/30">
+                                <Award className="w-3 h-3" />
+                                <span>
+                                  {selectedCustomerMembership.planName || selectedCustomerMembership.tierCode}:{" "}
+                                  {Number(selectedCustomerMembership.discountPercent || 0)}% Auto-Off
+                                  {Number(selectedCustomerMembership.pointsMultiplier || 1) > 1
+                                    ? ` • ${selectedCustomerMembership.pointsMultiplier}× Pts`
+                                    : ""}
+                                </span>
+                              </div>
+                            )}
                           </div>
                           <div className="flex items-center gap-2">
                             <button
@@ -1093,7 +1204,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                           </div>
                         </div>
 
-                        {selectedCustomer.loyaltyPoints >= 100 && (
+                        {loyaltyEnabled && maxRedeemablePoints > 0 && (
                           <label className="flex items-center gap-2 text-xs font-bold text-[#36251D] bg-[#E8D8C4] p-2.5 rounded-xl border border-[#D9C8B3] cursor-pointer">
                             <input
                               type="checkbox"
@@ -1102,9 +1213,9 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                               className="rounded text-[#36251D] focus:ring-[#36251D]"
                             />
                             <span>
-                              Redeem points for discount:{" "}
+                              Redeem {maxRedeemablePoints} loyalty pts (min {minRedeemPoints}):{" "}
                               <b className="text-[#36251D] font-mono">
-                                -{formatCurrency(Math.min(Math.floor(selectedCustomer.loyaltyPoints / 2), 500))} off
+                                -{formatCurrency(Math.round(maxRedeemablePoints * pointValueInr * 100) / 100)} off
                               </b>
                             </span>
                           </label>
@@ -1380,15 +1491,23 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                   <span>Subtotal:</span>
                   <span className="font-bold text-[#36251D] font-mono">{formatCurrency(subtotal)}</span>
                 </div>
+                {membershipDiscountAmount > 0 && (
+                  <div className="flex justify-between text-[#526B55] font-bold">
+                    <span>
+                      Membership ({selectedCustomerMembership?.planName || "VIP"} {membershipDiscountPercent}%):
+                    </span>
+                    <span className="font-mono">- {formatCurrency(membershipDiscountAmount)}</span>
+                  </div>
+                )}
                 {appliedDiscount > 0 && (
-                  <div className="flex justify-between text-emerald-400 font-bold">
-                    <span>Discount ({discountCode}):</span>
+                  <div className="flex justify-between text-emerald-700 font-bold">
+                    <span>Discount ({discountCode || "Manual"}):</span>
                     <span className="font-mono">- {formatCurrency(appliedDiscount)}</span>
                   </div>
                 )}
                 {loyaltyDiscount > 0 && (
-                  <div className="flex justify-between text-purple-400 font-bold">
-                    <span>Points Discount:</span>
+                  <div className="flex justify-between text-[#A97843] font-bold">
+                    <span>Loyalty Points ({redeemedPointsCount} pts):</span>
                     <span className="font-mono">- {formatCurrency(loyaltyDiscount)}</span>
                   </div>
                 )}
@@ -2025,16 +2144,29 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                       {formatCurrency(inv.total)}
                     </td>
                     <td className="py-4 px-4 text-center">
-                      <button
-                        onClick={() => setActiveInvoice(inv)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
-                          inv.status === "pending"
-                            ? "bg-[#A97843] hover:bg-[#8E6234] text-[#FFFDF9]"
-                            : "text-[#36251D] bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3]"
-                        }`}
-                      >
-                        <Printer className="w-3.5 h-3.5" /> {inv.status === "pending" ? "Settle / Receipt" : "View Receipt"}
-                      </button>
+                      <div className="inline-flex items-center gap-1.5 justify-center">
+                        <button
+                          onClick={() => setActiveInvoice(inv)}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+                            inv.status === "pending"
+                              ? "bg-[#A97843] hover:bg-[#8E6234] text-[#FFFDF9]"
+                              : "text-[#36251D] bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3]"
+                          }`}
+                        >
+                          <Printer className="w-3.5 h-3.5" /> {inv.status === "pending" ? "Settle / Receipt" : "View Receipt"}
+                        </button>
+                        {!["refunded", "cancelled"].includes(String(inv.status || "").toLowerCase()) &&
+                          (String(inv.status || "").toLowerCase() !== "paid" || isPosManager) && (
+                            <button
+                              type="button"
+                              onClick={() => setEditingLedgerInvoice(inv)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-[#FBF8F2] hover:bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3] cursor-pointer"
+                              title="Edit bill items, stylist, discount or payment"
+                            >
+                              <Edit3 className="w-3.5 h-3.5" /> Edit
+                            </button>
+                          )}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -2052,6 +2184,17 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
           onClose={() => setActiveInvoice(null)}
           onPaymentConfirmed={(updated) => {
             setActiveInvoice(updated);
+          }}
+        />
+      )}
+
+      {editingLedgerInvoice && (
+        <EditInvoiceModal
+          invoice={editingLedgerInvoice}
+          onClose={() => setEditingLedgerInvoice(null)}
+          onSaved={(updated) => {
+            updateInvoiceLocally?.(updated.id, updated);
+            setEditingLedgerInvoice(null);
           }}
         />
       )}

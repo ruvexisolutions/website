@@ -6,6 +6,7 @@ import { formatCurrency } from "@/lib/utils";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib/branch-scope";
 import { StaffDetailView } from "./staff/staff-detail-view";
+import { PayrollView } from "./staff/payroll-view";
 import {
   Users,
   Clock,
@@ -36,12 +37,14 @@ import {
   ArrowRightLeft,
   Store,
   BarChart3,
+  Banknote,
 } from "lucide-react";
 
 export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const { user, salon, staff: rawStaff, invoices, appointments, feedbacks, toggleStaffStatus, updateStaff, updateStaffCommission, addStaffMember, showToast } = useRuvexi();
   const isOwner = user?.role === "owner" || user?.role === "admin" || user?.role === "SALON_MANAGER";
 
+  const [staffTab, setStaffTab] = useState<"roster" | "payroll">("roster");
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
 
   const [showAddModal, setShowAddModal] = useState(false);
@@ -110,6 +113,11 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const [email, setEmail] = useState("");
   const [commissionRate, setCommissionRate] = useState(15);
   const [avatar, setAvatar] = useState("");
+  const [addSystemRole, setAddSystemRole] = useState<"SALON_STAFF" | "SALON_RECEPTIONIST">("SALON_STAFF");
+  const [addSalaryType, setAddSalaryType] = useState<"commission_only" | "fixed_salary" | "base_plus_commission">("base_plus_commission");
+  const [addBaseSalary, setAddBaseSalary] = useState("0");
+  const [addPayCycle, setAddPayCycle] = useState<"monthly" | "weekly">("monthly");
+  const [addPayoutUpi, setAddPayoutUpi] = useState("");
 
   // Edit Staff Modal State
   const [editingStaffMember, setEditingStaffMember] = useState<any | null>(null);
@@ -120,6 +128,11 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const [editSpecialties, setEditSpecialties] = useState("");
   const [editCommissionRate, setEditCommissionRate] = useState(15);
   const [editBranchId, setEditBranchId] = useState("");
+  const [editSystemRole, setEditSystemRole] = useState<"SALON_STAFF" | "SALON_RECEPTIONIST">("SALON_STAFF");
+  const [editSalaryType, setEditSalaryType] = useState<"commission_only" | "fixed_salary" | "base_plus_commission">("commission_only");
+  const [editBaseSalary, setEditBaseSalary] = useState("0");
+  const [editPayCycle, setEditPayCycle] = useState<"monthly" | "weekly">("monthly");
+  const [editPayoutUpi, setEditPayoutUpi] = useState("");
   const [isSavingEdit, setIsSavingEdit] = useState(false);
 
   const getEffectiveCommission = (s: Staff) =>
@@ -148,6 +161,11 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
       ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
       name: name.trim(),
       role,
+      systemRole: addSystemRole,
+      salaryType: addSalaryType,
+      baseSalary: Math.max(0, Number(addBaseSalary) || 0),
+      payCycle: addPayCycle,
+      payoutUpi: addPayoutUpi.trim(),
       specialty: specialties.split(",").map((s) => s.trim()).filter(Boolean),
       phone: phone.trim(),
       email: email.trim().toLowerCase(),
@@ -155,12 +173,14 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
       commissionRate,
       status: "clocked_in",
       clockInTime: "Just now",
-    });
+    } as any);
 
     setName("");
     setPhone("");
     setEmail("");
     setSpecialties("");
+    setAddBaseSalary("0");
+    setAddPayoutUpi("");
     setShowAddModal(false);
   };
 
@@ -172,6 +192,15 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
     setEditEmail(member.email || "");
     setEditSpecialties(Array.isArray(member.specialty) ? member.specialty.join(", ") : "");
     setEditCommissionRate(Number(member.commissionRate ?? 15));
+    setEditSystemRole(
+      String(member.systemRole || "").toUpperCase() === "SALON_RECEPTIONIST"
+        ? "SALON_RECEPTIONIST"
+        : "SALON_STAFF"
+    );
+    setEditSalaryType((member.salaryType as any) || "commission_only");
+    setEditBaseSalary(String(member.baseSalary ?? 0));
+    setEditPayCycle((member.payCycle as any) || "monthly");
+    setEditPayoutUpi(member.payoutUpi || "");
     setEditBranchId(
       member.branchId ||
         (branches[0]?.id && branches[0].id !== "brn_flagship" ? branches[0].id : "")
@@ -194,12 +223,17 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
       const ok = await updateStaff(editingStaffMember.id, {
         name: editName.trim(),
         role: editRole.trim() || "Stylist",
+        systemRole: editSystemRole,
+        salaryType: editSalaryType,
+        baseSalary: Math.max(0, Number(editBaseSalary) || 0),
+        payCycle: editPayCycle,
+        payoutUpi: editPayoutUpi.trim(),
         phone: editPhone.trim(),
         email: editEmail.trim().toLowerCase(),
         commissionRate: editCommissionRate,
         specialty: editSpecialties.split(",").map((s) => s.trim()).filter(Boolean),
         ...(editBranchId && editBranchId !== "brn_flagship" ? { branchId: editBranchId } : {}),
-      });
+      } as any);
       if (ok !== false) {
         setEditingStaffMember(null);
       }
@@ -374,6 +408,36 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
         </div>
       </div>
 
+      {/* Sub-Tab Navigation: Roster vs Staff Roll & Payroll */}
+      <div className="flex items-center gap-2 bg-[#E8D8C4] p-1.5 rounded-2xl border border-[#D9C8B3] w-fit">
+        <button
+          type="button"
+          onClick={() => setStaffTab("roster")}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            staffTab === "roster"
+              ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+              : "text-[#756257] hover:text-[#36251D]"
+          }`}
+        >
+          <Users className="w-3.5 h-3.5" /> Team Roster &amp; Sales
+        </button>
+        <button
+          type="button"
+          onClick={() => setStaffTab("payroll")}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            staffTab === "payroll"
+              ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+              : "text-[#756257] hover:text-[#36251D]"
+          }`}
+        >
+          <Banknote className="w-3.5 h-3.5" /> Staff Roll &amp; Payroll
+        </button>
+      </div>
+
+      {staffTab === "payroll" ? (
+        <PayrollView activeBranch={activeBranch} />
+      ) : (
+        <>
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
@@ -650,6 +714,8 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
         ))}
         </div>
       )}
+        </>
+      )}
 
       {/* Add Staff Modal */}
       {showAddModal && (
@@ -736,6 +802,52 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                   onChange={(e) => setSpecialties(e.target.value)}
                   className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">App Access Role</label>
+                  <select
+                    value={addSystemRole}
+                    onChange={(e) => setAddSystemRole(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+                  >
+                    <option value="SALON_STAFF">Stylist / Staff</option>
+                    <option value="SALON_RECEPTIONIST">Front Desk / Receptionist</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Salary Structure</label>
+                  <select
+                    value={addSalaryType}
+                    onChange={(e) => setAddSalaryType(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+                  >
+                    <option value="base_plus_commission">Base + Commission</option>
+                    <option value="fixed_salary">Fixed Salary Only</option>
+                    <option value="commission_only">Commission Only</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Monthly Base Salary (₹)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={addBaseSalary}
+                    onChange={(e) => setAddBaseSalary(e.target.value)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Payout UPI ID</label>
+                  <input
+                    type="text"
+                    placeholder="name@okaxis"
+                    value={addPayoutUpi}
+                    onChange={(e) => setAddPayoutUpi(e.target.value)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono"
+                  />
+                </div>
               </div>
 
               <div className="pt-3 flex gap-2">
@@ -1238,6 +1350,64 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                   value={editSpecialties}
                   onChange={(e) => setEditSpecialties(e.target.value)}
                   className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">App Access Role</label>
+                  <select
+                    value={editSystemRole}
+                    onChange={(e) => setEditSystemRole(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+                  >
+                    <option value="SALON_STAFF">Stylist / Staff</option>
+                    <option value="SALON_RECEPTIONIST">Front Desk / Receptionist</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Salary Structure</label>
+                  <select
+                    value={editSalaryType}
+                    onChange={(e) => setEditSalaryType(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+                  >
+                    <option value="base_plus_commission">Base + Commission</option>
+                    <option value="fixed_salary">Fixed Salary Only</option>
+                    <option value="commission_only">Commission Only</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Base Salary (₹)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={editBaseSalary}
+                    onChange={(e) => setEditBaseSalary(e.target.value)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Pay Cycle</label>
+                  <select
+                    value={editPayCycle}
+                    onChange={(e) => setEditPayCycle(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+                  >
+                    <option value="monthly">Monthly</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="font-mono text-[11px] text-[#756257] block mb-1">Staff Payout UPI ID</label>
+                <input
+                  type="text"
+                  placeholder="stylist@okaxis"
+                  value={editPayoutUpi}
+                  onChange={(e) => setEditPayoutUpi(e.target.value)}
+                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono"
                 />
               </div>
 
