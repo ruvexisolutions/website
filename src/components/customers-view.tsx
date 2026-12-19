@@ -3,7 +3,8 @@
 import React, { useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
-import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
+import { formatCurrency, getCustomerAvatarSrc, downloadCsvFile } from "@/lib/utils";
+import { normalizeRole } from "@/lib/role-permissions";
 import { findCustomerByPhone } from "@/lib/phone-utils";
 import { CustomerProfile } from "@/lib/types";
 import { ClientFormulaModal } from "./client-formula-modal";
@@ -79,6 +80,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
   const [showAddModal, setShowAddModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [showWhatsAppCampaignModal, setShowWhatsAppCampaignModal] = useState(false);
+  const isManagerRole = normalizeRole(user?.role) === "SALON_MANAGER";
   const [showMembershipLoyalty, setShowMembershipLoyalty] = useState(false);
   const [expandedHistoryCustomerId, setExpandedHistoryCustomerId] = useState<string | null>(null);
 
@@ -113,26 +115,20 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
   );
 
   const handleExportCSV = () => {
-    const headers = ["Name", "Phone", "Email", "Tier", "Total Visits", "Total Spend (INR)", "Last Service", "Tags"];
-    const rows = customers.map((c) => [
-      `"${c.name}"`,
-      `"${c.phone}"`,
-      `"${c.email}"`,
-      `"${c.vipTier || "Regular"}"`,
-      c.visitsCount,
-      c.totalSpent,
-      `"${c.lastService || ""}"`,
-      `"${c.tags.join("; ")}"`,
-    ]);
-    const csvContent =
-      "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `Ruvexi_clients_${new Date().toISOString().split("T")[0]}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadCsvFile(
+      `Ruvexi_clients_${new Date().toISOString().split("T")[0]}.csv`,
+      ["Name", "Phone", "Email", "Tier", "Total Visits", "Total Spend (INR)", "Last Service", "Tags"],
+      customers.map((c) => [
+        c.name || "",
+        c.phone || "",
+        c.email || "",
+        c.vipTier || "Regular",
+        c.visitsCount ?? c.totalVisits ?? 0,
+        c.totalSpent ?? c.totalSpend ?? 0,
+        c.lastService || "",
+        Array.isArray(c.tags) ? c.tags.join("; ") : "",
+      ])
+    );
   };
 
   const handleAddSubmit = (e: React.FormEvent) => {
@@ -257,30 +253,34 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
             <Award className="w-4 h-4 text-[#A97843]" />
             <span>Memberships &amp; Loyalty</span>
           </button>
-          <button
-            onClick={() => setShowWhatsAppCampaignModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#122c1a] hover:bg-[#163821] text-[#22c55e] border border-[#22c55e]/40 hover:border-[#22c55e]/70 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
-            title="Send bulk personalized WhatsApp messages (No API needed)"
-          >
-            <MessageSquare className="w-4 h-4 text-[#22c55e]" />
-            <span className="hidden sm:inline">WhatsApp Campaign</span>
-          </button>
-          <button
-            onClick={() => setShowImportModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-emerald-400 border border-emerald-500/30 hover:border-emerald-500/60 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
-            title="Import client directory from Excel (.xlsx, .xls) or CSV"
-          >
-            <UploadCloud className="w-4 h-4 text-emerald-400" />
-            <span className="hidden sm:inline">Import Excel / CSV</span>
-          </button>
-          <button
-            onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] border border-[#D9C8B3] hover:border-[#36251D]/40 font-medium text-xs rounded-xl transition-all cursor-pointer shadow-sm"
-            title="Download client directory as CSV spreadsheet"
-          >
-            <Download className="w-4 h-4 text-[#36251D]" />
-            <span className="hidden sm:inline">Export CSV</span>
-          </button>
+          {isManagerRole && (
+            <>
+              <button
+                onClick={() => setShowWhatsAppCampaignModal(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#122c1a] hover:bg-[#163821] text-[#22c55e] border border-[#22c55e]/40 hover:border-[#22c55e]/70 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
+                title="Send bulk personalized WhatsApp messages (No API needed)"
+              >
+                <MessageSquare className="w-4 h-4 text-[#22c55e]" />
+                <span className="hidden sm:inline">WhatsApp Campaign</span>
+              </button>
+              <button
+                onClick={() => setShowImportModal(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-emerald-700 border border-emerald-500/30 hover:border-emerald-500/60 font-semibold text-xs rounded-xl transition-all cursor-pointer shadow-sm"
+                title="Import client directory from Excel (.xlsx, .xls) or CSV"
+              >
+                <UploadCloud className="w-4 h-4 text-emerald-700" />
+                <span className="hidden sm:inline">Import Excel / CSV</span>
+              </button>
+              <button
+                onClick={handleExportCSV}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#D9C8B3] text-[#36251D] border border-[#D9C8B3] hover:border-[#36251D]/40 font-medium text-xs rounded-xl transition-all cursor-pointer shadow-sm"
+                title="Download client directory as CSV spreadsheet"
+              >
+                <Download className="w-4 h-4 text-[#36251D]" />
+                <span className="hidden sm:inline">Export CSV</span>
+              </button>
+            </>
+          )}
           <button
             onClick={() => setShowAddModal(true)}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all cursor-pointer"

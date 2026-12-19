@@ -1,19 +1,22 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { PublicLoyaltyCardView } from "@/components/customers/public-loyalty-card-view";
 import { Calendar } from "lucide-react";
+
+function BookLoyaltyCardInner({ salonSlug }: { salonSlug: string }) {
+  const sp = useSearchParams();
+  const initialCode = sp.get("code") || "";
+  return <PublicLoyaltyCardView salonSlug={salonSlug} initialCode={initialCode} />;
+}
 
 export default function BookLoyaltyCardPage({
   params,
 }: {
   params: { salonSlug: string };
 }) {
-  const sp = useSearchParams();
-  const initialCode = sp.get("code") || "";
-
   return (
     <div className="min-h-screen bg-[#F2E7D5] text-[#36251D] py-8 px-4">
       <div className="max-w-lg mx-auto mb-6 flex items-center justify-between">
@@ -24,7 +27,9 @@ export default function BookLoyaltyCardPage({
           <Calendar className="w-3.5 h-3.5" /> Book Appointment
         </Link>
       </div>
-      <PublicLoyaltyCardView salonSlug={params.salonSlug} initialCode={initialCode} />
+      <Suspense fallback={<div className="max-w-lg mx-auto text-center text-xs font-mono text-[#756257] py-10">Loading loyalty pass...</div>}>
+        <BookLoyaltyCardInner salonSlug={params.salonSlug} />
+      </Suspense>
     </div>
   );
 }

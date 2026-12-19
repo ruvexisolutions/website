@@ -5,6 +5,7 @@ import { useRuvexi, type Staff } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, isUserBranchLocked, resolveActiveBranchId } from "@/lib/branch-scope";
+import { normalizeRole } from "@/lib/role-permissions";
 import { StaffDetailView } from "./staff/staff-detail-view";
 import { PayrollView } from "./staff/payroll-view";
 import {
@@ -42,7 +43,7 @@ import {
 
 export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const { user, salon, staff: rawStaff, invoices, appointments, feedbacks, toggleStaffStatus, updateStaff, updateStaffCommission, addStaffMember, showToast } = useRuvexi();
-  const isOwner = user?.role === "owner" || user?.role === "admin" || user?.role === "SALON_MANAGER";
+  const isOwner = normalizeRole(user?.role) === "SALON_MANAGER";
 
   const [staffTab, setStaffTab] = useState<"roster" | "payroll">("roster");
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
@@ -331,6 +332,213 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
     ? staff.find((s) => s.id === selectedStaffId) || null
     : null;
 
+  const editStaffModal = editingStaffMember ? (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
+      <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
+        <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+          <h3 className="font-serif font-bold text-[#36251D] text-base">Edit Staff Profile</h3>
+          <button
+            type="button"
+            onClick={() => setEditingStaffMember(null)}
+            className="text-[#9A8678] hover:text-[#36251D] cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSaveEditStaff} noValidate className="mt-4 space-y-3.5 text-xs">
+          <div>
+            <label className="font-mono text-[11px] text-[#756257] block mb-1">Full Name *</label>
+            <input
+              type="text"
+              required
+              value={editName}
+              onChange={(e) => setEditName(e.target.value)}
+              className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">Role / Designation</label>
+              <select
+                value={editRole}
+                onChange={(e) => setEditRole(e.target.value)}
+                className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
+              >
+                {[
+                  "Senior Hair Stylist",
+                  "Master Colorist",
+                  "Senior Barber",
+                  "Clinical Aesthetician",
+                  "Nail Artiste",
+                  "Salon Receptionist",
+                  "Stylist",
+                  "Manager",
+                  ...(editRole &&
+                  ![
+                    "Senior Hair Stylist",
+                    "Master Colorist",
+                    "Senior Barber",
+                    "Clinical Aesthetician",
+                    "Nail Artiste",
+                    "Salon Receptionist",
+                    "Stylist",
+                    "Manager",
+                  ].includes(editRole)
+                    ? [editRole]
+                    : []),
+                ].map((r) => (
+                  <option key={r} value={r} className="bg-[#E8D8C4] text-[#36251D]">
+                    {r}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">Commission Rate (%)</label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                step="0.5"
+                value={editCommissionRate}
+                onChange={(e) => setEditCommissionRate(Number(e.target.value))}
+                className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-bold"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="font-mono text-[11px] text-[#756257] block mb-1">Mobile Number</label>
+            <input
+              type="tel"
+              placeholder="+91 10-digit mobile number"
+              value={editPhone}
+              onChange={(e) => setEditPhone(e.target.value)}
+              className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-medium"
+            />
+          </div>
+
+          <div>
+            <label className="font-mono text-[11px] text-[#756257] block mb-1">Email Address</label>
+            <input
+              type="email"
+              placeholder="staff@yoursalon.com"
+              value={editEmail}
+              onChange={(e) => setEditEmail(e.target.value)}
+              className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-medium"
+            />
+          </div>
+
+          <div>
+            <label className="font-mono text-[11px] text-[#756257] block mb-1">Specialties (comma-separated)</label>
+            <input
+              type="text"
+              placeholder="e.g. Haircut, Styling"
+              value={editSpecialties}
+              onChange={(e) => setEditSpecialties(e.target.value)}
+              className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">App Access Role</label>
+              <select
+                value={editSystemRole}
+                onChange={(e) => setEditSystemRole(e.target.value as any)}
+                className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+              >
+                <option value="SALON_STAFF">Stylist / Staff</option>
+                <option value="SALON_RECEPTIONIST">Front Desk / Receptionist</option>
+              </select>
+            </div>
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">Salary Structure</label>
+              <select
+                value={editSalaryType}
+                onChange={(e) => setEditSalaryType(e.target.value as any)}
+                className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+              >
+                <option value="base_plus_commission">Base + Commission</option>
+                <option value="fixed_salary">Fixed Salary Only</option>
+                <option value="commission_only">Commission Only</option>
+              </select>
+            </div>
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">Base Salary (₹)</label>
+              <input
+                type="number"
+                min={0}
+                value={editBaseSalary}
+                onChange={(e) => setEditBaseSalary(e.target.value)}
+                className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono font-bold"
+              />
+            </div>
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">Pay Cycle</label>
+              <select
+                value={editPayCycle}
+                onChange={(e) => setEditPayCycle(e.target.value as any)}
+                className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+              >
+                <option value="monthly">Monthly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="font-mono text-[11px] text-[#756257] block mb-1">Staff Payout UPI ID</label>
+            <input
+              type="text"
+              placeholder="stylist@okaxis"
+              value={editPayoutUpi}
+              onChange={(e) => setEditPayoutUpi(e.target.value)}
+              className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono"
+            />
+          </div>
+
+          {branches.length > 0 && branches[0]?.id !== "brn_flagship" && (
+            <div>
+              <label className="font-mono text-[11px] text-[#756257] block mb-1">Assigned Branch Studio</label>
+              <select
+                value={editBranchId}
+                onChange={(e) => setEditBranchId(e.target.value)}
+                className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono text-xs font-bold"
+              >
+                {branches.map((b) => (
+                  <option key={b.id} value={b.id} className="bg-[#E8D8C4] text-[#36251D]">
+                    {b.name}{b.city ? ` (${b.city})` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <div className="pt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={() => setEditingStaffMember(null)}
+              disabled={isSavingEdit}
+              className="flex-1 py-2.5 bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] font-bold rounded-xl border border-[#D9C8B3] cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={isSavingEdit}
+              className="flex-1 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold rounded-xl shadow-md cursor-pointer disabled:opacity-50"
+            >
+              {isSavingEdit ? "Saving..." : "Save Changes"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  ) : null;
+
   if (selectedMember) {
     const memberBranchName =
       branches.find((b) => b.id === selectedMember.branchId)?.name ||
@@ -338,16 +546,19 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
       salon.branch ||
       "Flagship Studio";
     return (
-      <StaffDetailView
-        member={selectedMember}
-        branchName={memberBranchName}
-        invoices={invoices}
-        appointments={appointments}
-        feedbacks={feedbacks}
-        onBack={() => setSelectedStaffId(null)}
-        onToggleShift={toggleStaffStatus}
-        onEditStaff={openEditStaffModal}
-      />
+      <>
+        <StaffDetailView
+          member={selectedMember}
+          branchName={memberBranchName}
+          invoices={invoices}
+          appointments={appointments}
+          feedbacks={feedbacks}
+          onBack={() => setSelectedStaffId(null)}
+          onToggleShift={toggleStaffStatus}
+          onEditStaff={isOwner ? openEditStaffModal : undefined}
+        />
+        {editStaffModal}
+      </>
     );
   }
 
@@ -374,37 +585,39 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
 
         <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
           {isOwner && (
-            <button
-              onClick={() => {
-                setBranchName("");
-                setBranchAddress("");
-                setBranchPhone("");
-                setShowBranchModal(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-[#E8D8C4] hover:bg-[#1E1E1E] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3] hover:border-slate-500 font-semibold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
-              title="Create a new studio branch location"
-            >
-              <Building2 className="w-4 h-4 text-[#36251D]" /> Add Branch
-            </button>
+            <>
+              <button
+                onClick={() => {
+                  setBranchName("");
+                  setBranchAddress("");
+                  setBranchPhone("");
+                  setShowBranchModal(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-[#E8D8C4] hover:bg-[#1E1E1E] text-[#756257] hover:text-[#36251D] border border-[#D9C8B3] hover:border-slate-500 font-semibold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+                title="Create a new studio branch location"
+              >
+                <Building2 className="w-4 h-4 text-[#36251D]" /> Add Branch
+              </button>
+              <button
+                onClick={() => {
+                  setInviteEmail("");
+                  setInviteRole((salon as any)?.billingMode === "staff_self_billing" ? "SALON_STAFF" : "SALON_RECEPTIONIST");
+                  setGeneratedLink(null);
+                  setSelectedBranchId(branches[0]?.id || "");
+                  setShowInviteModal(true);
+                }}
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#1E1E1E] text-[#36251D] border border-[#36251D]/30 hover:border-[#36251D] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+              >
+                <Headphones className="w-4 h-4 text-[#36251D]" /> Invite Staff / Front Desk
+              </button>
+              <button
+                onClick={() => setShowAddModal(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all cursor-pointer"
+              >
+                <UserPlus className="w-4 h-4" /> Add Stylist
+              </button>
+            </>
           )}
-          <button
-            onClick={() => {
-              setInviteEmail("");
-              setInviteRole((salon as any)?.billingMode === "staff_self_billing" ? "SALON_STAFF" : "SALON_RECEPTIONIST");
-              setGeneratedLink(null);
-              setSelectedBranchId(branches[0]?.id || "");
-              setShowInviteModal(true);
-            }}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#E8D8C4] hover:bg-[#1E1E1E] text-[#36251D] border border-[#36251D]/30 hover:border-[#36251D] font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
-          >
-            <Headphones className="w-4 h-4 text-[#36251D]" /> Invite Staff / Front Desk
-          </button>
-          <button
-            onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all cursor-pointer"
-          >
-            <UserPlus className="w-4 h-4" /> Add Stylist
-          </button>
         </div>
       </div>
 
@@ -848,6 +1061,20 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                     className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono"
                   />
                 </div>
+                <div className="col-span-2">
+                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Pay Cycle</label>
+                  <select
+                    value={addPayCycle}
+                    onChange={(e) => setAddPayCycle(e.target.value as any)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
+                  >
+                    <option value="monthly">Monthly</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                  <p className="text-[10px] text-[#9A8678] mt-1">
+                    Note: App Access Role only applies to accounts enrolled via an Invitation link.
+                  </p>
+                </div>
               </div>
 
               <div className="pt-3 flex gap-2">
@@ -897,43 +1124,10 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
 
             {!generatedLink ? (
               <form onSubmit={handleGenerateInvite} noValidate className="mt-4 space-y-4 text-xs">
-                {/* Universal Team Join Link */}
-                <div className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#36251D] text-[11px] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#36251D]" />
-                      Universal Salon Staff Link
-                    </span>
-                    <span className="text-[10px] text-[#756257] font-mono">Reusable for all staff</span>
-                  </div>
-                  <p className="text-[10px] text-[#9A8678] leading-tight">
-                    Share this single link in your WhatsApp staff group. Any receptionist can click it, enter their own email, and enroll!
+                <div className="p-3 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl">
+                  <p className="text-[11px] text-[#36251D] leading-snug">
+                    Generate a secure, single-use enrollment link (valid 48 hours) tied to their phone or email and assigned branch.
                   </p>
-                  <div className="flex items-center gap-2 pt-1">
-                    <input
-                      type="text"
-                      readOnly
-                      value={typeof window !== "undefined" ? `${window.location.origin}/join/${salon?.id}` : `/join/${salon?.id}`}
-                      className="flex-1 px-2.5 py-1.5 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-[#36251D] font-mono text-[11px] select-all"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const url = typeof window !== "undefined" ? `${window.location.origin}/join/${salon?.id}` : `/join/${salon?.id}`;
-                        navigator.clipboard.writeText(url);
-                        showToast("Universal Salon Join Link copied!", "success");
-                      }}
-                      className="px-3 py-1.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold rounded-lg text-[11px] shrink-0"
-                    >
-                      Copy Link
-                    </button>
-                  </div>
-                </div>
-
-                <div className="relative flex py-1 items-center">
-                  <div className="flex-grow border-t border-[#D9C8B3]"></div>
-                  <span className="flex-shrink mx-2 text-[#9A8678] text-[10px] uppercase tracking-wider font-mono">OR Invite via Phone or Email</span>
-                  <div className="flex-grow border-t border-[#D9C8B3]"></div>
                 </div>
 
                 <div>
@@ -1065,7 +1259,8 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                     type="button"
                     onClick={() => {
                       const bName = branches.find((b) => b.id === selectedBranchId)?.name || salon.name;
-                      const msg = `Hi! You have been invited to join ${salon?.name || "our salon"} (${bName}) as Front Desk Receptionist on Ruvexi. Please click this link to set your password and activate your account: ${generatedLink}`;
+                      const roleTitle = inviteRole === "SALON_STAFF" ? "Stylist / Staff" : "Front Desk Receptionist";
+                      const msg = `Hi! You have been invited to join ${salon?.name || "our salon"} (${bName}) as ${roleTitle} on Ruvexi. Please click this link to set your password and activate your account: ${generatedLink}`;
                       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
                     }}
                     className="py-2.5 bg-[#E8D8C4] hover:bg-[#222] border border-[#D9C8B3] text-emerald-400 font-semibold rounded-xl flex items-center justify-center gap-2 cursor-pointer"
@@ -1242,213 +1437,8 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
         </div>
       )}
 
-      {/* Edit Staff Modal */}
-      {editingStaffMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
-              <h3 className="font-serif font-bold text-[#36251D] text-base">Edit Staff Profile</h3>
-              <button
-                type="button"
-                onClick={() => setEditingStaffMember(null)}
-                className="text-[#9A8678] hover:text-[#36251D] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveEditStaff} noValidate className="mt-4 space-y-3.5 text-xs">
-              <div>
-                <label className="font-mono text-[11px] text-[#756257] block mb-1">Full Name *</label>
-                <input
-                  type="text"
-                  required
-                  value={editName}
-                  onChange={(e) => setEditName(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Role / Designation</label>
-                  <select
-                    value={editRole}
-                    onChange={(e) => setEditRole(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-bold"
-                  >
-                    {[
-                      "Senior Hair Stylist",
-                      "Master Colorist",
-                      "Senior Barber",
-                      "Clinical Aesthetician",
-                      "Nail Artiste",
-                      "Salon Receptionist",
-                      "Stylist",
-                      "Manager",
-                      ...(editRole &&
-                      ![
-                        "Senior Hair Stylist",
-                        "Master Colorist",
-                        "Senior Barber",
-                        "Clinical Aesthetician",
-                        "Nail Artiste",
-                        "Salon Receptionist",
-                        "Stylist",
-                        "Manager",
-                      ].includes(editRole)
-                        ? [editRole]
-                        : []),
-                    ].map((r) => (
-                      <option key={r} value={r} className="bg-[#E8D8C4] text-[#36251D]">
-                        {r}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Commission Rate (%)</label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={100}
-                    step="0.5"
-                    value={editCommissionRate}
-                    onChange={(e) => setEditCommissionRate(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-bold"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-mono text-[11px] text-[#756257] block mb-1">Mobile Number</label>
-                <input
-                  type="tel"
-                  placeholder="+91 10-digit mobile number"
-                  value={editPhone}
-                  onChange={(e) => setEditPhone(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="font-mono text-[11px] text-[#756257] block mb-1">Email Address</label>
-                <input
-                  type="email"
-                  placeholder="staff@yoursalon.com"
-                  value={editEmail}
-                  onChange={(e) => setEditEmail(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="font-mono text-[11px] text-[#756257] block mb-1">Specialties (comma-separated)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Haircut, Styling"
-                  value={editSpecialties}
-                  onChange={(e) => setEditSpecialties(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">App Access Role</label>
-                  <select
-                    value={editSystemRole}
-                    onChange={(e) => setEditSystemRole(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
-                  >
-                    <option value="SALON_STAFF">Stylist / Staff</option>
-                    <option value="SALON_RECEPTIONIST">Front Desk / Receptionist</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Salary Structure</label>
-                  <select
-                    value={editSalaryType}
-                    onChange={(e) => setEditSalaryType(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
-                  >
-                    <option value="base_plus_commission">Base + Commission</option>
-                    <option value="fixed_salary">Fixed Salary Only</option>
-                    <option value="commission_only">Commission Only</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Base Salary (₹)</label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={editBaseSalary}
-                    onChange={(e) => setEditBaseSalary(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono font-bold"
-                  />
-                </div>
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Pay Cycle</label>
-                  <select
-                    value={editPayCycle}
-                    onChange={(e) => setEditPayCycle(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-bold"
-                  >
-                    <option value="monthly">Monthly</option>
-                    <option value="weekly">Weekly</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="font-mono text-[11px] text-[#756257] block mb-1">Staff Payout UPI ID</label>
-                <input
-                  type="text"
-                  placeholder="stylist@okaxis"
-                  value={editPayoutUpi}
-                  onChange={(e) => setEditPayoutUpi(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] font-mono"
-                />
-              </div>
-
-              {branches.length > 0 && branches[0]?.id !== "brn_flagship" && (
-                <div>
-                  <label className="font-mono text-[11px] text-[#756257] block mb-1">Assigned Branch Studio</label>
-                  <select
-                    value={editBranchId}
-                    onChange={(e) => setEditBranchId(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-[#36251D] focus:outline-none focus:border-[#36251D] font-mono text-xs font-bold"
-                  >
-                    {branches.map((b) => (
-                      <option key={b.id} value={b.id} className="bg-[#E8D8C4] text-[#36251D]">
-                        {b.name}{b.city ? ` (${b.city})` : ""}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              <div className="pt-3 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingStaffMember(null)}
-                  disabled={isSavingEdit}
-                  className="flex-1 py-2.5 bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] font-bold rounded-xl border border-[#D9C8B3] cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSavingEdit}
-                  className="flex-1 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold rounded-xl shadow-md cursor-pointer disabled:opacity-50"
-                >
-                  {isSavingEdit ? "Saving..." : "Save Changes"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Edit Staff Modal (rendered in both roster and detail views) */}
+      {editStaffModal}
     </div>
   );
 }

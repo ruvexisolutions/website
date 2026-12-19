@@ -111,6 +111,9 @@ export function MembershipLoyaltyManager({
   };
 
   const handleDeletePlan = async (planId: string) => {
+    if (typeof window !== "undefined" && !window.confirm("Remove this membership plan? Existing customer memberships will remain valid until expiry.")) {
+      return;
+    }
     try {
       await RuvexiApi.deleteMembershipPlan(planId);
       showToast("Membership plan removed.");
@@ -457,6 +460,20 @@ export function MembershipLoyaltyManager({
                     disabled={!isManager}
                     value={minRedeemPoints}
                     onChange={(e) => setMinRedeemPoints(e.target.value)}
+                    className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-mono font-bold text-[#36251D]"
+                  />
+                </div>
+                <div>
+                  <label className="font-mono text-[10px] uppercase text-[#756257] block mb-1">
+                    Max Redeem (% of Bill)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    disabled={!isManager}
+                    value={maxRedeemPercent}
+                    onChange={(e) => setMaxRedeemPercent(e.target.value)}
                     className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-mono font-bold text-[#36251D]"
                   />
                 </div>

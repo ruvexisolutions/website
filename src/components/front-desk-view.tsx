@@ -474,7 +474,10 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
     }
 
     const matchedStaff = staff.find((s) => s.name === walkInStaff) || staff[0];
-    const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    const nowDt = new Date();
+    const endDt = new Date(nowDt.getTime() + Math.max(15, totalDuration) * 60000);
+    const nowTime = nowDt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    const computedEndTime = endDt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
 
     const newAptData = {
       ...(effectiveBranchId ? { branchId: effectiveBranchId } : {}),
@@ -486,10 +489,10 @@ export function FrontDeskView({ onNavigateTab, onGoToPosBilling, activeBranch }:
       servicesList: servicesListPayload,
       staffId: matchedStaff?.id || "",
       staffName: walkInStaff || matchedStaff?.name || "",
-      date: new Date().toISOString().split("T")[0],
+      date: nowDt.toISOString().split("T")[0],
       startTime: nowTime,
       time: nowTime,
-      endTime: "12:00",
+      endTime: computedEndTime,
       durationMinutes: totalDuration,
       price: totalPrice,
       status: "In-Service",

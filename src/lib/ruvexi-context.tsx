@@ -398,7 +398,7 @@ interface RuvexiContextType {
     splitDetails?: { cash?: number; upi?: number; card?: number; wallet?: number };
     notes?: string;
     [key: string]: any;
-  }) => Invoice;
+  }, onSaved?: (savedInvoice: Invoice) => void) => Invoice;
 
   topUpCustomerWallet: (customerId: string, amount: number) => Promise<{ success: boolean; message?: string }>;
   sendWhatsAppBill: (invoice: Invoice) => Promise<{ success: boolean; message?: string }>;
@@ -1926,7 +1926,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
     splitDetails?: { cash?: number; upi?: number; card?: number };
     notes?: string;
     [key: string]: any;
-  }): Invoice => {
+  }, onSaved?: (savedInvoice: Invoice) => void): Invoice => {
     const grandTotalVal = data.grandTotal ?? data.total ?? data.subtotal;
     const cleanSlug = (salon.slug || salon.name || "MAIN").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase() || "MAIN";
     const seq = 100 + invoices.length + 1;
@@ -2005,6 +2005,7 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
             persist("Ruvexi_invoices", updated);
             return updated;
           });
+          onSaved?.(cleanSavedInv as Invoice);
         }
       })
       .catch((err) => {

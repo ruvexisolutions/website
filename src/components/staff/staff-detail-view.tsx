@@ -109,15 +109,19 @@ function getAttributedInvoiceAmount(inv: Invoice, member: Staff): {
 
   if (matchedItems.length > 0) {
     const totalInv = Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0);
+    const tipTotal = Number((inv as any).tipAmount ?? (inv as any).tip ?? 0);
+    const refundTotal = Number((inv as any).refundAmount ?? 0);
+    const netExTip = Math.max(0, totalInv - tipTotal - refundTotal);
     const itemsSub = items.reduce(
       (sum, it) =>
         sum + Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? it.qty ?? 1))),
       0
     );
     const baseSub = Number(inv.subtotal ?? itemsSub) || itemsSub;
-    const netScale = baseSub > 0 && totalInv >= 0 ? totalInv / baseSub : 1;
+    const netScale = baseSub > 0 ? netExTip / baseSub : 1;
 
     const rev = matchedItems.reduce((sum, it) => {
+      if (String(it.type || "service").toLowerCase() === "membership") return sum;
       const fullAmt =
         Number(it.total ?? (Number(it.unitPrice ?? it.price ?? 0) * Number(it.quantity ?? it.qty ?? 1))) *
         netScale;
@@ -134,8 +138,7 @@ function getAttributedInvoiceAmount(inv: Invoice, member: Staff): {
           : 0),
       0
     );
-    const tipTotal = Number((inv as any).tipAmount ?? (inv as any).tip ?? 0);
-    const tipShare = totalInv > 0 ? Math.round((tipTotal * rev) / totalInv) : 0;
+    const tipShare = netExTip > 0 ? Math.round((tipTotal * rev) / netExTip) : 0;
     return {
       attributed: true,
       revenue: Math.round(rev * 100) / 100,
@@ -146,8 +149,9 @@ function getAttributedInvoiceAmount(inv: Invoice, member: Staff): {
   }
 
   if (invoiceLevelMatch && (!anyItemHasExplicitStaff || items.length === 0)) {
-    const rev = Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0);
     const tip = Number((inv as any).tipAmount ?? (inv as any).tip ?? 0);
+    const refundTotal = Number((inv as any).refundAmount ?? 0);
+    const rev = Math.max(0, Number(inv.grandTotal ?? inv.total ?? inv.subtotal ?? 0) - tip - refundTotal);
     const serviceCount = items.reduce(
       (sum, it) =>
         sum +
@@ -282,7 +286,8 @@ export function StaffDetailView({
   const kpis = useMemo(() => {
     const revenue = periodInvoices.reduce((s, e) => s + e.revenue, 0);
     const tips = periodInvoices.reduce((s, e) => s + e.tip, 0);
-    const commission = Math.round((revenue * (member.commissionRate || 0)) / 100);
+    const effRate = String((member as any).salaryType || "").toLowerCase() === "fixed_salary" ? 0 : (member.commissionRate ?? 0);
+    const commission = Math.round((revenue * effRate) / 100);
     const completedApts = periodAppointments.filter(
       (a) => a.appointment.status === "completed" || a.appointment.status === "paid"
     ).length;

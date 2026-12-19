@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRuvexi, Invoice, InvoiceItem } from "@/lib/ruvexi-context";
 import { formatCurrency } from "@/lib/utils";
 import {
@@ -23,7 +23,8 @@ interface EditInvoiceModalProps {
 }
 
 export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModalProps) {
-  const { services, inventory, staff, customers, editInvoice } = useRuvexi();
+  const { services, inventory, staff, customers, loyaltyConfig, editInvoice } = useRuvexi();
+  const pointValueInr = Number(loyaltyConfig?.pointValueInr || 1);
 
   const initialItems: InvoiceItem[] = useMemo(() => {
     const raw = Array.isArray(invoice.items) ? invoice.items : [];
@@ -60,16 +61,48 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
   const [splitUpi, setSplitUpi] = useState<string>(
     String(invoice.paymentBreakdown?.upi ?? invoice.splitDetails?.upi ?? 0)
   );
+  const [splitCard, setSplitCard] = useState<string>(
+    String((invoice.paymentBreakdown as any)?.card ?? invoice.splitDetails?.card ?? 0)
+  );
+  const [splitWallet, setSplitWallet] = useState<string>(
+    String((invoice.paymentBreakdown as any)?.wallet ?? (invoice.splitDetails as any)?.wallet ?? 0)
+  );
   const [notes, setNotes] = useState<string>(String(invoice.notes || ""));
   const [reason, setReason] = useState<string>("");
   const [addCatalogId, setAddCatalogId] = useState<string>("");
   const [isSaving, setIsSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    setItems(initialItems);
+    setDiscountMode(Number(invoice.discountPercent || 0) > 0 ? "percent" : "amount");
+    setDiscountValue(
+      Number(invoice.discountPercent || 0) > 0
+        ? String(invoice.discountPercent)
+        : String(invoice.discountAmount ?? invoice.discount ?? 0)
+    );
+    setTipInput(String(invoice.tipAmount || 0));
+    setPointsRedeemedInput(String(invoice.pointsRedeemed || 0));
+    setPaymentMethod(String(invoice.paymentMethod || "CASH").toUpperCase());
+    setSplitCash(String(invoice.paymentBreakdown?.cash ?? invoice.splitDetails?.cash ?? 0));
+    setSplitUpi(String(invoice.paymentBreakdown?.upi ?? invoice.splitDetails?.upi ?? 0));
+    setSplitCard(String((invoice.paymentBreakdown as any)?.card ?? invoice.splitDetails?.card ?? 0));
+    setSplitWallet(String((invoice.paymentBreakdown as any)?.wallet ?? (invoice.splitDetails as any)?.wallet ?? 0));
+    setNotes(String(invoice.notes || ""));
+    setReason("");
+    setErrorMsg(null);
+  }, [invoice.id]);
+
+  const branchStaff = useMemo(() => {
+    if (!invoice.branchId) return staff;
+    const filtered = staff.filter((s) => !s.branchId || s.branchId === invoice.branchId);
+    return filtered.length > 0 ? filtered : staff;
+  }, [staff, invoice.branchId]);
+
   const customer = customers.find((c) => c.id === invoice.customerId);
   const maxAvailablePoints =
     (customer?.loyaltyPoints || 0) +
-    (invoice.status === "paid" ? Number(invoice.pointsRedeemed || 0) : 0);
+    (String(invoice.status || "").toLowerCase() === "paid" ? Number(invoice.pointsRedeemed || 0) : 0);
 
   const subtotal = items.reduce(
     (sum, it) => sum + Number(it.price || 0) * Math.max(1, Number(it.quantity || 1)),
@@ -84,8 +117,12 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
     Math.max(0, Math.floor(Number(pointsRedeemedInput) || 0)),
     maxAvailablePoints
   );
+  const pointsDiscountPreview = Math.min(
+    Math.max(0, subtotal - discountAmount),
+    Math.round(ptsRedeem * pointValueInr * 100) / 100
+  );
   const tipAmount = Math.max(0, Number(tipInput) || 0);
-  const previewTotal = Math.max(0, subtotal - discountAmount - ptsRedeem + tipAmount);
+  const previewTotal = Math.max(0, subtotal - discountAmount - pointsDiscountPreview + tipAmount);
 
   const catalogOptions = useMemo(() => {
     const svcOpts = services.map((s) => ({
@@ -164,11 +201,20 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
     }
     const splitPayload =
       paymentMethod === "SPLIT"
-        ? { cash: Number(splitCash) || 0, upi: Number(splitUpi) || 0 }
+        ? {
+            cash: Math.max(0, Number(splitCash) || 0),
+            upi: Math.max(0, Number(splitUpi) || 0),
+            card: Math.max(0, Number(splitCard) || 0),
+            wallet: Math.max(0, Number(splitWallet) || 0),
+          }
         : undefined;
 
     if (paymentMethod === "SPLIT") {
-      const sum = (splitPayload?.cash || 0) + (splitPayload?.upi || 0);
+      const sum =
+        (splitPayload?.cash || 0) +
+        (splitPayload?.upi || 0) +
+        (splitPayload?.card || 0) +
+        (splitPayload?.wallet || 0);
       if (sum < previewTotal - 0.01) {
         setErrorMsg(
           `Split amounts (${formatCurrency(sum)}) must cover new total (${formatCurrency(previewTotal)}).`
@@ -298,7 +344,7 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
                       className="px-2.5 py-1 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg text-[11px] font-semibold text-[#36251D]"
                     >
                       <option value="">Unassigned Stylist</option>
-                      {staff.map((st) => (
+                      {branchStaff.map((st) => (
                         <option key={st.id} value={st.id}>
                           {st.name}
                         </option>
@@ -412,7 +458,8 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
                 <option value="CASH">Cash</option>
                 <option value="UPI">UPI</option>
                 <option value="CARD">Card</option>
-                <option value="SPLIT">Split (Cash + UPI)</option>
+                {paymentMethod === "RAZORPAY" && <option value="RAZORPAY">Razorpay (Online)</option>}
+                <option value="SPLIT">Split Payment</option>
                 {invoice.customerId && invoice.customerId !== "cst_walkin" && (
                   <option value="WALLET">Customer Wallet</option>
                 )}
@@ -421,6 +468,8 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <input
                     type="number"
+                    min={0}
+                    step="0.01"
                     placeholder="Cash ₹"
                     value={splitCash}
                     onChange={(e) => setSplitCash(e.target.value)}
@@ -428,11 +477,33 @@ export function EditInvoiceModal({ invoice, onClose, onSaved }: EditInvoiceModal
                   />
                   <input
                     type="number"
+                    min={0}
+                    step="0.01"
                     placeholder="UPI ₹"
                     value={splitUpi}
                     onChange={(e) => setSplitUpi(e.target.value)}
                     className="px-2.5 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg font-mono text-[#36251D]"
                   />
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    placeholder="Card ₹"
+                    value={splitCard}
+                    onChange={(e) => setSplitCard(e.target.value)}
+                    className="px-2.5 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg font-mono text-[#36251D]"
+                  />
+                  {invoice.customerId && invoice.customerId !== "cst_walkin" && (
+                    <input
+                      type="number"
+                      min={0}
+                      step="0.01"
+                      placeholder="Wallet ₹"
+                      value={splitWallet}
+                      onChange={(e) => setSplitWallet(e.target.value)}
+                      className="px-2.5 py-1.5 bg-[#E8D8C4] border border-[#D9C8B3] rounded-lg font-mono text-[#36251D]"
+                    />
+                  )}
                 </div>
               )}
             </div>

@@ -1060,8 +1060,21 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
                 {activeTab === "pos" && <PosView activeBranch={selectedBranch} />}
                 {activeTab === "customers" && (
                   <CustomersView
-                    onGoToPos={(_cid) => handleSelectTab("pos")}
-                    onGoToBooking={(_name, _phone) => handleSelectTab("calendar")}
+                    onGoToPos={(cid) => {
+                      const c = customers.find((x) => x.id === cid);
+                      if (c) {
+                        try {
+                          sessionStorage.setItem("Ruvexi_pos_prefill", JSON.stringify({ customerName: c.name }));
+                        } catch {}
+                      }
+                      handleSelectTab("pos");
+                    }}
+                    onGoToBooking={(name, phone) => {
+                      try {
+                        sessionStorage.setItem("Ruvexi_booking_prefill", JSON.stringify({ customerName: name, customerPhone: phone }));
+                      } catch {}
+                      handleSelectTab("calendar");
+                    }}
                     activeBranch={selectedBranch}
                   />
                 )}

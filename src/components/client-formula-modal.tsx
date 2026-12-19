@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { CustomerProfile, Invoice } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
+import { phoneMatchKey } from "@/lib/phone-utils";
 import {
   X,
   Crown,
@@ -43,10 +44,11 @@ export function ClientFormulaModal({
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [copiedWhatsApp, setCopiedWhatsApp] = useState(false);
 
+  const custPhoneKey = phoneMatchKey(customer.phone);
   const customerInvoices = invoices.filter(
     (inv) =>
-      inv.customerName.toLowerCase() === customer.name.toLowerCase() ||
-      inv.customerPhone === customer.phone
+      (inv.customerId && inv.customerId === customer.id) ||
+      (custPhoneKey && phoneMatchKey(inv.customerPhone) === custPhoneKey)
   );
 
   const handleSaveFormula = (e: React.FormEvent) => {
@@ -72,7 +74,7 @@ export function ClientFormulaModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2.5 sm:p-4 animate-in fade-in duration-200">
       <div className="bg-[#FBF8F2] rounded-2xl sm:rounded-3xl shadow-2xl border border-[#D9C8B3] w-full max-w-3xl max-h-[92vh] overflow-y-auto flex flex-col text-[#36251D]">
         {/* Header with VIP Badge */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#080808] via-[#101010] to-[#151515] text-white border-b border-[#D9C8B3] relative">
+        <div className="p-4 sm:p-6 bg-[#F2E7D5] text-[#36251D] border-b border-[#D9C8B3] relative">
           <button
             onClick={onClose}
             className="absolute top-5 right-5 p-2 rounded-full bg-[#E8D8C4] hover:bg-[#E4CFB7] text-[#756257] hover:text-[#36251D] transition-colors cursor-pointer"

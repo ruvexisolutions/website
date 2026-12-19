@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
 import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, downloadCsvFile, parseBackendDate } from "@/lib/utils";
 import { AiIntelligencePanel } from "./ai/ai-intelligence-panel";
 import {
   BarChart3,
@@ -156,8 +156,9 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
           role: sp.role || stObj?.role || "Stylist",
           avatar: stObj?.avatar,
           servicesCount: sp.servicesCount || 0,
-          commissionRate: sp.commissionRate || 15,
+          commissionRate: sp.commissionRate ?? 0,
           revenue: sp.revenue || 0,
+          tipsEarned: sp.tipsEarned || 0,
           commissionEarned: sp.commissionEarned || 0,
         };
       })
@@ -167,8 +168,9 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
         role: st.role || "Stylist",
         avatar: st.avatar,
         servicesCount: st.todayServicesCount || 0,
-        commissionRate: st.commissionRate || 15,
+        commissionRate: st.commissionRate ?? 0,
         revenue: st.todayRevenue || 0,
+        tipsEarned: 0,
         commissionEarned: st.todayCommission || 0,
       }));
 
@@ -177,35 +179,48 @@ export function ReportsView({ activeBranch }: { activeBranch?: string } = {}) {
   };
 
   const handleExportCSV = () => {
-    const headers = "InvoiceNumber,Date,Customer,PaymentMethod,Subtotal,Discount,GST,Total\n";
-    const rows = invoices
-      .map(
-        (i) =>
-          `"${i.invoiceNumber}","${i.date || ""}","${i.customerName}","${i.paymentMethod}",${i.subtotal},${i.discount || i.discountAmount || 0},${i.gstAmount || i.taxAmount || 0},${i.total || i.grandTotal || 0}`
-      )
-      .join("\n");
-    const blob = new Blob([headers + rows], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Ruvexi_sales_report_${new Date().toISOString().split("T")[0]}.csv`;
-    a.click();
+    const nowMs = Date.now();
+    const cutoffMs =
+      dateFilter === "today"
+        ? new Date().setHours(0, 0, 0, 0)
+        : dateFilter === "week"
+        ? nowMs - 7 * 86400000
+        : nowMs - 30 * 86400000;
+    const filteredInvs = invoices.filter((i) => {
+      const dt = parseBackendDate(i.paidAt || i.createdAt || i.date);
+      return dt ? dt.getTime() >= cutoffMs : false;
+    });
+    downloadCsvFile(
+      `Ruvexi_sales_report_${dateFilter}_${new Date().toISOString().split("T")[0]}.csv`,
+      ["InvoiceNumber", "Date", "Customer", "Status", "PaymentMethod", "Subtotal", "Discount", "Refund", "Total"],
+      filteredInvs.map((i) => [
+        i.invoiceNumber,
+        i.date || i.createdAt || "",
+        i.customerName,
+        i.status || "paid",
+        i.paymentMethod,
+        i.subtotal,
+        i.discount || i.discountAmount || 0,
+        (i as any).refundAmount || 0,
+        i.total || i.grandTotal || 0,
+      ])
+    );
   };
 
   const handleExportStaffCSV = () => {
-    const headers = "StaffName,Role,ServicesCount,CommissionRatePercent,RevenueINR,CommissionEarnedINR\n";
-    const rows = staffRows
-      .map(
-        (st) =>
-          `"${String(st.name || "").replace(/"/g, '""')}","${String(st.role || "").replace(/"/g, '""')}",${st.servicesCount},${st.commissionRate},${st.revenue},${st.commissionEarned}`
-      )
-      .join("\n");
-    const blob = new Blob([headers + rows], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Ruvexi_staff_sales_${dateFilter}_${new Date().toISOString().split("T")[0]}.csv`;
-    a.click();
+    downloadCsvFile(
+      `Ruvexi_staff_sales_${dateFilter}_${new Date().toISOString().split("T")[0]}.csv`,
+      ["StaffName", "Role", "ServicesCount", "CommissionRatePercent", "RevenueINR", "TipsINR", "CommissionEarnedINR"],
+      staffRows.map((st: any) => [
+        st.name || "",
+        st.role || "",
+        st.servicesCount,
+        st.commissionRate,
+        st.revenue,
+        st.tipsEarned || 0,
+        st.commissionEarned,
+      ])
+    );
   };
 
   return (

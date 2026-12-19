@@ -2,7 +2,8 @@
 
 import React, { useMemo } from "react";
 import { Customer, Invoice, Appointment } from "@/lib/ruvexi-context";
-import { formatCurrency, getCustomerAvatarSrc } from "@/lib/utils";
+import { formatCurrency, getCustomerAvatarSrc, parseBackendDate } from "@/lib/utils";
+import { phoneMatchKey } from "@/lib/phone-utils";
 import { LoyaltyCardWidget } from "./loyalty-card-widget";
 import {
   AlertTriangle,
@@ -44,57 +45,58 @@ export function CustomerDetailView({
   onGoToBooking,
   onOpenFormula,
 }: CustomerDetailViewProps) {
+  const custPhoneKey = phoneMatchKey(customer.phone);
   const customerInvoices = useMemo(() => {
     return invoices
       .filter(
         (inv) =>
-          inv.customerId === customer.id ||
-          (customer.phone && inv.customerPhone === customer.phone) ||
-          (inv.customerName &&
-            inv.customerName.toLowerCase() === customer.name.toLowerCase())
+          (inv.customerId && inv.customerId === customer.id) ||
+          (custPhoneKey && phoneMatchKey(inv.customerPhone) === custPhoneKey)
       )
-      .sort((a, b) =>
-        (b.date || b.createdAt || "").localeCompare(a.date || a.createdAt || "")
-      );
-  }, [invoices, customer]);
+      .sort((a, b) => {
+        const ta = parseBackendDate(a.paidAt || a.createdAt || a.date)?.getTime() || 0;
+        const tb = parseBackendDate(b.paidAt || b.createdAt || b.date)?.getTime() || 0;
+        return tb - ta;
+      });
+  }, [invoices, customer.id, custPhoneKey]);
 
   const customerAppointments = useMemo(() => {
     return appointments
       .filter(
         (apt) =>
-          apt.customerId === customer.id ||
-          (customer.phone && apt.customerPhone === customer.phone) ||
-          (apt.customerName &&
-            apt.customerName.toLowerCase() === customer.name.toLowerCase())
+          (apt.customerId && apt.customerId === customer.id) ||
+          (custPhoneKey && phoneMatchKey(apt.customerPhone) === custPhoneKey)
       )
       .sort((a, b) =>
         `${b.date || ""} ${b.startTime || ""}`.localeCompare(
           `${a.date || ""} ${a.startTime || ""}`
         )
       );
-  }, [appointments, customer]);
+  }, [appointments, customer.id, custPhoneKey]);
 
   const customerFeedbacks = useMemo(() => {
     return feedbacks.filter(
       (fb) =>
-        fb.customerId === customer.id ||
-        (customer.phone && fb.customerPhone === customer.phone) ||
-        (fb.customerName &&
-          fb.customerName.toLowerCase() === customer.name.toLowerCase())
+        (fb.customerId && fb.customerId === customer.id) ||
+        (custPhoneKey && phoneMatchKey(fb.customerPhone) === custPhoneKey)
     );
-  }, [feedbacks, customer]);
+  }, [feedbacks, customer.id, custPhoneKey]);
 
-  const lifetimeSpend = Math.max(
-    Number(customer.totalSpent || customer.totalSpend || 0),
-    customerInvoices
-      .filter((i) => i.status !== "refunded")
-      .reduce((sum, i) => sum + Number(i.grandTotal ?? i.total ?? i.subtotal ?? 0), 0)
+  const settledInvoices = customerInvoices.filter((i) =>
+    ["paid", "partially_refunded"].includes(String(i.status || "").toLowerCase())
   );
+  const settledSpendNet = settledInvoices.reduce(
+    (sum, i) =>
+      sum +
+      Math.max(
+        0,
+        Number(i.grandTotal ?? i.total ?? i.subtotal ?? 0) - Number((i as any).refundAmount ?? 0)
+      ),
+    0
+  );
+  const lifetimeSpend = Number(customer.totalSpent ?? customer.totalSpend ?? settledSpendNet) || settledSpendNet;
 
-  const totalVisits = Math.max(
-    Number(customer.visitsCount || customer.totalVisits || 0),
-    customerInvoices.length
-  );
+  const totalVisits = Number(customer.visitsCount ?? customer.totalVisits ?? settledInvoices.length) || settledInvoices.length;
 
   const lastVisitDisplay =
     customer.lastVisitDate ||
@@ -403,6 +405,22 @@ export function CustomerDetailView({
                           </span>
                         </div>
                         <div className="flex items-center gap-2 font-mono">
+                          {(() => {
+                            const st = String(inv.status || "paid").toLowerCase();
+                            const badgeCls =
+                              st === "paid"
+                                ? "bg-emerald-500/15 text-emerald-700"
+                                : st === "partially_refunded"
+                                ? "bg-amber-500/15 text-amber-700"
+                                : st === "refunded" || st === "cancelled"
+                                ? "bg-rose-500/15 text-rose-700"
+                                : "bg-[#E8D8C4] text-[#A97843]";
+                            return (
+                              <span className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded ${badgeCls}`}>
+                                {st.replace("_", " ")}
+                              </span>
+                            );
+                          })()}
                           <span className="text-[10px] uppercase px-2 py-0.5 rounded bg-[#E8D8C4] text-[#36251D]">
                             {inv.paymentMethod}
                           </span>

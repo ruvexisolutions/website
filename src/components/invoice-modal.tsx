@@ -55,20 +55,34 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
   const normalizedRole = normalizeRole(user?.role);
   const isManager = normalizedRole === "SALON_MANAGER";
   const statusLower = String(invoice.status || "").toLowerCase();
-  const isCancelledOrRefunded = statusLower === "refunded" || statusLower === "cancelled";
-  const canEditBill = !isCancelledOrRefunded && (statusLower !== "paid" || isManager);
-  const canRefundBill = statusLower === "paid" && isManager;
+  const isProvisional = /^inv_\d{10,}$/.test(String(invoice?.id || ""));
+  const isPaid = statusLower === "paid";
+  const isPartiallyRefunded = statusLower === "partially_refunded";
+  const isRefunded = statusLower === "refunded";
+  const isCancelled = statusLower === "cancelled";
+  const isPending = !isPaid && !isPartiallyRefunded && !isRefunded && !isCancelled;
+  const isCancelledOrRefunded = isRefunded || isCancelled || isPartiallyRefunded;
+  const canEditBill = !isProvisional && !isCancelledOrRefunded && (!isPaid || isManager);
+  const canRefundBill = !isProvisional && (isPaid || isPartiallyRefunded) && isManager;
+
+  useEffect(() => {
+    setInvoice(initialInvoice);
+  }, [initialInvoice?.id, initialInvoice?.status, initialInvoice?.grandTotal, initialInvoice?.editedAt]);
 
   const handleConfirmRefund = async () => {
     if (!invoice?.id) return;
     setIsRefunding(true);
     try {
-      const updated = await refundInvoice(invoice.id, {
+      const res = await refundInvoice(invoice.id, {
         reason: refundReason.trim() || "Manager refund",
       });
-      setInvoice(updated);
+      if (!res?.success || !res.invoice) {
+        showToast(res?.error || "Failed to refund invoice.", "error");
+        return;
+      }
+      setInvoice(res.invoice);
       setShowRefundConfirm(false);
-      onPaymentConfirmed?.(updated);
+      onPaymentConfirmed?.(res.invoice);
       showToast("Invoice refunded and stock/loyalty reversed.", "success");
     } catch (err: any) {
       showToast(err?.message || "Failed to refund invoice.", "error");
@@ -117,9 +131,8 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
     }
   };
 
-  const isPaid = invoice.status === "paid" || invoice.status === "PAID";
-  const isUpi = invoice.paymentMethod?.toUpperCase().includes("UPI");
-  const isCash = invoice.paymentMethod?.toUpperCase().includes("CASH");
+  const isUpi = String(invoice.paymentMethod || "").toUpperCase().includes("UPI");
+  const isCash = String(invoice.paymentMethod || "").toUpperCase().includes("CASH");
 
   // Dynamically generate standard UPI URI & QR Code if UPI is selected
   useEffect(() => {
@@ -157,9 +170,22 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
     setIsConfirmingUpi(true);
     setConfirmationError(null);
     try {
+      const rawPm = String(invoice.paymentMethod || "UPI").toUpperCase();
+      const confirmPm = rawPm.includes("CASH")
+        ? "CASH"
+        : rawPm.includes("WALLET")
+        ? "WALLET"
+        : rawPm.includes("SPLIT")
+        ? "SPLIT"
+        : rawPm.includes("CARD")
+        ? "CARD"
+        : "UPI";
       const res = await RuvexiApi.confirmPayment(invoice.id, {
-        paymentMethod: "UPI",
+        paymentMethod: confirmPm,
         explicitVerification: true,
+        ...(confirmPm === "SPLIT" && (invoice.paymentBreakdown || invoice.splitDetails)
+          ? { paymentBreakdown: invoice.paymentBreakdown || invoice.splitDetails }
+          : {}),
         notes: "Manual counter verification confirmed by receptionist via salon receiving app",
       });
       if (res && res.invoice) {
@@ -196,7 +222,8 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
     const text = encodeURIComponent(
       `Hi ${invoice.customerName}! ✨ Thank you for visiting ${salon.name}.\n\nOfficial Invoice: ${invoice.invoiceNumber}\nStatus: ${statusNote}\nTotal: ${formatCurrency(totalAmount)}\nPayment Method: ${invoice.paymentMethod}\n${invoice.paymentReference ? `Reference: ${invoice.paymentReference}\n` : ""}\nServices: ${invoice.items?.map((i: any) => i.name).join(", ")}\n\nWe look forward to welcoming you back!`
     );
-    const phoneClean = (invoice.customerPhone || "").replace(/[^0-9]/g, "");
+    const phoneDigits = (invoice.customerPhone || "").replace(/[^0-9]/g, "");
+    const phoneClean = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
     if (phoneClean && phoneClean.length > 5) {
       window.open(`https://wa.me/${phoneClean}?text=${text}`, "_blank");
     } else {
@@ -228,7 +255,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
               onClick={() => setReceiptMode("a4")}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 receiptMode === "a4"
-                  ? "bg-[#36251D] text-slate-950 shadow-sm"
+                  ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
                   : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
@@ -239,7 +266,7 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
               onClick={() => setReceiptMode("thermal")}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 receiptMode === "thermal"
-                  ? "bg-[#36251D] text-slate-950 shadow-sm"
+                  ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
                   : "text-[#756257] hover:text-[#36251D]"
               }`}
             >
@@ -392,6 +419,18 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                 {isPaid ? (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> PAID IN FULL
+                  </span>
+                ) : isPartiallyRefunded ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 mb-1">
+                    <RotateCcw className="w-3.5 h-3.5 text-amber-700" /> PARTIALLY REFUNDED
+                  </span>
+                ) : isRefunded ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-rose-100 text-rose-800 mb-1">
+                    <RotateCcw className="w-3.5 h-3.5 text-rose-600" /> REFUNDED
+                  </span>
+                ) : isCancelled ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-slate-200 text-slate-700 mb-1">
+                    <X className="w-3.5 h-3.5 text-slate-600" /> CANCELLED
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 mb-1">
@@ -554,6 +593,27 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                     )}
                   </div>
                 </div>
+                ) : isRefunded || isCancelled || isPartiallyRefunded ? (
+                  <div className={`p-4 rounded-2xl border text-xs space-y-2 ${isPartiallyRefunded ? "bg-amber-50 border-amber-200 text-amber-900" : "bg-rose-50 border-rose-200 text-rose-900"}`}>
+                    <div className="flex items-center gap-2 font-extrabold text-sm">
+                      <RotateCcw className="w-4 h-4 shrink-0" />
+                      <span>
+                        {isPartiallyRefunded
+                          ? "Partially Refunded Invoice"
+                          : isRefunded
+                          ? "Invoice Refunded & Reversed"
+                          : "Invoice Cancelled"}
+                      </span>
+                    </div>
+                    {Number(invoice.refundAmount || 0) > 0 && (
+                      <p className="font-mono font-bold">
+                        Refunded Total: {formatCurrency(Number(invoice.refundAmount))}
+                      </p>
+                    )}
+                    {invoice.refundReason && (
+                      <p className="text-[11px] opacity-85">Reason: {invoice.refundReason}</p>
+                    )}
+                  </div>
                 ) : (
                   /* Pending Invoice Verification Card */
                   <div className="p-4 bg-amber-50 rounded-2xl border border-amber-300 text-xs text-amber-900 space-y-3">
@@ -595,11 +655,11 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                     <button
                       type="button"
                       onClick={handleConfirmUpiPayment}
-                      disabled={isConfirmingUpi}
+                      disabled={isConfirmingUpi || isProvisional}
                       className="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
                     >
                       <UserCheck className="w-4 h-4" />
-                      <span>{isConfirmingUpi ? "Confirming on Server..." : "Verify & Confirm Payment Received"}</span>
+                      <span>{isProvisional ? "Syncing bill with server..." : isConfirmingUpi ? "Confirming on Server..." : "Verify & Confirm Payment Received"}</span>
                     </button>
                   </div>
                 )}
@@ -624,16 +684,38 @@ export function InvoiceModal({ invoice: initialInvoice, salon, onClose, onPaymen
                     <span className="font-mono">- {formatCurrency(invoice.membershipDiscountAmount)}</span>
                   </div>
                 )}
-                {Number(invoice.discountAmount ?? invoice.discount ?? 0) > 0 && (
-                  <div className="flex justify-between text-emerald-600 font-bold">
-                    <span>Privilege Voucher:</span>
-                    <span className="font-mono">- {formatCurrency(invoice.discountAmount ?? invoice.discount)}</span>
-                  </div>
-                )}
+                {(() => {
+                  const voucherOnly = Math.max(
+                    0,
+                    Number(invoice.discountAmount ?? invoice.discount ?? 0) - Number(invoice.membershipDiscountAmount || 0)
+                  );
+                  return voucherOnly > 0 ? (
+                    <div className="flex justify-between text-emerald-600 font-bold">
+                      <span>Privilege Voucher:</span>
+                      <span className="font-mono">- {formatCurrency(voucherOnly)}</span>
+                    </div>
+                  ) : null;
+                })()}
                 {Number(invoice.loyaltyPointsRedeemed || 0) > 0 && (
                   <div className="flex justify-between text-[#A97843] font-bold">
-                    <span>Loyalty Points ({invoice.loyaltyPointsRedeemed} pts):</span>
-                    <span className="font-mono">Redeemed</span>
+                    <span>Loyalty ({invoice.loyaltyPointsRedeemed} pts):</span>
+                    <span className="font-mono">
+                      {Number(invoice.pointsDiscount || 0) > 0
+                        ? `- ${formatCurrency(Number(invoice.pointsDiscount))}`
+                        : "Redeemed"}
+                    </span>
+                  </div>
+                )}
+                {Number(invoice.tipAmount || 0) > 0 && (
+                  <div className="flex justify-between text-slate-700 font-semibold">
+                    <span>Stylist Tip / Gratuity:</span>
+                    <span className="font-mono">+ {formatCurrency(Number(invoice.tipAmount))}</span>
+                  </div>
+                )}
+                {Number(invoice.refundAmount || 0) > 0 && (
+                  <div className="flex justify-between text-rose-700 font-bold">
+                    <span>Refunded Amount:</span>
+                    <span className="font-mono">- {formatCurrency(Number(invoice.refundAmount))}</span>
                   </div>
                 )}
                 {Array.isArray(invoice.editHistory) && invoice.editHistory.length > 0 && (

@@ -38,6 +38,7 @@ export function LoyaltyCardWidget({ customer, onUpdated }: LoyaltyCardWidgetProp
   } = useRuvexi();
 
   const isManager = getRoleConfig(user?.role).capabilities.canEditSalonSettings;
+  const canBill = getRoleConfig(user?.role).capabilities.canCreateBilling;
 
   const [cardData, setCardData] = useState<any>(null);
   const [qrUrl, setQrUrl] = useState<string>("");
@@ -78,7 +79,30 @@ export function LoyaltyCardWidget({ customer, onUpdated }: LoyaltyCardWidgetProp
   };
 
   useEffect(() => {
-    loadCard();
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      try {
+        const res = await RuvexiApi.getCustomerLoyaltyCard(customer.id);
+        if (cancelled) return;
+        setCardData(res);
+        if (res?.qrPayload) {
+          const dataUrl = await QRCode.toDataURL(res.qrPayload, {
+            width: 180,
+            margin: 1,
+            color: { dark: "#36251D", light: "#FFFDF9" },
+          });
+          if (!cancelled) setQrUrl(dataUrl);
+        }
+      } catch {
+        if (!cancelled) setCardData(null);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [customer.id]);
 
   useEffect(() => {
@@ -319,13 +343,15 @@ export function LoyaltyCardWidget({ customer, onUpdated }: LoyaltyCardWidgetProp
               {copiedLink ? "Link Copied" : "Copy Card Link"}
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => setShowEnrollModal(true)}
-            className="px-3 py-1.5 rounded-xl bg-[#E8D8C4] hover:bg-[#FFFDF9] text-[#36251D] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Crown className="w-3 h-3" /> {activeMem ? "Change Membership" : "Enroll Membership"}
-          </button>
+          {canBill && (
+            <button
+              type="button"
+              onClick={() => setShowEnrollModal(true)}
+              className="px-3 py-1.5 rounded-xl bg-[#E8D8C4] hover:bg-[#FFFDF9] text-[#36251D] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Crown className="w-3 h-3" /> {activeMem ? "Change Membership" : "Enroll Membership"}
+            </button>
+          )}
           {activeMem && isManager && (
             <button
               type="button"

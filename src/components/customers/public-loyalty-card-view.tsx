@@ -35,7 +35,7 @@ export function PublicLoyaltyCardView({
       setQrUrl(qr);
     } catch (err: any) {
       setCard(null);
-      setError(err?.message || "No loyalty card found for that code or phone number.");
+      setError(err?.message || "No loyalty card found for that card number.");
     } finally {
       setLoading(false);
     }
@@ -65,7 +65,7 @@ export function PublicLoyaltyCardView({
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9A8678]" />
             <input
               type="text"
-              placeholder="Card # (RVX-...) or Phone Number"
+              placeholder="Enter Loyalty Card # (RVX-XXXX-XXXX)"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value)}
               className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#E8D8C4] border border-[#D9C8B3] text-xs font-mono text-[#36251D]"

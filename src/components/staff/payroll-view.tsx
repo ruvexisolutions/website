@@ -440,7 +440,12 @@ export function PayrollView({ activeBranch }: PayrollViewProps) {
                   type="number"
                   min={0}
                   value={bonusAmount}
-                  onChange={(e) => setBonusAmount(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setBonusAmount(next);
+                    const due = Math.max(0, Number(payoutStaff.balanceDue || 0) + (Number(next) || 0) - (Number(deductionAmount) || 0) - (Number(advanceAmount) || 0));
+                    setPaidAmount(String(Math.round(due * 100) / 100));
+                  }}
                   className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-mono font-bold text-[#36251D]"
                 />
               </div>
@@ -452,7 +457,12 @@ export function PayrollView({ activeBranch }: PayrollViewProps) {
                   type="number"
                   min={0}
                   value={deductionAmount}
-                  onChange={(e) => setDeductionAmount(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setDeductionAmount(next);
+                    const due = Math.max(0, Number(payoutStaff.balanceDue || 0) + (Number(bonusAmount) || 0) - (Number(next) || 0) - (Number(advanceAmount) || 0));
+                    setPaidAmount(String(Math.round(due * 100) / 100));
+                  }}
                   className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-mono font-bold text-[#36251D]"
                 />
               </div>
@@ -464,10 +474,23 @@ export function PayrollView({ activeBranch }: PayrollViewProps) {
                   type="number"
                   min={0}
                   value={advanceAmount}
-                  onChange={(e) => setAdvanceAmount(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setAdvanceAmount(next);
+                    const due = Math.max(0, Number(payoutStaff.balanceDue || 0) + (Number(bonusAmount) || 0) - (Number(deductionAmount) || 0) - (Number(next) || 0));
+                    setPaidAmount(String(Math.round(due * 100) / 100));
+                  }}
                   className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl font-mono font-bold text-[#36251D]"
                 />
               </div>
+            </div>
+            <div className="px-3 py-2 rounded-xl bg-[#E8D8C4]/70 border border-[#D9C8B3] flex items-center justify-between text-[11px] font-mono">
+              <span className="text-[#756257]">Net After Adjustments:</span>
+              <span className="font-extrabold text-[#36251D]">
+                {formatCurrency(
+                  Math.max(0, Number(payoutStaff.balanceDue || 0) + (Number(bonusAmount) || 0) - (Number(deductionAmount) || 0) - (Number(advanceAmount) || 0))
+                )}
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -529,7 +552,19 @@ export function PayrollView({ activeBranch }: PayrollViewProps) {
       {/* Printable Payslip Modal */}
       {payslipRow && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#FFFDF9] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md space-y-4 text-xs text-[#36251D]">
+          <style jsx global>{`
+            @media print {
+              body * { visibility: hidden !important; }
+              #printable-payslip-content, #printable-payslip-content * { visibility: visible !important; }
+              #printable-payslip-content {
+                position: absolute !important; left: 0 !important; top: 0 !important;
+                width: 100% !important; max-width: 100% !important; margin: 0 !important;
+                box-shadow: none !important; border: none !important;
+              }
+              .no-print-payslip { display: none !important; }
+            }
+          `}</style>
+          <div id="printable-payslip-content" className="bg-[#FFFDF9] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md space-y-4 text-xs text-[#36251D]">
             <div className="flex items-start justify-between border-b border-[#D9C8B3] pb-3">
               <div>
                 <h3 className="font-serif font-bold text-lg">{salon.name} — Payslip</h3>
@@ -554,10 +589,10 @@ export function PayrollView({ activeBranch }: PayrollViewProps) {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#756257]">Days Worked (P/H/A):</span>
+                <span className="text-[#756257]">Days Worked (P/H/L/A):</span>
                 <span>
                   {payslipRow.effectiveWorkDays} ({payslipRow.daysPresent}/{payslipRow.halfDays}/
-                  {payslipRow.absents})
+                  {payslipRow.leaves || 0}/{payslipRow.absents})
                 </span>
               </div>
               <div className="flex justify-between pt-2 border-t border-[#D9C8B3]">
@@ -606,7 +641,7 @@ export function PayrollView({ activeBranch }: PayrollViewProps) {
               </div>
             </div>
 
-            <div className="flex gap-2 pt-2">
+            <div className="flex gap-2 pt-2 no-print-payslip">
               <button
                 type="button"
                 onClick={() => window.print()}

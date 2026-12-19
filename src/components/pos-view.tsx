@@ -660,11 +660,11 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         subtotal,
         discount: appliedDiscount,
         discountAmount: appliedDiscount,
-        applyMembershipDiscount: appliedDiscount === 0,
-        membershipDiscountPercent,
-        membershipDiscountAmount,
+        applyMembershipDiscount: !isWalkIn && appliedDiscount === 0,
+        membershipDiscountPercent: isWalkIn ? 0 : membershipDiscountPercent,
+        membershipDiscountAmount: isWalkIn ? 0 : membershipDiscountAmount,
         membershipTierSnapshot:
-          membershipDiscountAmount > 0
+          !isWalkIn && membershipDiscountAmount > 0
             ? selectedCustomerMembership?.planName || selectedCustomerMembership?.tierCode
             : undefined,
         loyaltyPointsRedeemed: redeemedPts,
@@ -686,7 +686,9 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
         notes: extraDetails.notes || (txnRef ? `${method} Ref: ${txnRef}` : undefined),
         loyaltyPointsEarned: pointsEarned,
         loyaltyPointsBalance: balancePoints,
-      } as any);
+      } as any, (savedInv) => {
+        setActiveInvoice((prev: any) => (prev && prev.id === newInvoice.id ? savedInv : prev));
+      });
 
       // Reset checkout form
       setCart([]);
@@ -1101,7 +1103,10 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                     <User className="w-3.5 h-3.5 text-[#36251D]" /> Client Details
                   </label>
                   <button
-                    onClick={() => setIsWalkIn(!isWalkIn)}
+                    onClick={() => {
+                      setIsWalkIn(!isWalkIn);
+                      setRedeemLoyalty(false);
+                    }}
                     className="text-xs text-[#36251D] hover:underline font-bold"
                   >
                     {isWalkIn ? "Pick Registered Client" : "+ New Walk-In Client"}
@@ -2133,9 +2138,24 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#E8D8C4] text-[#36251D] border border-[#D9C8B3]">
                           {inv.paymentMethod}
                         </span>
-                        {inv.status === "pending" && (
+                        {String(inv.status || "").toLowerCase() === "pending" && (
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#A97843]/15 text-[#A97843] border border-[#A97843]/30 uppercase">
                             Pending
+                          </span>
+                        )}
+                        {String(inv.status || "").toLowerCase() === "partially_refunded" && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 border border-amber-500/30 uppercase">
+                            Partial Refund
+                          </span>
+                        )}
+                        {String(inv.status || "").toLowerCase() === "refunded" && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-700 border border-rose-500/30 uppercase">
+                            Refunded
+                          </span>
+                        )}
+                        {String(inv.status || "").toLowerCase() === "cancelled" && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-500/15 text-slate-700 border border-slate-500/30 uppercase">
+                            Cancelled
                           </span>
                         )}
                       </div>
@@ -2155,7 +2175,7 @@ export function PosView({ activeBranch }: { activeBranch?: string } = {}) {
                         >
                           <Printer className="w-3.5 h-3.5" /> {inv.status === "pending" ? "Settle / Receipt" : "View Receipt"}
                         </button>
-                        {!["refunded", "cancelled"].includes(String(inv.status || "").toLowerCase()) &&
+                        {!["refunded", "partially_refunded", "cancelled"].includes(String(inv.status || "").toLowerCase()) &&
                           (String(inv.status || "").toLowerCase() !== "paid" || isPosManager) && (
                             <button
                               type="button"

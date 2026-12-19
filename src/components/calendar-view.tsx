@@ -134,6 +134,32 @@ export function CalendarView({ onGoToPosBilling, activeBranch }: CalendarViewPro
   };
 
   React.useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("Ruvexi_booking_prefill");
+      if (!raw) return;
+      sessionStorage.removeItem("Ruvexi_booking_prefill");
+      const parsed = JSON.parse(raw) as { customerName?: string; customerPhone?: string };
+      const preName = String(parsed?.customerName || "").trim();
+      const prePhone = String(parsed?.customerPhone || "").trim();
+      if (!preName && !prePhone) return;
+      const existing = prePhone ? findCustomerByPhone(customers, prePhone) : undefined;
+      setBookingConflictError(null);
+      if (existing) {
+        setCustomerMode("existing");
+        setSelectedExistingCustomerId(existing.id);
+        setCustomerSearch(existing.name || preName);
+      } else {
+        setCustomerMode("new");
+        setCustName(preName);
+        setCustPhone(prePhone);
+      }
+      setShowBookModal(true);
+    } catch {
+      // ignore malformed prefill payload
+    }
+  }, [customers]);
+
+  React.useEffect(() => {
     if (services.length > 0 && !services.some((s) => s.name === serviceName)) {
       setServiceName(services[0].name);
     }

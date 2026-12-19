@@ -103,3 +103,32 @@ test("all enterprise CRM, Loyalty Card, Membership, Payroll, and Bill Editing mo
   const reportsSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/reports-view.tsx"), "utf8");
   assert.match(reportsSrc, /handleExportStaffCSV/);
 });
+
+test("audit regression checks: CSV sanitization, refund wrapper, Edit modal in detail view, Suspense, walk-in flag", () => {
+  const { csvCell } = loadTsModule("src/lib/utils.ts");
+  assert.equal(csvCell("=CMD|' /C calc'!A0"), `"'=CMD|' /C calc'!A0"`);
+  assert.equal(csvCell("+1+2"), `"'+1+2"`);
+  assert.equal(csvCell(`Alice "A"`), `"Alice ""A"""`);
+  assert.equal(csvCell("Safe Name"), `"Safe Name"`);
+
+  const invModalSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/invoice-modal.tsx"), "utf8");
+  assert.match(invModalSrc, /if \(!res\?\.success \|\| !res\.invoice\)/);
+  assert.match(invModalSrc, /isProvisional/);
+  assert.match(invModalSrc, /voucherOnly/);
+
+  const staffSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/staff-view.tsx"), "utf8");
+  assert.doesNotMatch(staffSrc, /\/join\/\$\{salon\?\.id\}/);
+  assert.match(staffSrc, /\{editStaffModal\}/);
+  assert.match(staffSrc, /normalizeRole\(user\?\.role\)/);
+
+  const posSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/pos-view.tsx"), "utf8");
+  assert.match(posSrc, /applyMembershipDiscount:\s*!isWalkIn/);
+
+  for (const rel of [
+    "src/app/book/[salonSlug]/card/page.tsx",
+    "src/app/(tenant-site)/[salonSlug]/card/page.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(process.cwd(), rel), "utf8");
+    assert.match(src, /<Suspense/);
+  }
+});

@@ -20,6 +20,13 @@ export interface ThermalReceiptProps {
     }>;
     subtotal: number;
     discount?: number;
+    membershipDiscountAmount?: number;
+    membershipTierSnapshot?: string;
+    pointsDiscount?: number;
+    loyaltyPointsRedeemed?: number;
+    refundAmount?: number;
+    editedByName?: string;
+    editHistory?: any[];
     gstAmount?: number;
     tipAmount?: number;
     total: number;
@@ -34,6 +41,7 @@ export interface ThermalReceiptProps {
       cash?: number;
       upi?: number;
       card?: number;
+      wallet?: number;
       tendered?: number;
       change?: number;
     };
@@ -252,10 +260,27 @@ export function ThermalReceipt({ invoice, salon, onClose }: ThermalReceiptProps)
             <span>{formatCurrency(invoice.subtotal)}</span>
           </div>
 
-          {invoice.discount ? (
+          {Number(invoice.membershipDiscountAmount || 0) > 0 ? (
             <div className="flex justify-between font-bold text-emerald-800">
-              <span>Discount / Voucher:</span>
-              <span>- {formatCurrency(invoice.discount)}</span>
+              <span>Membership ({invoice.membershipTierSnapshot || "VIP"}):</span>
+              <span>- {formatCurrency(Number(invoice.membershipDiscountAmount))}</span>
+            </div>
+          ) : null}
+
+          {(() => {
+            const voucher = Math.max(0, Number(invoice.discount || 0) - Number(invoice.membershipDiscountAmount || 0));
+            return voucher > 0 ? (
+              <div className="flex justify-between font-bold text-emerald-800">
+                <span>Discount / Voucher:</span>
+                <span>- {formatCurrency(voucher)}</span>
+              </div>
+            ) : null;
+          })()}
+
+          {Number(invoice.pointsDiscount || 0) > 0 ? (
+            <div className="flex justify-between font-bold text-amber-800">
+              <span>Points ({invoice.loyaltyPointsRedeemed || 0} pts):</span>
+              <span>- {formatCurrency(Number(invoice.pointsDiscount))}</span>
             </div>
           ) : null}
 
@@ -263,6 +288,19 @@ export function ThermalReceipt({ invoice, salon, onClose }: ThermalReceiptProps)
             <div className="flex justify-between text-[10px] text-slate-700">
               <span>Stylist Gratuity / Tip:</span>
               <span>{formatCurrency(invoice.tipAmount)}</span>
+            </div>
+          ) : null}
+
+          {Number(invoice.refundAmount || 0) > 0 ? (
+            <div className="flex justify-between font-bold text-rose-700">
+              <span>Refunded:</span>
+              <span>- {formatCurrency(Number(invoice.refundAmount))}</span>
+            </div>
+          ) : null}
+
+          {Array.isArray(invoice.editHistory) && invoice.editHistory.length > 0 ? (
+            <div className="text-[9px] text-slate-600 italic">
+              Edited {invoice.editHistory.length}x{invoice.editedByName ? ` by ${invoice.editedByName}` : ""}
             </div>
           ) : null}
 
@@ -304,9 +342,14 @@ export function ThermalReceipt({ invoice, salon, onClose }: ThermalReceiptProps)
           )}
           <div className="flex justify-between text-[9px] text-slate-500 pt-0.5">
             <span>Settlement:</span>
-            <span className={invoice.status === "paid" ? "font-bold text-emerald-700 uppercase" : "font-bold text-amber-700 uppercase"}>
-              {invoice.status === "paid" ? "PAID • COUNTER VERIFIED" : "PENDING VERIFICATION"}
-            </span>
+            {(() => {
+              const st = String(invoice.status || "").toLowerCase();
+              if (st === "paid") return <span className="font-bold text-emerald-700 uppercase">PAID • COUNTER VERIFIED</span>;
+              if (st === "partially_refunded") return <span className="font-bold text-amber-700 uppercase">PARTIALLY REFUNDED</span>;
+              if (st === "refunded") return <span className="font-bold text-rose-700 uppercase">REFUNDED</span>;
+              if (st === "cancelled") return <span className="font-bold text-slate-600 uppercase">CANCELLED</span>;
+              return <span className="font-bold text-amber-700 uppercase">PENDING VERIFICATION</span>;
+            })()}
           </div>
         </div>
 
@@ -326,10 +369,16 @@ export function ThermalReceipt({ invoice, salon, onClose }: ThermalReceiptProps)
                 <span>{formatCurrency(invoice.splitDetails.upi)}</span>
               </div>
             )}
-            {invoice.splitDetails.card !== undefined && (
+            {invoice.splitDetails.card !== undefined && invoice.splitDetails.card > 0 && (
               <div className="flex justify-between">
                 <span>POS Card Swipe:</span>
                 <span>{formatCurrency(invoice.splitDetails.card)}</span>
+              </div>
+            )}
+            {invoice.splitDetails.wallet !== undefined && invoice.splitDetails.wallet > 0 && (
+              <div className="flex justify-between">
+                <span>Prepaid Wallet:</span>
+                <span>{formatCurrency(invoice.splitDetails.wallet)}</span>
               </div>
             )}
             {invoice.splitDetails.tendered !== undefined && (

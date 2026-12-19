@@ -65,3 +65,33 @@ export function isSameLocalCalendarDay(raw?: string | Date | null, refDate: Date
     parsed.getDate() === refDate.getDate()
   );
 }
+
+/**
+ * Neutralizes spreadsheet formula injection (=, +, -, @, tab, CR) and escapes RFC 4180 quotes.
+ */
+export function csvCell(value: unknown): string {
+  let str = String(value ?? "");
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
+/**
+ * Triggers a safe Blob CSV download without data-URI truncation (#, &, etc.).
+ */
+export function downloadCsvFile(filename: string, headers: string[], rows: unknown[][]): void {
+  const lines = [
+    headers.map((h) => csvCell(h)).join(","),
+    ...rows.map((r) => r.map((v) => csvCell(v)).join(",")),
+  ];
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.setAttribute("download", filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
