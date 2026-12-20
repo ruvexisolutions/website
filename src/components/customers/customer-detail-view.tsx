@@ -14,6 +14,7 @@ import {
   History,
   Mail,
   MessageSquare,
+  Pencil,
   Phone,
   Receipt,
   Scissors,
@@ -33,6 +34,7 @@ interface CustomerDetailViewProps {
   onGoToPos?: (customerId: string) => void;
   onGoToBooking?: (customerName: string, customerPhone: string) => void;
   onOpenFormula?: (customer: Customer) => void;
+  onEditCustomer?: (customer: Customer) => void;
 }
 
 export function CustomerDetailView({
@@ -44,6 +46,7 @@ export function CustomerDetailView({
   onGoToPos,
   onGoToBooking,
   onOpenFormula,
+  onEditCustomer,
 }: CustomerDetailViewProps) {
   const custPhoneKey = phoneMatchKey(customer.phone);
   const customerInvoices = useMemo(() => {
@@ -119,6 +122,16 @@ export function CustomerDetailView({
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
+            {onEditCustomer && (
+              <button
+                type="button"
+                onClick={() => onEditCustomer(customer)}
+                className="px-3.5 py-2 rounded-xl bg-[#E8D8C4] hover:bg-[#E4CFB7] border border-[#D9C8B3] text-xs font-bold text-[#36251D] flex items-center gap-1.5 cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                Edit Details
+              </button>
+            )}
             {onOpenFormula && (
               <button
                 type="button"

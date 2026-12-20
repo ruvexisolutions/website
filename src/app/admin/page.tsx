@@ -35,15 +35,27 @@ interface AdminSalonRecord {
   subscriptionStatus: "active" | "trial" | "expired" | "suspended" | string;
   subscriptionPlan: string;
   trialDaysLeft?: number;
+  fullAccessOverride?: boolean;
+  addons?: string[];
   totalGmv: number;
   customersCount: number;
 }
 
 const PLAN_PRICES: Record<string, number> = {
-  pro: 3499,
-  enterprise: 8999,
+  starter: 1799,
+  growth: 5999,
+  pro: 5999,
+  enterprise: 12999,
   free_trial: 0,
 };
+
+const AVAILABLE_ADDONS: { id: string; label: string }[] = [
+  { id: "ai_suite", label: "AI Suite" },
+  { id: "whatsapp_automation", label: "WhatsApp API" },
+  { id: "staff_geofence", label: "GPS Geofence" },
+  { id: "dual_billing", label: "Dual Billing" },
+  { id: "style_studio", label: "Style Studio" },
+];
 
 export default function AdminPage() {
   const { user, isAuthenticated, showToast } = useRuvexi();
@@ -114,7 +126,7 @@ export default function AdminPage() {
   const totalCustomers = salons.reduce((acc, s) => acc + (s.customersCount || 0), 0);
   const paidSalons = salons.filter((s) => s.subscriptionStatus === "active");
   const totalSubscriptionMrr = paidSalons.reduce(
-    (acc, s) => acc + (PLAN_PRICES[(s.subscriptionPlan || "pro").toLowerCase()] ?? 3499),
+    (acc, s) => acc + (PLAN_PRICES[(s.subscriptionPlan || "growth").toLowerCase()] ?? 5999),
     0
   );
 
@@ -135,16 +147,35 @@ export default function AdminPage() {
     return matchesSearch && matchesPayment;
   });
 
-  const handleActivatePlan = async (salonId: string, plan: "pro" | "enterprise") => {
+  const handleActivatePlan = async (salonId: string, plan: "starter" | "growth" | "enterprise") => {
     setBusySalonId(salonId);
     try {
       const res = await RuvexiApi.adminMarkSalonPaid(salonId, plan);
       if (res?.salon) {
         setSalons((prev) => prev.map((s) => (s.id === salonId ? { ...s, ...res.salon } : s)));
       }
-      showToast(`Activated ${plan.toUpperCase()} subscription in PostgreSQL!`, "success");
+      showToast(`Activated ${plan.toUpperCase()} combined package in PostgreSQL!`, "success");
     } catch (err: any) {
       showToast(err?.message || "Failed to activate salon plan.", "error");
+    } finally {
+      setBusySalonId(null);
+    }
+  };
+
+  const handleToggleAddon = async (salonRecord: AdminSalonRecord, addonId: string) => {
+    const current = Array.isArray(salonRecord.addons) ? salonRecord.addons : [];
+    const next = current.includes(addonId)
+      ? current.filter((a) => a !== addonId)
+      : [...current, addonId];
+    setBusySalonId(salonRecord.id);
+    try {
+      const res = await RuvexiApi.adminSetSalonEntitlements(salonRecord.id, { addons: next });
+      if (res?.salon) {
+        setSalons((prev) => prev.map((s) => (s.id === salonRecord.id ? { ...s, ...res.salon } : s)));
+      }
+      showToast(`Updated add-ons for ${salonRecord.name}.`, "success");
+    } catch (err: any) {
+      showToast(err?.message || "Failed to update add-ons.", "error");
     } finally {
       setBusySalonId(null);
     }
@@ -181,7 +212,7 @@ export default function AdminPage() {
       showToast("No valid phone number on file for this salon owner.", "error");
       return;
     }
-    const fee = PLAN_PRICES[(salon.subscriptionPlan || "pro").toLowerCase()] || 3499;
+    const fee = PLAN_PRICES[(salon.subscriptionPlan || "growth").toLowerCase()] || 5999;
     const monthLabel = new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" });
     const payUrl = `${window.location.origin}/subscription`;
     const message = `Hello ${salon.ownerName}, this is a reminder from Ruvexi Solutions regarding ${salon.name}'s ${monthLabel} platform plan (${formatCurrency(
@@ -201,7 +232,7 @@ export default function AdminPage() {
             </div>
             <div>
               <h1 className="text-base font-bold tracking-tight">Ruvexi Manual Subscription &amp; Tenant Console</h1>
-              <p className="text-[11px] text-[#9A8678]">Activate Pro / Enterprise salons manually, extend trials, or pause accounts</p>
+              <p className="text-[11px] text-[#9A8678]">Activate Starter / Growth / Enterprise combined packages, toggle add-ons, extend trials, or pause accounts</p>
             </div>
           </div>
           <div className="flex items-center gap-2.5">
@@ -335,8 +366,36 @@ export default function AdminPage() {
                             {s.city || "India"} • {s.chairs} Chairs • Owner: {s.ownerName} ({s.ownerPhone || s.email || "N/A"})
                           </div>
                         </td>
-                        <td className="py-4 px-4 font-mono uppercase text-[11px] text-[#36251D]">
-                          {s.subscriptionPlan || "free_trial"}
+                        <td className="py-4 px-4">
+                          <div className="font-mono uppercase text-[11px] font-semibold text-[#36251D] flex items-center gap-1.5">
+                            <span>{(s.subscriptionPlan || "free_trial") === "pro" ? "growth" : (s.subscriptionPlan || "free_trial")}</span>
+                            {s.fullAccessOverride && (
+                              <span className="px-1.5 py-0.5 rounded bg-[#526B55] text-[#FFFDF9] text-[9px] font-bold">
+                                FULL
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-1 mt-1.5">
+                            {AVAILABLE_ADDONS.map((ad) => {
+                              const active = Array.isArray(s.addons) && s.addons.includes(ad.id);
+                              return (
+                                <button
+                                  key={ad.id}
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => handleToggleAddon(s, ad.id)}
+                                  className={`px-1.5 py-0.5 rounded text-[9px] font-mono border cursor-pointer transition-colors ${
+                                    active
+                                      ? "bg-[#36251D] text-[#F2E7D5] border-[#36251D]"
+                                      : "bg-[#FFFDF9] text-[#756257] border-[#D9C8B3] hover:border-[#36251D]"
+                                  }`}
+                                >
+                                  {active ? "✓ " : "+ "}
+                                  {ad.label}
+                                </button>
+                              );
+                            })}
+                          </div>
                         </td>
                         <td className="py-4 px-4">
                           {isPaid ? (
@@ -359,14 +418,24 @@ export default function AdminPage() {
                         </td>
                         <td className="py-4 px-4 text-right">
                           <div className="flex flex-wrap items-center justify-end gap-1.5">
-                            {(!isPaid || s.subscriptionPlan !== "pro") && (
+                            {(!isPaid || s.subscriptionPlan !== "starter") && (
                               <button
                                 type="button"
                                 disabled={isBusy}
-                                onClick={() => handleActivatePlan(s.id, "pro")}
+                                onClick={() => handleActivatePlan(s.id, "starter")}
+                                className="px-2.5 py-1.5 rounded-lg bg-[#E8D8C4] hover:bg-[#D9C8B3] disabled:opacity-50 text-[#36251D] border border-[#D9C8B3] text-[11px] font-semibold cursor-pointer"
+                              >
+                                Starter
+                              </button>
+                            )}
+                            {(!isPaid || (s.subscriptionPlan !== "growth" && s.subscriptionPlan !== "pro")) && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => handleActivatePlan(s.id, "growth")}
                                 className="px-2.5 py-1.5 rounded-lg bg-[#36251D] hover:bg-[#241710] disabled:opacity-50 text-[#F2E7D5] text-[11px] font-semibold cursor-pointer"
                               >
-                                Activate Pro
+                                Growth
                               </button>
                             )}
                             {(!isPaid || s.subscriptionPlan !== "enterprise") && (
@@ -374,7 +443,7 @@ export default function AdminPage() {
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => handleActivatePlan(s.id, "enterprise")}
-                                className="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 disabled:opacity-50 text-purple-200 border border-purple-500/30 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg bg-[#A97843]/20 hover:bg-[#A97843]/30 disabled:opacity-50 text-[#36251D] border border-[#A97843]/40 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Crown className="w-3 h-3" /> Enterprise
                               </button>

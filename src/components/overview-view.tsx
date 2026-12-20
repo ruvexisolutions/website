@@ -97,7 +97,11 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
   });
   const recentBills = useMemo(() => invoices.slice(0, 8), [invoices]);
   const totalTodayRevenue = paidTodayInvoices.reduce((acc, inv) => acc + (inv.total || inv.grandTotal || 0), 0);
-  const clockedInStaff = staff.filter((s) => s.status === "clocked_in" || s.isClockedIn);
+  const clockedInStaff = staff.filter((s) =>
+    typeof (s as any).isOnline === "boolean"
+      ? (s as any).isOnline
+      : s.status === "clocked_in" || s.isClockedIn
+  );
   const lowStockItems = inventory.filter((i) => isInventoryRunningOutOfStock(i));
   const pendingFollowUps = followUps.filter((f) => String(f.status || "").toLowerCase() === "pending");
 
@@ -598,9 +602,24 @@ export function OverviewView({ onNavigateTab, onOpenSwitchLocation, activeBranch
                         className="w-9 h-9 rounded-xl object-cover border border-[#D9C8B3] shrink-0"
                       />
                       <div className="min-w-0">
-                        <div className="font-semibold text-[#36251D] truncate">{st.name}</div>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 ${
+                              (typeof (st as any).isOnline === "boolean" ? (st as any).isOnline : st.isClockedIn)
+                                ? "bg-emerald-500"
+                                : (st as any).outOfBounds
+                                ? "bg-red-500"
+                                : "bg-[#9A8678]"
+                            }`}
+                          />
+                          <div className="font-semibold text-[#36251D] truncate">{st.name}</div>
+                        </div>
                         <span className="text-[10px] text-[#9A8678] font-mono block">
-                          {calculatedServices} services • {st.commissionRate}% comm
+                          {(st as any).outOfBounds
+                            ? `Offline • Left ${(st as any).leftGeofenceLabel || "bounds"}`
+                            : (typeof (st as any).isOnline === "boolean" && !(st as any).isOnline)
+                            ? "Offline"
+                            : `${calculatedServices} services • ${st.commissionRate}% comm`}
                         </span>
                       </div>
                     </div>

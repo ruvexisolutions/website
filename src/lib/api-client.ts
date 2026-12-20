@@ -175,9 +175,29 @@ export const RuvexiApi = {
       method: "PUT",
       body: JSON.stringify(data),
     }),
-  toggleClock: (id: string) =>
+  toggleClock: (id: string, location?: { latitude?: number; longitude?: number; accuracyMeters?: number }) =>
     request<any>(`/staff/${id}/toggle-clock`, {
       method: "POST",
+      body: JSON.stringify(location || {}),
+    }),
+  getStaffPresence: (branchId?: string) =>
+    request<any>(branchId ? `/staff/presence?branchId=${encodeURIComponent(branchId)}` : "/staff/presence"),
+  getMyGeofenceStatus: () =>
+    request<any>("/staff/me/geofence-status"),
+  staffCheckIn: (location?: { latitude?: number; longitude?: number; accuracyMeters?: number }) =>
+    request<any>("/staff/me/check-in", {
+      method: "POST",
+      body: JSON.stringify(location || {}),
+    }),
+  staffLocationPing: (location: { latitude: number; longitude: number; accuracyMeters?: number }) =>
+    request<any>("/staff/me/location-ping", {
+      method: "POST",
+      body: JSON.stringify(location),
+    }),
+  staffCheckOut: (location?: { latitude?: number; longitude?: number; accuracyMeters?: number }) =>
+    request<any>("/staff/me/check-out", {
+      method: "POST",
+      body: JSON.stringify(location || {}),
     }),
   deleteStaff: (id: string) =>
     request<{ success: boolean; id: string }>(`/staff/${id}`, {
@@ -223,12 +243,12 @@ export const RuvexiApi = {
 
   // Branches (Multi-Location Studios)
   getBranches: () => request<any[]>("/branches"),
-  createBranch: (data: { name: string; city: string; address?: string; phone?: string; email?: string; chairs?: number; code?: string; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean; billingMode?: string | null }) =>
+  createBranch: (data: { name: string; city: string; address?: string; phone?: string; email?: string; chairs?: number; code?: string; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean; billingMode?: string | null; latitude?: number | null; longitude?: number | null; geofenceRadiusMeters?: number | null; geofenceEnabled?: boolean | null }) =>
     request<any>("/branches", {
       method: "POST",
       body: JSON.stringify(data),
     }),
-  updateBranch: (id: string, data: { name?: string; city?: string; address?: string; phone?: string; email?: string; chairs?: number; isActive?: boolean; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean; billingMode?: string | null }) =>
+  updateBranch: (id: string, data: { name?: string; city?: string; address?: string; phone?: string; email?: string; chairs?: number; isActive?: boolean; upiId?: string; upiPayeeName?: string; upiEnabled?: boolean; billingMode?: string | null; latitude?: number | null; longitude?: number | null; geofenceRadiusMeters?: number | null; geofenceEnabled?: boolean | null }) =>
     request<any>(`/branches/${id}`, {
       method: "PUT",
       body: JSON.stringify(data),
@@ -499,18 +519,20 @@ export const RuvexiApi = {
     }),
   request,
 
-  // Subscription & 7-Day Trial Management (Razorpay Platform Billing)
+  // Subscription & Combined Web + App Packages (Razorpay Platform Billing)
+  getSubscriptionPlans: () => request<any>("/subscription/plans"),
   getSubscriptionStatus: () => request<any>("/subscription/status"),
-  createSubscriptionOrder: (plan: string) =>
+  createSubscriptionOrder: (plan: string, billingCycle: "monthly" | "annual" = "monthly") =>
     request<any>("/subscription/create-order", {
       method: "POST",
-      body: JSON.stringify({ plan }),
+      body: JSON.stringify({ plan, billingCycle }),
     }),
   verifySubscriptionPayment: (data: {
     razorpay_order_id: string;
     razorpay_payment_id: string;
     razorpay_signature: string;
     plan: string;
+    billingCycle?: "monthly" | "annual";
   }) =>
     request<any>("/subscription/verify-payment", {
       method: "POST",
@@ -710,6 +732,14 @@ export const RuvexiApi = {
       method: "POST",
       body: JSON.stringify({ plan }),
     }),
+  adminSetSalonEntitlements: (
+    salonId: string,
+    data: { plan?: string; addons?: string[]; featureOverrides?: Record<string, boolean> }
+  ) =>
+    request<any>(`/admin/salons/${encodeURIComponent(salonId)}/set-entitlements`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
   adminSetSalonStatus: (
     salonId: string,
     data: { status: "active" | "trial" | "expired" | "suspended"; plan?: string; trialDays?: number }
@@ -720,14 +750,26 @@ export const RuvexiApi = {
     }),
 
   // S2 AI Intelligence & Assistant
-  getAiInsightsOverview: () => request<any>("/ai/insights/overview"),
-  getAiCustomerOverview: () => request<any>("/ai/customers/overview"),
-  getAiAppointmentsOverview: () => request<any>("/ai/appointments/overview"),
-  getAiInventoryOverview: () => request<any>("/ai/inventory/overview"),
-  postAiAssistantChat: (message: string, conversationId?: string) =>
+  getAiInsightsOverview: (branchId?: string) =>
+    request<any>(
+      branchId ? `/ai/insights/overview?branchId=${encodeURIComponent(branchId)}` : "/ai/insights/overview"
+    ),
+  getAiCustomerOverview: (branchId?: string) =>
+    request<any>(
+      branchId ? `/ai/customers/overview?branchId=${encodeURIComponent(branchId)}` : "/ai/customers/overview"
+    ),
+  getAiAppointmentsOverview: (branchId?: string) =>
+    request<any>(
+      branchId ? `/ai/appointments/overview?branchId=${encodeURIComponent(branchId)}` : "/ai/appointments/overview"
+    ),
+  getAiInventoryOverview: (branchId?: string) =>
+    request<any>(
+      branchId ? `/ai/inventory/overview?branchId=${encodeURIComponent(branchId)}` : "/ai/inventory/overview"
+    ),
+  postAiAssistantChat: (message: string, conversationId?: string, branchId?: string) =>
     request<any>("/ai/assistant/chat", {
       method: "POST",
-      body: JSON.stringify({ message, conversationId }),
+      body: JSON.stringify({ message, conversationId, ...(branchId ? { branchId } : {}) }),
     }),
 };
 

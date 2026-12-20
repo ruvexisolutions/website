@@ -23,6 +23,8 @@ import {
   Copy,
   Check,
   ExternalLink,
+  MapPin,
+  Navigation,
 } from "lucide-react";
 import { RuvexiApi } from "@/lib/api-client";
 import QRCode from "qrcode";
@@ -60,6 +62,20 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
   const [billingMode, setBillingMode] = useState<"receptionist" | "staff_self_billing">(
     (salon as any).billingMode === "staff_self_billing" ? "staff_self_billing" : "receptionist"
   );
+  const [geofenceEnabled, setGeofenceEnabled] = useState<boolean>(
+    (salon as any).geofenceEnabled !== false
+  );
+  const [geofenceRadiusMeters, setGeofenceRadiusMeters] = useState<string>(
+    String((salon as any).geofenceRadiusMeters || 100)
+  );
+  const [salonLat, setSalonLat] = useState<string>(
+    (salon as any).latitude != null ? String((salon as any).latitude) : ""
+  );
+  const [salonLng, setSalonLng] = useState<string>(
+    (salon as any).longitude != null ? String((salon as any).longitude) : ""
+  );
+  const [locStatus, setLocStatus] = useState<string>("");
+  const [capturingGps, setCapturingGps] = useState<boolean>(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [previewQrUrl, setPreviewQrUrl] = useState<string>("");
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -72,6 +88,9 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
   const [branchUpiId, setBranchUpiId] = useState<string>("");
   const [branchUpiPayeeName, setBranchUpiPayeeName] = useState<string>("");
   const [branchBillingMode, setBranchBillingMode] = useState<string>("");
+  const [branchLat, setBranchLat] = useState<string>("");
+  const [branchLng, setBranchLng] = useState<string>("");
+  const [branchRadius, setBranchRadius] = useState<string>("");
   const [savingBranchUpi, setSavingBranchUpi] = useState<boolean>(false);
   const [branchUpiMessage, setBranchUpiMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
@@ -93,6 +112,9 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
       setBranchUpiId(b.upiId || "");
       setBranchUpiPayeeName(b.upiPayeeName || "");
       setBranchBillingMode(b.billingMode || "");
+      setBranchLat(b.latitude != null ? String(b.latitude) : "");
+      setBranchLng(b.longitude != null ? String(b.longitude) : "");
+      setBranchRadius(b.geofenceRadiusMeters != null ? String(b.geofenceRadiusMeters) : "");
       setBranchUpiMessage(null);
     }
   }, [selectedBranchId, branches]);
@@ -107,10 +129,16 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
     }
     setSavingBranchUpi(true);
     try {
+      const parsedBrLat = branchLat.trim() === "" ? null : Number(branchLat.trim());
+      const parsedBrLng = branchLng.trim() === "" ? null : Number(branchLng.trim());
+      const parsedBrRad = branchRadius.trim() === "" ? null : Number(branchRadius.trim());
       const updated = await RuvexiApi.updateBranch(selectedBranchId, {
         upiId: trimmedUpi,
         upiPayeeName: branchUpiPayeeName.trim(),
         billingMode: branchBillingMode || null,
+        latitude: parsedBrLat !== null && Number.isFinite(parsedBrLat) ? parsedBrLat : null,
+        longitude: parsedBrLng !== null && Number.isFinite(parsedBrLng) ? parsedBrLng : null,
+        geofenceRadiusMeters: parsedBrRad !== null && Number.isFinite(parsedBrRad) ? parsedBrRad : null,
       });
       setBranches((prev) => prev.map((b) => (b.id === selectedBranchId ? { ...b, ...updated } : b)));
       setBranchUpiMessage({
@@ -140,6 +168,10 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
     setUpiPayeeName(salon.paymentSettings?.upiPayeeName || salon.name || "");
     setPaymentInstructions(salon.paymentSettings?.paymentInstructions || "");
     setBillingMode((salon as any).billingMode === "staff_self_billing" ? "staff_self_billing" : "receptionist");
+    setGeofenceEnabled((salon as any).geofenceEnabled !== false);
+    setGeofenceRadiusMeters(String((salon as any).geofenceRadiusMeters || 100));
+    setSalonLat((salon as any).latitude != null ? String((salon as any).latitude) : "");
+    setSalonLng((salon as any).longitude != null ? String((salon as any).longitude) : "");
     setLogoPreview((salon as any).logoUrl || null);
     setBannerPreset(salon.bannerPreset || "marble-showcase");
     setBannerUrl(salon.bannerUrl || "");
@@ -268,6 +300,10 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
         email: email.trim(),
         ...(canEditBusiness && {
           billingMode,
+          geofenceEnabled,
+          geofenceRadiusMeters: Number(geofenceRadiusMeters) || 100,
+          latitude: salonLat.trim() === "" ? null : Number(salonLat.trim()),
+          longitude: salonLng.trim() === "" ? null : Number(salonLng.trim()),
           upiId: upiId.trim(),
           cashEnabled,
           upiEnabled,
@@ -673,6 +709,94 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                     </div>
                   </div>
 
+                  {/* Geofence & Staff Attendance Location Pin */}
+                  <div className="p-4 bg-[#E8D8C4]/45 border border-[#D9C8B3] rounded-xl space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-bold text-[#36251D] flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#A97843]" /> Staff Attendance Geofence (100m default)
+                        </p>
+                        <p className="text-[11px] text-[#756257] mt-0.5">
+                          Stylists must check in and stay inside this radius to bill. Leaving marks them offline with the exact exit time.
+                        </p>
+                      </div>
+                      <label className="inline-flex items-center gap-2 text-xs font-bold text-[#36251D] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={geofenceEnabled}
+                          onChange={(e) => setGeofenceEnabled(e.target.checked)}
+                          className="w-4 h-4 accent-[#36251D] rounded"
+                        />
+                        Enabled
+                      </label>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="space-y-1">
+                        <label className="font-mono text-[10px] text-[#756257] block">Latitude</label>
+                        <input
+                          type="text"
+                          value={salonLat}
+                          onChange={(e) => setSalonLat(e.target.value)}
+                          placeholder="e.g. 12.9716"
+                          className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs font-mono text-[#36251D]"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="font-mono text-[10px] text-[#756257] block">Longitude</label>
+                        <input
+                          type="text"
+                          value={salonLng}
+                          onChange={(e) => setSalonLng(e.target.value)}
+                          placeholder="e.g. 77.5946"
+                          className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs font-mono text-[#36251D]"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="font-mono text-[10px] text-[#756257] block">Allowed Radius (meters)</label>
+                        <input
+                          type="number"
+                          min={25}
+                          max={2000}
+                          value={geofenceRadiusMeters}
+                          onChange={(e) => setGeofenceRadiusMeters(e.target.value)}
+                          className="w-full px-3 py-2 bg-[#FBF8F2] border border-[#D9C8B3] rounded-lg text-xs font-mono text-[#36251D]"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        disabled={capturingGps}
+                        onClick={() => {
+                          if (!navigator.geolocation) {
+                            setLocStatus("Browser GPS is unavailable. Enter latitude/longitude manually.");
+                            return;
+                          }
+                          setCapturingGps(true);
+                          setLocStatus("Fetching current salon GPS coordinates...");
+                          navigator.geolocation.getCurrentPosition(
+                            (pos) => {
+                              setSalonLat(pos.coords.latitude.toFixed(6));
+                              setSalonLng(pos.coords.longitude.toFixed(6));
+                              setLocStatus(`Pinned (±${Math.round(pos.coords.accuracy)}m accuracy). Click Save Settings to apply.`);
+                              setCapturingGps(false);
+                            },
+                            (err) => {
+                              setLocStatus(err.message || "Unable to fetch GPS location.");
+                              setCapturingGps(false);
+                            },
+                            { enableHighAccuracy: true, timeout: 12000 }
+                          );
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#36251D] text-[#F2E7D5] text-xs font-bold hover:bg-[#241710] disabled:opacity-50 cursor-pointer"
+                      >
+                        <Navigation className="w-3.5 h-3.5" />
+                        {capturingGps ? "Pinning GPS..." : "Use My Current Location"}
+                      </button>
+                      {locStatus && <span className="text-[11px] font-mono text-[#526B55]">{locStatus}</span>}
+                    </div>
+                  </div>
+
                   {/* Method Toggles */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Cash Method Toggle */}
@@ -868,6 +992,63 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                             <option value="receptionist">Receptionist Front Desk</option>
                             <option value="staff_self_billing">Staff Self-Billing</option>
                           </select>
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="font-mono text-[11px] text-[#756257] block">
+                            Branch GPS Override (Lat, Lng)
+                          </label>
+                          <div className="grid grid-cols-2 gap-2">
+                            <input
+                              type="text"
+                              value={branchLat}
+                              onChange={(e) => setBranchLat(e.target.value)}
+                              placeholder="Lat (optional)"
+                              className="w-full px-2.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D]"
+                            />
+                            <input
+                              type="text"
+                              value={branchLng}
+                              onChange={(e) => setBranchLng(e.target.value)}
+                              placeholder="Lng (optional)"
+                              className="w-full px-2.5 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D]"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="font-mono text-[11px] text-[#756257] block">
+                            Branch Geofence Radius (m)
+                          </label>
+                          <div className="flex gap-2">
+                            <input
+                              type="number"
+                              min={25}
+                              max={2000}
+                              value={branchRadius}
+                              onChange={(e) => setBranchRadius(e.target.value)}
+                              placeholder={`Default (${geofenceRadiusMeters || 100}m)`}
+                              className="w-full px-3 py-2 bg-[#E8D8C4] border border-[#D9C8B3] rounded-xl text-xs font-mono text-[#36251D]"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!navigator.geolocation) return;
+                                navigator.geolocation.getCurrentPosition(
+                                  (pos) => {
+                                    setBranchLat(pos.coords.latitude.toFixed(6));
+                                    setBranchLng(pos.coords.longitude.toFixed(6));
+                                  },
+                                  () => {},
+                                  { enableHighAccuracy: true, timeout: 10000 }
+                                );
+                              }}
+                              className="px-2.5 py-2 rounded-xl border border-[#36251D]/30 bg-[#FBF8F2] text-[#36251D] text-[10px] font-bold shrink-0 cursor-pointer"
+                              title="Pin current GPS for this branch"
+                            >
+                              GPS
+                            </button>
+                          </div>
                         </div>
                       </div>
 

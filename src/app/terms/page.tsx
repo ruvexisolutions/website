@@ -73,7 +73,7 @@ export default function TermsPage() {
               3. Subscription Plans & Payments
             </h2>
             <p>
-              The RUVEXI Professional Plan is offered at ₹2,999 per month (or applicable annual plans) per active branch outlet. Subscriptions automatically renew on their scheduled billing cycle (e.g., 9th of each month) unless cancelled via your Business Settings console prior to the renewal date.
+              RUVEXI combined Website + Mobile App packages are offered at ₹1,799 per month (Starter Studio, 1 branch), ₹5,999 per month (Growth Studio, up to 2 branches), and ₹12,999 per month (Multi-Branch Chain, unlimited branches), or discounted annual plans, exclusive of applicable GST. Subscriptions automatically renew on their scheduled billing cycle unless cancelled via your Business Settings console prior to the renewal date.
             </p>
             <p>
               All payments are processed securely via encrypted Indian payment gateways. Invoices with applicable GST details are delivered immediately upon receipt of funds.

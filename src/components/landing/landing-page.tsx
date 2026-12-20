@@ -1387,7 +1387,7 @@ export function LandingPage() {
                   />
                 )}
                 <span className="relative z-10">Annual</span>
-                <span className="relative z-10 text-[10px] text-[#9E7651] font-bold">-20%</span>
+                <span className="relative z-10 text-[10px] text-[#9E7651] font-bold">Up to -20%</span>
               </button>
             </div>
           </EditorialReveal>
@@ -1397,20 +1397,22 @@ export function LandingPage() {
             <EditorialStaggerItem hoverLift className="p-7 rounded-xl border border-[#D9C8B3] bg-[#FFFDF9] space-y-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
               <div className="space-y-4">
                 <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#9E7651] font-semibold">Web + Mobile App</div>
                   <div className="font-serif text-xl text-[#36251D]">Starter Studio</div>
-                  <div className="text-xs text-[#756257] font-light">Up to 3 styling chairs.</div>
+                  <div className="text-xs text-[#756257] font-light">1 branch, up to 3 chairs &amp; 6 staff.</div>
                 </div>
                 <div className="pt-2">
                   <span className="font-serif text-3xl text-[#36251D]">
-                    {billingCycle === "annual" ? "₹2,399" : "₹2,999"}
+                    {billingCycle === "annual" ? "₹1,499" : "₹1,799"}
                   </span>
                   <span className="text-xs text-[#756257] font-mono"> / month</span>
                 </div>
                 <div className="space-y-2 text-xs font-light text-[#756257] pt-3 border-t border-[#D9C8B3]">
-                  <div>· Up to 3 Styling Stations</div>
-                  <div>· Fast POS & GST Invoicing</div>
-                  <div>· Daily Schedule Planner</div>
-                  <div>· Client Formulation Vault</div>
+                  <div>· Combined Web Dashboard + Mobile App</div>
+                  <div>· Staff Self-Billing &amp; POS (Pending + Tips)</div>
+                  <div>· Appointments, Customer CRM &amp; Edit Details</div>
+                  <div>· Salon &amp; Homecare Stock (30% Alerts)</div>
+                  <div>· Public Online Booking Link &amp; Basic Reports</div>
                 </div>
               </div>
               <Link
@@ -1425,8 +1427,9 @@ export function LandingPage() {
             <EditorialStaggerItem hoverLift className="p-7 rounded-xl border border-[#36251D] bg-[#241710] text-[#F2E7D5] space-y-6 flex flex-col justify-between relative shadow-2xl">
               <div className="space-y-4">
                 <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#E4CFB7] font-semibold">Web + Mobile App · Most Popular</div>
                   <div className="font-serif text-xl text-[#F2E7D5]">Growth Studio</div>
-                  <div className="text-xs text-[#E4CFB7] font-light">For high-traffic studios & multi-chair salons.</div>
+                  <div className="text-xs text-[#E4CFB7] font-light">Up to 2 branches, 10 chairs &amp; 20 staff.</div>
                 </div>
                 <div className="pt-2">
                   <span className="font-serif text-3xl text-[#E4CFB7]">
@@ -1435,11 +1438,12 @@ export function LandingPage() {
                   <span className="text-xs text-[#9A8678] font-mono"> / month</span>
                 </div>
                 <div className="space-y-2 text-xs font-light text-[#F2E7D5] pt-3 border-t border-[#36251D]">
-                  <div>· Up to 10 Styling Stations</div>
-                  <div>· Meta WhatsApp Marketing API</div>
-                  <div>· Staff Clock-in & Split Commissions</div>
-                  <div>· Salon &amp; Homecare Stock Ledger</div>
-                  <div>· Branded Online Booking Portal</div>
+                  <div>· Everything in Starter (Web + App)</div>
+                  <div>· Receptionist &amp; Staff Dual Billing Mode</div>
+                  <div>· AI Suite (Assistant, Insights, Marketing &amp; Receptionist)</div>
+                  <div>· GPS Geofenced Check-In &amp; Live Presence</div>
+                  <div>· Memberships, Loyalty Cards, Bill Editing &amp; Payroll</div>
+                  <div>· Meta WhatsApp Cloud API &amp; Campaigns</div>
                 </div>
               </div>
               <Link
@@ -1454,6 +1458,7 @@ export function LandingPage() {
             <EditorialStaggerItem hoverLift className="p-7 rounded-xl border border-[#D9C8B3] bg-[#FFFDF9] space-y-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
               <div className="space-y-4">
                 <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#9E7651] font-semibold">Web + Mobile App · Unlimited</div>
                   <div className="font-serif text-xl text-[#36251D]">Multi-Branch Chain</div>
                   <div className="text-xs text-[#756257] font-light">Franchise groups and multi-location brands.</div>
                 </div>
@@ -1464,10 +1469,12 @@ export function LandingPage() {
                   <span className="text-xs text-[#756257] font-mono"> / month</span>
                 </div>
                 <div className="space-y-2 text-xs font-light text-[#756257] pt-3 border-t border-[#D9C8B3]">
-                  <div>· Unlimited Stations & Outlets</div>
-                  <div>· Centralized Client Loyalty Sync</div>
-                  <div>· Inter-Branch Stock Transfers</div>
-                  <div>· Dedicated Database Instance</div>
+                  <div>· Everything in Growth (Web + App)</div>
+                  <div>· Unlimited Branches, Chairs &amp; Staff</div>
+                  <div>· Multi-Branch Consolidation &amp; Loyalty Sync</div>
+                  <div>· AI Style Studio Virtual Try-On</div>
+                  <div>· Custom Domain &amp; White-Label Booking</div>
+                  <div>· Dedicated Concierge &amp; Priority SLA</div>
                 </div>
               </div>
               <Link
@@ -1520,19 +1527,43 @@ export function LandingPage() {
                   </thead>
                   <tbody className="divide-y divide-[#D9C8B3]/70">
                     <tr>
-                      <td className="py-3 px-5 text-[#36251D] font-medium">Styling Stations / Chairs</td>
-                      <td className="py-3 px-5 text-[#756257] font-mono">Up to 3</td>
-                      <td className="py-3 px-5 text-[#36251D] font-mono bg-[#FBF8F2]">Up to 10</td>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">Web Dashboard + Mobile App Included</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium">Combined</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Combined</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium">Combined</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">Branches / Chairs / Staff Limits</td>
+                      <td className="py-3 px-5 text-[#756257] font-mono">1 / 3 / 6</td>
+                      <td className="py-3 px-5 text-[#36251D] font-mono bg-[#FBF8F2]">2 / 10 / 20</td>
                       <td className="py-3 px-5 text-[#526B55] font-medium font-mono">Unlimited</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-5 text-[#36251D] font-medium">Real-Time Front Desk & Walk-In Queue</td>
-                      <td className="py-3 px-5 text-[#526B55] font-medium">Included</td>
-                      <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Included</td>
-                      <td className="py-3 px-5 text-[#526B55] font-medium">Included</td>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">Billing Modes (Staff vs Receptionist)</td>
+                      <td className="py-3 px-5 text-[#756257]">Staff Self-Billing</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Receptionist + Staff Dual Mode</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium">Dual Mode Per Branch</td>
                     </tr>
                     <tr>
-                      <td className="py-3 px-5 text-[#36251D] font-medium">Fast POS Billing & Digital WhatsApp Receipts</td>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">AI Suite (Assistant, Insights, Marketing &amp; Receptionist)</td>
+                      <td className="py-3 px-5 text-[#9A8678]">Add-on available</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Included</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium">Included + Style Studio Try-On</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">GPS Geofenced Check-In &amp; Live Presence</td>
+                      <td className="py-3 px-5 text-[#9A8678]">Add-on available</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Included (100m default)</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium">Multi-Branch Geofence</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">Memberships, Loyalty Cards &amp; Bill Editing</td>
+                      <td className="py-3 px-5 text-[#9A8678]">Upgrade to Growth</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Included</td>
+                      <td className="py-3 px-5 text-[#526B55] font-medium">Cross-Branch Sync</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-5 text-[#36251D] font-medium">POS Billing (Pending Bills, Stylist Tips &amp; UPI)</td>
                       <td className="py-3 px-5 text-[#526B55] font-medium">Included</td>
                       <td className="py-3 px-5 text-[#526B55] font-medium bg-[#FBF8F2]">Included</td>
                       <td className="py-3 px-5 text-[#526B55] font-medium">Included</td>

@@ -39,6 +39,8 @@ import {
   Store,
   BarChart3,
   Banknote,
+  MapPin,
+  WifiOff,
 } from "lucide-react";
 
 export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
@@ -135,6 +137,39 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   const [editPayCycle, setEditPayCycle] = useState<"monthly" | "weekly">("monthly");
   const [editPayoutUpi, setEditPayoutUpi] = useState("");
   const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [presenceData, setPresenceData] = useState<any | null>(null);
+
+  useEffect(() => {
+    if (!isOwner) return;
+    let active = true;
+    const loadPresence = () => {
+      RuvexiApi.getStaffPresence(effectiveBranchId || undefined)
+        .then((res) => {
+          if (active && res) setPresenceData(res);
+        })
+        .catch(() => {});
+    };
+    loadPresence();
+    const timer = setInterval(loadPresence, 30000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [isOwner, effectiveBranchId]);
+
+  const presenceById = React.useMemo(() => {
+    const map = new Map<string, any>();
+    for (const row of presenceData?.staff || []) {
+      if (row?.id) map.set(row.id, row);
+    }
+    return map;
+  }, [presenceData]);
+
+  const isStaffMemberOnline = (s: Staff) => {
+    const live = presenceById.get(s.id) || s;
+    if (typeof live.isOnline === "boolean") return live.isOnline;
+    return live.status === "clocked_in" || live.isClockedIn;
+  };
 
   const getEffectiveCommission = (s: Staff) =>
     s.todayCommission && s.todayCommission > 0
@@ -144,7 +179,8 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
   // Aggregated totals
   const totalTodayRevenue = staff.reduce((acc, s) => acc + (s.todayRevenue || s.todayEarnings || 0), 0);
   const totalCommissionPayout = staff.reduce((acc, s) => acc + getEffectiveCommission(s), 0);
-  const clockedInCount = staff.filter((s) => s.status === "clocked_in" || s.isClockedIn).length;
+  const clockedInCount = staff.filter((s) => isStaffMemberOnline(s)).length;
+  const outOfBoundsCount = staff.filter((s) => Boolean((presenceById.get(s.id) || s).outOfBounds)).length;
   const onBreakCount = staff.filter((s) => s.status === "on_break").length;
 
   const handleAddStaff = (e: React.FormEvent) => {
@@ -651,6 +687,33 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
         <PayrollView activeBranch={activeBranch} />
       ) : (
         <>
+      {isOwner && Array.isArray(presenceData?.events) && presenceData.events.filter((e: any) => e.eventType === "out_of_bounds" || e.eventType === "billing_blocked").length > 0 && (
+        <div className="bg-[#FBF8F2] border border-red-500/30 rounded-xl p-4 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-red-700 flex items-center gap-1.5">
+              <WifiOff className="w-3.5 h-3.5" /> Recent Out-of-Bounds Alerts (Last 24h)
+            </span>
+            <span className="text-[10px] font-mono text-[#756257]">
+              Radius: {presenceData?.geofence?.radiusMeters || 100}m
+            </span>
+          </div>
+          <div className="space-y-1">
+            {presenceData.events
+              .filter((e: any) => e.eventType === "out_of_bounds" || e.eventType === "billing_blocked")
+              .slice(0, 4)
+              .map((ev: any) => (
+                <div key={ev.id} className="text-[11px] font-mono text-[#36251D] flex items-center justify-between gap-2">
+                  <span>
+                    <strong>{ev.staffName}</strong>{" "}
+                    {ev.eventType === "billing_blocked" ? "billing blocked" : "left salon radius"}
+                    {ev.distanceMeters != null ? ` (${Math.round(ev.distanceMeters)}m away)` : ""}
+                  </span>
+                  <span className="text-red-700 shrink-0">{ev.timeLabel}</span>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-[#E8D8C4] border border-[#D9C8B3] p-5 rounded-xl">
@@ -663,8 +726,9 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
           <div className="text-2xl font-mono font-bold text-[#36251D] mt-2">
             {clockedInCount} <span className="text-xs text-[#9A8678]">/ {staff.length} Present</span>
           </div>
-          <p className="text-[11px] text-emerald-400 font-mono mt-1">
-            {onBreakCount} on break • {staff.length - clockedInCount - onBreakCount} off shift
+          <p className="text-[11px] text-[#526B55] font-mono mt-1">
+            {outOfBoundsCount > 0 ? `${outOfBoundsCount} out of bounds • ` : ""}
+            {onBreakCount} on break • {Math.max(0, staff.length - clockedInCount - onBreakCount)} offline
           </p>
         </div>
 
@@ -759,25 +823,54 @@ export function StaffView({ activeBranch }: { activeBranch?: string } = {}) {
                     >
                       {member.name}
                     </button>
-                    {/* Status Badge */}
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider ${
-                        member.status === "clocked_in"
-                          ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                          : member.status === "on_break"
-                          ? "bg-[#36251D]/20 text-[#36251D] border border-[#36251D]/30"
-                          : "bg-[#E8D8C4] text-[#9A8678] border border-[#D9C8B3]"
-                      }`}
-                    >
-                      {member.status === "clocked_in" && <CheckCircle2 className="w-3.5 h-3.5" />}
-                      {member.status === "on_break" && <Coffee className="w-3.5 h-3.5" />}
-                      {member.status === "clocked_out" && <LogOut className="w-3.5 h-3.5" />}
-                      {member.status === "clocked_in"
-                        ? "Clocked In"
-                        : member.status === "on_break"
-                        ? "On Break"
-                        : "Clocked Out"}
-                    </span>
+                    {/* Live Online / Offline Presence Badge */}
+                    {(() => {
+                      const live = presenceById.get(member.id) || member;
+                      const online = isStaffMemberOnline(member);
+                      const isOob = Boolean(live.outOfBounds);
+                      const leftLbl = live.leftGeofenceLabel || "";
+                      const distM = live.lastDistanceMeters != null ? `${Math.round(Number(live.lastDistanceMeters))}m` : "";
+                      return (
+                        <div className="flex flex-col items-end gap-0.5 shrink-0">
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider ${
+                              online
+                                ? "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
+                                : isOob
+                                ? "bg-red-500/15 text-red-700 border border-red-500/30"
+                                : member.status === "on_break"
+                                ? "bg-[#36251D]/15 text-[#36251D] border border-[#36251D]/30"
+                                : "bg-[#E8D8C4] text-[#756257] border border-[#D9C8B3]"
+                            }`}
+                          >
+                            {online && <CheckCircle2 className="w-3.5 h-3.5" />}
+                            {!online && isOob && <WifiOff className="w-3.5 h-3.5" />}
+                            {!online && !isOob && member.status === "on_break" && <Coffee className="w-3.5 h-3.5" />}
+                            {!online && !isOob && member.status !== "on_break" && <LogOut className="w-3.5 h-3.5" />}
+                            {online
+                              ? "Online"
+                              : isOob
+                              ? "Offline"
+                              : member.status === "on_break"
+                              ? "On Break"
+                              : live.signalLost
+                              ? "Offline (No GPS)"
+                              : "Offline"}
+                          </span>
+                          {isOob && (
+                            <span className="text-[10px] font-mono text-red-700 inline-flex items-center gap-1">
+                              <MapPin className="w-3 h-3" />
+                              Left {leftLbl || "outside"}{distM ? ` • ${distM}` : ""}
+                            </span>
+                          )}
+                          {online && distM && (
+                            <span className="text-[10px] font-mono text-[#526B55]">
+                              In salon • {distM}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                   <p className="text-xs text-[#36251D] font-bold mt-0.5">{member.role}</p>
 

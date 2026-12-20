@@ -66,6 +66,23 @@ export interface Salon {
   timing: string;
   rating?: number;
   reviewCount?: number;
+  latitude?: number | null;
+  longitude?: number | null;
+  geofenceRadiusMeters?: number;
+  geofenceEnabled?: boolean;
+  fullAccessOverride?: boolean;
+  entitlements?: {
+    plan: string;
+    storedPlan?: string;
+    planName?: string;
+    effectiveStatus?: string;
+    isTrialPreview?: boolean;
+    fullAccessOverride?: boolean;
+    gatingEnabled?: boolean;
+    limits?: { maxBranches: number | null; maxChairs: number | null; maxStaff: number | null };
+    features?: Record<string, boolean>;
+    addons?: string[];
+  };
   [key: string]: any;
 }
 
@@ -138,12 +155,24 @@ export interface Staff {
   systemRole?: string;
   isClockedIn: boolean;
   clockedInAt?: string;
+  clockedOutAt?: string;
+  isOnline?: boolean;
+  presenceStatus?: "online" | "offline" | string;
+  outOfBounds?: boolean;
+  signalLost?: boolean;
+  isWithinGeofence?: boolean;
+  lastDistanceMeters?: number | null;
+  lastSeenAt?: string | null;
+  lastSeenLabel?: string;
+  leftGeofenceAt?: string | null;
+  leftGeofenceLabel?: string;
+  presenceReason?: string;
   todayEarnings: number;
   totalServicesCompleted: number;
   isActive: boolean;
   avatar?: string;
   specialty?: string[];
-  status?: "clocked_in" | "on_break" | "clocked_out";
+  status?: "clocked_in" | "on_break" | "clocked_out" | "out_of_bounds";
   clockInTime?: string;
   todayRevenue?: number;
   todayCommission?: number;
@@ -331,6 +360,7 @@ interface RuvexiContextType {
   updateSalon: (data: Partial<Salon>) => Promise<{ success: boolean; error?: string }>;
   updateUser: (data: Partial<User>) => void;
   setSession: (user: User, salon: Salon, token?: string) => void;
+  hasFeature: (featureKey: string) => boolean;
   refreshWorkspace: () => void;
   activeBranchId: string;
   setActiveBranchId: (branchId: string) => void;
@@ -2656,6 +2686,16 @@ export function RuvexiProvider({ children }: { children: React.ReactNode }) {
         switchPersona,
         loginAs,
         setSession,
+        hasFeature: (featureKey: string) => {
+          const ent = (salon as any)?.entitlements;
+          if (!ent) return true;
+          if (ent.fullAccessOverride) return true;
+          if (ent.gatingEnabled === false) return true;
+          const features = ent.features;
+          if (!features || typeof features !== "object") return true;
+          if (!(featureKey in features)) return true;
+          return Boolean(features[featureKey]);
+        },
         isAuthHydrated,
       }}
     >

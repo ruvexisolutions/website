@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { RuvexiApi } from "@/lib/api-client";
 import { filterByBranch, useBranchScope } from "@/lib/branch-scope";
 import { formatCurrency, getCustomerAvatarSrc, downloadCsvFile } from "@/lib/utils";
 import { normalizeRole } from "@/lib/role-permissions";
@@ -36,6 +37,7 @@ import {
   Gift,
   ChevronDown,
   Award,
+  Pencil,
 } from "lucide-react";
 
 interface CustomersViewProps {
@@ -90,6 +92,226 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
   const [newEmail, setNewEmail] = useState("");
   const [newGender, setNewGender] = useState<"Female" | "Male" | "Other">("Female");
   const [newNotes, setNewNotes] = useState("");
+
+  // Owner Edit Customer modal state
+  const [editingCustomer, setEditingCustomer] = useState<any | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editPhone, setEditPhone] = useState("");
+  const [editEmail, setEditEmail] = useState("");
+  const [editGender, setEditGender] = useState("Female");
+  const [editBirthday, setEditBirthday] = useState("");
+  const [editVipTier, setEditVipTier] = useState("Standard");
+  const [editLoyaltyPoints, setEditLoyaltyPoints] = useState("0");
+  const [editPreferredStaff, setEditPreferredStaff] = useState("");
+  const [editFormulaNotes, setEditFormulaNotes] = useState("");
+  const [editBranchId, setEditBranchId] = useState("");
+  const [editError, setEditError] = useState<string | null>(null);
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
+
+  const openEditCustomerModal = (cust: any) => {
+    setEditingCustomer(cust);
+    setEditName(cust.name || "");
+    setEditPhone(cust.phone || "");
+    setEditEmail(cust.email || "");
+    setEditGender(cust.gender || "Female");
+    setEditBirthday(cust.birthday || "");
+    setEditVipTier(cust.vipTier || "Standard");
+    setEditLoyaltyPoints(String(cust.loyaltyPoints ?? 0));
+    setEditPreferredStaff(cust.preferredStaff || "");
+    setEditFormulaNotes(cust.formulaNotes || "");
+    setEditBranchId(cust.branchId || "");
+    setEditError(null);
+  };
+
+  const handleSaveCustomerEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCustomer) return;
+    const cleanName = editName.trim();
+    const cleanPhone = editPhone.trim();
+    if (!cleanName || !cleanPhone) {
+      setEditError("Name and phone number are required.");
+      return;
+    }
+    setIsSavingEdit(true);
+    setEditError(null);
+    try {
+      const payload: Record<string, any> = {
+        name: cleanName,
+        phone: cleanPhone,
+        email: editEmail.trim(),
+        gender: editGender,
+        birthday: editBirthday.trim(),
+        vipTier: editVipTier,
+        loyaltyPoints: Math.max(0, Number.parseInt(editLoyaltyPoints || "0", 10) || 0),
+        preferredStaff: editPreferredStaff.trim(),
+        formulaNotes: editFormulaNotes,
+      };
+      if (isManagerRole && editBranchId) payload.branchId = editBranchId;
+      await RuvexiApi.updateCustomer(editingCustomer.id, payload);
+      await refreshWorkspace?.();
+      showToast(`Updated details for ${cleanName}.`, "success");
+      setEditingCustomer(null);
+    } catch (err: any) {
+      setEditError(err?.message || "Failed to update customer details.");
+    } finally {
+      setIsSavingEdit(false);
+    }
+  };
+
+  const renderEditCustomerModal = () =>
+    editingCustomer ? (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
+        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl shadow-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D9C8B3]">
+            <h3 className="font-serif font-bold text-[#36251D] text-base">
+              Edit Customer Details
+            </h3>
+            <button
+              type="button"
+              onClick={() => !isSavingEdit && setEditingCustomer(null)}
+              className="text-[#756257] hover:text-[#36251D] cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <form onSubmit={handleSaveCustomerEdit} className="mt-4 space-y-3 text-xs">
+            <div>
+              <label className="block font-bold text-[#756257] mb-1">Full Name *</label>
+              <input
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+                required
+                className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-[#756257] mb-1">Phone Number *</label>
+              <input
+                value={editPhone}
+                onChange={(e) => setEditPhone(e.target.value)}
+                required
+                className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Email</label>
+                <input
+                  type="email"
+                  value={editEmail}
+                  onChange={(e) => setEditEmail(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Gender</label>
+                <select
+                  value={editGender}
+                  onChange={(e) => setEditGender(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                >
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Date of Birth</label>
+                <input
+                  type="date"
+                  value={editBirthday}
+                  onChange={(e) => setEditBirthday(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Loyalty Points</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={editLoyaltyPoints}
+                  onChange={(e) => setEditLoyaltyPoints(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Membership Tier</label>
+                <select
+                  value={editVipTier}
+                  onChange={(e) => setEditVipTier(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                >
+                  <option value="Standard">Standard</option>
+                  <option value="Silver Regular">Silver Regular</option>
+                  <option value="Gold Member">Gold Member</option>
+                  <option value="Platinum Member">Platinum Member</option>
+                  <option value="VIP / Diamond Member">VIP / Diamond Member</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Preferred Stylist</label>
+                <input
+                  value={editPreferredStaff}
+                  onChange={(e) => setEditPreferredStaff(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                />
+              </div>
+            </div>
+            {isManagerRole && branches.length > 1 && (
+              <div>
+                <label className="block font-bold text-[#756257] mb-1">Branch</label>
+                <select
+                  value={editBranchId}
+                  onChange={(e) => setEditBranchId(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+                >
+                  {branches.map((b: any) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <div>
+              <label className="block font-bold text-[#756257] mb-1">Technical Formula & Notes</label>
+              <textarea
+                rows={3}
+                value={editFormulaNotes}
+                onChange={(e) => setEditFormulaNotes(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[#F2E7D5] border border-[#D9C8B3] text-[#36251D] outline-none focus:border-[#36251D]"
+              />
+            </div>
+            {editError && (
+              <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 font-semibold">
+                {editError}
+              </div>
+            )}
+            <div className="pt-2 flex gap-2">
+              <button
+                type="button"
+                disabled={isSavingEdit}
+                onClick={() => setEditingCustomer(null)}
+                className="flex-1 py-2.5 bg-[#E8D8C4] text-[#756257] hover:text-[#36251D] font-bold rounded-xl border border-[#D9C8B3] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isSavingEdit}
+                className="flex-1 py-2.5 bg-[#36251D] hover:bg-[#241710] disabled:opacity-60 text-[#F2E7D5] font-bold rounded-xl cursor-pointer"
+              >
+                {isSavingEdit ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    ) : null;
 
   const filteredCustomers = customers.filter((c) => {
     const tags = Array.isArray(c.tags) ? c.tags : [];
@@ -205,6 +427,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
           onGoToPos={onGoToPos}
           onGoToBooking={onGoToBooking}
           onOpenFormula={(cust) => setSelectedCustomerForModal(cust)}
+          onEditCustomer={isManagerRole ? (cust) => openEditCustomerModal(cust) : undefined}
         />
         {selectedCustomerForModal && (
           <ClientFormulaModal
@@ -217,6 +440,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
             }}
           />
         )}
+        {renderEditCustomerModal()}
       </>
     );
   }
@@ -570,6 +794,15 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
                   >
                     <Sparkles className="w-3.5 h-3.5" /> Formula
                   </button>
+                  {isManagerRole && (
+                    <button
+                      type="button"
+                      onClick={() => openEditCustomerModal(cust)}
+                      className="inline-flex items-center gap-1 font-bold text-[#756257] hover:text-[#36251D] hover:underline cursor-pointer"
+                    >
+                      <Pencil className="w-3.5 h-3.5" /> Edit
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -737,6 +970,7 @@ export function CustomersView({ onGoToPos, onGoToBooking, activeBranch }: Custom
           setDetailCustomerId(cid);
         }}
       />
+      {renderEditCustomerModal()}
     </div>
   );
 }
