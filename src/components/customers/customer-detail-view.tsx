@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Customer, Invoice, Appointment } from "@/lib/ruvexi-context";
 import { formatCurrency, getCustomerAvatarSrc, parseBackendDate } from "@/lib/utils";
 import { phoneMatchKey } from "@/lib/phone-utils";
 import { LoyaltyCardWidget } from "./loyalty-card-widget";
+import { CustomerCouponsTab } from "./customer-coupons-tab";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -48,6 +49,7 @@ export function CustomerDetailView({
   onOpenFormula,
   onEditCustomer,
 }: CustomerDetailViewProps) {
+  const [activeTab, setActiveTab] = useState<"overview" | "coupons">("overview");
   const custPhoneKey = phoneMatchKey(customer.phone);
   const customerInvoices = useMemo(() => {
     return invoices
@@ -245,6 +247,38 @@ export function CustomerDetailView({
         </div>
       </div>
 
+      {/* Section Tabs: Overview | Coupons */}
+      <div className="flex items-center gap-2 border-b border-[#D9C8B3] pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab("overview")}
+          className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+            activeTab === "overview"
+              ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+              : "bg-[#FBF8F2] text-[#756257] border border-[#D9C8B3] hover:bg-[#E8D8C4] hover:text-[#36251D]"
+          }`}
+        >
+          <User className="w-3.5 h-3.5" />
+          Overview
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("coupons")}
+          className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+            activeTab === "coupons"
+              ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
+              : "bg-[#FBF8F2] text-[#756257] border border-[#D9C8B3] hover:bg-[#E8D8C4] hover:text-[#36251D]"
+          }`}
+        >
+          <Gift className="w-3.5 h-3.5" />
+          Coupons
+        </button>
+      </div>
+
+      {activeTab === "coupons" ? (
+        <CustomerCouponsTab customerId={customer.id} />
+      ) : (
+        <>
       {/* Digital Loyalty Card & Membership Tier */}
       <LoyaltyCardWidget customer={customer} />
 
@@ -515,6 +549,8 @@ export function CustomerDetailView({
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

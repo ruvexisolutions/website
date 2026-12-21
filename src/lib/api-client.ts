@@ -627,6 +627,38 @@ export const RuvexiApi = {
 
   // Public Booking & Feedback (Unauthenticated)
   getPublicSalons: () => request<{ salons: any[] }>("/public/salons"),
+  claimPublicCoupon: (
+    salonSlug: string,
+    payload: { customerName?: string; customerPhone: string; offer: Record<string, any> }
+  ) =>
+    request<{ success: boolean; coupon: any }>(
+      `/public/salons/${encodeURIComponent(salonSlug)}/coupons/claim`,
+      { method: "POST", body: JSON.stringify(payload) }
+    ),
+  lookupPublicCoupons: (salonSlug: string, phone: string) =>
+    request<{
+      coupons: any[];
+      activeCoupons: any[];
+      expiredCoupons: any[];
+      redeemedCoupons: any[];
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/coupons?phone=${encodeURIComponent(phone)}`),
+  getCustomerCoupons: (customerId: string) =>
+    request<{
+      coupons: any[];
+      activeCoupons: any[];
+      expiredCoupons: any[];
+      redeemedCoupons: any[];
+    }>(`/customers/${encodeURIComponent(customerId)}/coupons`),
+  redeemCustomerCoupon: (customerId: string, couponId: string) =>
+    request<{ success: boolean; coupon: any }>(
+      `/customers/${encodeURIComponent(customerId)}/coupons/${encodeURIComponent(couponId)}/redeem`,
+      { method: "POST" }
+    ),
+  deleteCustomerCoupon: (customerId: string, couponId: string) =>
+    request<{ success: boolean; deletedId: string }>(
+      `/customers/${encodeURIComponent(customerId)}/coupons/${encodeURIComponent(couponId)}`,
+      { method: "DELETE" }
+    ),
   getPublicSalon: (salonSlug: string, date?: string, branchId?: string) => {
     const qs = new URLSearchParams();
     if (date) qs.set("date", date);

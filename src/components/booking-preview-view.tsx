@@ -13,6 +13,15 @@ import { mergeStyleStudioPreferenceNote } from "@/lib/style-studio-notes";
 import { BookedSlotEntry, evaluateBookingSlotAvailability, toLocalIsoDate } from "@/lib/booking-slots";
 import { BookingLinkShowcasePreview } from "@/components/booking-link-showcase-preview";
 import {
+  ClaimedGiftOffer,
+  GiftWheelOffer,
+  evaluateGiftOffer,
+  formatCouponExpiryDate,
+  formatGiftOfferNote,
+  isCouponExpired,
+  loadSavedCoupons,
+} from "@/components/booking/GiftWheelOffer";
+import {
   Sparkles,
   Scissors,
   Calendar,
@@ -88,6 +97,7 @@ export function BookingPreviewView({
   } | null>(null);
   const [isStyleStudioOpen, setIsStyleStudioOpen] = useState<boolean>(false);
   const [selectedStylePreference, setSelectedStylePreference] = useState<SelectedStyleBookingChoice | null>(null);
+  const [claimedGiftOffer, setClaimedGiftOffer] = useState<ClaimedGiftOffer | null>(null);
 
   useEffect(() => {
     setSelectedDate(toLocalIsoDate(new Date()));
@@ -189,6 +199,13 @@ export function BookingPreviewView({
     : undefined;
 
   const activeBookingSlug = salon?.slug || targetSlug || "studio";
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !activeBookingSlug) return;
+    const saved = loadSavedCoupons(activeBookingSlug);
+    const active = saved.find((c) => !isCouponExpired(c)) || null;
+    setClaimedGiftOffer(active);
+  }, [activeBookingSlug]);
   const publicBookingUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/book/${activeBookingSlug}`
@@ -232,6 +249,13 @@ export function BookingPreviewView({
     () => selectedServiceObjs.reduce((sum, s) => sum + (Number(s.price) || 0), 0),
     [selectedServiceObjs]
   );
+
+  const giftOfferEval = useMemo(
+    () => evaluateGiftOffer(claimedGiftOffer, totalPrice, selectedServices.length),
+    [claimedGiftOffer, totalPrice, selectedServices.length]
+  );
+
+  const finalEstimateTotal = Math.max(0, totalPrice - giftOfferEval.discountAmount);
 
   const totalDuration = useMemo(
     () =>
@@ -313,6 +337,8 @@ export function BookingPreviewView({
     setIsSubmitting(true);
     try {
       const slugForBooking = salon?.slug || targetSlug;
+      const giftNote = formatGiftOfferNote(claimedGiftOffer, giftOfferEval.qualified);
+      const combinedNotes = [clientNotes.trim(), giftNote].filter(Boolean).join("\n");
       if (isStandalone || publicSalon) {
         if (!slugForBooking) {
           throw new Error("Please select a salon before confirming your appointment.");
@@ -327,14 +353,15 @@ export function BookingPreviewView({
           date: selectedDate,
           startTime: selectedTime || "11:00 AM",
           time: selectedTime || "11:00 AM",
-          notes: clientNotes.trim(),
+          notes: combinedNotes,
           staffId: selectedStaff !== "any" ? selectedStaff : "any",
           staffName:
             selectedStaff !== "any"
               ? staff.find((s) => s.id === selectedStaff)?.name || "Senior Specialist"
               : "Any Available Specialist",
-          price: totalPrice,
+          price: finalEstimateTotal,
           durationMinutes: totalDuration,
+          ...(claimedGiftOffer && !giftOfferEval.expired ? { giftOffer: claimedGiftOffer } : {}),
         });
         setBookingPassCode(res.bookingCode || `RX-${Math.floor(100000 + Math.random() * 900000)}`);
         if (isAuthenticated && refreshWorkspace) {
@@ -350,14 +377,14 @@ export function BookingPreviewView({
           date: selectedDate,
           startTime: selectedTime || "11:00 AM",
           time: selectedTime || "11:00 AM",
-          notes: clientNotes.trim(),
+          notes: combinedNotes,
           staffId: selectedStaff !== "any" ? selectedStaff : "any",
           staffName:
             selectedStaff !== "any"
               ? staff.find((s) => s.id === selectedStaff)?.name || "Senior Specialist"
               : "Any Available Specialist",
           status: "Confirmed",
-          price: totalPrice,
+          price: finalEstimateTotal,
           durationMinutes: totalDuration,
         });
         setBookingPassCode(`RX-${String(created?.id || "").slice(-6).toUpperCase() || Math.floor(100000 + Math.random() * 900000)}`);
@@ -563,6 +590,26 @@ export function BookingPreviewView({
         </div>
       </div>
 
+      {/* 5-Slot Gift Wheel */}
+      {step !== "confirmation" && (
+        <GiftWheelOffer
+          salonSlug={activeBookingSlug}
+          salonName={salonName}
+          subtotal={totalPrice}
+          serviceCount={selectedServices.length}
+          claimedOffer={claimedGiftOffer}
+          onClaimOffer={(offer) => {
+            setClaimedGiftOffer(offer);
+            if (offer) {
+              showToast?.(
+                `Saved ${offer.code} (${offer.title}) — valid till ${formatCouponExpiryDate(offer)}`,
+                "success"
+              );
+            }
+          }}
+        />
+      )}
+
       {/* AI Style Studio Entry (only shown when enabled and salon is entitled) */}
       {step === "services" && styleStudioMeta?.enabled && activeBookingSlug && (
         <StyleStudioEntry
@@ -689,7 +736,10 @@ export function BookingPreviewView({
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#9A8678] block">Estimated Total</span>
-                <span className="font-mono font-bold text-[#36251D]">{formatCurrency(totalPrice)}</span>
+                <span className="font-mono font-bold text-[#36251D]">
+                  {formatCurrency(finalEstimateTotal)}
+                  {claimedGiftOffer ? ` (${claimedGiftOffer.code})` : ""}
+                </span>
               </div>
             </div>
 
@@ -717,7 +767,7 @@ export function BookingPreviewView({
             {waSalonDigits && (
               <a
                 href={`https://wa.me/${waSalonDigits}?text=${encodeURIComponent(
-                  `Hi ${salonName}, I just booked appointment ${bookingPassCode} for ${clientName} (${selectedServiceObjs.map((s) => s.name).join(", ")}) on ${selectedDate} at ${selectedTime}.`
+                  `Hi ${salonName}, I just booked appointment ${bookingPassCode} for ${clientName} (${selectedServiceObjs.map((s) => s.name).join(", ")}) on ${selectedDate} at ${selectedTime}.${claimedGiftOffer ? ` Gift Wheel Offer: ${claimedGiftOffer.title} (${claimedGiftOffer.code}).` : ""}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1187,15 +1237,40 @@ export function BookingPreviewView({
               </div>
             )}
 
+            {/* Gift Wheel Coupon Notice */}
+            {claimedGiftOffer && (
+              <div
+                className={`p-3 rounded-xl border text-xs space-y-1 ${
+                  giftOfferEval.expired
+                    ? "bg-rose-50 border-rose-200 text-[#9E3F35]"
+                    : giftOfferEval.qualified
+                      ? "bg-[#E6EEE7] border-[#526B55]/40 text-[#2E4231]"
+                      : "bg-amber-50 border-amber-200 text-amber-900"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-[11px]">{claimedGiftOffer.title}</span>
+                  <span className="font-mono text-[10px] font-bold">{claimedGiftOffer.code}</span>
+                </div>
+                <p className="text-[10.5px] leading-snug">{giftOfferEval.hint}</p>
+              </div>
+            )}
+
             {/* Total */}
             <div className="pt-3 border-t border-[#D9C8B3] space-y-1.5">
               <div className="flex justify-between text-xs text-[#756257]">
                 <span>Estimated Duration</span>
                 <span className="font-mono">{totalDuration} mins</span>
               </div>
+              {giftOfferEval.discountAmount > 0 && (
+                <div className="flex justify-between text-xs text-[#526B55] font-semibold">
+                  <span>Gift Wheel Discount</span>
+                  <span className="font-mono">-{formatCurrency(giftOfferEval.discountAmount)}</span>
+                </div>
+              )}
               <div className="flex justify-between items-baseline">
                 <span className="text-sm font-bold text-[#36251D]">Total Estimate</span>
-                <span className="text-xl font-mono font-bold text-[#36251D]">{formatCurrency(totalPrice)}</span>
+                <span className="text-xl font-mono font-bold text-[#36251D]">{formatCurrency(finalEstimateTotal)}</span>
               </div>
             </div>
 
