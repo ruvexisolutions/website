@@ -492,7 +492,7 @@ export function SettingsView({ initialSubTab = "general" }: SettingsViewProps) {
                   Salon Brand Banner &amp; Concierge Theme
                 </h3>
                 <a
-                  href="/book"
+                  href={salon?.slug ? `/book/${salon.slug}` : "/book"}
                   target="_blank"
                   rel="noreferrer"
                   className="text-xs font-mono text-[#36251D] hover:underline flex items-center gap-1 font-bold"

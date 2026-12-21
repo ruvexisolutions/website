@@ -11,6 +11,7 @@ import { StyleStudioModal } from "@/components/style-studio/StyleStudioModal";
 import type { SelectedStyleBookingChoice } from "@/components/style-studio/StyleStudioBookingSummary";
 import { mergeStyleStudioPreferenceNote } from "@/lib/style-studio-notes";
 import { BookedSlotEntry, evaluateBookingSlotAvailability, toLocalIsoDate } from "@/lib/booking-slots";
+import { BookingLinkShowcasePreview } from "@/components/booking-link-showcase-preview";
 import {
   Sparkles,
   Scissors,
@@ -39,11 +40,13 @@ import {
 interface BookingPreviewViewProps {
   salonSlug?: string;
   isStandalone?: boolean;
+  showOwnerShareBar?: boolean;
 }
 
 export function BookingPreviewView({
   salonSlug,
   isStandalone = false,
+  showOwnerShareBar = false,
 }: BookingPreviewViewProps) {
   const {
     salon: ctxSalon,
@@ -54,8 +57,6 @@ export function BookingPreviewView({
     showToast,
   } = useRuvexi();
 
-  const [pickedSlug, setPickedSlug] = useState<string>("");
-  const [directorySalons, setDirectorySalons] = useState<any[]>([]);
   const [publicSalon, setPublicSalon] = useState<any>(null);
   const [publicBranches, setPublicBranches] = useState<any[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<string>("");
@@ -92,7 +93,7 @@ export function BookingPreviewView({
     setSelectedDate(toLocalIsoDate(new Date()));
   }, []);
 
-  const targetSlug = salonSlug || pickedSlug || (!isStandalone ? ctxSalon?.slug || "" : "");
+  const targetSlug = salonSlug || (!isStandalone ? ctxSalon?.slug || "" : "");
 
   // Probe AI Style Studio availability (fails closed when STYLE_STUDIO_ENABLED=false)
   useEffect(() => {
@@ -119,37 +120,6 @@ export function BookingPreviewView({
       active = false;
     };
   }, [targetSlug]);
-
-  // Load salon directory when public user opens /book without ?salon=
-  useEffect(() => {
-    if (!isStandalone || salonSlug || pickedSlug) return;
-    let active = true;
-    setIsLoadingRemote(true);
-    setRemoteError(null);
-    RuvexiApi.getPublicSalons()
-      .then((res) => {
-        if (!active) return;
-        const list = Array.isArray(res?.salons) ? res.salons : [];
-        setDirectorySalons(list);
-        if (list.length === 1 && list[0]?.slug) {
-          setPickedSlug(list[0].slug);
-        }
-      })
-      .catch((err) => {
-        if (!active) return;
-        if (isAuthenticated && ctxSalon?.slug) {
-          setPickedSlug(ctxSalon.slug);
-        } else {
-          setRemoteError(err?.message || "Unable to load salon booking directory.");
-        }
-      })
-      .finally(() => {
-        if (active) setIsLoadingRemote(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [isStandalone, salonSlug, pickedSlug, isAuthenticated, ctxSalon?.slug]);
 
   // Load public salon details, branches, bookable services, staff, and open slots for selectedDate + selectedBranchId
   useEffect(() => {
@@ -421,8 +391,8 @@ export function BookingPreviewView({
 
   return (
     <div className="w-full max-w-6xl mx-auto font-sans text-[#36251D] space-y-6 pb-20 lg:pb-8">
-      {/* Top Share Bar when viewed inside Manager Console */}
-      {!isStandalone && (
+      {/* Top Share Bar when viewed inside Manager Console or by signed-in owner on /book */}
+      {(!isStandalone || showOwnerShareBar) && Boolean(targetSlug) && (
         <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#36251D]/10 border border-[#36251D]/30 flex items-center justify-center text-[#36251D] shrink-0">
@@ -463,37 +433,8 @@ export function BookingPreviewView({
         </div>
       )}
 
-      {/* Directory picker when visiting /book without a specific salon slug */}
-      {isStandalone && !targetSlug && (
-        <div className="bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
-          <div>
-            <h2 className="text-xl font-serif font-bold text-[#36251D]">Choose a Partner Salon</h2>
-            <p className="text-xs text-[#756257] mt-1">Select a luxury salon studio below to view live services and reserve an appointment.</p>
-          </div>
-          {isLoadingRemote ? (
-            <div className="py-12 text-center text-xs text-[#756257]">Loading available salons...</div>
-          ) : remoteError ? (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-800">{remoteError}</div>
-          ) : directorySalons.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#9A8678]">No salons have published online booking yet.</div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {directorySalons.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setPickedSlug(s.slug)}
-                  className="text-left p-5 rounded-2xl bg-[#E8D8C4] hover:bg-[#D9C8B3] border border-[#D9C8B3] hover:border-[#36251D] transition-all space-y-2 cursor-pointer"
-                >
-                  <div className="text-sm font-bold text-[#36251D]">{s.name}</div>
-                  <div className="text-xs text-[#756257]">{s.city || s.branch || "Studio"}</div>
-                  <div className="text-[11px] font-mono text-[#36251D] pt-1">Book Online →</div>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      {/* Never list all salons when visiting /book without a specific salon slug */}
+      {isStandalone && !targetSlug && <BookingLinkShowcasePreview />}
 
       {isStandalone && targetSlug && remoteError && !publicSalon && (
         <div className="bg-[#FBF8F2] border border-rose-500/30 rounded-3xl p-8 text-center space-y-3">
@@ -628,6 +569,7 @@ export function BookingPreviewView({
           onOpen={() => setIsStyleStudioOpen(true)}
           selectedStyleName={selectedStylePreference?.hairstyleName || null}
           tryOnAvailable={styleStudioMeta.tryOnAvailable}
+          salonSlug={activeBookingSlug}
         />
       )}
 
