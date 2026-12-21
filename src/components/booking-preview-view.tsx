@@ -199,13 +199,17 @@ export function BookingPreviewView({
     : undefined;
 
   const activeBookingSlug = salon?.slug || targetSlug || "studio";
+  const giftWheelEnabled = Boolean(salon?.giftWheelEnabled);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !activeBookingSlug) return;
+    if (typeof window === "undefined" || !activeBookingSlug || !giftWheelEnabled) {
+      setClaimedGiftOffer(null);
+      return;
+    }
     const saved = loadSavedCoupons(activeBookingSlug);
     const active = saved.find((c) => !isCouponExpired(c)) || null;
     setClaimedGiftOffer(active);
-  }, [activeBookingSlug]);
+  }, [activeBookingSlug, giftWheelEnabled]);
   const publicBookingUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/book/${activeBookingSlug}`
@@ -251,8 +255,11 @@ export function BookingPreviewView({
   );
 
   const giftOfferEval = useMemo(
-    () => evaluateGiftOffer(claimedGiftOffer, totalPrice, selectedServices.length),
-    [claimedGiftOffer, totalPrice, selectedServices.length]
+    () =>
+      giftWheelEnabled
+        ? evaluateGiftOffer(claimedGiftOffer, totalPrice, selectedServices.length)
+        : { qualified: false, expired: false, discountAmount: 0, hint: "", slot: null },
+    [giftWheelEnabled, claimedGiftOffer, totalPrice, selectedServices.length]
   );
 
   const finalEstimateTotal = Math.max(0, totalPrice - giftOfferEval.discountAmount);
@@ -337,7 +344,8 @@ export function BookingPreviewView({
     setIsSubmitting(true);
     try {
       const slugForBooking = salon?.slug || targetSlug;
-      const giftNote = formatGiftOfferNote(claimedGiftOffer, giftOfferEval.qualified);
+      const effectiveGiftOffer = giftWheelEnabled ? claimedGiftOffer : null;
+      const giftNote = formatGiftOfferNote(effectiveGiftOffer, giftOfferEval.qualified);
       const combinedNotes = [clientNotes.trim(), giftNote].filter(Boolean).join("\n");
       if (isStandalone || publicSalon) {
         if (!slugForBooking) {
@@ -361,7 +369,7 @@ export function BookingPreviewView({
               : "Any Available Specialist",
           price: finalEstimateTotal,
           durationMinutes: totalDuration,
-          ...(claimedGiftOffer && !giftOfferEval.expired ? { giftOffer: claimedGiftOffer } : {}),
+          ...(effectiveGiftOffer && !giftOfferEval.expired ? { giftOffer: effectiveGiftOffer } : {}),
         });
         setBookingPassCode(res.bookingCode || `RX-${Math.floor(100000 + Math.random() * 900000)}`);
         if (isAuthenticated && refreshWorkspace) {
@@ -590,8 +598,8 @@ export function BookingPreviewView({
         </div>
       </div>
 
-      {/* 5-Slot Gift Wheel */}
-      {step !== "confirmation" && (
+      {/* 5-Slot Gift Wheel (shown exclusively on enabled salon) */}
+      {giftWheelEnabled && step !== "confirmation" && (
         <GiftWheelOffer
           salonSlug={activeBookingSlug}
           salonName={salonName}
@@ -738,7 +746,7 @@ export function BookingPreviewView({
                 <span className="text-[10px] font-mono uppercase text-[#9A8678] block">Estimated Total</span>
                 <span className="font-mono font-bold text-[#36251D]">
                   {formatCurrency(finalEstimateTotal)}
-                  {claimedGiftOffer ? ` (${claimedGiftOffer.code})` : ""}
+                  {giftWheelEnabled && claimedGiftOffer ? ` (${claimedGiftOffer.code})` : ""}
                 </span>
               </div>
             </div>
@@ -767,7 +775,7 @@ export function BookingPreviewView({
             {waSalonDigits && (
               <a
                 href={`https://wa.me/${waSalonDigits}?text=${encodeURIComponent(
-                  `Hi ${salonName}, I just booked appointment ${bookingPassCode} for ${clientName} (${selectedServiceObjs.map((s) => s.name).join(", ")}) on ${selectedDate} at ${selectedTime}.${claimedGiftOffer ? ` Gift Wheel Offer: ${claimedGiftOffer.title} (${claimedGiftOffer.code}).` : ""}`
+                  `Hi ${salonName}, I just booked appointment ${bookingPassCode} for ${clientName} (${selectedServiceObjs.map((s) => s.name).join(", ")}) on ${selectedDate} at ${selectedTime}.${giftWheelEnabled && claimedGiftOffer ? ` Gift Wheel Offer: ${claimedGiftOffer.title} (${claimedGiftOffer.code}).` : ""}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1238,7 +1246,7 @@ export function BookingPreviewView({
             )}
 
             {/* Gift Wheel Coupon Notice */}
-            {claimedGiftOffer && (
+            {giftWheelEnabled && claimedGiftOffer && (
               <div
                 className={`p-3 rounded-xl border text-xs space-y-1 ${
                   giftOfferEval.expired

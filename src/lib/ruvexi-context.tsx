@@ -71,6 +71,7 @@ export interface Salon {
   geofenceRadiusMeters?: number;
   geofenceEnabled?: boolean;
   fullAccessOverride?: boolean;
+  giftWheelEnabled?: boolean;
   entitlements?: {
     plan: string;
     storedPlan?: string;

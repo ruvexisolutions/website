@@ -23,8 +23,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export interface GiftWheelSlot {
   id: string;
-  label: string;
-  sublabel: string;
+  lines: string[];
   title: string;
   codePrefix: string;
   conditionText: string;
@@ -34,7 +33,10 @@ export interface GiftWheelSlot {
   flatDiscount?: number;
   fill: string;
   textColor: string;
-  accentText: string;
+  fontSize?: number;
+  labelYStart?: number;
+  lineHeight?: number;
+  badgeLabel: string;
 }
 
 export interface ClaimedGiftOffer {
@@ -50,133 +52,146 @@ export interface ClaimedGiftOffer {
   savedToCrm?: boolean;
 }
 
+// Clockwise order matching the approved Men's Black & Gold wheel artwork.
+// Weighted probabilities (5% for 10 MIN HEAD MASSAGE, 23.75% each others) are enforced server-side.
 export const MEN_GIFT_SLOTS: GiftWheelSlot[] = [
   {
-    id: "men-pct-15",
-    label: "15% OFF",
-    sublabel: "INSTANT GIFT",
-    title: "15% Off Your Booking",
-    codePrefix: "MGIFT15",
-    conditionText: "Applies on today's grooming bill at the studio.",
-    discountPercent: 15,
-    fill: "#241710",
-    textColor: "#F2E7D5",
-    accentText: "#E4CFB7",
+    id: "men-head-massage",
+    lines: ["10 MIN HEAD", "MASSAGE"],
+    title: "Free 10 Min Head Massage",
+    codePrefix: "MHEAD",
+    conditionText: "Complimentary 10-minute head massage at the studio. Valid 15 days.",
+    fill: "#C9A63F",
+    textColor: "#14120F",
+    fontSize: 10.6,
+    labelYStart: -102,
+    lineHeight: 13.5,
+    badgeLabel: "Head Massage",
   },
   {
-    id: "men-free-beard",
-    label: "FREE BEARD",
-    sublabel: "BONUS GIFT",
-    title: "Free Beard Trim & Styling",
-    codePrefix: "BEARD0",
-    conditionText: "Complimentary with any Haircut booking.",
-    minServices: 1,
-    fill: "#E8D8C4",
-    textColor: "#241710",
-    accentText: "#756257",
+    id: "men-next-50",
+    lines: ["NEXT VISIT", "50%"],
+    title: "50% Off Next Visit",
+    codePrefix: "MNEXT50",
+    conditionText: "Enjoy 50% off on your next grooming visit within 15 days.",
+    fill: "#15171A",
+    textColor: "#F8F4EC",
+    fontSize: 11.4,
+    labelYStart: -101,
+    lineHeight: 14,
+    badgeLabel: "Next Visit 50%",
   },
   {
-    id: "men-flat-200",
-    label: "₹200 OFF",
-    sublabel: "FLAT SAVING",
-    title: "Flat ₹200 Off",
-    codePrefix: "MFLAT200",
-    conditionText: "Unlocked on bookings of ₹999 or more.",
-    minSpend: 999,
-    flatDiscount: 200,
-    fill: "#A97843",
-    textColor: "#FFFDF9",
-    accentText: "#F2E7D5",
+    id: "men-hair-wash",
+    lines: ["HAIR", "WASH"],
+    title: "Complimentary Hair Wash",
+    codePrefix: "MWASH",
+    conditionText: "Free refreshing hair wash at the studio. Valid 15 days.",
+    fill: "#15171A",
+    textColor: "#F8F4EC",
+    fontSize: 12.2,
+    labelYStart: -101,
+    lineHeight: 14.5,
+    badgeLabel: "Hair Wash",
   },
   {
-    id: "men-free-wash",
-    label: "FREE WASH",
-    sublabel: "BONUS GIFT",
-    title: "Free Scalp Massage & Wash",
-    codePrefix: "MSCALP",
-    conditionText: "Complimentary with any Haircut or grooming service.",
-    minServices: 1,
-    fill: "#FBF8F2",
-    textColor: "#241710",
-    accentText: "#A97843",
+    id: "men-beard",
+    lines: ["BEARD"],
+    title: "Complimentary Beard Trim",
+    codePrefix: "MBEARD",
+    conditionText: "Free beard trim & shaping with your visit. Valid 15 days.",
+    fill: "#C9A63F",
+    textColor: "#14120F",
+    fontSize: 13,
+    labelYStart: -94,
+    lineHeight: 14,
+    badgeLabel: "Beard Trim",
   },
   {
-    id: "men-combo-20",
-    label: "20% OFF",
-    sublabel: "COMBO GIFT",
-    title: "20% Off Combo (2+ Services)",
-    codePrefix: "MCOMBO20",
-    conditionText: "Add 2 or more services together to unlock 20% off.",
-    minServices: 2,
-    discountPercent: 20,
-    fill: "#36251D",
-    textColor: "#F2E7D5",
-    accentText: "#E4CFB7",
+    id: "men-pct-10",
+    lines: ["10% OFF"],
+    title: "10% Off Your Booking",
+    codePrefix: "M10OFF",
+    conditionText: "Applies 10% off on today's grooming bill at the studio. Valid 15 days.",
+    discountPercent: 10,
+    fill: "#15171A",
+    textColor: "#F8F4EC",
+    fontSize: 13,
+    labelYStart: -94,
+    lineHeight: 14,
+    badgeLabel: "10% Off",
   },
 ];
 
+// Clockwise order matching the approved Women's Deep Plum & Rose-Gold wheel artwork.
+// Weighted probabilities (5% for Gel polish free 2 hands, 23.75% each others) are enforced server-side.
 export const WOMEN_GIFT_SLOTS: GiftWheelSlot[] = [
   {
-    id: "women-pct-15",
-    label: "15% OFF",
-    sublabel: "INSTANT GIFT",
-    title: "15% Off Your Booking",
-    codePrefix: "WGIFT15",
-    conditionText: "Applies on today's salon bill at the studio.",
-    discountPercent: 15,
-    fill: "#241710",
-    textColor: "#F2E7D5",
-    accentText: "#E4CFB7",
+    id: "women-eyebrow",
+    lines: ["Free", "eye brow"],
+    title: "Free Eyebrow Threading",
+    codePrefix: "WBROW",
+    conditionText: "Complimentary eyebrow threading at the studio. Valid 15 days.",
+    fill: "#EABBC0",
+    textColor: "#2C1119",
+    fontSize: 12.4,
+    labelYStart: -102,
+    lineHeight: 14.5,
+    badgeLabel: "Free Eyebrow",
   },
   {
-    id: "women-free-spa",
-    label: "FREE SPA",
-    sublabel: "BONUS GIFT",
-    title: "Free Express Hair Spa",
-    codePrefix: "WSPA",
-    conditionText: "Unlocked on bookings of ₹1,199 or more.",
-    minSpend: 1199,
-    fill: "#E8D8C4",
-    textColor: "#241710",
-    accentText: "#756257",
+    id: "women-next-skin-50",
+    lines: ["Next visit", "skin service", "50 % off"],
+    title: "Next Visit Skin Service 50% Off",
+    codePrefix: "WSKIN50",
+    conditionText: "Enjoy 50% off any skin service on your next visit within 15 days.",
+    fill: "#3A1522",
+    textColor: "#F5E6E4",
+    fontSize: 10.4,
+    labelYStart: -108,
+    lineHeight: 13,
+    badgeLabel: "50% Skin Next",
   },
   {
-    id: "women-flat-300",
-    label: "₹300 OFF",
-    sublabel: "FLAT SAVING",
-    title: "Flat ₹300 Off",
-    codePrefix: "WFLAT300",
-    conditionText: "Unlocked on bookings of ₹1,500 or more.",
-    minSpend: 1500,
-    flatDiscount: 300,
-    fill: "#A97843",
-    textColor: "#FFFDF9",
-    accentText: "#F2E7D5",
+    id: "women-pct-25",
+    lines: ["25%off", "above 1000"],
+    title: "25% Off Above ₹1,000",
+    codePrefix: "W25OFF",
+    conditionText: "Unlocked on salon bills of ₹1,000 or more. Valid 15 days.",
+    minSpend: 1000,
+    discountPercent: 25,
+    fill: "#FCF7F4",
+    textColor: "#2C1119",
+    fontSize: 11.4,
+    labelYStart: -101,
+    lineHeight: 14,
+    badgeLabel: "25% > ₹1,000",
   },
   {
-    id: "women-free-blow",
-    label: "FREE BLOW",
-    sublabel: "BONUS GIFT",
-    title: "Free Blowdry & Styling",
-    codePrefix: "WBLOW",
-    conditionText: "Complimentary with any Haircut or Hair Colour.",
-    minServices: 1,
-    fill: "#FBF8F2",
-    textColor: "#241710",
-    accentText: "#A97843",
+    id: "women-gel-polish",
+    lines: ["Gel polish", "free", "2 hands"],
+    title: "Free Gel Polish (2 Hands)",
+    codePrefix: "WGEL2",
+    conditionText: "Complimentary gel polish application for both hands. Valid 15 days.",
+    fill: "#231418",
+    textColor: "#F5E6E4",
+    fontSize: 10.8,
+    labelYStart: -108,
+    lineHeight: 13,
+    badgeLabel: "Gel Polish",
   },
   {
-    id: "women-combo-20",
-    label: "20% OFF",
-    sublabel: "COMBO GIFT",
-    title: "20% Off Combo (2+ Services)",
-    codePrefix: "WCOMBO20",
-    conditionText: "Add 2 or more services together to unlock 20% off.",
-    minServices: 2,
-    discountPercent: 20,
-    fill: "#36251D",
-    textColor: "#F2E7D5",
-    accentText: "#E4CFB7",
+    id: "women-hair-wash",
+    lines: ["Hair", "wash"],
+    title: "Complimentary Hair Wash",
+    codePrefix: "WWASH",
+    conditionText: "Free refreshing hair wash at the studio. Valid 15 days.",
+    fill: "#C7817F",
+    textColor: "#FCF7F4",
+    fontSize: 13,
+    labelYStart: -102,
+    lineHeight: 15,
+    badgeLabel: "Hair Wash",
   },
 ];
 
@@ -295,7 +310,7 @@ export function formatGiftOfferNote(
   offer: ClaimedGiftOffer | null,
   qualified: boolean
 ): string {
-  if (!offer || isCouponExpired(offer)) return "";
+  if (!offer || !isCouponUsable(offer)) return "";
   const status = qualified ? "ELIGIBLE" : offer.conditionText;
   const aud = offer.audience === "women" ? "Women" : offer.audience === "men" ? "Men" : "";
   const label = aud ? `Gift Wheel Offer (${aud})` : "Gift Wheel Offer";
@@ -305,27 +320,13 @@ export function formatGiftOfferNote(
 export function loadSavedCoupons(salonSlug: string): ClaimedGiftOffer[] {
   if (typeof window === "undefined" || !salonSlug) return [];
   const walletKey = `ruvexi_gift_coupons_${salonSlug}`;
-  const legacyKey = `ruvexi_gift_wheel_${salonSlug}`;
+  const validIds = new Set(ALL_GIFT_SLOTS.map((s) => s.id));
   try {
     const rawWallet = localStorage.getItem(walletKey);
     if (rawWallet) {
       const parsed = JSON.parse(rawWallet);
       if (Array.isArray(parsed)) {
-        return parsed.filter((c) => c && c.slotId && c.code);
-      }
-    }
-    const rawLegacy = localStorage.getItem(legacyKey);
-    if (rawLegacy) {
-      const parsed = JSON.parse(rawLegacy);
-      if (parsed && parsed.slotId && parsed.code) {
-        const migrated: ClaimedGiftOffer = {
-          ...parsed,
-          expiresAt:
-            parsed.expiresAt ||
-            new Date(resolveCouponExpiryMs(parsed as ClaimedGiftOffer)).toISOString(),
-        };
-        localStorage.setItem(walletKey, JSON.stringify([migrated]));
-        return [migrated];
+        return parsed.filter((c) => c && c.code && (!c.slotId || validIds.has(c.slotId) || c.savedToCrm));
       }
     }
   } catch {}
@@ -337,15 +338,6 @@ function persistSavedCoupons(salonSlug: string, list: ClaimedGiftOffer[]): void 
   try {
     localStorage.setItem(`ruvexi_gift_coupons_${salonSlug}`, JSON.stringify(list));
   } catch {}
-}
-
-function makeCode(prefix: string): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let suffix = "";
-  for (let i = 0; i < 4; i++) {
-    suffix += chars[Math.floor(Math.random() * chars.length)];
-  }
-  return `${prefix}-${suffix}`;
 }
 
 function wedgePath(cx: number, cy: number, r: number, startDeg: number, endDeg: number): string {
@@ -379,6 +371,7 @@ export function GiftWheelOffer({
   const [audience, setAudience] = useState<WheelAudience>(claimedOffer?.audience || "women");
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
+  const [spinError, setSpinError] = useState<string | null>(null);
   const [landedSlot, setLandedSlot] = useState<GiftWheelSlot | null>(null);
   const [latestCoupon, setLatestCoupon] = useState<ClaimedGiftOffer | null>(null);
   const [savedCoupons, setSavedCoupons] = useState<ClaimedGiftOffer[]>([]);
@@ -412,7 +405,8 @@ export function GiftWheelOffer({
 
   const hasActiveCoupon = savedCoupons.some((c) => isCouponUsable(c));
   const activeAudience: WheelAudience = audience;
-  const activeSlots = activeAudience === "men" ? MEN_GIFT_SLOTS : WOMEN_GIFT_SLOTS;
+  const isMen = activeAudience === "men";
+  const activeSlots = isMen ? MEN_GIFT_SLOTS : WOMEN_GIFT_SLOTS;
 
   const evalState = useMemo(
     () => evaluateGiftOffer(claimedOffer, subtotal, serviceCount),
@@ -432,49 +426,55 @@ export function GiftWheelOffer({
     } catch {}
   };
 
-  const spinWheel = () => {
+  const spinWheel = async () => {
     if (isSpinning || hasActiveCoupon) return;
-    const targetIdx = Math.floor(Math.random() * activeSlots.length);
-    const chosen = activeSlots[targetIdx];
-    const extraSpins = 6 * 360;
-    const jitter = (Math.random() - 0.5) * 18;
-    const targetDeg = extraSpins + (360 - targetIdx * 72) + jitter;
-
+    setSpinError(null);
     setLandedSlot(null);
     setLatestCoupon(null);
     setIsSpinning(true);
-    setRotation((prev) => prev + targetDeg - (prev % 360));
 
-    setTimeout(() => {
-      const now = new Date();
-      const expires = new Date(now.getTime() + COUPON_EXPIRY_DAYS * DAY_MS);
-      const offer: ClaimedGiftOffer = {
-        slotId: chosen.id,
-        audience: activeAudience,
-        code: makeCode(chosen.codePrefix),
-        title: chosen.title,
-        conditionText: chosen.conditionText,
-        claimedAt: now.toISOString(),
-        expiresAt: expires.toISOString(),
-      };
-      const updated = [offer, ...savedCoupons].slice(0, 10);
-      setSavedCoupons(updated);
-      persistSavedCoupons(salonSlug, updated);
-      try {
-        localStorage.setItem(`ruvexi_gift_wheel_${salonSlug}`, JSON.stringify(offer));
-      } catch {}
+    try {
+      // Server performs cryptographically weighted spin (5% rarest slot, 23.75% others).
+      const res = await RuvexiApi.spinPublicGiftWheel(salonSlug, activeAudience);
+      const targetIdx = typeof res?.index === "number" ? res.index : -1;
+      const srvOffer = res?.offer;
+      if (!srvOffer || targetIdx < 0 || targetIdx >= activeSlots.length) {
+        throw new Error("Could not complete spin. Please try again.");
+      }
+
+      const chosen = activeSlots[targetIdx];
+      const extraSpins = 6 * 360;
+      const jitter = (Math.random() - 0.5) * 14;
+      const targetDeg = extraSpins + (360 - targetIdx * 72) + jitter;
+
+      setRotation((prev) => prev + targetDeg - (prev % 360));
+
+      setTimeout(() => {
+        const offer: ClaimedGiftOffer = {
+          slotId: srvOffer.slotId || chosen.id,
+          audience: srvOffer.audience || activeAudience,
+          code: srvOffer.code,
+          title: srvOffer.title || chosen.title,
+          conditionText: srvOffer.conditionText || chosen.conditionText,
+          claimedAt: srvOffer.claimedAt,
+          expiresAt: srvOffer.expiresAt,
+        };
+        const updated = [offer, ...savedCoupons].slice(0, 10);
+        setSavedCoupons(updated);
+        persistSavedCoupons(salonSlug, updated);
+        setIsSpinning(false);
+        setLandedSlot(chosen);
+        setLatestCoupon(offer);
+        onClaimOffer(offer);
+      }, 4600);
+    } catch (err: any) {
       setIsSpinning(false);
-      setLandedSlot(chosen);
-      setLatestCoupon(offer);
-      onClaimOffer(offer);
-    }, 4600);
+      setSpinError(err?.message || "Unable to spin right now. Please try again.");
+    }
   };
 
   const handleApplyCoupon = (coupon: ClaimedGiftOffer) => {
     if (!isCouponUsable(coupon)) return;
-    try {
-      localStorage.setItem(`ruvexi_gift_wheel_${salonSlug}`, JSON.stringify(coupon));
-    } catch {}
     onClaimOffer(coupon);
     setIsOpen(false);
   };
@@ -578,15 +578,7 @@ export function GiftWheelOffer({
     setSavedCoupons(next);
     persistSavedCoupons(salonSlug, next);
     if (claimedOffer?.code === code) {
-      const replacement = next.find((c) => isCouponUsable(c)) || null;
-      try {
-        if (replacement) {
-          localStorage.setItem(`ruvexi_gift_wheel_${salonSlug}`, JSON.stringify(replacement));
-        } else {
-          localStorage.removeItem(`ruvexi_gift_wheel_${salonSlug}`);
-        }
-      } catch {}
-      onClaimOffer(replacement);
+      onClaimOffer(next.find((c) => isCouponUsable(c)) || null);
     }
   };
 
@@ -594,6 +586,21 @@ export function GiftWheelOffer({
   const displaySlot =
     landedSlot ||
     (displayCoupon ? ALL_GIFT_SLOTS.find((s) => s.id === displayCoupon.slotId) || null : null);
+
+  // Per-wheel visual theme matching the approved Women's (Rose-Gold & Plum) and Men's (Black & Gold) artwork
+  const stageBg = isMen
+    ? "bg-gradient-to-b from-[#0E0E10] via-[#171614] to-[#0B0B0D] text-[#F5EFE2] border-[#C9A63F]/35"
+    : "bg-gradient-to-b from-[#260D17] via-[#341220] to-[#1A0810] text-[#F5E6E4] border-[#D9A791]/35";
+  const rimGradient = isMen
+    ? "bg-gradient-to-br from-[#F3D98B] via-[#9A7720] to-[#E5C15A]"
+    : "bg-gradient-to-br from-[#F1CAB6] via-[#B87966] to-[#ECC3AF]";
+  const pointerColor = isMen ? "border-t-[#E5C15A]" : "border-t-[#E3B29E]";
+  const hubStyle = isMen
+    ? "bg-gradient-to-br from-[#F5DC8E] via-[#C9A63F] to-[#8C6D1E] text-[#14120F] border-[#F7E8B5]"
+    : "bg-gradient-to-br from-[#F6D3C1] via-[#C88875] to-[#8E574A] text-[#2C1119] border-[#F6DFD2]";
+  const strokeColor = isMen ? "#C9A63F" : "#D9A791";
+  const rivetFill = isMen ? "#F7E8B5" : "#F6D9CA";
+  const rivetStroke = isMen ? "#8C6D1E" : "#8E574A";
 
   return (
     <>
@@ -608,7 +615,7 @@ export function GiftWheelOffer({
               <h3 className="font-serif font-bold text-base text-[#F2E7D5]">
                 {activeBannerCoupon
                   ? `Saved Coupon: ${activeBannerCoupon.title}`
-                  : "Spin the 5-Slot Gift Wheel"}
+                  : "Spin & Win Special Offers"}
               </h3>
               <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A97843]/25 text-[#E4CFB7] border border-[#A97843]/50 font-bold">
                 {activeBannerCoupon ? activeBannerCoupon.code : "15-Day Validity"}
@@ -624,7 +631,7 @@ export function GiftWheelOffer({
               {activeBannerCoupon
                 ? evalState.hint ||
                   `Keep & redeem code ${activeBannerCoupon.code} till ${formatCouponExpiryDate(activeBannerCoupon)}.`
-                : `Pick Men or Women to win a coupon valid for ${COUPON_EXPIRY_DAYS} days at ${salonName}.`}
+                : `Choose Women's or Men's wheel to win a complimentary salon reward valid for ${COUPON_EXPIRY_DAYS} days at ${salonName}.`}
             </p>
           </div>
         </div>
@@ -661,16 +668,16 @@ export function GiftWheelOffer({
       {/* Modal */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D130E]/75 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#120A0C]/80 backdrop-blur-sm overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-label="5-slot salon gift wheel"
+          aria-label="Salon gift wheel"
           onClick={() => {
             if (!isSpinning) setIsOpen(false);
           }}
         >
           <div
-            className="w-full max-w-3xl bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl shadow-2xl overflow-hidden text-[#36251D] my-6"
+            className="w-full max-w-4xl bg-[#FBF8F2] border border-[#D9C8B3] rounded-3xl shadow-2xl overflow-hidden text-[#36251D] my-6"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -682,7 +689,7 @@ export function GiftWheelOffer({
                     {salonName} · Gift Wheel &amp; Coupons
                   </h2>
                   <p className="text-[11px] text-[#E4CFB7]">
-                    Coupons are saved automatically and expire after {COUPON_EXPIRY_DAYS} days
+                    Coupons are saved in Customer CRM and expire after {COUPON_EXPIRY_DAYS} days
                   </p>
                 </div>
               </div>
@@ -697,7 +704,7 @@ export function GiftWheelOffer({
               </button>
             </div>
 
-            {/* Modal Tab Switch */}
+            {/* Modal Tab Switch + Audience Switch */}
             <div className="px-5 sm:px-7 pt-4 flex items-center justify-between flex-wrap gap-3">
               <div className="inline-flex p-1 rounded-2xl bg-[#E8D8C4] border border-[#D9C8B3]">
                 <button
@@ -735,7 +742,10 @@ export function GiftWheelOffer({
                       key={val}
                       type="button"
                       disabled={isSpinning || hasActiveCoupon}
-                      onClick={() => setAudience(val)}
+                      onClick={() => {
+                        setSpinError(null);
+                        setAudience(val);
+                      }}
                       className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:cursor-default ${
                         activeAudience === val
                           ? "bg-[#36251D] text-[#F2E7D5] shadow-sm"
@@ -885,16 +895,36 @@ export function GiftWheelOffer({
               </div>
             ) : (
               <div className="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                {/* Wheel Column */}
-                <div className="md:col-span-7 flex flex-col items-center">
-                  <div className="relative w-[290px] h-[290px] sm:w-[320px] sm:h-[320px] flex items-center justify-center">
+                {/* Branded Wheel Stage Column */}
+                <div className={`md:col-span-7 rounded-3xl border p-5 sm:p-6 flex flex-col items-center shadow-xl ${stageBg}`}>
+                  {isMen ? (
+                    <div className="text-center mb-4">
+                      <p className="text-[11px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#F5EFE2] font-semibold">
+                        Spin to Win Your Complimentary Reward
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="text-center mb-4 space-y-0.5">
+                      <h3 className="font-serif text-lg sm:text-xl tracking-wide font-semibold text-[#E8B8A2]">
+                        WOMEN&apos;S SPECIAL OFFERS
+                      </h3>
+                      <p className="text-[10px] tracking-[0.24em] uppercase text-[#D8B4A6]">
+                        — Spin to Win —
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="relative w-[286px] h-[286px] sm:w-[320px] sm:h-[320px] flex items-center justify-center">
+                    {/* Top Pointer */}
                     <div
-                      className="absolute -top-2 z-20 w-0 h-0 border-l-[12px] border-r-[12px] border-t-[22px] border-l-transparent border-r-transparent border-t-[#A97843] drop-shadow-md"
+                      className={`absolute -top-2.5 z-20 w-0 h-0 border-l-[13px] border-r-[13px] border-t-[24px] border-l-transparent border-r-transparent ${pointerColor} drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]`}
                       aria-hidden="true"
                     />
-                    <div className="w-full h-full rounded-full p-2.5 bg-gradient-to-br from-[#A97843] via-[#E4CFB7] to-[#7D5B3B] shadow-2xl">
+
+                    {/* Metallic Bezel Ring */}
+                    <div className={`w-full h-full rounded-full p-2.5 shadow-2xl ${rimGradient}`}>
                       <div
-                        className="w-full h-full rounded-full overflow-hidden relative"
+                        className="w-full h-full rounded-full overflow-hidden relative bg-[#14120F]"
                         style={{
                           transform: `rotate(${rotation}deg)`,
                           transition: isSpinning
@@ -905,55 +935,51 @@ export function GiftWheelOffer({
                         <svg viewBox="0 0 300 300" className="w-full h-full block">
                           {activeSlots.map((slot, i) => {
                             const startDeg = i * 72 - 36;
+                            const lineHeight = slot.lineHeight || 13.5;
+                            const y0 = slot.labelYStart || -98;
                             return (
                               <g key={slot.id}>
                                 <path
-                                  d={wedgePath(150, 150, 149, startDeg, startDeg + 72)}
+                                  d={wedgePath(150, 150, 148, startDeg, startDeg + 72)}
                                   fill={slot.fill}
-                                  stroke="#D9C8B3"
-                                  strokeWidth="1.5"
+                                  stroke={strokeColor}
+                                  strokeWidth="1.6"
                                 />
                                 <g transform={`translate(150,150) rotate(${i * 72})`}>
-                                  <text
-                                    x="0"
-                                    y="-96"
-                                    textAnchor="middle"
-                                    fill={slot.textColor}
-                                    fontSize="13.5"
-                                    fontWeight="800"
-                                    fontFamily="Georgia, serif"
-                                  >
-                                    {slot.label}
-                                  </text>
-                                  <text
-                                    x="0"
-                                    y="-78"
-                                    textAnchor="middle"
-                                    fill={slot.accentText}
-                                    fontSize="7.4"
-                                    fontWeight="700"
-                                    letterSpacing="0.9"
-                                    fontFamily="monospace"
-                                  >
-                                    {slot.sublabel}
-                                  </text>
+                                  {slot.lines.map((line, li) => (
+                                    <text
+                                      key={li}
+                                      x="0"
+                                      y={y0 + li * lineHeight}
+                                      textAnchor="middle"
+                                      fill={slot.textColor}
+                                      fontSize={slot.fontSize || 11.5}
+                                      fontWeight="700"
+                                      fontFamily={isMen ? "Georgia, serif" : "system-ui, -apple-system, sans-serif"}
+                                      letterSpacing={isMen ? "0.4" : "0.1"}
+                                    >
+                                      {line}
+                                    </text>
+                                  ))}
                                 </g>
                               </g>
                             );
                           })}
-                          {activeSlots.map((slot, i) => {
-                            const angle = ((i * 72 - 36 - 90) * Math.PI) / 180;
-                            const px = 150 + 140 * Math.cos(angle);
-                            const py = 150 + 140 * Math.sin(angle);
+                          {/* Rim rivets matching both wheel designs */}
+                          {Array.from({ length: 10 }).map((_, idx) => {
+                            const deg = idx * 36 - 18;
+                            const rad = ((deg - 90) * Math.PI) / 180;
+                            const px = 150 + 141 * Math.cos(rad);
+                            const py = 150 + 141 * Math.sin(rad);
                             return (
                               <circle
-                                key={`peg-${slot.id}`}
+                                key={`rivet-${idx}`}
                                 cx={px}
                                 cy={py}
-                                r="4"
-                                fill="#FFFDF9"
-                                stroke="#A97843"
-                                strokeWidth="1.5"
+                                r="3.4"
+                                fill={rivetFill}
+                                stroke={rivetStroke}
+                                strokeWidth="1.2"
                               />
                             );
                           })}
@@ -961,46 +987,53 @@ export function GiftWheelOffer({
                       </div>
                     </div>
 
+                    {/* Center Metallic Hub Button */}
                     <button
                       type="button"
                       disabled={isSpinning || hasActiveCoupon}
-                      onClick={spinWheel}
-                      className="absolute z-10 w-20 h-20 rounded-full bg-[#241710] hover:bg-[#36251D] disabled:bg-[#36251D] text-[#F2E7D5] border-4 border-[#E4CFB7] shadow-xl flex flex-col items-center justify-center text-[10px] font-mono font-bold uppercase tracking-wider transition-transform active:scale-95 cursor-pointer disabled:cursor-default"
+                      onClick={() => void spinWheel()}
+                      className={`absolute z-10 w-20 h-20 rounded-full border-4 shadow-xl flex flex-col items-center justify-center text-[11px] font-serif font-bold uppercase tracking-[0.14em] transition-transform active:scale-95 cursor-pointer disabled:cursor-default ${hubStyle}`}
                     >
                       {isSpinning ? (
-                        <RefreshCw className="w-5 h-5 animate-spin text-[#E4CFB7]" />
+                        <RefreshCw className="w-5 h-5 animate-spin" />
                       ) : hasActiveCoupon ? (
                         <>
-                          <Check className="w-5 h-5 text-[#E4CFB7]" />
-                          <span>Saved</span>
+                          <Check className="w-5 h-5" />
+                          <span className="text-[9px]">Saved</span>
                         </>
                       ) : (
                         <>
-                          <Gift className="w-4 h-4 text-[#A97843] mb-0.5" />
                           <span>Spin</span>
+                          <span className="block w-5 h-[1px] bg-current/60 mt-1" />
                         </>
                       )}
                     </button>
                   </div>
 
+                  {spinError && (
+                    <div className="mt-3 px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-300/40 text-xs text-rose-100 text-center">
+                      {spinError}
+                    </div>
+                  )}
+
                   {!hasActiveCoupon && (
                     <button
                       type="button"
                       disabled={isSpinning}
-                      onClick={spinWheel}
-                      className="mt-5 px-7 py-3 rounded-xl bg-[#36251D] hover:bg-[#241710] disabled:opacity-50 text-[#F2E7D5] text-xs font-bold uppercase tracking-wider shadow-lg inline-flex items-center gap-2 cursor-pointer"
+                      onClick={() => void spinWheel()}
+                      className={`mt-5 w-full max-w-[260px] py-3 px-6 rounded-xl text-xs font-bold uppercase tracking-[0.18em] shadow-lg inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-transform active:scale-[0.98] ${
+                        isMen
+                          ? "bg-gradient-to-r from-[#E6C563] via-[#C9A63F] to-[#E5C15A] text-[#14120F]"
+                          : "bg-gradient-to-r from-[#E6B8A2] via-[#CC8F7A] to-[#E8BFA8] text-[#2C1119]"
+                      }`}
                     >
-                      <Sparkles className="w-4 h-4 text-[#E4CFB7]" />
-                      <span>
-                        {isSpinning
-                          ? "Spinning..."
-                          : `Spin ${activeAudience === "men" ? "Men's" : "Women's"} Wheel`}
-                      </span>
+                      <Sparkles className="w-4 h-4" />
+                      <span>{isSpinning ? "Spinning..." : "Spin Now"}</span>
                     </button>
                   )}
                 </div>
 
-                {/* Right Column */}
+                {/* Right Column: Reward Summary / CRM Save / Prize List */}
                 <div className="md:col-span-5 space-y-4">
                   {displayCoupon && displaySlot ? (
                     <div className="space-y-3">
@@ -1053,7 +1086,6 @@ export function GiftWheelOffer({
                         </button>
                       </div>
 
-                      {/* Optional: persist directly into Customer CRM */}
                       {displayCoupon.savedToCrm ? (
                         <div className="px-3.5 py-2.5 rounded-xl bg-[#E6EEE7] border border-[#526B55]/35 text-[11px] text-[#526B55] font-semibold flex items-center gap-1.5">
                           <Check className="w-3.5 h-3.5 shrink-0" />
@@ -1111,7 +1143,7 @@ export function GiftWheelOffer({
                   ) : (
                     <div className="space-y-2.5">
                       <h4 className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#756257]">
-                        {activeAudience === "men" ? "Men's 5 Rewards" : "Women's 5 Rewards"}
+                        {isMen ? "Men's 5 Rewards" : "Women's 5 Rewards"}
                       </h4>
                       {activeSlots.map((slot) => (
                         <div
@@ -1126,8 +1158,14 @@ export function GiftWheelOffer({
                               {slot.conditionText}
                             </div>
                           </div>
-                          <span className="text-[9px] font-mono uppercase font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#241710] text-[#F2E7D5]">
-                            {slot.label}
+                          <span
+                            className={`text-[9px] font-mono uppercase font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                              isMen
+                                ? "bg-[#15171A] text-[#E5C15A] border border-[#C9A63F]/50"
+                                : "bg-[#3A1522] text-[#F5E6E4]"
+                            }`}
+                          >
+                            {slot.badgeLabel}
                           </span>
                         </div>
                       ))}

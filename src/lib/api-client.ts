@@ -627,6 +627,23 @@ export const RuvexiApi = {
 
   // Public Booking & Feedback (Unauthenticated)
   getPublicSalons: () => request<{ salons: any[] }>("/public/salons"),
+  spinPublicGiftWheel: (salonSlug: string, audience: "men" | "women") =>
+    request<{
+      success: boolean;
+      index: number;
+      offer: {
+        slotId: string;
+        audience: "men" | "women";
+        code: string;
+        title: string;
+        conditionText: string;
+        claimedAt: string;
+        expiresAt: string;
+      };
+    }>(`/public/salons/${encodeURIComponent(salonSlug)}/coupons/spin`, {
+      method: "POST",
+      body: JSON.stringify({ audience }),
+    }),
   claimPublicCoupon: (
     salonSlug: string,
     payload: { customerName?: string; customerPhone: string; offer: Record<string, any> }

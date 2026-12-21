@@ -10,7 +10,6 @@ import {
   Copy,
   Crown,
   ExternalLink,
-  Gift,
   Globe,
   Lock,
   MapPin,
@@ -255,39 +254,6 @@ export function BookingLinkShowcasePreview() {
           </div>
         </div>
       </div>
-
-      {/* Preview 5-Slot Gift Wheel Banner */}
-      <button
-        type="button"
-        onClick={() =>
-          promptSignIn("Sign in to enable the 5-slot Gift Wheel on your salon booking link.")
-        }
-        className="w-full text-left rounded-2xl border border-[#A97843]/45 bg-gradient-to-r from-[#241710] via-[#36251D] to-[#4A3224] text-[#F2E7D5] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg cursor-pointer"
-      >
-        <div className="flex items-start sm:items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[#A97843] text-[#FFFDF9] flex items-center justify-center shrink-0">
-            <Gift className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-serif font-bold text-base text-[#F2E7D5]">
-                5-Slot Gift Wheel
-              </h3>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A97843]/25 text-[#E4CFB7] border border-[#A97843]/50 font-bold">
-                Exclusive Discounts
-              </span>
-            </div>
-            <p className="text-xs text-[#E4CFB7] mt-0.5">
-              Boost bookings with spin-to-win discounts (15% off, ₹200 off, 20% combo) and complimentary salon gifts.
-            </p>
-          </div>
-        </div>
-        <span className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#F2E7D5] text-[#241710] shrink-0">
-          <Sparkles className="w-3.5 h-3.5 text-[#A97843]" />
-          <span>Spin &amp; Win</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </span>
-      </button>
 
       {/* Preview AI Style Studio Entry */}
       <button
