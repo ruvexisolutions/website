@@ -188,51 +188,57 @@ export function VirtualTryOnStep({
             </div>
           ) : activePreview?.status === "completed" && activePreview.previewImageUrl && activePreview.originalImageUrl ? (
             compareMode === "slider" ? (
-              <div className="w-full relative aspect-[4/5] max-h-[520px] select-none overflow-hidden bg-black">
-                <img
-                  src={activePreview.previewImageUrl}
-                  alt="Generated hairstyle preview"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div
-                  className="absolute inset-0 overflow-hidden"
-                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-                >
+              <div className="w-full p-2 sm:p-3 flex justify-center bg-[#241710]/5">
+                <div className="relative inline-block max-w-full select-none overflow-hidden rounded-xl bg-[#241710] shadow-sm">
                   <img
-                    src={activePreview.originalImageUrl}
-                    alt="Original photo"
-                    className="w-full h-full object-cover"
+                    src={activePreview.previewImageUrl}
+                    alt="Generated hairstyle preview"
+                    className="block max-w-full max-h-[72vh] w-auto h-auto object-contain"
+                  />
+                  <div
+                    className="absolute inset-0 overflow-hidden bg-[#241710]"
+                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                  >
+                    <img
+                      src={activePreview.originalImageUrl}
+                      alt="Original photo"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div
+                    className="absolute top-0 bottom-0 w-0.5 bg-[#FFFDF9] shadow pointer-events-none"
+                    style={{ left: `${sliderPos}%` }}
+                  />
+                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#241710]/80 text-[#F2E7D5]">
+                    ORIGINAL
+                  </span>
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#A97843] text-[#FFFDF9]">
+                    TRY-ON
+                  </span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={sliderPos}
+                    onChange={(e) => setSliderPos(Number(e.target.value))}
+                    aria-label="Before and after comparison slider"
+                    className="absolute bottom-4 left-4 right-4 accent-[#F2E7D5] cursor-pointer"
                   />
                 </div>
-                <div
-                  className="absolute top-0 bottom-0 w-0.5 bg-[#FFFDF9] shadow"
-                  style={{ left: `${sliderPos}%` }}
-                />
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#241710]/80 text-[#F2E7D5]">
-                  ORIGINAL
-                </span>
-                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#A97843] text-[#FFFDF9]">
-                  TRY-ON
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={sliderPos}
-                  onChange={(e) => setSliderPos(Number(e.target.value))}
-                  aria-label="Before and after comparison slider"
-                  className="absolute bottom-4 left-4 right-4 accent-[#F2E7D5] cursor-pointer"
-                />
               </div>
             ) : (
-              <div className="w-full grid grid-cols-2 gap-2 p-2">
+              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 p-3">
                 <div className="space-y-1">
                   <span className="text-[10px] font-mono uppercase text-[#756257] block text-center">Original</span>
-                  <img src={activePreview.originalImageUrl} alt="Original" className="w-full aspect-[4/5] object-cover rounded-xl" />
+                  <div className="rounded-xl overflow-hidden bg-[#241710]/5 border border-[#D9C8B3] flex items-center justify-center">
+                    <img src={activePreview.originalImageUrl} alt="Original" className="w-full max-h-[65vh] object-contain" />
+                  </div>
                 </div>
                 <div className="space-y-1">
                   <span className="text-[10px] font-mono uppercase text-[#A97843] block text-center font-bold">Generated Preview</span>
-                  <img src={activePreview.previewImageUrl} alt="Preview" className="w-full aspect-[4/5] object-cover rounded-xl" />
+                  <div className="rounded-xl overflow-hidden bg-[#241710]/5 border border-[#D9C8B3] flex items-center justify-center">
+                    <img src={activePreview.previewImageUrl} alt="Preview" className="w-full max-h-[65vh] object-contain" />
+                  </div>
                 </div>
               </div>
             )

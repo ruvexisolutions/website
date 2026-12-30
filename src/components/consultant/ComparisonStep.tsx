@@ -77,9 +77,9 @@ export function ComparisonStep({
                   </button>
                 </div>
 
-                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#E8D8C4]/50 border border-[#D9C8B3] flex items-center justify-center">
+                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#241710]/5 border border-[#D9C8B3] flex items-center justify-center">
                   {prv?.previewImageUrl ? (
-                    <img src={prv.previewImageUrl} alt={item.hairstyleName} className="w-full h-full object-cover" />
+                    <img src={prv.previewImageUrl} alt={item.hairstyleName} className="w-full h-full object-contain" />
                   ) : (
                     <span className="text-[11px] text-[#756257] px-4 text-center">
                       No virtual try-on generated yet for this style.

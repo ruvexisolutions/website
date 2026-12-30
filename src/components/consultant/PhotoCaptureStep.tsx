@@ -187,9 +187,9 @@ export function PhotoCaptureStep({
                 </div>
                 <p className="text-[11px] text-[#756257] leading-relaxed">{guide}</p>
 
-                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#E8D8C4]/50 border border-dashed border-[#D9C8B3] relative flex items-center justify-center">
+                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#241710]/5 border border-dashed border-[#D9C8B3] relative flex items-center justify-center">
                   {dataUrl ? (
-                    <img src={dataUrl} alt={title} className="w-full h-full object-cover" />
+                    <img src={dataUrl} alt={title} className="w-full h-full object-contain" />
                   ) : (
                     <Camera className="w-8 h-8 text-[#9A8678]" />
                   )}
