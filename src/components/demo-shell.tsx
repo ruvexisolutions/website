@@ -29,6 +29,7 @@ import { ZenotiEnterpriseModal } from "./zenoti-enterprise-modal";
 import { OwnerOnboardingModal } from "./owner-onboarding-modal";
 import { RoleSwitcher } from "./role-switcher";
 import { RolePermissionGuard } from "./role-permission-guard";
+import { StaffCheckInBanner } from "./staff/staff-checkin-banner";
 import {
   canAccessTab,
   getRoleConfig,
@@ -1034,6 +1035,7 @@ export function DemoShell({ initialTab = "frontdesk", initialSubTab }: DemoShell
 
           {/* Main Module Content View guarded by Role-Based Feature Isolation */}
           <main className="flex-1 w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 min-h-screen">
+            {isStaffMember && activeTab !== "pos" && <StaffCheckInBanner />}
             {!canAccessTab(user?.role, activeTab, effectiveBillingMode) ? (
               <RolePermissionGuard
                 tab={activeTab}

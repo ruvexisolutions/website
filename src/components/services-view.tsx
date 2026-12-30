@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useRuvexi } from "@/lib/ruvexi-context";
+import { getRoleConfig } from "@/lib/role-permissions";
 import { formatCurrency } from "@/lib/utils";
 import { ServiceItem } from "@/lib/types";
 import { uploadSalonMedia } from "@/lib/supabase/storage";
@@ -25,7 +26,11 @@ import {
 } from "lucide-react";
 
 export function ServicesView() {
-  const { services, inventory, salon, addService, updateService, showToast } = useRuvexi();
+  const { services, inventory, salon, user, addService, updateService, showToast } = useRuvexi();
+  const canEditServices = getRoleConfig(
+    user?.role,
+    (salon as any)?.effectiveBillingMode || (salon as any)?.billingMode
+  ).capabilities.canEditServices;
 
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -187,6 +192,10 @@ export function ServicesView() {
 
   const handleAddSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canEditServices) {
+      showToast("Only the Salon Manager can modify services.", "error");
+      return;
+    }
     if (!newName.trim()) {
       showToast("Please enter the treatment name.", "error");
       return;
@@ -221,6 +230,10 @@ export function ServicesView() {
   };
 
   const handleSavePriceEdit = (id: string) => {
+    if (!canEditServices) {
+      setEditingServiceId(null);
+      return;
+    }
     if (editingPrice > 0) {
       updateService(id, { price: editingPrice });
     }
@@ -250,12 +263,14 @@ export function ServicesView() {
           </div>
         </div>
 
-        <button
-          onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all self-start md:self-auto cursor-pointer"
-        >
-          <Plus className="w-4 h-4" /> Add New Service
-        </button>
+        {canEditServices && (
+          <button
+            onClick={() => setShowAddModal(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#36251D] hover:bg-[#241710] text-[#F2E7D5] font-bold text-xs rounded-xl shadow-lg shadow-[#FACC15]/10 transition-all self-start md:self-auto cursor-pointer"
+          >
+            <Plus className="w-4 h-4" /> Add New Service
+          </button>
+        )}
       </div>
 
       {/* Metrics Row */}
@@ -486,29 +501,31 @@ export function ServicesView() {
                 </div>
               )}
 
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => {
-                    setEditingServiceId(service.id);
-                    setEditingPrice(service.price);
-                  }}
-                  className="p-1.5 text-[#9A8678] hover:text-[#36251D] hover:bg-[#E8D8C4] rounded-lg transition-colors cursor-pointer"
-                  title="Edit Price"
-                >
-                  <Edit2 className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => updateService(service.id, { popular: !service.popular })}
-                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                    service.popular
-                      ? "text-[#36251D] hover:bg-[#E8D8C4]"
-                      : "text-[#9A8678] hover:text-[#36251D]"
-                  }`}
-                  title="Toggle Popular Status"
-                >
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                </button>
-              </div>
+              {canEditServices && (
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => {
+                      setEditingServiceId(service.id);
+                      setEditingPrice(service.price);
+                    }}
+                    className="p-1.5 text-[#9A8678] hover:text-[#36251D] hover:bg-[#E8D8C4] rounded-lg transition-colors cursor-pointer"
+                    title="Edit Price"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => updateService(service.id, { popular: !service.popular })}
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      service.popular
+                        ? "text-[#36251D] hover:bg-[#E8D8C4]"
+                        : "text-[#9A8678] hover:text-[#36251D]"
+                    }`}
+                    title="Toggle Popular Status"
+                  >
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                  </button>
+                </div>
+              )}
             </div>
             </div>
           </div>
